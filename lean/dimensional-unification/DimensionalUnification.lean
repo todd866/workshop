@@ -38,6 +38,7 @@ import DimensionalUnification.Hangs.Temperature
 import DimensionalUnification.Hangs.Record
 import DimensionalUnification.Hangs.Locked
 import DimensionalUnification.Hangs.ForwardOnly
+import DimensionalUnification.Hangs.Finished
 import DimensionalUnification.Hangs.OneRule
 import DimensionalUnification.Hangs.Reached
 import DimensionalUnification.Hangs.PhaseCut

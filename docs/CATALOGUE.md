@@ -2,7 +2,7 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,629 files**, **44,854 theorems and lemmas**, **921,713 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,630 files**, **44,868 theorems and lemmas**, **921,997 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
@@ -14,7 +14,7 @@ Generated from module docstrings across `lean/`: **1,629 files**, **44,854 theor
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
 - [Mathlib root and scripts (`lean/mathlib`)](#mathlib-root-and-scripts-leanmathlib) — 56 files, 666 theorems/lemmas
 - [BioSystems companion (`lean/pulse`)](#biosystems-companion-leanpulse) — 98 files, 2,271 theorems/lemmas
-- [Dimensional unification (`lean/dimensional-unification`)](#dimensional-unification-leandimensional-unification) — 84 files, 1,071 theorems/lemmas
+- [Dimensional unification (`lean/dimensional-unification`)](#dimensional-unification-leandimensional-unification) — 85 files, 1,085 theorems/lemmas
 - [Riemann hypothesis bridge (`lean/rh-bridge`)](#riemann-hypothesis-bridge-leanrh-bridge) — 7 files, 23 theorems/lemmas
 - [Matrix-multiplication exponent bridge (`lean/omega-bridge`)](#matrix-multiplication-exponent-bridge-leanomega-bridge) — 7 files, 32 theorems/lemmas
 - [Spacetime bridge (`lean/spacetime-bridge`)](#spacetime-bridge-leanspacetime-bridge) — 6 files, 55 theorems/lemmas
@@ -1586,7 +1586,7 @@ Self-contained Lean 4.36.0 / Mathlib project accompanying the BioSystems manuscr
 
 ## Dimensional unification (`lean/dimensional-unification`)
 
-What hangs off the one theorem of todd866/dimensional-unification: derivations of its inputs, consequences, and domain modules. (84 files, 1,071 theorems/lemmas, 20,441 lines.)
+What hangs off the one theorem of todd866/dimensional-unification: derivations of its inputs, consequences, and domain modules. (85 files, 1,085 theorems/lemmas, 20,725 lines.)
 
 - [`Chapters/Capstone.lean`](../lean/dimensional-unification/Chapters/Capstone.lean) (2 theorems) — Dimensional Unification: Capstone and Foundation Audit — Bundles the full chain from homogeneous substrate → first fold → second fold / primes / Bost–Connes hot–cold transition → dimensionality thermodynamics...
 - [`Chapters/S0_HomogeneousSubstrate.lean`](../lean/dimensional-unification/Chapters/S0_HomogeneousSubstrate.lean) (10 theorems) — Chapter 0: The Homogeneous Substrate and Infinite-Whole Necessity — Before any fold or distinction exists, the substrate is homogeneous, reversible, and unclocked: it has change without a count of time.
@@ -1619,6 +1619,7 @@ What hangs off the one theorem of todd866/dimensional-unification: derivations o
 - [`DimensionalUnification/Hangs/EfficientRecord.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/EfficientRecord.lean) (6 theorems) — The registration's shape, from a record that keeps the whole's pace (premise 30) — `ThreeSlots.Registration` assumes two holders.
 - [`DimensionalUnification/Hangs/Einstein.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Einstein.lean) (6 theorems) — Einstein's equation from finite reversible exchanges — The core says that no crossing wastes heat exactly when Einstein's equation holds.
 - [`DimensionalUnification/Hangs/Expanding.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Expanding.lean) (35 theorems) — An expanding universe whose horizons are all crossed reversibly — The theorems of `Hangs/Einstein.lean` and `Hangs/Matter.lean` are about any smooth metric.
+- [`DimensionalUnification/Hangs/Finished.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Finished.lean) (14 theorems) — What it takes to finish a measurement — A horizon is taken to be a finished measurement: one that leaves nothing out. This file asks what finishing takes, first in looks and then in energy.
 - [`DimensionalUnification/Hangs/FirstLaw.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/FirstLaw.lean) (11 theorems) — Why a crossing wastes nothing — The core says that Einstein's equation holds exactly when no crossing wastes heat.
 - [`DimensionalUnification/Hangs/FixedBackground.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/FixedBackground.lean) (6 theorems) — Gravity needs a geometry that is read from the whole, not a stage — "Three-dimensional space and clocked time are the shadow of a higher-dimensional whole." (Ian Todd, 19 December 2026.) This file shows what...
 - [`DimensionalUnification/Hangs/Focusing.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Focusing.lean) (32 theorems) — Light rays are focused by curvature — `S6.HorizonGeometry.raychaudhuri_area` takes as given that the area of a small bundle of light rays changes by `c R_{ab} k^a k^b`.
