@@ -230,6 +230,17 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   any shares (`any_shares`). Read the common mode as spacetime and the share as mass, and that is the form of the product of the masses in
   Newton's law. This is a reading, and there is no energy in it. The whole's history never changes how far two things meet
   (`history_links_nothing`). So a link that forms and holds has to be looked for between parts of one state, and that is not shown.
+- `Locked`: **what it takes to lock two parts of the whole by a change that can be undone.** Reversible change alone brings nothing into step
+  (`no_free_lock`), so the lead of one mode over another has to go into a third. The pair cannot undo that, and the whole can
+  (`pair_cannot_undo`, `lock_lock`). If the whole's history runs before it is undone, the loop does not close (`loop_opens`). That is
+  hysteresis. With a mode not used before each time, the lock is made again after any disturbance (`lead_run`). A used mode brings the old
+  lead back (`used_mode_fails`), so it goes on for ever only where modes never run out. The exchange is put in by hand, and the lock is
+  only as good as the fresh mode is ready. How modes come to act on each other at all is not shown.
+- `Program`: **loops inside loops run one way for a view, and are undone in the whole.** One closed loop, seen through its prime parts, acts
+  on itself and makes records, and a full turn takes them back (`loop_records`, `loop_closes`). Nested loops can be wound back together
+  (`wind`), and a view of any one of them cannot (`view_cannot_unwind`), though nothing is lost (`remembers`). Wind, move on, and wind back,
+  and the loop does not close (`loop_stays_open`). That the loops are nested and wind is taken. That records and direction come from one
+  motion is not shown, and neither is a map between nested loops and the prime modes.
 - `When`: where in the one state there is a record. See the top of this page.
 - `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts
   `Making` in the terms of the prime modes.

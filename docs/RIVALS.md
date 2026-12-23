@@ -1,5 +1,7 @@
 # Rival ontologies in Lean
 
+For the comparison in plain words, start with [FRONTIER.md](FRONTIER.md). This page has the exact statements.
+
 Nine-Fourths puts a dimension-free, infinite-border-rank branching structure causally upstream of spacetime, with measurement as finite-cut erasure carrying a Landauer heat floor (`Unification/Rivals/Interface.lean`). Most foundational proposals in physics either add compact dimensions downstream of spacetime (Kaluza–Klein, string compactification) or begin from a different upstream substrate (abstract Hilbert space, configuration space, enfolded holomovement, holographic entanglement, discrete causal posets, counterfactual tasks, multiway hypergraphs, universal mathematical structures, or positive geometries).
 
 This document summarises what is actually formalised and proved in `lean/mathlib/Unification/Rivals/`, using explicit status tags per claim:

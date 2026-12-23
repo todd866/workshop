@@ -2,7 +2,7 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,627 files**, **44,816 theorems and lemmas**, **921,153 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,629 files**, **44,854 theorems and lemmas**, **921,713 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
@@ -14,7 +14,7 @@ Generated from module docstrings across `lean/`: **1,627 files**, **44,816 theor
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
 - [Mathlib root and scripts (`lean/mathlib`)](#mathlib-root-and-scripts-leanmathlib) — 56 files, 666 theorems/lemmas
 - [BioSystems companion (`lean/pulse`)](#biosystems-companion-leanpulse) — 98 files, 2,271 theorems/lemmas
-- [Dimensional unification (`lean/dimensional-unification`)](#dimensional-unification-leandimensional-unification) — 82 files, 1,033 theorems/lemmas
+- [Dimensional unification (`lean/dimensional-unification`)](#dimensional-unification-leandimensional-unification) — 84 files, 1,071 theorems/lemmas
 - [Riemann hypothesis bridge (`lean/rh-bridge`)](#riemann-hypothesis-bridge-leanrh-bridge) — 7 files, 23 theorems/lemmas
 - [Matrix-multiplication exponent bridge (`lean/omega-bridge`)](#matrix-multiplication-exponent-bridge-leanomega-bridge) — 7 files, 32 theorems/lemmas
 - [Spacetime bridge (`lean/spacetime-bridge`)](#spacetime-bridge-leanspacetime-bridge) — 6 files, 55 theorems/lemmas
@@ -1586,7 +1586,7 @@ Self-contained Lean 4.36.0 / Mathlib project accompanying the BioSystems manuscr
 
 ## Dimensional unification (`lean/dimensional-unification`)
 
-What hangs off the one theorem of todd866/dimensional-unification: derivations of its inputs, consequences, and domain modules. (82 files, 1,033 theorems/lemmas, 19,881 lines.)
+What hangs off the one theorem of todd866/dimensional-unification: derivations of its inputs, consequences, and domain modules. (84 files, 1,071 theorems/lemmas, 20,441 lines.)
 
 - [`Chapters/Capstone.lean`](../lean/dimensional-unification/Chapters/Capstone.lean) (2 theorems) — Dimensional Unification: Capstone and Foundation Audit — Bundles the full chain from homogeneous substrate → first fold → second fold / primes / Bost–Connes hot–cold transition → dimensionality thermodynamics...
 - [`Chapters/S0_HomogeneousSubstrate.lean`](../lean/dimensional-unification/Chapters/S0_HomogeneousSubstrate.lean) (10 theorems) — Chapter 0: The Homogeneous Substrate and Infinite-Whole Necessity — Before any fold or distinction exists, the substrate is homogeneous, reversible, and unclocked: it has change without a count of time.
@@ -1626,6 +1626,7 @@ What hangs off the one theorem of todd866/dimensional-unification: derivations o
 - [`DimensionalUnification/Hangs/Geometry.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Geometry.lean) (25 theorems) — Curvature of a smooth metric, and the Bianchi identity — `S6.SpacetimeHorizonField` takes its tensor `R` and the identities that `R` obeys as given. This file supplies them.
 - [`DimensionalUnification/Hangs/IsotropyFromSync.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/IsotropyFromSync.lean) (7 theorems) — Chapter 6b: Route B's `w = 9/4` from synchronisation — Distilled from `todd866/nine-fourths` (`Unification/IsotropyFromSync.lean`, `PhaseFromTicks.lean`, `MutualTicks.lean`; `docs/NINE_FOURTHS.md` §0).
 - [`DimensionalUnification/Hangs/Levels.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Levels.lean) (24 theorems) — The levels of the whole, and the most that a view of them can hold — `WholeCut` cuts a state of the phases of all the prime modes. The levels are waves over those phases.
+- [`DimensionalUnification/Hangs/Locked.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Locked.lean) (22 theorems) — Locking two parts of the whole, by a change that can be undone — Two prime modes drift apart, since each turns at its own rate.
 - [`DimensionalUnification/Hangs/Making.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Making.lean) (30 theorems) — How the one state changes when a record is made — There is one wave, and no recorder beside it. A record is made when one reading of the wave comes to show another reading of the **same** wave.
 - [`DimensionalUnification/Hangs/Matter.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Matter.lean) (10 theorems) — Matter that obeys its own wave equation — `Spacetime` takes the conservation of the stress tensor as given, and `Spacetime.einstein_iff_reversible` carries a second condition, that light is focused.
 - [`DimensionalUnification/Hangs/Mutual.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Mutual.lean) (28 theorems) — Each mode records the other — In `WholeMaking` one mode is read and the other turns. Here neither leads.
@@ -1635,6 +1636,7 @@ What hangs off the one theorem of todd866/dimensional-unification: derivations o
 - [`DimensionalUnification/Hangs/Pinned.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Pinned.lean) (12 theorems) — Where the third dimension is pinned, time stops ticking — The idea is this. The whole is usually met on three dimensions, and time ticks. With enough mass it is met on two.
 - [`DimensionalUnification/Hangs/PrimeMixtures.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/PrimeMixtures.lean) (15 theorems) — A slot is a beat; holders that are mixtures (premises 0, 4, 5, 6, 25) — `t` labels the whole's reversible history, not a clock; only phases are used.
 - [`DimensionalUnification/Hangs/PrimePairs.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/PrimePairs.lean) (10 theorems) — Two holders, from the prime substrate (premises 0, 4, 6) — `ThreeSlots.Registration` assumes two holders; `EfficientRecord.shape` derives them, but from the pace `9/4`, the exponent of a three-index job.
+- [`DimensionalUnification/Hangs/Program.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Program.lean) (16 theorems) — Loops inside loops: one way for a view, and undone in the whole — **One loop.** Two prime modes keep apart exactly when the rates of their levels add (`apart_iff`).
 - [`DimensionalUnification/Hangs/QuasiStatic.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/QuasiStatic.lean) (20 theorems) — The floor is the limit of reversible exchanges — `SecondLaw` shows that a finite bath always takes more heat than `k_B T` times the entropy it removes, and never blanks an uncertain record exactly.
 - [`DimensionalUnification/Hangs/Reached.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Reached.lean) (15 theorems) — When the vacuum fills the cap, it leaves the least room — `Cut.Holds` assumes that the vacuum leaves the least room under the cap on what a view can hold: a small change of the wave, in either direction, never...
 - [`DimensionalUnification/Hangs/Record.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Record.lean) (43 theorems) — A record: what it is, how it is made, and why it lasts — Everything here is one state of the whole of all the prime modes. Some modes `p` are read. Other modes `q` hold what is read.

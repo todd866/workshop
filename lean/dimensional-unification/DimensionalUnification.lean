@@ -33,8 +33,10 @@ import DimensionalUnification.Hangs.When
 import DimensionalUnification.Hangs.FixedBackground
 import DimensionalUnification.Hangs.Levels
 import DimensionalUnification.Hangs.CommonMode
+import DimensionalUnification.Hangs.Program
 import DimensionalUnification.Hangs.Temperature
 import DimensionalUnification.Hangs.Record
+import DimensionalUnification.Hangs.Locked
 import DimensionalUnification.Hangs.ForwardOnly
 import DimensionalUnification.Hangs.OneRule
 import DimensionalUnification.Hangs.Reached

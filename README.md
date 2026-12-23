@@ -27,10 +27,11 @@ When something here is settled and one of those needs it, it moves there.
 - **[The main library](lean/mathlib)**: clocks, records, heat, gravity, turbulence, matrix multiplication and games. [LIBRARY.md](LIBRARY.md) is the
   guide, and [docs/CATALOGUE.md](docs/CATALOGUE.md) lists every module.
 - **[The premises](docs/ONTOLOGY.md)**, in plain words. Read these before the physics.
+- **[How frontier physics fits in](docs/FRONTIER.md)**: string theory, holography, many worlds and others, beside our picture.
 - **[Guides](guides)** to single topics, and exact-arithmetic checks in [Rust](rust).
 
 <!-- stats -->
-1,627 Lean files, 44,816 theorems and lemmas, 921,153 lines across `lean/` (`lean/core`: 9 files / 433; `Whole/`: 28 files / 339; `Unification/`: 1,305 files / 39,263; `Speculative/`: 11 files / 195; `Vendor/`: 15 files / 498; `lean/pulse`: 98 files / 2,271; `lean/dimensional-unification`: 82 files / 1,033; bridges and helpers: 79 files / 784).
+1,629 Lean files, 44,854 theorems and lemmas, 921,713 lines across `lean/` (`lean/core`: 9 files / 433; `Whole/`: 28 files / 339; `Unification/`: 1,305 files / 39,263; `Speculative/`: 11 files / 195; `Vendor/`: 15 files / 498; `lean/pulse`: 98 files / 2,271; `lean/dimensional-unification`: 84 files / 1,071; bridges and helpers: 79 files / 784).
 <!-- /stats -->
 
 Lean checks that each proof follows from its statement. It cannot say whether the statement is the right physics. That is the open part, and it is
