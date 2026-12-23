@@ -3,8 +3,8 @@ import DimensionalUnification.Hangs.ForwardOnly
 /-!
 # What it takes to finish a measurement
 
-A horizon is taken to be a finished measurement: one that leaves nothing out. This file asks what finishing takes, first in looks and then in
-energy.
+A horizon is taken to be a measurement that comes nearer and nearer to finished, and never is: the universe runs down first. This file asks what
+finishing would take, first in looks and then in energy.
 
 **Looks.** Takens (1981) showed that one reading, looked at again and again as a system moves, can rebuild the whole system. For a system of
 `d` dimensions about `2 d + 1` looks are enough. Here the system is the whole, and `d` has no limit. The reading is `reading a`: every mode `p` adds
@@ -22,10 +22,10 @@ its wave to it, with the share `a p`.
   the forward whole with energy at most `E` has less than the weight `ε` outside a telling set. So to come nearer and nearer takes energy
   without limit, and to finish takes more than there is.
 
-**Taken.** That a horizon is a finished measurement. That the reading adds up the waves of the modes: gravity is the candidate, since all energy
+**Taken.** That a horizon is a measurement on its way to finished. That the reading adds up the waves of the modes: gravity is the candidate, since all energy
 gravitates, but nothing here is about gravity. That energy is never negative.
 
-**Not shown.** How `ε` depends on `E`. How long an energy or a number of looks takes on anyone's clock. Whether a smooth horizon, which general
+**Not shown.** How `ε` depends on `E`. How long an energy or a number of looks takes on anyone's clock, and so that the universe runs down first. Whether a smooth horizon, which general
 relativity lets a falling clock reach, can be told from one that falls short by `ε`. Looks here are exact numbers: with an exact reading over a
 stretch of the history the answer may be different.
 -/

@@ -243,7 +243,7 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   motion is not shown, and neither is a map between nested loops and the prime modes.
 - `Finished`: **what it takes to finish a measurement.** Takens' question, asked of the whole. One reading that every mode affects tells every two
   states apart, over the entire history (`one_reading`), and no finite number of looks does (`looks_fail`). With a bounded energy every
-  record falls short by at least a fixed amount (`short_by`). That a horizon is a finished measurement is taken.
+  record falls short by at least a fixed amount (`short_by`). That a horizon is a measurement which nears this, and which the universe runs down before finishing, is taken.
 - `When`: where in the one state there is a record. See the top of this page.
 - `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts
   `Making` in the terms of the prime modes.
