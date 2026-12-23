@@ -16,7 +16,6 @@ import DimensionalUnification.Hangs.Cut
 import DimensionalUnification.Hangs.Dimension
 import DimensionalUnification.Hangs.Undivided
 import DimensionalUnification.Hangs.Alignment
-import DimensionalUnification.Hangs.Threshold
 import DimensionalUnification.Hangs.Together
 import DimensionalUnification.Hangs.Expanding
 import DimensionalUnification.Hangs.AreaFromSync
@@ -40,6 +39,7 @@ import DimensionalUnification.Hangs.Locked
 import DimensionalUnification.Hangs.ForwardOnly
 import DimensionalUnification.Hangs.Finished
 import DimensionalUnification.Hangs.Spill
+import DimensionalUnification.Hangs.Jammed
 import DimensionalUnification.Hangs.OneRule
 import DimensionalUnification.Hangs.Reached
 import DimensionalUnification.Hangs.PhaseCut

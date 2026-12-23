@@ -1,5 +1,5 @@
 import DimensionalUnification.Hangs.Record
-import DimensionalUnification.Hangs.Threshold
+import DimensionalUnification.Hangs.Alignment
 import DimensionalUnification.Hangs.WholeMaking
 
 /-!
@@ -8,11 +8,11 @@ import DimensionalUnification.Hangs.WholeMaking
 A record is an alignment (`Record`), and the whole's history keeps alignments and makes none. So "when is a record made?"
 need not ask for an act, or for a clock. It can ask **where in the one state** there is a record. This file answers that for two modes.
 
-The energy that two modes carry together depends on one thing, how far one leads the other: it is `1 + cos (θ q - θ p)` (`pair_energy`).
+The energy that two modes carry together depends on one thing, how far one leads the other: it is `1 + cos (θ q - θ p)` (`Alignment.pair_energy`).
 Whether each holds the record of the other depends on that too. So one relation between the two bears on both.
 
 * `Pays`: the phases of the whole at which the two carry enough, above the whole's own mean, for one bit. This is the threshold of
-  `Threshold`, asked of the state and not of a label (`registers_iff`). It is the same for the two modes in either order (`pays_symm`).
+  `Alignment` (`enough`), asked of the state and not of a label (`registers_iff`). It is the same for the two modes in either order (`pays_symm`).
 * `each_holds_the_other`: **where they pay, there is a record.** A state of the whole that is there only has no interference between the
   two halves of either mode's turn. The view of each mode is a record, and the other holds it.
 * `pays_somewhere`: the undisturbed whole has a part where the two pay, and a part where they do not.
@@ -31,7 +31,7 @@ In this file no energy passes from anything to anything.
 
 **Not shown.** Why we meet the part of the state where the two line up, and not the rest. That is the question of why one alternative is
 met, in another form. A state that is in `Pays` does not stay there along the history, since one mode gains on the other. Its record does
-stay (`Record.history_keeps`). Here the two that line up are the two that hold each other's record, while `Threshold` keeps the
+stay (`Record.history_keeps`). Here the two that line up are the two that hold each other's record, while `Alignment` keeps the
 record, the supply and the bath apart. If energy is never negative, no state is exactly in such a part, only as near as we like
 (`ForwardOnly.never`, `Record.view_near`).
 -/
@@ -48,25 +48,10 @@ noncomputable section
 
 /-! ## What two modes carry together -/
 
-theorem unit_coe (x : ℝ) : unit (x : ModePhase) = Complex.exp (x * Complex.I) := by
-  simp [unit, AddCircle.toCircle_apply_mk, Circle.coe_exp]
-
-/-- **Two modes carry `1 + cos` of the lead of one over the other.** -/
-theorem pair_energy (x y : ℝ) : collective ![(x : ModePhase), (y : ModePhase)] = 1 + Real.cos (y - x) := by
-  have h : ‖∑ j, unit (![(x : ModePhase), (y : ModePhase)] j)‖ ^ 2 = 2 + 2 * Real.cos (y - x) := by
-    rw [Fin.sum_univ_two]
-    change ‖unit (x : ModePhase) + unit (y : ModePhase)‖ ^ 2 = _
-    rw [unit_coe, unit_coe, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
-    simp only [Complex.add_re, Complex.add_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_sub]
-    nlinarith [Real.sin_sq_add_cos_sq x, Real.sin_sq_add_cos_sq y]
-  rw [collective, intensity, h]
-  push_cast
-  ring
-
 /-- **Where the two modes pay for a bit**: what they carry is above the whole's mean, `1`, by at least `log 2`. -/
 def Pays (p q : Nat.Primes) : Set State := {θ | 1 + Real.log 2 ≤ collective ![θ p, θ q]}
 
-/-- It is the threshold of `Threshold`, asked of the state. -/
+/-- It is `Alignment`'s threshold, asked of the state. -/
 theorem registers_iff (p q : Nat.Primes) (t : ℝ) : Registers ![p, q] (1 + Real.log 2) t ↔ flow t ∈ Pays p q := by
   have : reading ![p, q] t = ![flow t p, flow t q] := by
     funext j
@@ -188,7 +173,7 @@ theorem each_holds_the_other (hpq : p ≠ q) (h : MemLp ψ 2 haar) (h1 : ∫ θ,
 /-! ## The undisturbed whole -/
 
 theorem continuous_pair (p q : Nat.Primes) : Continuous fun θ : State => collective ![θ p, θ q] := by
-  refine (continuous_intensity.div_const _).comp (continuous_pi fun j => ?_)
+  refine continuous_collective.comp (continuous_pi fun j => ?_)
   fin_cases j
   · exact continuous_apply p
   · exact continuous_apply q
@@ -304,24 +289,9 @@ theorem comes_round (hpq : p ≠ q) (a : ℝ) : (∃ t > a, flow t ∈ Pays p q)
   have hv : Injective ![p, q] := by
     intro i j
     fin_cases i <;> fin_cases j <;> simp [hpq, hpq.symm]
-  have visit : ∀ U : Set (Fin 2 → ModePhase), IsOpen U → U.Nonempty → ∃ t > a, reading ![p, q] t ∈ U := fun U hU hn => by
-    obtain ⟨t, ht, -, h⟩ := joint_visit (L := fun _ : Fin 0 => 1) (p := Fin.elim0) (fun i => i.elim0) hv (fun i => i.elim0) hU hn
-      (fun i => i.elim0) a
-    exact ⟨t, ht, h⟩
-  have hc : Continuous (collective (N := 2)) := continuous_intensity.div_const _
-  constructor
-  · obtain ⟨t, ht, h⟩ := visit {φ | 1 + Real.log 2 < collective φ} (isOpen_lt continuous_const hc)
-      ⟨![((0 : ℝ) : ModePhase), ((0 : ℝ) : ModePhase)], by
-        change 1 + Real.log 2 < collective ![((0 : ℝ) : ModePhase), ((0 : ℝ) : ModePhase)]
-        rw [pair_energy, sub_self, Real.cos_zero]
-        linarith [Real.log_two_lt_d9]⟩
-    exact ⟨t, ht, (registers_iff p q t).mp (le_of_lt h)⟩
-  · obtain ⟨t, ht, h⟩ := visit {φ | collective φ < 1 + Real.log 2} (isOpen_lt hc continuous_const)
-      ⟨![((0 : ℝ) : ModePhase), ((Real.pi : ℝ) : ModePhase)], by
-        change collective ![((0 : ℝ) : ModePhase), ((Real.pi : ℝ) : ModePhase)] < 1 + Real.log 2
-        rw [pair_energy, sub_zero, Real.cos_pi]
-        linarith [Real.log_pos one_lt_two]⟩
-    exact ⟨t, ht, fun h' => (not_le.mpr h) ((registers_iff p q t).mpr h')⟩
+  obtain ⟨⟨t, ht, -, h⟩, u, hu, -, h'⟩ := selects (L := fun _ : Fin 0 => 1) (p := Fin.elim0) (fun i => i.elim0) hv (fun i => i.elim0)
+    (E := 1 + Real.log 2) (by linarith [Real.log_pos one_lt_two]) (by linarith [Real.log_two_lt_d9]) (fun i => i.elim0) a
+  exact ⟨⟨t, ht, (registers_iff p q t).1 h⟩, u, hu, fun k => h' ((registers_iff p q u).2 k)⟩
 
 end
 

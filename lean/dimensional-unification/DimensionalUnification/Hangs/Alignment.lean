@@ -1,173 +1,145 @@
+import DimensionalUnification.Core.Heat
 import DimensionalUnification.Hangs.BeatTicks
 
 /-!
 # Alignment: when a visit by the whole registers (premise 20)
 
-"Waves in an infinite-dimensional space have to line up at some point if they are to create any kind
-of structure. When they do line up, there can be sufficient energy for energy transfer to happen in
-the spacetime record: enough to erase a bit." (Premise 20.)
+"Waves in an infinite-dimensional space have to line up at some point if they are to create any kind of structure. When they do line up,
+there can be sufficient energy for energy transfer to happen in the spacetime record: enough to erase a bit." (Premise 20.)
 
-**The object of the whole.** Besides the `d` modes a record reads (`p`), the whole has every other
-prime mode. Take any `N` of them, `q` (distinct, none read by the record). Their phases at label `t`
-are `Whole.reading q t`. Each is a unit mode `e^{iθ}`. Their sum `Σ e^{iθ_j}` is their collective
-mode. Two measures of it:
-* `intensity`: `|Σ e^{iθ_j}|²`, what the modes pass together to one receiver. At most `N²`.
-* `collective`: `|Σ e^{iθ_j}|² / N`, the energy in the normalised mode `(1/√N) Σ e^{iθ_j}`. At most
-  `N`, the energy the `N` unit modes hold in total (`collective_le`).
-`E` is read against `collective`: the energy is conserved (premise 4) and `N` unit modes hold `N`,
-so no more than `N` can enter the record from them. This is nine-fourths' `CoherentSupply`
-(`RegistrationHeat/AlignmentThreshold.lean`: payable when `k_B T ln 2 ≤ κ |Z|²`) with coupling
-`κ = 1/N`. Read against `intensity` instead, every statement holds with `N E` for `E`.
+A record reads `d` modes of the whole, `p`. Take any `N` others, `q`. Each is a unit wave `e^{iθ}`, and what they carry together is
+`collective`, the energy `|Σ e^{iθ_j}|² / N` of their normalised sum. The `N` waves hold `N` in all, so it is never more (`collective_le`).
 
-**What needs the whole** (`aligned_visit`, from `Whole.dense_reading` on the union of the record's
-modes and the supply's). After every label, at one label `t`, the record is in any window
-combination `c` and the supply's modes are within any tolerance of the fold's phase, so their
-collective mode carries more than any `E < N`. This holds for EVERY supply `q` of `N` distinct modes
-outside the record. So, with the named threshold `Registers` (a visit registers when the
-collective mode carries at least `E`), every combination is registered after every label once
-`E < N` (`visitRegisters`, `registered_shared`): `BeatTicks.VisitRegisters` is reduced to `E < N`.
+**From the whole.**
+* `aligned_visit`: after every label, at one label, the record is in any combination `c` and the `q` carry more than any `E < N`. This holds
+  for every choice of `N` distinct modes outside the record. It is Kronecker's density, on the record's modes and these together.
+* So if a visit registers when the `q` carry at least `E` (`Registers`), every combination is registered (`visitRegisters`).
+* `kT_eq_one`, `bath_mean`: any other modes `b`, as a bath, carry `1` on average, over the states of the whole and along its history. The
+  cross terms vanish because the modes are distinct.
+* `enough_eq`: a bit costs `kT log 2` (`erase_bit`, the second law). Let only what is above the bath's mean be free to pass. Then the energy
+  that is enough is `kT (1 + log 2) = 1 + log 2`. One mode never carries it (`two_le`), and any two do at some visit to every combination,
+  wherever the bath stands (`aligned_visit_bath`). Without that condition one mode would register at every label (`one_registers`), and
+  nothing would need to line up.
+* `selects`: for `0 < E < 2`, two modes register at some visits to each combination and not at others.
+* `exact_two`: a registration at an exact alignment away from the fold has exactly two modes, and every two modes have one (`pair_registers`).
+  Near an alignment any `N ≥ 2` will do.
 
-**What does not.** `never_registers`: if `N < E`, no label registers. That is only the triangle
-inequality (`collective_le`); the whole is not used. `edge_registers_iff`: if `E = N`, for `N ≥ 3`,
-a label registers iff it is the fold `t = 0` (`collective_eq_iff`, `Whole.flow_eq_zero_iff`; the
-triple step is `PrimePairs.no_triple_aligns`, from unique factorisation). That uses the modes'
-frequencies, not the whole's density. For `N = 2` the edge is met at every beat
-of the pair, so `3 ≤ N` is needed there. `witness`: the threshold selects. For `q = 3, 5` and
-`E = 1`, after every label some visits to each combination register and some do not.
+**Not from the whole.** Above `E = N` nothing registers (`never_registers`), by the triangle inequality. At `E = N`, for `N ≥ 3`, only the
+fold does (`edge_registers_iff`), because the frequencies `log p` are independent.
 
-**NAMED.** `Registers` (premise 20: `E` is "enough to erase a bit"; no value is assumed; `k_B T ln 2`
-is one reading of `E`, in the record's units; `Hangs/Threshold.lean` takes `E = kT(1 + ln 2)` from the whole). Which modes supply the alignment is NOT named: the
-theorems hold for every choice of `N` distinct modes outside the record. Not derived: why the
-record couples to the collective mode with `κ = 1/N`, and how large `E` is.
-**Trivial**: `collective_le` (triangle inequality), `never_registers` (from it), `visitRegisters`
-and `registered_shared` once `aligned_visit` is in hand.
+**Assumed.** That a visit registers when the `q` carry enough. That the bath's mean is its `kT`, and that only the excess over it can pass.
+That the record couples to the sum of the `q` with weight `1/N`.
 -/
 
 namespace DimensionalUnification.Alignment
 
-open Complex Function Set DimensionalUnification.Whole DimensionalUnification.PrimePairs
+open Complex Function Set MeasureTheory Filter DimensionalUnification.Whole DimensionalUnification.PrimePairs
+open scoped Topology
 
 noncomputable section
 
-/-- The unit mode of a phase, `e^{iθ}`. -/
+/-- The unit wave of a phase, `e^{iθ}`. -/
 def unit (θ : ModePhase) : ℂ := (θ.toCircle : ℂ)
 
-/-- The intensity of `N` modes' sum, `|Σ e^{iθ_j}|²`. -/
-def intensity {N : ℕ} (θ : Fin N → ModePhase) : ℝ := ‖∑ j, unit (θ j)‖ ^ 2
+/-- The energy that `N` modes carry together. -/
+def collective {N : ℕ} (θ : Fin N → ModePhase) : ℝ := ‖∑ j, unit (θ j)‖ ^ 2 / N
 
-/-- The energy of the normalised collective mode `(1/√N) Σ e^{iθ_j}`. -/
-def collective {N : ℕ} (θ : Fin N → ModePhase) : ℝ := intensity θ / N
-
-theorem continuous_intensity {N : ℕ} : Continuous (intensity (N := N)) := by
-  unfold intensity unit
+theorem continuous_collective {N : ℕ} : Continuous (collective (N := N)) := by
+  unfold collective unit
   fun_prop
 
-theorem intensity_le {N : ℕ} (θ : Fin N → ModePhase) : intensity θ ≤ (N : ℝ) ^ 2 := by
-  have h : ‖∑ j, unit (θ j)‖ ≤ N :=
-    (norm_sum_le _ _).trans (by simp [unit])
-  exact pow_le_pow_left₀ (norm_nonneg _) h 2
+theorem unit_coe (x : ℝ) : unit (x : ModePhase) = Complex.exp (x * Complex.I) := by
+  simp [unit, AddCircle.toCircle_apply_mk, Circle.coe_exp]
 
-theorem intensity_zero (N : ℕ) : intensity (0 : Fin N → ModePhase) = (N : ℝ) ^ 2 := by
-  simp [intensity, unit]
+theorem unit_mul_conj (θ : ModePhase) : unit θ * starRingEnd ℂ (unit θ) = 1 := by
+  rw [Complex.mul_conj']; simp [unit]
 
-/-- **THEOREM** (the collective mode holds at most what the modes hold). -/
+/-- **THEOREM.** Together the modes carry at most what they hold. -/
 theorem collective_le {N : ℕ} (θ : Fin N → ModePhase) : collective θ ≤ N := by
-  rcases Nat.eq_zero_or_pos N with rfl | hN
-  · simp [collective]
-  have hN' : (0 : ℝ) < N := by exact_mod_cast hN
-  rw [collective, div_le_iff₀ hN', ← sq]
-  exact intensity_le θ
+  have h : ‖∑ j, unit (θ j)‖ ≤ N := (norm_sum_le _ _).trans (by simp [unit])
+  exact div_le_of_le_mul₀ (Nat.cast_nonneg _) (Nat.cast_nonneg _) (by nlinarith [norm_nonneg (∑ j, unit (θ j))])
 
 theorem collective_zero (N : ℕ) : collective (0 : Fin N → ModePhase) = N := by
-  rw [collective, intensity_zero, sq, mul_self_div_self]
+  simp [collective, unit, sq, mul_self_div_self]
 
-/-! ## What needs the whole -/
+theorem collective_one (θ : Fin 1 → ModePhase) : collective θ = 1 := by simp [collective, unit]
 
-variable {d N : ℕ} {L : Fin d → ℕ} [∀ X, NeZero (L X)] {p : Fin d → Nat.Primes}
+/-- **Two modes carry `1 + cos` of the lead of one over the other.** -/
+theorem pair_energy (x y : ℝ) : collective ![(x : ModePhase), (y : ModePhase)] = 1 + Real.cos (y - x) := by
+  have h : ‖∑ j, unit (![(x : ModePhase), (y : ModePhase)] j)‖ ^ 2 = 2 + 2 * Real.cos (y - x) := by
+    rw [Fin.sum_univ_two]
+    change ‖unit (x : ModePhase) + unit (y : ModePhase)‖ ^ 2 = _
+    rw [unit_coe, unit_coe, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply]
+    simp only [Complex.add_re, Complex.add_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_sub]
+    nlinarith [Real.sin_sq_add_cos_sq x, Real.sin_sq_add_cos_sq y]
+  rw [collective, h]
+  push_cast
+  ring
 
-/-- **THEOREM** (joint visit). For any `N` distinct modes `q` outside the record's modes `p`, any
-open nonempty set `U` of their phases and any combination `c`: after every label, at one label,
-the record is in `c` and the `q` are in `U`. From the whole's density (`dense_reading`). -/
-theorem joint_visit (hp : Injective p) {q : Fin N → Nat.Primes} (hq : Injective q)
-    (hpq : ∀ X j, p X ≠ q j) {U : Set (Fin N → ModePhase)} (hU : IsOpen U) (hne : U.Nonempty)
-    (c : Phase L) (a : ℝ) : ∃ t > a, Visits p c t ∧ reading q t ∈ U := by
-  let A : Set (Fin (d + N) → ModePhase) :=
-    {x | (fun X => x (Fin.castAdd N X)) ∈ window L c ∧ (fun j => x (Fin.natAdd d j)) ∈ U}
-  have hA : IsOpen A :=
-    ((isOpen_set_pi finite_univ fun _ _ => isOpen_arc _ _).preimage (by fun_prop)).inter
-      (hU.preimage (by fun_prop))
+/-! ## What the whole visits -/
+
+variable {d M N : ℕ} {L : Fin d → ℕ} [∀ X, NeZero (L X)] {p : Fin d → Nat.Primes} {q : Fin N → Nat.Primes} {b : Fin M → Nat.Primes}
+
+/-- **THEOREM** (joint visit). After every label, at one label, the record is in `c` and the modes `q` are in any open set `U`. -/
+theorem joint_visit (hp : Injective p) (hq : Injective q) (hpq : ∀ X j, p X ≠ q j) {U : Set (Fin N → ModePhase)} (hU : IsOpen U)
+    (hne : U.Nonempty) (c : Phase L) (a : ℝ) : ∃ t > a, Visits p c t ∧ reading q t ∈ U := by
+  let A : Set (Fin (d + N) → ModePhase) := {x | (fun X => x (Fin.castAdd N X)) ∈ window L c ∧ (fun j => x (Fin.natAdd d j)) ∈ U}
+  have hA : IsOpen A := ((isOpen_set_pi finite_univ fun _ _ => isOpen_arc _ _).preimage (by fun_prop)).inter (hU.preimage (by fun_prop))
   obtain ⟨w, hw⟩ : (window L c).Nonempty := univ_pi_nonempty_iff.2 fun X => arc_nonempty (c X)
   obtain ⟨u, hu⟩ := hne
-  have hAne : A.Nonempty := ⟨Fin.append w u, by simpa [A] using hw, by simpa [A] using hu⟩
-  obtain ⟨_, ⟨t, ht, rfl⟩, hx⟩ :=
-    (dense_reading (Fin.append_injective_iff.2 ⟨hp, hq, hpq⟩) (a + 1)).exists_mem_open hA hAne
+  obtain ⟨_, ⟨t, ht, rfl⟩, hx⟩ := (dense_reading (Fin.append_injective_iff.2 ⟨hp, hq, hpq⟩) (a + 1)).exists_mem_open hA
+    ⟨Fin.append w u, by simpa [A] using hw, by simpa [A] using hu⟩
   refine ⟨t, by simp only [mem_Ici] at ht; linarith, ?_, ?_⟩
   · have h := hx.1; simp only [reading, Fin.append_left] at h; exact h
   · have h := hx.2; simp only [reading, Fin.append_right] at h; exact h
 
-/-- **THEOREM** (aligned visit). For EVERY `N` distinct modes outside the record and every
-`E < N`: after every label, at one label, the record is in `c` and the collective mode of the `N`
-carries more than `E`. -/
-theorem aligned_visit (hp : Injective p) {q : Fin N → Nat.Primes} (hq : Injective q)
-    (hpq : ∀ X j, p X ≠ q j) {E : ℝ} (hE : E < N) (c : Phase L) (a : ℝ) :
-    ∃ t > a, Visits p c t ∧ E < collective (reading q t) := by
-  have hc : Continuous (collective (N := N)) := continuous_intensity.div_const _
-  exact joint_visit hp hq hpq (isOpen_lt continuous_const hc)
-    ⟨0, by simpa [collective_zero] using hE⟩ c a
+/-- **THEOREM** (aligned visit). After every label, at one label, the record is in `c` and the `q` carry more than `E`. -/
+theorem aligned_visit (hp : Injective p) (hq : Injective q) (hpq : ∀ X j, p X ≠ q j) {E : ℝ} (hE : E < N) (c : Phase L) (a : ℝ) :
+    ∃ t > a, Visits p c t ∧ E < collective (reading q t) :=
+  joint_visit hp hq hpq (isOpen_lt continuous_const continuous_collective) ⟨0, by simpa [collective_zero] using hE⟩ c a
 
-/-- **NAMED THRESHOLD** (premise 20). At label `t` the modes `q` supply a registration when their
-collective mode carries at least `E`, "enough to erase a bit". No value of `E` is assumed;
-`k_B T ln 2` is one reading of it. -/
+/-- **Assumed** (premise 20): at label `t` the modes `q` register when they carry at least `E`, "enough to erase a bit". -/
 def Registers (q : Fin N → Nat.Primes) (E t : ℝ) : Prop := E ≤ collective (reading q t)
 
-/-- The combinations the whole visits after `a` at labels where `q` supply a registration. -/
-def registered (p : Fin d → Nat.Primes) (L : Fin d → ℕ) (q : Fin N → Nat.Primes) (E a : ℝ) :
-    Set (Phase L) :=
+/-- The combinations that are visited after `a` at labels where `q` registers. -/
+def registered (p : Fin d → Nat.Primes) (L : Fin d → ℕ) (q : Fin N → Nat.Primes) (E a : ℝ) : Set (Phase L) :=
   {c | ∃ t > a, Visits p c t ∧ Registers q E t}
 
-/-- **THEOREM** (`VisitRegisters` from the whole, under the named threshold). For every supply of
-`N` distinct modes outside the record and `E < N`, every visited combination is registered, at some
-label. Not at every visit: `witness`. -/
-theorem visitRegisters (hp : Injective p) {q : Fin N → Nat.Primes} (hq : Injective q)
-    (hpq : ∀ X j, p X ≠ q j) {E : ℝ} (hE : E < N) (a : ℝ) :
+/-- **THEOREM.** For `E < N` every combination is registered, at some label. Not at every visit: `selects`. -/
+theorem visitRegisters (hp : Injective p) (hq : Injective q) (hpq : ∀ X j, p X ≠ q j) {E : ℝ} (hE : E < N) (a : ℝ) :
     BeatTicks.VisitRegisters p (registered p L q E a) a := fun c _ => by
   obtain ⟨t, ht, hv, he⟩ := aligned_visit hp hq hpq hE c a
   exact ⟨t, ht, hv, he.le⟩
 
-/-- **THEOREM**. So the registered set shares its separations. -/
-theorem registered_shared {T : ℕ} [NeZero T] (hp : Injective p) {q : Fin N → Nat.Primes}
-    (hq : Injective q) (hpq : ∀ X j, p X ≠ q j) {E : ℝ} (hE : E < N) (a : ℝ) :
-    S6b.SeparationsShared (registered p (fun _ => T) q E a) T :=
+/-- **THEOREM.** So what is registered shares its separations. -/
+theorem registered_shared {T : ℕ} [NeZero T] (hp : Injective p) (hq : Injective q) (hpq : ∀ X j, p X ≠ q j) {E : ℝ} (hE : E < N)
+    (a : ℝ) : S6b.SeparationsShared (registered p (fun _ => T) q E a) T :=
   BeatTicks.shared_of_visitRegisters hp (visitRegisters hp hq hpq hE a)
 
-/-! ## Above the ceiling: the triangle inequality, no whole -/
+/-- **THEOREM** (the threshold selects). For `0 < E < 2`, two modes register at some visits to each combination, and not at others. -/
+theorem selects (hp : Injective p) {q : Fin 2 → Nat.Primes} (hq : Injective q) (hpq : ∀ X j, p X ≠ q j) {E : ℝ} (h0 : 0 < E) (h2 : E < 2)
+    (c : Phase L) (a : ℝ) : (∃ t > a, Visits p c t ∧ Registers q E t) ∧ ∃ t > a, Visits p c t ∧ ¬ Registers q E t := by
+  refine ⟨(aligned_visit hp hq hpq (by exact_mod_cast h2) c a).imp fun _ h => ⟨h.1, h.2.1, h.2.2.le⟩, ?_⟩
+  obtain ⟨t, ht, hv, he⟩ := joint_visit hp hq hpq (isOpen_lt continuous_collective continuous_const)
+    ⟨![((0 : ℝ) : ModePhase), ((Real.pi : ℝ) : ModePhase)], show collective _ < E by rw [pair_energy]; simpa using h0⟩ c a
+  exact ⟨t, ht, hv, not_le.2 he⟩
 
-omit [∀ X, NeZero (L X)] in
-/-- **THEOREM** (trivial: triangle inequality). If `N < E`, no label registers. -/
-theorem never_registers (q : Fin N → Nat.Primes) {E : ℝ} (hE : (N : ℝ) < E) (t : ℝ) :
-    ¬ Registers q E t := fun h => (h.trans (collective_le _)).not_gt hE
+/-! ## At the ceiling and above it -/
 
-/-! ## The edge: exact alignment, from the independence of the `log p` (no density) -/
+/-- **THEOREM.** Above `N` no label registers. -/
+theorem never_registers (q : Fin N → Nat.Primes) {E : ℝ} (hE : (N : ℝ) < E) (t : ℝ) : ¬ Registers q E t :=
+  fun h => (h.trans (collective_le _)).not_gt hE
 
 theorem unit_flow (t : ℝ) (q : Nat.Primes) : unit (flow t q) = starRingEnd ℂ (signal q t) := by
-  simp only [unit, flow, AddCircle.toCircle_apply_mk, Circle.coe_exp, signal, ← Complex.exp_conj]
-  congr 1
-  rw [map_mul, map_neg, Complex.conj_ofReal, Complex.conj_I]
-  field_simp
+  rw [flow, unit_coe, signal, ← Complex.exp_conj, map_mul, map_neg, Complex.conj_ofReal, Complex.conj_I, neg_mul_neg]
 
-/-- **THEOREM** (exact alignment only at the fold). For `N ≥ 3` distinct modes, the collective
-mode carries all `N` at label `t` iff the whole is at its fold. -/
-theorem collective_eq_iff {N : ℕ} (hN : 3 ≤ N) {q : Fin N → Nat.Primes} (hq : Injective q)
-    (t : ℝ) : collective (reading q t) = N ↔ flow t = 0 := by
-  rw [flow_eq_zero_iff]
+/-- **THEOREM** (exact alignment only at the fold). Three or more modes carry all they hold only when the whole is at its fold. -/
+theorem collective_eq_iff (hN : 3 ≤ N) (hq : Injective q) (t : ℝ) : collective (reading q t) = N ↔ t = 0 := by
   refine ⟨fun h => by_contra fun ht => ?_, fun h => ?_⟩
   · have hN' : (N : ℝ) ≠ 0 := by positivity
-    have hi : intensity (reading q t) = (N : ℝ) ^ 2 := by
-      rw [collective, div_eq_iff hN'] at h; rw [h]; ring
+    have hi : ‖∑ j, unit (reading q t j)‖ ^ 2 = (N : ℝ) ^ 2 := by rw [collective, div_eq_iff hN'] at h; rw [h]; ring
     have hn : ‖∑ j, unit (reading q t j)‖ = ∑ j : Fin N, ‖unit (reading q t j)‖ := by
-      have : ‖∑ j, unit (reading q t j)‖ = N :=
-        (pow_left_inj₀ (norm_nonneg _) (Nat.cast_nonneg _) two_ne_zero).1 hi
-      simpa [unit] using this
+      simpa [unit] using (pow_left_inj₀ (norm_nonneg _) (Nat.cast_nonneg _) two_ne_zero).1 hi
     have ray := (norm_sum_eq_iff_pairwise_sameRay (s := Finset.univ)).1 hn
     have eq : ∀ i j : Fin N, signal (q i) t = signal (q j) t := fun i j => by
       by_cases hij : i = j
@@ -175,49 +147,126 @@ theorem collective_eq_iff {N : ℕ} (hN : 3 ≤ N) {q : Fin N → Nat.Primes} (h
       have := (sameRay_iff_of_norm_eq (by simp [unit])).1
         (ray (Finset.mem_coe.2 (Finset.mem_univ i)) (Finset.mem_coe.2 (Finset.mem_univ j)) hij)
       simpa [reading, unit_flow] using congrArg (starRingEnd ℂ) this
-    let i0 : Fin N := ⟨0, by omega⟩; let i1 : Fin N := ⟨1, by omega⟩; let i2 : Fin N := ⟨2, by omega⟩
-    have ne : ∀ {a b : Fin N}, a ≠ b → ((q a : ℕ)) ≠ q b := fun h e =>
-      h (hq (Subtype.ext e))
-    exact no_triple_aligns (q i0).2 (q i1).2 (q i2).2 (ne (by simp [i0, i1, Fin.ext_iff]))
-      (ne (by simp [i0, i2, Fin.ext_iff])) (ne (by simp [i1, i2, Fin.ext_iff])) ht
-      ⟨eq i0 i1, eq i0 i2⟩
+    have ne : ∀ {i j : Fin N}, i ≠ j → ((q i : ℕ)) ≠ q j := fun h e => h (hq (Subtype.ext e))
+    exact no_triple_aligns (q ⟨0, by omega⟩).2 (q ⟨1, by omega⟩).2 (q ⟨2, by omega⟩).2 (ne (by simp)) (ne (by simp)) (ne (by simp)) ht
+      ⟨eq _ _, eq _ _⟩
   · have : reading q t = 0 := by funext j; simp [reading, h, flow_zero]
     rw [this, collective_zero]
 
-/-- **THEOREM** (the edge). If `E = N` and `N ≥ 3`, a label registers iff it is the fold. -/
-theorem edge_registers_iff (hN : 3 ≤ N) {q : Fin N → Nat.Primes} (hq : Injective q) (t : ℝ) :
-    Registers q N t ↔ t = 0 := by
-  rw [Registers, ← flow_eq_zero_iff, ← collective_eq_iff hN hq]
+/-- **THEOREM** (the edge). If `E = N` and `N ≥ 3`, only the fold registers. -/
+theorem edge_registers_iff (hN : 3 ≤ N) (hq : Injective q) (t : ℝ) : Registers q N t ↔ t = 0 := by
+  rw [← collective_eq_iff hN hq]
   exact ⟨fun h => le_antisymm (collective_le _) h, fun h => h.ge⟩
 
-/-! ## Witness: the threshold selects -/
+/-! ## The bath's temperature is the whole's own mean -/
 
-private def P2 : Nat.Primes := ⟨2, Nat.prime_two⟩
-private def P3 : Nat.Primes := ⟨3, Nat.prime_three⟩
-private def P5 : Nat.Primes := ⟨5, by norm_num⟩
+/-- What the modes `b` carry, on a state of the whole. -/
+def collectiveOn (b : Fin M → Nat.Primes) : C(State, ℂ) :=
+  ⟨fun x => (collective (fun j => x (b j)) : ℂ), Complex.continuous_ofReal.comp
+    (continuous_collective.comp (continuous_pi fun _ => continuous_apply _))⟩
 
-/-- **THEOREM** (witness). Record mode `2`, two windows; supply `3, 5`; `E = 1 < 2`. After every
-label, every combination is visited both at a registering label and at one that does not register. -/
-theorem witness (c : Phase (fun _ : Fin 1 => 2)) (a : ℝ) :
-    (∃ t > a, Visits ![P2] c t ∧ Registers ![P3, P5] 1 t) ∧
-      ∃ t > a, Visits ![P2] c t ∧ ¬ Registers ![P3, P5] 1 t := by
-  have hp : Injective ![P2] := fun i j _ => Subsingleton.elim i j
-  have hq : Injective ![P3, P5] := by
-    intro i j h; fin_cases i <;> fin_cases j <;>
-      first | rfl | (have := congrArg Subtype.val h; simp [P3, P5] at this)
-  have hpq : ∀ X j, ![P2] X ≠ ![P3, P5] j := by
-    intro X j h; fin_cases X; fin_cases j <;> (have := congrArg Subtype.val h; simp [P2, P3, P5] at this)
-  refine ⟨?_, ?_⟩
-  · obtain ⟨t, ht, hv, he⟩ := aligned_visit hp hq hpq (E := 1) (by norm_num) c a
-    exact ⟨t, ht, hv, he.le⟩
-  · have hc : Continuous (collective (N := 2)) := continuous_intensity.div_const _
-    have h0 : collective ![(0 : ModePhase), ((Real.pi : ℝ) : ModePhase)] = 0 := by
-      simp [collective, intensity, unit, AddCircle.toCircle_apply_mk, Circle.coe_exp,
-        Complex.exp_pi_mul_I]
-    obtain ⟨t, ht, hv, he⟩ := joint_visit hp hq hpq (isOpen_lt hc continuous_const)
-      ⟨_, show collective ![(0 : ModePhase), ((Real.pi : ℝ) : ModePhase)] < 1 by
-        rw [h0]; norm_num⟩ c a
-    exact ⟨t, ht, hv, fun h => (lt_of_le_of_lt h he).false⟩
+/-- The bath's temperature: the mean of what its modes `b` carry, over the whole. -/
+def kT (b : Fin M → Nat.Primes) : ℝ := (∫ x, collectiveOn b x ∂haar).re
+
+/-- Turning one of two modes by half a turn leaves the whole as it is, and changes the sign of the cross term. -/
+theorem integral_cross (hb : Injective b) {i j : Fin M} (hij : i ≠ j) :
+    ∫ x, unit (x (b i)) * starRingEnd ℂ (unit (x (b j))) ∂haar = 0 := by
+  classical
+  have h := integral_add_left_eq_self (μ := haar) (fun x : State => unit (x (b i)) * starRingEnd ℂ (unit (x (b j))))
+    (Function.update 0 (b i) ((Real.pi : ℝ) : ModePhase))
+  have half : ∀ θ, unit (((Real.pi : ℝ) : ModePhase) + θ) = -unit θ := fun θ => by
+    rw [unit, AddCircle.toCircle_add, Circle.coe_mul, ← unit, unit_coe, Complex.exp_pi_mul_I, neg_one_mul, unit]
+  simp only [Pi.add_apply, Function.update_self, Function.update_of_ne (fun e => hij (hb e).symm : b j ≠ b i), Pi.zero_apply, zero_add,
+    half, neg_mul, integral_neg] at h
+  linear_combination -(1 / 2 : ℂ) * h
+
+/-- **THEOREM.** Distinct modes carry `1` on average over the whole, however many they are. -/
+theorem integral_collectiveOn [NeZero M] (hb : Injective b) : ∫ x, collectiveOn b x ∂haar = 1 := by
+  have hint : ∀ i j, Integrable (fun x : State => unit (x (b i)) * starRingEnd ℂ (unit (x (b j)))) haar := fun i j =>
+    (by unfold unit; fun_prop : Continuous _).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  have hij : ∀ i j, ∫ x, unit (x (b i)) * starRingEnd ℂ (unit (x (b j))) ∂haar = if i = j then 1 else 0 := fun i j => by
+    split_ifs with h
+    · subst h; simp [unit_mul_conj]
+    · exact integral_cross hb h
+  have sum : ∀ x : State, collectiveOn b x = (M : ℂ)⁻¹ * ∑ i, ∑ j, unit (x (b i)) * starRingEnd ℂ (unit (x (b j))) := fun x => by
+    change ((‖_‖ ^ 2 / (M : ℝ) : ℝ) : ℂ) = _
+    push_cast
+    rw [← Complex.mul_conj', map_sum, Finset.sum_mul_sum, div_eq_inv_mul]
+  simp_rw [sum]
+  rw [integral_const_mul, integral_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => hint i j]
+  simp_rw [integral_finsetSum _ fun j _ => hint _ j, hij]
+  simp [NeZero.ne M]
+
+theorem kT_eq_one [NeZero M] (hb : Injective b) : kT b = 1 := by simp [kT, integral_collectiveOn hb]
+
+/-- **THEOREM** (the temperature is the whole's own average). Along the history, from any state, what the bath carries averages to `1`. -/
+theorem bath_mean [NeZero M] (hb : Injective b) :
+    TendstoUniformly (fun T x => timeAvg (fun t => collectiveOn b (x + flow t)) T) (fun _ => (1 : ℂ)) atTop := by
+  simpa [integral_collectiveOn hb] using flow_uniform_haar (collectiveOn b)
+
+/-! ## Enough for a bit -/
+
+/-- **THEOREM** (Landauer). Clearing an even bit costs at least `kT log 2`. -/
+theorem erase_bit {bath : S3.ThermalBath} (P : S3.ThermodynamicProcess Bool bath) (hi : ∀ i, P.initial.prob i = 1 / 2)
+    (hf : P.final = S0.ProbDist.pointMass true) : bath.kT * Real.log 2 ≤ P.heat := by
+  have h := P.second_law
+  have he : S0.shannonEntropy P.initial = Real.log 2 := by simp [S0.shannonEntropy, hi, Real.log_inv]
+  rw [hf, S0.shannonEntropy_pointMass, he] at h
+  simpa using h
+
+/-- **Assumed**: the energy that is enough is the bath's mean, which does no work, and `kT log 2` above it. -/
+def enough (b : Fin M → Nat.Primes) : ℝ := kT b + kT b * Real.log 2
+
+theorem enough_eq [NeZero M] (hb : Injective b) : enough b = 1 + Real.log 2 := by rw [enough, kT_eq_one hb, one_mul]
+
+theorem enough_lt_two [NeZero M] (hb : Injective b) : enough b < 2 := by linarith [enough_eq hb, Real.log_two_lt_d9]
+
+/-- **THEOREM.** If the bath's mean could pass too, one mode would register at every label. -/
+theorem one_registers [NeZero M] (hb : Injective b) (q : Fin 1 → Nat.Primes) (t : ℝ) : Registers q (kT b * Real.log 2) t := by
+  rw [Registers, kT_eq_one hb, collective_one, one_mul]
+  linarith [Real.log_two_lt_d9]
+
+/-- **THEOREM.** It takes at least two modes to carry enough. -/
+theorem two_le [NeZero M] (hb : Injective b) {t : ℝ} (h : Registers q (enough b) t) : 2 ≤ N := by
+  have : (1 : ℝ) < N := by linarith [h.trans (collective_le _), enough_eq hb, Real.log_pos one_lt_two]
+  exact_mod_cast this
+
+/-- **THEOREM** (registering visits, with the bath anywhere). Record `p`, supply `q` of two or more, bath `b`, all distinct. After every
+label, at one label, the record is in `c`, the supply carries enough, and the bath is in any open set `V`. -/
+theorem aligned_visit_bath [NeZero M] (hp : Injective p) (hq : Injective q) (hb : Injective b) (hpq : ∀ X j, p X ≠ q j)
+    (hpb : ∀ X k, p X ≠ b k) (hqb : ∀ j k, q j ≠ b k) (hN : 2 ≤ N) {V : Set (Fin M → ModePhase)} (hV : IsOpen V) (hne : V.Nonempty)
+    (c : Phase L) (a : ℝ) : ∃ t > a, Visits p c t ∧ Registers q (enough b) t ∧ reading b t ∈ V := by
+  let U : Set (Fin (N + M) → ModePhase) :=
+    {x | enough b < collective (fun j => x (Fin.castAdd M j)) ∧ (fun k => x (Fin.natAdd N k)) ∈ V}
+  have hU : IsOpen U := (isOpen_lt continuous_const (continuous_collective.comp (by fun_prop))).inter (hV.preimage (by fun_prop))
+  obtain ⟨v, hv⟩ := hne
+  have hUne : Fin.append 0 v ∈ U := by
+    refine ⟨?_, by simpa using hv⟩
+    simp only [Fin.append_left]
+    exact ((enough_lt_two hb).trans_le (by exact_mod_cast hN)).trans_eq (collective_zero N).symm
+  obtain ⟨t, ht, hvis, hx⟩ := joint_visit hp (Fin.append_injective_iff.2 ⟨hq, hb, hqb⟩)
+    (fun X => Fin.addCases (fun j => by simp [hpq]) fun k => by simp [hpb]) hU ⟨_, hUne⟩ c a
+  refine ⟨t, ht, hvis, ?_, ?_⟩
+  · have h := hx.1; simp only [reading, Fin.append_left] at h; exact h.le
+  · have h := hx.2; simp only [reading, Fin.append_right] at h; exact h
+
+/-- **THEOREM.** A registration at an exact alignment away from the fold has exactly two modes. -/
+theorem exact_two [NeZero M] (hb : Injective b) (hq : Injective q) {t : ℝ} (ht : t ≠ 0) (hx : collective (reading q t) = N)
+    (h : Registers q (enough b) t) : N = 2 := by
+  have h2 := two_le hb h
+  by_contra hne
+  exact ht ((collective_eq_iff (by omega) hq t).1 hx)
+
+/-- **THEOREM.** Every two modes align exactly at some label away from the fold, and register there. -/
+theorem pair_registers [NeZero M] (hb : Injective b) {q : Fin 2 → Nat.Primes} (hq : Injective q) :
+    ∃ t ≠ 0, collective (reading q t) = 2 ∧ Registers q (enough b) t := by
+  have hne : ((q 0 : Nat.Primes) : ℕ) ≠ q 1 := fun e => by have := hq (Subtype.ext e); simp at this
+  obtain ⟨t, ht, he⟩ := pair_aligns (q 0).2 (q 1).2 hne
+  have hx : collective (reading q t) = 2 := by
+    have hs : ‖signal (q 1) t‖ = 1 := by rw [signal, ← Complex.ofReal_neg, Complex.norm_exp_ofReal_mul_I]
+    simp only [collective, Fin.sum_univ_two, reading, unit_flow, he, ← two_mul, norm_mul, Complex.norm_conj, hs]
+    norm_num
+  exact ⟨t, ht, hx, by rw [Registers, hx]; exact (enough_lt_two hb).le⟩
 
 end
 
@@ -229,6 +278,14 @@ end DimensionalUnification.Alignment
 #print axioms DimensionalUnification.Alignment.aligned_visit
 #print axioms DimensionalUnification.Alignment.visitRegisters
 #print axioms DimensionalUnification.Alignment.registered_shared
+#print axioms DimensionalUnification.Alignment.selects
 #print axioms DimensionalUnification.Alignment.never_registers
 #print axioms DimensionalUnification.Alignment.edge_registers_iff
-#print axioms DimensionalUnification.Alignment.witness
+#print axioms DimensionalUnification.Alignment.integral_collectiveOn
+#print axioms DimensionalUnification.Alignment.bath_mean
+#print axioms DimensionalUnification.Alignment.erase_bit
+#print axioms DimensionalUnification.Alignment.one_registers
+#print axioms DimensionalUnification.Alignment.two_le
+#print axioms DimensionalUnification.Alignment.aligned_visit_bath
+#print axioms DimensionalUnification.Alignment.exact_two
+#print axioms DimensionalUnification.Alignment.pair_registers

@@ -13,6 +13,7 @@ state is turned by a phase that depends on both their steps together, and on nei
 * `undisturbed_blank`: undisturbed, the whole shows nothing at any mode.
 * `unending`: start from the undisturbed whole, and let each mode beat with the next, for ever. Every record is new and says something.
   So the whole of the prime modes never comes back (`unending_never_returns`), in an order that needs no clock.
+  The records do change what is read next (`unending_coloured`).
 
 This is a bridge to the controlled phase of quantum information, which is symmetric in its two parties.
 
@@ -312,6 +313,32 @@ def unending (hN : 2 ≤ N) (p : ℕ ↪ Nat.Primes) : History Amp (ZMod N) wher
 /-- **The whole of the prime modes never comes back.** -/
 theorem unending_never_returns (hN : 2 ≤ N) (p : ℕ ↪ Nat.Primes) : Function.Injective (chain N p) := (unending hN p).never_returns
 
+/-- **THEOREM** (the records colour what comes next). Turn the first mode by a step. That does not look at the record, which is in the beat
+of the second. Before the record the whole answered the turn as if nothing had been done, and after it, it does not. -/
+theorem unending_coloured (hN : 2 ≤ N) (p : ℕ ↪ Nat.Primes) :
+    inner ℂ (chain N p 0) (turned (p 0) (1 : ZMod N) (chain N p 0)) = 1 ∧
+      inner ℂ (chain N p 1) (turned (p 0) (1 : ZMod N) (chain N p 1)) ≠ 1 := by
+  have : Fact (1 < N) := ⟨hN⟩
+  have n0 : ‖chain N p 0‖ = 1 := by
+    rw [chain, undisturbed, Lp.norm_toLp, eLpNorm_const _ two_ne_zero (IsProbabilityMeasure.ne_zero _)]
+    simp
+  have n1 : ‖chain N p 1‖ = 1 := (Making.norm_make _).trans n0
+  constructor
+  · rw [inner_eq_one_iff_of_norm_eq_one n0 ((LinearIsometry.norm_map _ _).trans n0)]
+    exact (turned_undisturbed _ _).symm
+  · intro h
+    rw [inner_eq_one_iff_of_norm_eq_one n1 ((LinearIsometry.norm_map _ _).trans n1)] at h
+    -- then no turn of the first mode does anything, so it shows nothing; but it shows the second
+    have all : ∀ n : ℕ, turned (p 0) (n : ZMod N) (chain N p 1) = chain N p 1 := fun n => by
+      induction n with
+      | zero => rw [Nat.cast_zero, (turned_turns _).zero]
+      | succ n ih => rw [Nat.cast_succ, ← (turned_turns _).add, ← h, ih]
+    have b := blank_of fun k : ZMod N => ZMod.natCast_zmod_val k ▸ all k.val
+    have s := (each_shows (N := N) (p.injective.ne (Nat.lt_succ_self 0).ne) (undisturbed_blank _) (undisturbed_blank _) 1).2
+    refine undisturbed_reads (p 1) (1 : ZMod N) (norm_eq_zero.1 (s.symm.trans ?_))
+    change ‖(beat (turned_turns (p 0))).at_ 1 (chain N p 1)‖ = 0
+    rw [← b, (beat (turned_turns (p 0))).other _ _ _ one_ne_zero, norm_zero]
+
 end
 
 end DimensionalUnification.Mutual
@@ -320,3 +347,4 @@ end DimensionalUnification.Mutual
 #print axioms DimensionalUnification.Mutual.each_shows
 #print axioms DimensionalUnification.Mutual.unending
 #print axioms DimensionalUnification.Mutual.unending_never_returns
+#print axioms DimensionalUnification.Mutual.unending_coloured

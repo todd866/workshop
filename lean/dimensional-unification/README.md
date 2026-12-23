@@ -183,7 +183,7 @@ every horizon (`primes_hold`). Any record with two or more directions reads such
 | Matter is a scalar field that obeys a wave equation, with any smooth potential | `ScalarField` in `Matter` | assumed; any conserved energy will do (`Together.einstein_iff`) |
 | A vacuum's correlations near a horizon are a function of the interval alone, analytic except at time-like separation, and grow without bound towards the light cone. The bath is at a temperature at which they are thermal along the boost, in the sense of the KMS condition | `IsVacuum`, `IsThermal` in `Unruh` | assumed; nothing is asked about the field, its mass or the dimension |
 | The record reads one smooth field, over one chart, in units where a tick of its count has interval `−1` | `ReadBy` in `Together` | assumed. This asks exactly for a smooth metric with one direction of time and as many of space as the record has directions (`readBy_iff`). What the record gives is that number |
-| Every phase that a registration's own count passes through is written | `S6b.SeparationsShared` | the whole supplies the combinations: one reversible history of all the prime modes, read through distinct primes, visits every combination of windows after every label, at one label for the whole record (`Whole.visits_after`, Kronecker density from the independence of the `log p`), so the visited set shares its separations (`BeatTicks.whole_supplies`). One registration's own beats cannot: read at one `t`, they are locked (`BeatTicks.triangle_not_shared`). A visit registers when `N` modes of the whole outside the record carry at least `E` in their collective mode (premise 20, `Alignment.Registers`); the whole aligns any `N` of them at a visit to every combination after every label, so `BeatTicks.VisitRegisters` holds once `E < N` (`Alignment.visitRegisters`). `E = kT(1 + ln 2)` with `kT = 1` the whole's own mean over a bath of other modes, so `N ≥ 2` (`Threshold.registersB_iff`, `Threshold.registered_sharedB`); named: the bath's mean as `kT` and the excess over it as what transfers |
+| Every phase that a registration's own count passes through is written | `S6b.SeparationsShared` | the whole supplies the combinations: one reversible history of all the prime modes, read through distinct primes, visits every combination of windows after every label, at one label for the whole record (`Whole.visits_after`, Kronecker density from the independence of the `log p`), so the visited set shares its separations (`BeatTicks.whole_supplies`). One registration's own beats cannot: read at one `t`, they are locked (`BeatTicks.triangle_not_shared`). A visit registers when `N` modes of the whole outside the record carry at least `E` in their collective mode (premise 20, `Alignment.Registers`); the whole aligns any `N` of them at a visit to every combination after every label, so `BeatTicks.VisitRegisters` holds once `E < N` (`Alignment.visitRegisters`). `E = kT(1 + ln 2)` with `kT = 1` the whole's own mean over a bath of other modes, so `N ≥ 2` (`Alignment.enough_eq`, `Alignment.two_le`); named: the bath's mean as `kT` and the excess over it as what transfers |
 | Registrations synchronise: a registration's own count separates each direction, without winding | hypothesis `hsync` (`S6b.Separates`, `S6b.NoWinding`) | assumed |
 | A registration writes one record; each index of the job is passed between two of the parties, and no two indices between the same two; the record reads each index at some resolution, in full exactly when the index is passed to it; it reads each holder, and merges | `PrimePairs.PrimeRegistration` | assumed |
 | Each holder is one prime mode, a different one for each, and the holders share one exact phase at some `t ≠ 0` | `PrimeRegistration.mode`, `.aligned` | assumed; no three primes ever can (`no_triple_aligns`), so with the row above there are **two** holders and **three** indices. The single `t` matters: if each pair of holders may meet at its own `t`, three holders fit (`own_labels_three`) |
@@ -248,6 +248,9 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 - `Spill`: **a few modes are pinned, and the rest goes to all the others.** Near the fold of the prime modes, any finite group of modes can hold
   only so much, while the whole has no limit. So the share of that group goes to nothing. Not shown: which modes make space and time, or that
   this is what happens at a horizon.
+- `Jammed`: **gravity from jamming.** Take a horizon to be where the phase of all that has gone in just matches what its area can take. It stays
+  matched exactly when Einstein's equation holds (`einstein_iff_stays_matched`). No record, entropy or second law is used. Not shown: that
+  space and time lose the lead there, or the size of the room to each unit of area.
 - `When`: where in the one state there is a record. See the top of this page.
 - `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts
   `Making` in the terms of the prime modes.
@@ -331,12 +334,12 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   the record is in any combination and those `N` modes are as close to the fold's phase as we like, so their collective mode carries
   more than any `E < N` (`aligned_visit`, from the whole's density). With the named threshold "a visit registers when the collective
   mode carries at least `E`", every combination is registered (`visitRegisters`). Above `E = N` nothing registers, by the triangle
-  inequality alone (`never_registers`); at `E = N` only the fold does, for `N ≥ 3` (`edge_registers_iff`). `Threshold` takes `E` from the
-  whole: the time average of the collective energy of any bath of other modes is exactly `1` (`bath_mean`, the Haar mean, cross terms
-  of distinct primes vanish), read as `kT = 1`; erasing a bit costs `kT ln 2` (`erase_bit`). Read against the supply's whole energy,
-  one mode registers at every label (`reject_a`); read against its excess over the bath's mean (named), `E = 1 + ln 2`, so one mode
-  never registers and two suffice (`two_le_of_registersB`, `aligned_visit_bath`). At exact alignment away from the fold it is exactly
-  `PrimePairs`' two (`exact_registers_two`). Named: the bath's mean as `kT`, the excess as what transfers, the coupling `1/N`.
+  inequality alone (`never_registers`); at `E = N` only the fold does, for `N ≥ 3` (`edge_registers_iff`). The size of `E`
+  comes from the whole too: any bath of other modes carries `1` on average (`bath_mean`; the cross terms of distinct modes vanish), read as
+  `kT = 1`, and erasing a bit costs `kT ln 2` (`erase_bit`). If the bath's mean could pass as well, one mode would register at every label
+  (`one_registers`). If only the excess can (assumed), `E = 1 + ln 2` (`enough_eq`), so one mode never registers and any two do
+  (`two_le`, `aligned_visit_bath`), at some visits and not at others (`selects`). At exact alignment away from the fold there are exactly
+  `PrimePairs`' two (`exact_two`). Assumed: the bath's mean as `kT`, the excess as what transfers, the coupling `1/N`.
 - `NullEnergy`: horizon area never shrinks, light is focused, and the energy that crosses is never negative, all from entropy being nonnegative.
 - `ThoughtExperiments`: the puzzles before 1950, sorted by whether a statement belongs to the system or to its record: the train, the
   twins, the hole, Loschmidt, Zermelo, Maxwell's demon, Szilard, two slits, the EPR pair and Schrödinger's cat. The core theorem
