@@ -40,6 +40,7 @@ import DimensionalUnification.Hangs.ForwardOnly
 import DimensionalUnification.Hangs.Finished
 import DimensionalUnification.Hangs.Spill
 import DimensionalUnification.Hangs.Jammed
+import DimensionalUnification.Hangs.Light
 import DimensionalUnification.Hangs.OneRule
 import DimensionalUnification.Hangs.Reached
 import DimensionalUnification.Hangs.PhaseCut

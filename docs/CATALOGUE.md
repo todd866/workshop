@@ -2,7 +2,7 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,632 files**, **44,882 theorems and lemmas**, **922,136 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,633 files**, **44,893 theorems and lemmas**, **922,319 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
@@ -14,7 +14,7 @@ Generated from module docstrings across `lean/`: **1,632 files**, **44,882 theor
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
 - [Mathlib root and scripts (`lean/mathlib`)](#mathlib-root-and-scripts-leanmathlib) — 56 files, 666 theorems/lemmas
 - [BioSystems companion (`lean/pulse`)](#biosystems-companion-leanpulse) — 98 files, 2,271 theorems/lemmas
-- [Dimensional unification (`lean/dimensional-unification`)](#dimensional-unification-leandimensional-unification) — 87 files, 1,099 theorems/lemmas
+- [Dimensional unification (`lean/dimensional-unification`)](#dimensional-unification-leandimensional-unification) — 88 files, 1,110 theorems/lemmas
 - [Riemann hypothesis bridge (`lean/rh-bridge`)](#riemann-hypothesis-bridge-leanrh-bridge) — 7 files, 23 theorems/lemmas
 - [Matrix-multiplication exponent bridge (`lean/omega-bridge`)](#matrix-multiplication-exponent-bridge-leanomega-bridge) — 7 files, 32 theorems/lemmas
 - [Spacetime bridge (`lean/spacetime-bridge`)](#spacetime-bridge-leanspacetime-bridge) — 6 files, 55 theorems/lemmas
@@ -1586,7 +1586,7 @@ Self-contained Lean 4.36.0 / Mathlib project accompanying the BioSystems manuscr
 
 ## Dimensional unification (`lean/dimensional-unification`)
 
-What hangs off the one theorem of todd866/dimensional-unification: derivations of its inputs, consequences, and domain modules. (87 files, 1,099 theorems/lemmas, 20,864 lines.)
+What hangs off the one theorem of todd866/dimensional-unification: derivations of its inputs, consequences, and domain modules. (88 files, 1,110 theorems/lemmas, 21,047 lines.)
 
 - [`Chapters/Capstone.lean`](../lean/dimensional-unification/Chapters/Capstone.lean) (2 theorems) — Dimensional Unification: Capstone and Foundation Audit — Bundles the full chain from homogeneous substrate → first fold → second fold / primes / Bost–Connes hot–cold transition → dimensionality thermodynamics...
 - [`Chapters/S0_HomogeneousSubstrate.lean`](../lean/dimensional-unification/Chapters/S0_HomogeneousSubstrate.lean) (10 theorems) — Chapter 0: The Homogeneous Substrate and Infinite-Whole Necessity — Before any fold or distinction exists, the substrate is homogeneous, reversible, and unclocked: it has change without a count of time.
@@ -1629,6 +1629,7 @@ What hangs off the one theorem of todd866/dimensional-unification: derivations o
 - [`DimensionalUnification/Hangs/IsotropyFromSync.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/IsotropyFromSync.lean) (7 theorems) — Chapter 6b: Route B's `w = 9/4` from synchronisation — Distilled from `todd866/nine-fourths` (`Unification/IsotropyFromSync.lean`, `PhaseFromTicks.lean`, `MutualTicks.lean`; `docs/NINE_FOURTHS.md` §0).
 - [`DimensionalUnification/Hangs/Jammed.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Jammed.lean) (3 theorems) — Gravity from jamming: a horizon is where space and time are just matched — The whole can oscillate in any number of forms, and space and time are one of them.
 - [`DimensionalUnification/Hangs/Levels.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Levels.lean) (24 theorems) — The levels of the whole, and the most that a view of them can hold — `WholeCut` cuts a state of the phases of all the prime modes. The levels are waves over those phases.
+- [`DimensionalUnification/Hangs/Light.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Light.lean) (11 theorems) — Light, clocks and horizons — A wave of energy `E` and momentum `p` has the mass `m`, with `m² = E² - p²`.
 - [`DimensionalUnification/Hangs/Locked.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Locked.lean) (22 theorems) — Locking two parts of the whole, by a change that can be undone — Two prime modes drift apart, since each turns at its own rate.
 - [`DimensionalUnification/Hangs/Making.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Making.lean) (16 theorems) — How the one state changes when a record is made — There is one wave, and no recorder beside it. A record is made when one reading of the wave comes to show another reading of the **same** wave.
 - [`DimensionalUnification/Hangs/Matter.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Matter.lean) (10 theorems) — Matter that obeys its own wave equation — `Spacetime` takes the conservation of the stress tensor as given, and `Spacetime.einstein_iff_reversible` carries a second condition, that light is focused.

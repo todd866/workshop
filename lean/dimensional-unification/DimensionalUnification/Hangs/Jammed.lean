@@ -25,7 +25,8 @@ oscillation counts by its phase alone: its energy, times one full turn of the bo
 
 **What it does and does not do.** The premise is as strong as Einstein's equation, as in every argument of this kind since Jacobson's (1995).
 What changes is what the premise says. **Not shown:** that space and time are a form of oscillation of the whole. That they lose the lead
-when `load` reaches `room`: `Spill` has a case of this for the prime modes, and nothing here joins the two. The size of `η`.
+when `load` reaches `room`: `Spill` has a case of this for the prime modes, and nothing here joins the two. The size of `η`. `Light` looks at
+the same surfaces as made of light, which has no clock.
 -/
 
 namespace DimensionalUnification.Geometry.Spacetime

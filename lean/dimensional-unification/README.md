@@ -251,6 +251,10 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 - `Jammed`: **gravity from jamming.** Take a horizon to be where the phase of all that has gone in just matches what its area can take. It stays
   matched exactly when Einstein's equation holds (`einstein_iff_stays_matched`). No record, entropy or second law is used. Not shown: that
   space and time lose the lead there, or the size of the room to each unit of area.
+- `Light`: **light, clocks and horizons.** A wave's clock is its own quantum phase, and its rate is `m / E` (`phase_along`). Light has none. Waves
+  of light together have one unless they all go the same way (`lights_no_clock_iff`). A horizon is light all going one way, and Einstein's
+  equation holds exactly when its area changes with what the crossing waves gain in `m²` against that light (`einstein_iff_gain`). Not shown:
+  that space and time are one form of oscillation of the whole, or what these waves are in the prime modes.
 - `When`: where in the one state there is a record. See the top of this page.
 - `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts
   `Making` in the terms of the prime modes.
