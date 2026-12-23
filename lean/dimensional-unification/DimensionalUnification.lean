@@ -39,7 +39,9 @@ import DimensionalUnification.Hangs.Record
 import DimensionalUnification.Hangs.Locked
 import DimensionalUnification.Hangs.ForwardOnly
 import DimensionalUnification.Hangs.Finished
+import DimensionalUnification.Hangs.Spill
 import DimensionalUnification.Hangs.OneRule
 import DimensionalUnification.Hangs.Reached
 import DimensionalUnification.Hangs.PhaseCut
 import DimensionalUnification.Hangs.AreaFromHistory
+import DimensionalUnification.Hangs.Collapse

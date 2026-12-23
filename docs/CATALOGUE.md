@@ -2,7 +2,7 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,630 files**, **44,868 theorems and lemmas**, **921,997 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,632 files**, **44,901 theorems and lemmas**, **922,521 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
@@ -14,7 +14,7 @@ Generated from module docstrings across `lean/`: **1,630 files**, **44,868 theor
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
 - [Mathlib root and scripts (`lean/mathlib`)](#mathlib-root-and-scripts-leanmathlib) — 56 files, 666 theorems/lemmas
 - [BioSystems companion (`lean/pulse`)](#biosystems-companion-leanpulse) — 98 files, 2,271 theorems/lemmas
-- [Dimensional unification (`lean/dimensional-unification`)](#dimensional-unification-leandimensional-unification) — 85 files, 1,085 theorems/lemmas
+- [Dimensional unification (`lean/dimensional-unification`)](#dimensional-unification-leandimensional-unification) — 87 files, 1,118 theorems/lemmas
 - [Riemann hypothesis bridge (`lean/rh-bridge`)](#riemann-hypothesis-bridge-leanrh-bridge) — 7 files, 23 theorems/lemmas
 - [Matrix-multiplication exponent bridge (`lean/omega-bridge`)](#matrix-multiplication-exponent-bridge-leanomega-bridge) — 7 files, 32 theorems/lemmas
 - [Spacetime bridge (`lean/spacetime-bridge`)](#spacetime-bridge-leanspacetime-bridge) — 6 files, 55 theorems/lemmas
@@ -1586,7 +1586,7 @@ Self-contained Lean 4.36.0 / Mathlib project accompanying the BioSystems manuscr
 
 ## Dimensional unification (`lean/dimensional-unification`)
 
-What hangs off the one theorem of todd866/dimensional-unification: derivations of its inputs, consequences, and domain modules. (85 files, 1,085 theorems/lemmas, 20,725 lines.)
+What hangs off the one theorem of todd866/dimensional-unification: derivations of its inputs, consequences, and domain modules. (87 files, 1,118 theorems/lemmas, 21,249 lines.)
 
 - [`Chapters/Capstone.lean`](../lean/dimensional-unification/Chapters/Capstone.lean) (2 theorems) — Dimensional Unification: Capstone and Foundation Audit — Bundles the full chain from homogeneous substrate → first fold → second fold / primes / Bost–Connes hot–cold transition → dimensionality thermodynamics...
 - [`Chapters/S0_HomogeneousSubstrate.lean`](../lean/dimensional-unification/Chapters/S0_HomogeneousSubstrate.lean) (10 theorems) — Chapter 0: The Homogeneous Substrate and Infinite-Whole Necessity — Before any fold or distinction exists, the substrate is homogeneous, reversible, and unclocked: it has change without a count of time.
@@ -1612,6 +1612,7 @@ What hangs off the one theorem of todd866/dimensional-unification: derivations o
 - [`DimensionalUnification/Hangs/BeatTicks.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/BeatTicks.lean) (13 theorems) — Ticks as beats: the whole supplies the combinations; one registration's beats cannot — (premises 0, 4, 5, 6, 20, 25)
 - [`DimensionalUnification/Hangs/ChainWitness.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/ChainWitness.lean) (5 theorems) — The chain is not empty — The inputs of `Chain.Registers` hold together with matter present: dust, at one point, in every dimension `d ≥ 1`. Nothing is wasted there and the energy is not zero.
 - [`DimensionalUnification/Hangs/ClockRates.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/ClockRates.lean) (8 theorems) — The elevator, the rotating disk and the photon box — Three thought experiments that turn on clocks running at different rates in different places.
+- [`DimensionalUnification/Hangs/Collapse.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Collapse.lean) (25 theorems) — Where space closes up, the waves of gravity are states of the whole — Let gravity close up a small volume.
 - [`DimensionalUnification/Hangs/CommonMode.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/CommonMode.lean) (16 theorems) — The infinite whole is lonely, and a mode in common is what links things — An infinite whole is a lonely place. There is always room for another thing that overlaps with nothing so far.
 - [`DimensionalUnification/Hangs/Curvature.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Curvature.lean) (19 theorems) — Einstein's equation for the curvature of a real metric — The core takes its geometry from `S6.SpacetimeHorizonField`, where `R` is any symmetric matrix at each point and the focusing law and the Bianchi...
 - [`DimensionalUnification/Hangs/Cut.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Cut.lean) (38 theorems) — A horizon is a cut of a wave, not a record — Spacetime is not made of registrations. Here the whole is one wave, and nothing in it is registered.
@@ -1619,7 +1620,7 @@ What hangs off the one theorem of todd866/dimensional-unification: derivations o
 - [`DimensionalUnification/Hangs/EfficientRecord.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/EfficientRecord.lean) (6 theorems) — The registration's shape, from a record that keeps the whole's pace (premise 30) — `ThreeSlots.Registration` assumes two holders.
 - [`DimensionalUnification/Hangs/Einstein.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Einstein.lean) (6 theorems) — Einstein's equation from finite reversible exchanges — The core says that no crossing wastes heat exactly when Einstein's equation holds.
 - [`DimensionalUnification/Hangs/Expanding.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Expanding.lean) (35 theorems) — An expanding universe whose horizons are all crossed reversibly — The theorems of `Hangs/Einstein.lean` and `Hangs/Matter.lean` are about any smooth metric.
-- [`DimensionalUnification/Hangs/Finished.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Finished.lean) (14 theorems) — What it takes to finish a measurement — A horizon is taken to be a measurement that comes nearer and nearer to finished, and never is: the universe runs down first.
+- [`DimensionalUnification/Hangs/Finished.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Finished.lean) (14 theorems) — What it takes to finish a measurement — The whole has no limit to its dimensions. To measure it completely would put something without limit into one record.
 - [`DimensionalUnification/Hangs/FirstLaw.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/FirstLaw.lean) (11 theorems) — Why a crossing wastes nothing — The core says that Einstein's equation holds exactly when no crossing wastes heat.
 - [`DimensionalUnification/Hangs/FixedBackground.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/FixedBackground.lean) (6 theorems) — Gravity needs a geometry that is read from the whole, not a stage — "Three-dimensional space and clocked time are the shadow of a higher-dimensional whole." (Ian Todd, 19 December 2026.) This file shows what...
 - [`DimensionalUnification/Hangs/Focusing.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Focusing.lean) (32 theorems) — Light rays are focused by curvature — `S6.HorizonGeometry.raychaudhuri_area` takes as given that the area of a small bundle of light rays changes by `c R_{ab} k^a k^b`.
@@ -1644,6 +1645,7 @@ What hangs off the one theorem of todd866/dimensional-unification: derivations o
 - [`DimensionalUnification/Hangs/RecordCone.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/RecordCone.lean) (10 theorems) — The record's directions carry the horizon's light cone — `S6b` has a record with a count and `m` phase directions. The core has a horizon in a spacetime of dimension `d` with Minkowski's cone.
 - [`DimensionalUnification/Hangs/SecondLaw.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/SecondLaw.lean) (22 theorems) — The second law, derived from a reversible exchange — `S3.ThermodynamicProcess` takes the second law `k_B T (H(initial) - H(final)) ≤ heat` as a field. Here it is a theorem about reversible dynamics.
 - [`DimensionalUnification/Hangs/SharedEvent.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/SharedEvent.lean) (4 theorems) — One registration is one label; each slot has its own label (premises 0, 6, 20) — `t` labels the whole's reversible history, not a clock; only phases are used. No metric, position, light cone or clock.
+- [`DimensionalUnification/Hangs/Spill.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Spill.lean) (8 theorems) — A few modes are pinned, and the rest goes to all the others — The whole has a mode for every prime. When the shares fall off as `p^(-β)`, the mode of `p` holds the energy `log p / (p^β - 1)`.
 - [`DimensionalUnification/Hangs/Temperature.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Temperature.lean) (33 theorems) — The whole has a temperature of its own, and a horizon is at it — `Levels`: the most that the whole can hold at the energy `E` is `E`, counted in the whole's unit, where the level `n` has the energy `log n`.
 - [`DimensionalUnification/Hangs/ThermalState.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/ThermalState.lean) (8 theorems) — Records and baths in a thermal state — What the second law and the first law need: relative entropy, the Gibbs state of a finite bath, and its entropy.
 - [`DimensionalUnification/Hangs/ThoughtExperiments.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/ThoughtExperiments.lean) (23 theorems) — Thought experiments before 1950: the system and the record — Each puzzle below appears when something true of the system is read as something true of a record, or the reverse.

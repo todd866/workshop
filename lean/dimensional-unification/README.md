@@ -243,7 +243,11 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   motion is not shown, and neither is a map between nested loops and the prime modes.
 - `Finished`: **what it takes to finish a measurement.** Takens' question, asked of the whole. One reading that every mode affects tells every two
   states apart, over the entire history (`one_reading`), and no finite number of looks does (`looks_fail`). With a bounded energy every
-  record falls short by at least a fixed amount (`short_by`). That a horizon is a measurement which nears this, and which the universe runs down before finishing, is taken.
+  record falls short by at least a fixed amount (`short_by`). Nothing here
+  is about horizons. The reading we now take is that what goes past one returns to the whole, and no record of it is made.
+- `Spill`: **a few modes are pinned, and the rest goes to all the others.** Near the fold of the prime modes, any finite group of modes can hold
+  only so much, while the whole has no limit. So the share of that group goes to nothing. Not shown: which modes make space and time, or that
+  this is what happens at a horizon.
 - `When`: where in the one state there is a record. See the top of this page.
 - `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts
   `Making` in the terms of the prime modes.
@@ -358,6 +362,13 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   Einstein's equation holds (`einstein_of_one_rule`). No entropy, temperature or area is put in, except one crossing that brings phase
   and adds area. This is as strong as the premises it stands beside, not weaker (`one_rule_of_einstein`). That the curvature reads
   the phase at all is still assumed.
+- `Collapse`: where gravity closes up a small volume, its shape bounces between three walls, and the bounces make all of `SL(2, ℤ)`
+  (`whole_numbers`). Hartnoll and Yang ([2025](https://arxiv.org/abs/2502.02661)) found that the standing waves of this motion are free
+  oscillators of energy `log p`, with one phase for each prime `p`. So each of them is a state of the whole (`standing_is_state`). None is
+  on the whole's own history (`never_history`), and the history comes as near to each as we like (`history_reaches`). Taken from others:
+  that Einstein's equation comes down to this motion where space closes up (Belinsky, Khalatnikov and Lifshitz, proved only in special
+  cases), that its waves can be chosen as standing waves of Hecke's operations, that their phases are real (Ramanujan's conjecture), and
+  that their sums have no pole. Not shown: that the states of different places are one state.
 - `FirstLaw`: why a crossing wastes nothing. To first order, a record in its thermal state takes in energy only as `kT` times the
   entropy it gains (`clausius`). So Einstein's equation needs no condition on waste, and none on the sign of the energy
   (`einstein_iff_absorbed`).
