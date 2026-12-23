@@ -258,6 +258,10 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
 - `Translate`: **the layer between the whole and a view of it.** A program that picks each move by what it finds, and writes the choice down, loses
   nothing and never returns (`loses_nothing`, `never_returns`). The choice need not be written exactly when it can be read back from the
   result (`free_iff`). Not shown: that space and time are such a view, or a join to Einstein's equation.
+- `Generate`: **how a reversible substrate makes its own layer.** Two parts of it move by each other in turn. The history is kept in its deeper loops
+  (`kept_inside`), one law carries out any list of moves (`programmable`), and what is seen has a law of its own that cannot be undone
+  (`view_law`, `view_one_way`). Two states can show the same and go on differently, by what they went through (`hysteresis`). Not shown: that
+  space and time are such a view.
 - `When`: where in the one state there is a record. See the top of this page.
 - `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts
   `Making` in the terms of the prime modes.

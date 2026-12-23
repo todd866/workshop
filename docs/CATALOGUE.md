@@ -2,7 +2,7 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,634 files**, **44,932 theorems and lemmas**, **922,786 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,635 files**, **44,940 theorems and lemmas**, **922,918 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
@@ -14,7 +14,7 @@ Generated from module docstrings across `lean/`: **1,634 files**, **44,932 theor
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
 - [Mathlib root and scripts (`lean/mathlib`)](#mathlib-root-and-scripts-leanmathlib) — 56 files, 666 theorems/lemmas
 - [BioSystems companion (`lean/pulse`)](#biosystems-companion-leanpulse) — 98 files, 2,271 theorems/lemmas
-- [Dimensional unification (`lean/dimensional-unification`)](#dimensional-unification-leandimensional-unification) — 89 files, 1,149 theorems/lemmas
+- [Dimensional unification (`lean/dimensional-unification`)](#dimensional-unification-leandimensional-unification) — 90 files, 1,157 theorems/lemmas
 - [Riemann hypothesis bridge (`lean/rh-bridge`)](#riemann-hypothesis-bridge-leanrh-bridge) — 7 files, 23 theorems/lemmas
 - [Matrix-multiplication exponent bridge (`lean/omega-bridge`)](#matrix-multiplication-exponent-bridge-leanomega-bridge) — 7 files, 32 theorems/lemmas
 - [Spacetime bridge (`lean/spacetime-bridge`)](#spacetime-bridge-leanspacetime-bridge) — 6 files, 55 theorems/lemmas
@@ -1586,7 +1586,7 @@ Self-contained Lean 4.36.0 / Mathlib project accompanying the BioSystems manuscr
 
 ## Dimensional unification (`lean/dimensional-unification`)
 
-What hangs off the one theorem of todd866/dimensional-unification: derivations of its inputs, consequences, and domain modules. (89 files, 1,149 theorems/lemmas, 21,514 lines.)
+What hangs off the one theorem of todd866/dimensional-unification: derivations of its inputs, consequences, and domain modules. (90 files, 1,157 theorems/lemmas, 21,646 lines.)
 
 - [`Chapters/Capstone.lean`](../lean/dimensional-unification/Chapters/Capstone.lean) (2 theorems) — Dimensional Unification: Capstone and Foundation Audit — Bundles the full chain from homogeneous substrate → first fold → second fold / primes / Bost–Connes hot–cold transition → dimensionality thermodynamics...
 - [`Chapters/S0_HomogeneousSubstrate.lean`](../lean/dimensional-unification/Chapters/S0_HomogeneousSubstrate.lean) (10 theorems) — Chapter 0: The Homogeneous Substrate and Infinite-Whole Necessity — Before any fold or distinction exists, the substrate is homogeneous, reversible, and unclocked: it has change without a count of time.
@@ -1624,6 +1624,7 @@ What hangs off the one theorem of todd866/dimensional-unification: derivations o
 - [`DimensionalUnification/Hangs/FixedBackground.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/FixedBackground.lean) (6 theorems) — Gravity needs a geometry that is read from the whole, not a stage — "Three-dimensional space and clocked time are the shadow of a higher-dimensional whole." (Ian Todd, 19 December 2026.) This file shows what...
 - [`DimensionalUnification/Hangs/Focusing.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Focusing.lean) (32 theorems) — Light rays are focused by curvature — `S6.HorizonGeometry.raychaudhuri_area` takes as given that the area of a small bundle of light rays changes by `c R_{ab} k^a k^b`.
 - [`DimensionalUnification/Hangs/ForwardOnly.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/ForwardOnly.lean) (30 theorems) — With energy never negative, the primes are the parts, and records come as near to perfect as we like — `Levels` takes the whole's states to wind forwards only: its levels are the whole numbers `n`, with energy...
+- [`DimensionalUnification/Hangs/Generate.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Generate.lean) (8 theorems) — How a reversible substrate makes its own layer — Take two parts of one substrate. The first is a set of nested loops (`Program`), and the second is anything at all, `Y`.
 - [`DimensionalUnification/Hangs/Geometry.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Geometry.lean) (25 theorems) — Curvature of a smooth metric, and the Bianchi identity — `S6.SpacetimeHorizonField` takes its tensor `R` and the identities that `R` obeys as given. This file supplies them.
 - [`DimensionalUnification/Hangs/IsotropyFromSync.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/IsotropyFromSync.lean) (7 theorems) — Chapter 6b: Route B's `w = 9/4` from synchronisation — Distilled from `todd866/nine-fourths` (`Unification/IsotropyFromSync.lean`, `PhaseFromTicks.lean`, `MutualTicks.lean`; `docs/NINE_FOURTHS.md` §0).
 - [`DimensionalUnification/Hangs/Jammed.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Jammed.lean) (3 theorems) — Gravity from jamming: a horizon is where space and time are just matched — The whole can oscillate in any number of forms, and space and time are one of them.
