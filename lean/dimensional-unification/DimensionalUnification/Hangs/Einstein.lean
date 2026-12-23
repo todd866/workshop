@@ -1,7 +1,6 @@
 import DimensionalUnification.Core.Chain
 import DimensionalUnification.Hangs.Curvature
 import DimensionalUnification.Hangs.QuasiStatic
-import DimensionalUnification.Hangs.ChainWitness
 
 /-!
 # Einstein's equation from finite reversible exchanges

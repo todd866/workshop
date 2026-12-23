@@ -2,7 +2,6 @@ import DimensionalUnification.Thesis
 import DimensionalUnification.Whole
 import DimensionalUnification.Core.Chain
 import DimensionalUnification.Hangs.NullEnergy
-import DimensionalUnification.Hangs.ChainWitness
 import DimensionalUnification.Hangs.RecordCone
 import DimensionalUnification.Hangs.ThreeSlots
 import DimensionalUnification.Hangs.ThoughtExperiments
@@ -34,6 +33,7 @@ import DimensionalUnification.Hangs.Levels
 import DimensionalUnification.Hangs.CommonMode
 import DimensionalUnification.Hangs.Program
 import DimensionalUnification.Hangs.Temperature
+import DimensionalUnification.Hangs.WhichModes
 import DimensionalUnification.Hangs.Record
 import DimensionalUnification.Hangs.Locked
 import DimensionalUnification.Hangs.ForwardOnly
@@ -41,6 +41,7 @@ import DimensionalUnification.Hangs.Finished
 import DimensionalUnification.Hangs.Spill
 import DimensionalUnification.Hangs.Jammed
 import DimensionalUnification.Hangs.Light
+import DimensionalUnification.Hangs.Translate
 import DimensionalUnification.Hangs.OneRule
 import DimensionalUnification.Hangs.Reached
 import DimensionalUnification.Hangs.PhaseCut

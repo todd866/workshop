@@ -306,28 +306,42 @@ end Held
 
 variable {β₀ : ℝ}
 
-/-- **No state holds more than this**, at any `β > 1`. -/
-theorem entropy_le (h : 1 < β) (σ : Held) : σ.entropy ≤ β * σ.energy + Real.log (partition β) := by
-  have hZ : 0 < partition β := one_pos.trans_le (one_le_partition h)
-  set g : ℕ → ℝ := fun n => β * (σ.p n * Real.log n) + Real.log (partition β) * σ.p n + (weight β n / partition β - σ.p n)
-  have hg : HasSum g (β * σ.energy + Real.log (partition β) * 1 + (partition β / partition β - 1)) :=
-    ((σ.finite.hasSum.mul_left β).add (σ.sum_one.mul_left _)).add (((hot_iff.2 h).hasSum.div_const _).sub σ.sum_one)
+/-- **No state of the levels `A` holds more than this**, at any `β` at which those levels have a thermal state. -/
+theorem entropy_le_on {A : Set ℕ} (h : Summable (A.indicator (weight β))) (σ : Held) (hA : ∀ n, σ.p n ≠ 0 → n ∈ A) :
+    σ.entropy ≤ β * σ.energy + Real.log (∑' n, A.indicator (weight β) n) := by
+  set Z := ∑' n, A.indicator (weight β) n
+  have w0 : ∀ n, 0 ≤ A.indicator (weight β) n := Set.indicator_nonneg fun n _ => weight_nonneg β n
+  have wpos : ∀ {n}, 0 < σ.p n → 0 < n ∧ 0 < weight β n ∧ A.indicator (weight β) n = weight β n := fun {n} h0 => by
+    have hn : 0 < n := Nat.pos_of_ne_zero fun e => by rw [e, σ.zero] at h0; exact lt_irrefl _ h0
+    exact ⟨hn, Real.rpow_pos_of_pos (Nat.cast_pos.2 hn) _, Set.indicator_of_mem (hA n h0.ne') _⟩
+  have hZ : 0 < Z := by
+    obtain ⟨n, hn⟩ : ∃ n, σ.p n ≠ 0 := by
+      by_contra! e
+      exact zero_ne_one (hasSum_zero.unique (by simpa only [funext e] using σ.sum_one))
+    obtain ⟨-, h1, h2⟩ := wpos ((σ.nonneg n).lt_of_ne' hn)
+    exact h1.trans_le (h2.symm.le.trans (h.le_tsum n fun m _ => w0 m))
+  set g : ℕ → ℝ := fun n => β * (σ.p n * Real.log n) + Real.log Z * σ.p n + (A.indicator (weight β) n / Z - σ.p n)
+  have hg : HasSum g (β * σ.energy + Real.log Z * 1 + (Z / Z - 1)) :=
+    ((σ.finite.hasSum.mul_left β).add (σ.sum_one.mul_left _)).add ((h.hasSum.div_const _).sub σ.sum_one)
   have le : ∀ n, -(σ.p n * Real.log (σ.p n)) ≤ g n := fun n => by
     rcases (σ.nonneg n).eq_or_lt with h0 | h0
     · simp only [g, ← h0]
-      simpa using div_nonneg (weight_nonneg β n) hZ.le
-    · have hn : 0 < n := Nat.pos_of_ne_zero fun e => by rw [e, σ.zero] at h0; exact lt_irrefl _ h0
-      have hw : 0 < weight β n := Real.rpow_pos_of_pos (Nat.cast_pos.2 hn) _
+      simpa using div_nonneg (w0 n) hZ.le
+    · obtain ⟨hn, hw, e⟩ := wpos h0
       have h1 := mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos (div_pos (div_pos hw hZ) h0)) h0.le
       rw [Real.log_div (div_pos hw hZ).ne' h0.ne', Real.log_div hw.ne' hZ.ne', weight_eq β hn, Real.log_exp, ← weight_eq β hn,
-        show σ.p n * (weight β n / partition β / σ.p n - 1) = weight β n / partition β - σ.p n by field_simp] at h1
-      simp only [g]
+        show σ.p n * (weight β n / Z / σ.p n - 1) = weight β n / Z - σ.p n by field_simp] at h1
+      simp only [g, e]
       linarith
   have hs : Summable fun n => -(σ.p n * Real.log (σ.p n)) :=
     .of_nonneg_of_le (fun n => neg_nonneg.2 (mul_nonpos_of_nonneg_of_nonpos (σ.nonneg n)
       (Real.log_nonpos (σ.nonneg n) (σ.le_one n)))) le hg.summable
   have := hasSum_le le hs.hasSum hg
   rwa [div_self hZ.ne', sub_self, add_zero, mul_one] at this
+
+/-- **No state holds more than this**, at any `β > 1`. -/
+theorem entropy_le (h : 1 < β) (σ : Held) : σ.entropy ≤ β * σ.energy + Real.log (partition β) := by
+  simpa [partition] using entropy_le_on (A := Set.univ) (by simpa using hot_iff.2 h) σ fun _ _ => trivial
 
 /-- The thermal state as a state. -/
 def thermal (h : 1 < β) : Held where

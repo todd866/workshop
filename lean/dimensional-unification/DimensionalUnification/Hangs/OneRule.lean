@@ -1,4 +1,4 @@
-import DimensionalUnification.Hangs.ChainWitness
+import DimensionalUnification.Core.Chain
 
 /-!
 # Area is the only thing that one rule can count
@@ -671,21 +671,6 @@ theorem of_registers (hd : 3 ≤ d) (R : Registers F) : ∃ S : Reads F, S.cross
   rw [← R.area_counts, (F.horizon x).raychaudhuri_area k hk, F.horizon_R, F.horizon_c, hC x k hk]
   ring
 
-/-- **The inputs hold together with matter present.** Dust meets them, with a crossing that registers something and adds area. -/
-theorem exists_reads (hd : 3 ≤ d) : ∃ R : Reads (dustField d), (∀ x k hk, (R.crossing x k hk).waste = 0) ∧
-    ∃ x k hk, 0 < (R.crossing x k hk).registered ∧ 0 < ((dustField d).horizon x).deltaA k := by
-  obtain ⟨⟨R, hR⟩, -⟩ := exists_registers (d := d) (by omega)
-  obtain ⟨S, hS⟩ := of_registers hd R
-  have hk := isNull_time_add_space hd ⟨1, by omega⟩ one_ne_zero 1 (by norm_num)
-  have hA : 0 < ((dustField d).horizon ()).deltaA ((1 : ℝ) • basisVec ⟨0, by omega⟩ + (1 : ℝ) • basisVec ⟨1, by omega⟩) := by
-    change 0 < _ ⬝ᵥ (((2 * Real.pi) • dust d) *ᵥ _)
-    rw [smul_mulVec, dotProduct_smul, smul_eq_mul, symm_quad_two (dust_symm d)]
-    have : 0 < Real.pi := Real.pi_pos
-    simp [dust, this]
-  refine ⟨S, fun x k hk => by rw [hS]; exact hR x k hk, (), _, hk, ?_, hA⟩
-  rw [hS, ← R.area_counts]
-  exact mul_pos one_pos hA
-
 end Reads
 
 end
@@ -696,4 +681,3 @@ end DimensionalUnification.OneRule
 #print axioms DimensionalUnification.OneRule.Reads.counts_area
 #print axioms DimensionalUnification.OneRule.Reads.einstein_iff_nothing_wasted
 #print axioms DimensionalUnification.OneRule.Reads.of_registers
-#print axioms DimensionalUnification.OneRule.Reads.exists_reads

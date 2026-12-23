@@ -1,4 +1,4 @@
-import DimensionalUnification.Hangs.ChainWitness
+import DimensionalUnification.Core.Chain
 
 /-!
 # Area need only count registrations nearly

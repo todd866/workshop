@@ -255,6 +255,9 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   of light together have one unless they all go the same way (`lights_no_clock_iff`). A horizon is light all going one way, and Einstein's
   equation holds exactly when its area changes with what the crossing waves gain in `m²` against that light (`einstein_iff_gain`). Not shown:
   that space and time are one form of oscillation of the whole, or what these waves are in the prime modes.
+- `Translate`: **the layer between the whole and a view of it.** A program that picks each move by what it finds, and writes the choice down, loses
+  nothing and never returns (`loses_nothing`, `never_returns`). The choice need not be written exactly when it can be read back from the
+  result (`free_iff`). Not shown: that space and time are such a view, or a join to Einstein's equation.
 - `When`: where in the one state there is a record. See the top of this page.
 - `Making`, `Mutual`: each of two modes records the other. See the top of this page. `WholeMaking` puts
   `Making` in the terms of the prime modes.
@@ -292,6 +295,11 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   (`least_waste`), so Einstein's equation leaves no matter to cross (`no_matter_away`). Taken: that a horizon's area is this limit, which
   is the premise that spacetime is read from the whole, made exact; that a horizon is a view of the whole in a thermal state; and
   crossings of every size. Not shown: that a horizon wastes the least it can.
+- `WhichModes`: **which modes a horizon reads.** Energy in a mode that the horizon does not read is wasted, all of it (`missed_is_wasted`), and
+  Einstein's equation holds when nothing is wasted. A horizon that reads the modes `S` can take what the modes `K` carry, in any amount and
+  with as little waste as we like, exactly when the primes in both are not thin (`takes_iff`). No finite set keeps up (`finite_never`). A
+  horizon that can take every kind of matter reads every mode, but for a thin set, and that is enough (`every_kind`): the principle of
+  equivalence, asked of the whole. Not shown: when a mode is read, what makes the horizon read it, and where on the horizon.
 - `OneRule`: why area, and not something else. Suppose that what a crossing registers is read from the curvature by one linear rule, the
   same for every observer and at every point. There is only one such rule, up to a factor, and it reads the change of area
   (`Rule.eq_focusing`). Then Einstein's equation holds exactly when nothing is wasted (`Reads.einstein_iff_nothing_wasted`). About area
@@ -351,7 +359,6 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   which also lists what is not covered.
 - `Pinned`: where the third dimension is pinned, time stops ticking.
 - `ClockRates`: the elevator, the rotating disk and the photon box. Each place keeps its own count, and the whole need not have one.
-- `ChainWitness`: the inputs hold together with matter present (dust at one point), so the theorem is not empty.
 - `ThermalState`, `SecondLaw`: heat is `kT` times the entropy removed plus `kT` times what is left behind in the bath, exactly. So the
   second law is a theorem about reversible steps. A bit that the drive holds a copy of costs nothing to reset. What the drive cannot
   read costs at least `kT` times its entropy.
@@ -384,7 +391,7 @@ theorem. So far, in [`Hangs/`](DimensionalUnification/Hangs):
   equation fails there (`waste_is_the_defect`).
 - `Matter`, `Unruh`, `AreaCount`: conserved energy, the temperature of a horizon, and why the count is area.
 - `Together`, `Expanding`: all of it in one theorem, for any number of directions and then from the primes, and a universe in which
-  every premise holds.
+  every premise holds. All that the core starts from holds there at once, and no crossing wastes heat (`registers_hold`).
 
 ---
 

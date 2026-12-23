@@ -159,6 +159,60 @@ theorem einstein_iff_nothing_wasted (hd : 3 ≤ d) :
 
 end Registers
 
+/-! ## The inputs hold together -/
+
+/-- Every nonnegative number is the entropy of the record of some finite quantum state. -/
+theorem exists_registered {s : ℝ} (hs : 0 ≤ s) :
+    ∃ (n : ℕ) (ψ : Fin n → ℂ) (h : ∑ i, Complex.normSq (ψ i) = 1), 0 < n ∧ shannonEntropy (bornDist ψ h) = s := by
+  obtain ⟨m, hm⟩ := exists_nat_gt (Real.exp s)
+  let q : ℝ → Fin (m + 1) → ℝ := fun t i => (1 - t) * (if i = 0 then 1 else 0) + t * (1 / ((m : ℝ) + 1))
+  have hm1 : (0 : ℝ) < (m : ℝ) + 1 := by positivity
+  let f : ℝ → ℝ := fun t => ∑ i, Real.negMulLog (q t i)
+  have hf : ContinuousOn f (Set.Icc 0 1) := by
+    refine Continuous.continuousOn ?_
+    exact continuous_finsetSum _ fun i _ => Real.continuous_negMulLog.comp (by fun_prop)
+  have h0 : f 0 = 0 := by
+    refine Finset.sum_eq_zero fun i _ => ?_
+    by_cases hi : i = 0 <;> simp [q, hi]
+  have h1 : s ≤ f 1 := by
+    have : f 1 = Real.log ((m : ℝ) + 1) := by
+      simp only [f, q, sub_self, zero_mul, one_mul, zero_add, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+        nsmul_eq_mul, Real.negMulLog, one_div, Real.log_inv]
+      push_cast
+      field_simp
+    rw [this, Real.le_log_iff_exp_le hm1]
+    linarith
+  obtain ⟨t, ht, hft⟩ := intermediate_value_Icc zero_le_one hf ⟨h0.le.trans hs, h1⟩
+  have hq : ∀ i, 0 ≤ q t i := fun i =>
+    add_nonneg (mul_nonneg (by linarith [ht.2]) (by split_ifs <;> norm_num)) (mul_nonneg ht.1 (by positivity))
+  have hn : ∀ i, Complex.normSq ((Real.sqrt (q t i) : ℝ) : ℂ) = q t i := fun i => by
+    rw [Complex.normSq_ofReal, Real.mul_self_sqrt (hq i)]
+  have hsum : ∑ i, q t i = 1 := by
+    simp only [q, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
+      Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    push_cast
+    field_simp
+    ring
+  refine ⟨m + 1, fun i => ((Real.sqrt (q t i) : ℝ) : ℂ), by simp only [hn, hsum], Nat.succ_pos _, ?_⟩
+  rw [← hft]
+  simp only [shannonEntropy, bornDist, hn, f, Real.negMulLog, ← Finset.sum_neg_distrib, neg_mul]
+
+/-- **THEOREM** (nothing is lost). Wherever heat balances area (which is Einstein's equation, by `clausius_iff_einstein_standard`) and area
+does not shrink, there are crossings that area counts, and none of them wastes heat. `Expanding.registers_hold` is a whole universe of them. -/
+theorem exists_registers {M : Type*} {d : ℕ} {F : SpacetimeHorizonField M d}
+    (hQ : ∀ x k, IsNull k → (F.horizon x).deltaQ k = (F.horizon x).TU * F.η * (F.horizon x).deltaA k)
+    (hA : ∀ x k, IsNull k → 0 ≤ (F.horizon x).deltaA k) : ∃ R : Registers F, ∀ x k hk, (R.crossing x k hk).waste = 0 := by
+  have key : ∀ x k, IsNull k → ∃ X : Crossing (horizonBath (F.horizon x)),
+      X.registered = F.η * (F.horizon x).deltaA k ∧ X.clear.heat = (F.horizon x).deltaQ k := fun x k hk => by
+    obtain ⟨n, ψ, h, hn, hH⟩ := exists_registered (mul_nonneg F.η_pos.le (hA x k hk))
+    exact ⟨{ n := n, ψ := ψ, unit := h, blank := ⟨0, hn⟩
+             clear := { initial := bornDist ψ h, final := ProbDist.pointMass ⟨0, hn⟩, heat := (F.horizon x).deltaQ k
+                        second_law := by rw [shannonEntropy_pointMass, sub_zero, hH, hQ x k hk, mul_assoc]; rfl }
+             starts := rfl, ends := rfl }, hH, rfl⟩
+  choose X hX hH using key
+  let R : Registers F := ⟨X, fun x k hk => (hH x k hk).symm, fun x k hk => (hX x k hk).symm⟩
+  exact ⟨R, fun x k hk => by rw [R.waste_eq, hQ x k hk, sub_self]⟩
+
 end
 
 end DimensionalUnification.Chain
@@ -166,3 +220,4 @@ end DimensionalUnification.Chain
 #print axioms DimensionalUnification.Chain.copy_isometry
 #print axioms DimensionalUnification.Chain.record_is_diagonal
 #print axioms DimensionalUnification.Chain.Registers.einstein_iff_nothing_wasted
+#print axioms DimensionalUnification.Chain.exists_registers

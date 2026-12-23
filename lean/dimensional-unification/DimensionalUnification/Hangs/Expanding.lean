@@ -1,3 +1,4 @@
+import DimensionalUnification.Hangs.OneRule
 import DimensionalUnification.Hangs.Together
 
 /-!
@@ -14,6 +15,7 @@ matter is a scalar field `φ = a x⁰` with the potential `½(d-2) a² e^{-2φ/a
 * `einstein`: Einstein's equation holds, with `Λ = 0`.
 * `every_crossing_reversible`: so every null crossing at every point is a limit of finite reversible exchanges.
 * `heat_pos`: and the heat that crosses is positive every time, so none of this is `0 = 0`.
+* `registers_hold`: all that the core starts from holds here at once, and every crossing registers something and wastes nothing.
 * `gravity_holds`: every record with two directions or more reads it, synchronised or not. All that `Together.Gravity.einstein`
   starts from holds at once, and so do both of its sides.
 * `primes_hold`: one such record is that of a registration between the prime modes `2` and `3`, so the premises of
@@ -382,6 +384,22 @@ theorem heat_pos (hd : 3 ≤ d) (p k : Vec d) (hk : IsNull k) :
   rw [hval]
   exact mul_ne_zero (mul_ne_zero (Real.exp_pos _).ne' hk0) (strength_pos K hd).ne'
 
+/-- **All that the core starts from holds here at once**, with matter everywhere. Area counts what every crossing registers, every crossing
+registers something, and none wastes heat. So one rule reads it too (`OneRule.Reads`). -/
+theorem registers_hold (hd : 3 ≤ d) : ∃ R : Chain.Registers ((expanding d (strength_pos K hd).ne').spacetime.field K),
+    (∀ p k hk, (R.crossing p k hk).waste = 0 ∧ 0 < (R.crossing p k hk).registered) ∧
+      ∃ S : OneRule.Reads ((expanding d (strength_pos K hd).ne').spacetime.field K), S.crossing = R.crossing := by
+  set S := (expanding d (strength_pos K hd).ne').spacetime
+  have bal := (S.clausius_iff_einstein K hd).2 ⟨0, einstein (strength_pos K hd).ne' (strength_sq K hd)⟩
+  have pos : ∀ p k, IsNull k → 0 < (S.field K).η * ((S.field K).horizon p).deltaA k := fun p k hk => by
+    have h := heat_pos K hd p k hk
+    have h1 : S.heatAcross K p k = (S.bath K p).kT * ((S.field K).η * ((S.field K).horizon p).deltaA k) :=
+      (bal p k hk).trans (mul_assoc _ _ _)
+    rw [h1] at h
+    exact pos_of_mul_pos_right h (S.bath K p).hkT.le
+  obtain ⟨R, hR⟩ := Chain.exists_registers bal fun p k hk => (pos_of_mul_pos_right (pos p k hk) (S.field K).η_pos.le).le
+  exact ⟨R, fun p k hk => ⟨hR p k hk, R.area_counts p k hk ▸ pos p k hk⟩, OneRule.Reads.of_registers hd R⟩
+
 /-! ## 5. A record reads it -/
 
 section Record
@@ -513,5 +531,6 @@ end DimensionalUnification.Geometry.Expanding
 #print axioms DimensionalUnification.Geometry.Expanding.einstein
 #print axioms DimensionalUnification.Geometry.Expanding.every_crossing_reversible
 #print axioms DimensionalUnification.Geometry.Expanding.heat_pos
+#print axioms DimensionalUnification.Geometry.Expanding.registers_hold
 #print axioms DimensionalUnification.Geometry.Expanding.gravity_holds
 #print axioms DimensionalUnification.Geometry.Expanding.primes_hold
