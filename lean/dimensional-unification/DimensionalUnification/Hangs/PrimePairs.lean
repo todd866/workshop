@@ -3,16 +3,15 @@ import DimensionalUnification.Hangs.ThreeSlots
 /-!
 # Two holders, from the prime substrate (premises 0, 4, 6)
 
-`ThreeSlots.Registration` assumes two holders; `EfficientRecord.shape` derives them, but from the
-pace `9/4`, the exponent of a three-index job. Here they come from the primes. Prime mode `p` is
-the unit signal `e^{-i t log p}` (premise 4); `t` labels the whole's reversible history, not a
-clock. A registration is exact (premise 0) and its holders share time only as far as they register
-each other (premise 6), so its holders share one exact phase at some `t ≠ 0`.
+`ThreeSlots.Registration` assumes two holders; `EfficientRecord.shape` derives them, but from the pace `9/4`, the exponent of a three-index job.
+Here they come from the primes. Prime mode `p` is the unit signal `e^{-i t log p}` (premise 4); `t` is the parameter of the whole's reversible
+evolution, not a clock. A registration is exact (premise 0) and its holders share time only as far as they register each other (premise 6), so its
+holders share one exact phase at some `t ≠ 0`.
 
 * `pair_aligns`: two distinct primes share an exact phase, at `t = 2π/(log q − log p)`.
-* `no_triple_aligns`: three never do. Equal phases give `t(log q − log p) = 2πa`,
-  `t(log r − log p) = 2πb`, `a ≠ 0`, so `q^b p^(a−b) = r^a` in `ℚ`; the `r`-adic valuation
-  gives `a = 0`. Three modes only approach alignment (Kronecker), never reach it.
+* `one_pair_per_t`: at one `t ≠ 0` at most one pair of primes is in phase. Two pairs give
+  `(q/p)^b = (s/r)^a` in `ℚ`, against unique factorisation. So three never align (`no_triple_aligns`):
+  they only approach alignment (Kronecker), never reach it.
 * `Aligned.card_le_two`, `aligned_pair`: a shared-phase set of prime modes has at most two members,
   and two is attained. The record is the third leg: no third prime shares that phase.
 * `nine_fourths_of_primes`: `ThreeSlots`'s registration with `two_holders` replaced by prime modes
@@ -30,7 +29,7 @@ namespace DimensionalUnification.PrimePairs
 
 open Complex Finset DimensionalUnification.S6b DimensionalUnification.ThreeSlots
 
-/-- Prime mode `p` at label `t` of the whole's reversible history. -/
+/-- Prime mode `p` at `t` of the whole's reversible evolution. -/
 noncomputable def signal (p : ℕ) (t : ℝ) : ℂ := exp (-((t * Real.log p : ℝ) : ℂ) * I)
 
 theorem signal_eq_iff {p q : ℕ} {t : ℝ} :
@@ -53,40 +52,49 @@ theorem pair_aligns {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
   refine ⟨2 * Real.pi / (Real.log q - Real.log p), div_ne_zero (by positivity) h,
     signal_eq_iff.2 ⟨1, by field_simp; simp⟩⟩
 
-/-- Unique factorisation: `b log q + (a − b) log p = a log r` for distinct primes forces `a = 0`. -/
-theorem no_relation {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hpr : p ≠ r)
-    (hqr : q ≠ r) {a b : ℤ} (h : b * Real.log q + (a - b) * Real.log p = a * Real.log r) : a = 0 := by
-  have := Fact.mk hr
-  have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast hp.ne_zero
-  have hq0 : (q : ℚ) ≠ 0 := by exact_mod_cast hq.ne_zero
-  have hpos : ∀ {x : ℕ}, x.Prime → (0 : ℝ) < x := fun hx => by exact_mod_cast hx.pos
-  have hQ : (q : ℚ) ^ b * (p : ℚ) ^ (a - b) = (r : ℚ) ^ a := by
-    refine Rat.cast_injective (α := ℝ) (Real.log_injOn_pos ?_ ?_ ?_)
-    · simp only [Rat.cast_mul, Rat.cast_zpow, Rat.cast_natCast]
-      exact Set.mem_Ioi.2 (mul_pos (zpow_pos (hpos hq) _) (zpow_pos (hpos hp) _))
-    · simp only [Rat.cast_zpow, Rat.cast_natCast]; exact Set.mem_Ioi.2 (zpow_pos (hpos hr) _)
-    · simp only [Rat.cast_mul, Rat.cast_zpow, Rat.cast_natCast]
-      rw [Real.log_mul (zpow_pos (hpos hq) _).ne' (zpow_pos (hpos hp) _).ne', Real.log_zpow,
-        Real.log_zpow, Real.log_zpow, Int.cast_sub, h]
-  have hv := congrArg (padicValRat r) hQ
-  have hz : ∀ {x : ℕ}, x.Prime → x ≠ r → padicValRat r x = 0 := fun hx hxr => by
-    rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd fun hd =>
-      hxr ((Nat.prime_dvd_prime_iff_eq hr hx).1 hd).symm]; simp
-  rw [padicValRat.mul (zpow_ne_zero _ hq0) (zpow_ne_zero _ hp0), padicValRat.zpow,
-    padicValRat.zpow, padicValRat.zpow, hz hq hqr, hz hp hpr, padicValRat.self hr.one_lt] at hv
-  simpa using hv.symm
+/-- Logs of positive rationals related by integers have valuations related the same way. -/
+theorem val_rel {x y : ℚ} (hx : 0 < x) (hy : 0 < y) {a b : ℤ}
+    (h : a * Real.log x = b * Real.log y) (ℓ : ℕ) [Fact ℓ.Prime] :
+    a * padicValRat ℓ x = b * padicValRat ℓ y := by
+  have hxy : x ^ a = y ^ b := Rat.cast_injective (α := ℝ) <| Real.log_injOn_pos
+    (Set.mem_Ioi.2 (by rw [Rat.cast_zpow]; exact zpow_pos (Rat.cast_pos.2 hx) a))
+    (Set.mem_Ioi.2 (by rw [Rat.cast_zpow]; exact zpow_pos (Rat.cast_pos.2 hy) b))
+    (by rw [Rat.cast_zpow, Rat.cast_zpow, Real.log_zpow, Real.log_zpow]; exact h)
+  simpa using congrArg (padicValRat ℓ) hxy
+
+theorem val_prime {p ℓ : ℕ} [hℓ : Fact ℓ.Prime] (hp : p.Prime) :
+    padicValRat ℓ p = if p = ℓ then 1 else 0 := by
+  split_ifs with h
+  · subst h; exact padicValRat.self hℓ.out.one_lt
+  · rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd fun hd =>
+      h ((Nat.prime_dvd_prime_iff_eq hℓ.out hp).1 hd).symm]; simp
+
+/-- **THEOREM**. At one parameter `t ≠ 0`, two pairs of distinct primes in phase are the same pair. -/
+theorem one_pair_per_t {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime)
+    (hs : s.Prime) (hpq : p ≠ q) (hrs : r ≠ s) {t : ℝ} (ht : t ≠ 0) (h1 : signal p t = signal q t)
+    (h2 : signal r t = signal s t) : p = r ∨ p = s := by
+  by_contra hc; push Not at hc
+  obtain ⟨a, ha⟩ := signal_eq_iff.1 h1
+  obtain ⟨b, hb⟩ := signal_eq_iff.1 h2
+  have := Fact.mk hp
+  have pos : ∀ {x : ℕ}, x.Prime → (0 : ℚ) < x := fun hx => by exact_mod_cast hx.pos
+  have hv := val_rel (div_pos (pos hq) (pos hp)) (div_pos (pos hs) (pos hr)) (a := b) (b := a)
+    (mul_left_cancel₀ ht (by
+      push_cast; rw [Real.log_div (by exact_mod_cast hq.ne_zero) (by exact_mod_cast hp.ne_zero),
+        Real.log_div (by exact_mod_cast hs.ne_zero) (by exact_mod_cast hr.ne_zero)]
+      linear_combination (b : ℝ) * ha - a * hb)) p
+  rw [padicValRat.div (pos hq).ne' (pos hp).ne', padicValRat.div (pos hs).ne' (pos hr).ne',
+    val_prime hq, val_prime hp, val_prime hs, val_prime hr] at hv
+  have hb0 : b = 0 := by simpa [hpq.symm, hc.1.symm, hc.2.symm] using hv
+  subst hb0; simp at hb
+  exact hb.elim ht fun h => log_ne hr hs hrs (by linarith)
 
 /-- **THEOREM** (triples never align). No three distinct primes share an exact phase at `t ≠ 0`. -/
 theorem no_triple_aligns {p q r : ℕ} (hp : p.Prime) (hq : q.Prime) (hr : r.Prime) (hpq : p ≠ q)
     (hpr : p ≠ r) (hqr : q ≠ r) {t : ℝ} (ht : t ≠ 0) :
     ¬ (signal p t = signal q t ∧ signal p t = signal r t) := by
   rintro ⟨h1, h2⟩
-  obtain ⟨a, ha⟩ := signal_eq_iff.1 h1
-  obtain ⟨b, hb⟩ := signal_eq_iff.1 h2
-  have ha0 : a ≠ 0 := by
-    rintro rfl; simp at ha; exact log_ne hp hq hpq (ha.resolve_left ht)
-  refine ha0 (no_relation hp hq hr hpr hqr (b := b) (mul_left_cancel₀ ht ?_))
-  linear_combination (b : ℝ) * ha - (a : ℝ) * hb
+  exact (one_pair_per_t hq hp hr hp hpq.symm hpr.symm ht h1.symm h2.symm).elim hqr hpq.symm
 
 /-- A shared-phase registration among a set of prime modes: one exact phase at some `t ≠ 0`. -/
 def Aligned (P : Finset ℕ) : Prop :=
@@ -108,16 +116,7 @@ theorem aligned_pair {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
 
 /-- `ThreeSlots.Registration` with `two_holders` replaced by the NAMED HYPOTHESIS that the holders
 are distinct prime modes in exact phase. -/
-structure PrimeRegistration (H ι : Type*) [Fintype H] (n : ℕ) where
-  reads : ι → Finset (Option H)
-  res : ι → ℕ
-  res_dvd : ∀ i, res i ∣ n
-  pair : ∀ i, (reads i).card = 2
-  bundled : Function.Injective reads
-  carried : ∀ i, none ∈ reads i ↔ res i = n
-  each_holder : ∀ h, ∃ i, some h ∈ reads i ∧ none ∈ reads i
-  merges : ∃ x y : ι → ZMod n, x ≠ y ∧
-    ∀ i, ZMod.castHom (res_dvd i) (ZMod (res i)) (x i) = ZMod.castHom (res_dvd i) _ (y i)
+structure PrimeRegistration (H ι : Type*) [Fintype H] (n : ℕ) extends Exchange H ι n where
   /-- Each holder is one prime mode; distinct holders, distinct primes. -/
   mode : H → ℕ
   mode_inj : Function.Injective mode
@@ -127,20 +126,11 @@ structure PrimeRegistration (H ι : Type*) [Fintype H] (n : ℕ) where
 variable {H ι : Type*} [Fintype H] [DecidableEq H] {n : ℕ}
 
 /-- **THEOREM** (two holders). At most two from the primes; at least two because the merging
-record leaves a slot passed between two holders (`ThreeSlots.Registration.summed_slot`). -/
+record leaves a slot passed between two holders (`ThreeSlots.Exchange.summed_slot`). -/
 theorem PrimeRegistration.two_holders (P : PrimeRegistration H ι n) : Fintype.card H = 2 := by
   refine le_antisymm ?_ ?_
   · simpa [card_image_of_injective _ P.mode_inj] using P.aligned.card_le_two
-  · -- the summed-slot argument of `ThreeSlots`, which does not use two holders
-    obtain ⟨k, hk⟩ : ∃ k, none ∉ P.reads k := by
-      obtain ⟨x, y, hxy, h⟩ := P.merges
-      by_contra hall; simp only [not_exists, not_not] at hall
-      refine hxy (funext fun i => ?_)
-      have hi := h i; revert hi
-      generalize P.res_dvd i = hd
-      generalize hr : P.res i = r at hd ⊢
-      have hrn := (P.carried i).1 (hall i); rw [hr] at hrn; subst hrn
-      simp [Subsingleton.elim (ZMod.castHom hd (ZMod n)) (RingHom.id _)]
+  · obtain ⟨k, hk⟩ := P.summed_slot
     have := card_le_card (show P.reads k ⊆ univ.image some from fun o ho => by
       cases o <;> simp_all)
     rw [P.pair, card_image_of_injective _ (Option.some_injective H), card_univ] at this
@@ -153,43 +143,28 @@ def PrimeRegistration.toRegistration (P : PrimeRegistration H ι n) : Registrati
 /-- **THEOREM** (two holders, three slots, `9/4`, from the primes). No hypothesis names `3`,
 `9/4` or the number of holders. One `2` is left: `pair`, a slot is passed between two legs. -/
 theorem nine_fourths_of_primes {m : ℕ} [NeZero n] (P : PrimeRegistration H (Fin m) n) (hn : 1 < n)
-    {L : Fin m → ℕ} [∀ X, NeZero (L X)] (φ : (Fin m → ZMod n) → Phase L)
-    (hφ : ∀ x y, φ x = φ y ↔ P.toRegistration.record x = P.toRegistration.record y)
-    {ζ : Fin m → ℂ} (hζ : ∀ X, IsPrimitiveRoot (ζ X) (L X))
-    (hsync : ∀ c ∈ univ.image φ, ∀ X,
-      Separates (ζ X) (L X) (univ.filter (φ · = c)).card ∧
-        NoWinding (ζ X) (univ.filter (φ · = c)).card)
-    {r : Phase L} (hr : r ∈ univ.image φ)
-    (hsh : SeparationsShared (univ.image φ : Set (Phase L)) (univ.filter (φ · = r)).card) :
-    Fintype.card H = 2 ∧ m = 3 ∧ Real.logb n (univ.image φ).card = 9 / 4 :=
-  have h := nine_fourths_of_registration P.toRegistration hn φ hφ hζ hsync hr hsh
+    (R : SyncRecord (Fin m → ZMod n) m) (same : ∀ x y, R.record x = R.record y ↔ P.record x = P.record y) :
+    Fintype.card H = 2 ∧ m = 3 ∧ Real.logb n R.V = 9 / 4 :=
+  have h := nine_fourths_of_registration P.toRegistration hn R same
   ⟨P.two_holders, h.1, h.2.1⟩
 
-/-- **THEOREM** (witness). Holders the modes `2` and `3`, the legs, resolutions and readout of
+/-- **THEOREM** (witness). Holders the modes `2` and `3`, the legs, resolutions and record of
 `ThreeSlots.witness`: every hypothesis of `nine_fourths_of_primes` holds at `n = s⁴`. -/
 theorem witness {s : ℕ} [NeZero s] (hs : 2 ≤ s) :
-    ∃ (P : PrimeRegistration Bool (Fin 3) (s ^ 4))
-      (φ : (Fin 3 → ZMod (s ^ 4)) → Phase (fun _ : Fin 3 => s ^ 3)),
-      univ.image P.mode = {2, 3} ∧
-      (∀ x y, φ x = φ y ↔ P.toRegistration.record x = P.toRegistration.record y) ∧
-      (∀ c ∈ univ.image φ, ∀ _X : Fin 3,
-        Separates (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))) (s ^ 3)
-            (univ.filter (φ · = c)).card ∧
-          NoWinding (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ)))
-            (univ.filter (φ · = c)).card) ∧
-      ∃ r ∈ univ.image φ, SeparationsShared (univ.image φ : Set (Phase (fun _ : Fin 3 => s ^ 3)))
-        (univ.filter (φ · = r)).card := by
-  obtain ⟨J, φ, -, hφ, hsync, hsh⟩ := ThreeSlots.witness hs
+    ∃ (P : PrimeRegistration Bool (Fin 3) (s ^ 4)) (R : SyncRecord (Fin 3 → ZMod (s ^ 4)) 3),
+      univ.image P.mode = {2, 3} ∧ ∀ x y, R.record x = R.record y ↔ P.record x = P.record y := by
+  obtain ⟨J, R, -, same⟩ := ThreeSlots.witness hs
   have him : univ.image (fun b : Bool => if b then 3 else 2) = {2, 3} := by decide
-  exact ⟨{ J with
+  exact ⟨{ J.toExchange with
       mode := fun b => if b then 3 else 2
       mode_inj := by decide
       aligned := him ▸ (aligned_pair Nat.prime_two Nat.prime_three (by norm_num)).1 },
-    φ, him, hφ, hsync, hsh⟩
+    R, him, same⟩
 
 end DimensionalUnification.PrimePairs
 
 #print axioms DimensionalUnification.PrimePairs.pair_aligns
+#print axioms DimensionalUnification.PrimePairs.one_pair_per_t
 #print axioms DimensionalUnification.PrimePairs.no_triple_aligns
 #print axioms DimensionalUnification.PrimePairs.Aligned.card_le_two
 #print axioms DimensionalUnification.PrimePairs.aligned_pair

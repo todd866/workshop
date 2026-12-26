@@ -1,0 +1,5 @@
+{
+"v_curve": {"m_source":8,"argmin_k":8,"min_cost":2.0000,"cost_at_3":5.7500,"cost_at_16":4.0000},
+"cascade": {"end_fixed3":0.3182,"end_lifted8":0.9316,"lift_gain":0.6133},
+"bubble_contest": {"d_a":3,"n_ticks":2000,"strictly_monotonic":true,"rows":[{"d_b":1,"delta_d":-2,"win_rate_b":0.2000,"branch_ratio":0.2500},{"d_b":2,"delta_d":-1,"win_rate_b":0.3165,"branch_ratio":0.5000},{"d_b":3,"delta_d":0,"win_rate_b":0.4980,"branch_ratio":1.0000},{"d_b":4,"delta_d":1,"win_rate_b":0.6805,"branch_ratio":2.0000},{"d_b":5,"delta_d":2,"win_rate_b":0.8015,"branch_ratio":4.0000},{"d_b":6,"delta_d":3,"win_rate_b":0.8825,"branch_ratio":8.0000},{"d_b":7,"delta_d":4,"win_rate_b":0.9335,"branch_ratio":16.0000},{"d_b":8,"delta_d":5,"win_rate_b":0.9680,"branch_ratio":32.0000}]}
+}

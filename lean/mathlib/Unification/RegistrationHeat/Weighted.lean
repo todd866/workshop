@@ -5,23 +5,16 @@ import Unification.RegistrationHeat.Saturation
 
 `LostRegistrars` counts the registrations lost across a null pencil over a whole number of emitters.
 If each emitter's lost count scales as `|t|` under `k ↦ t k`, a whole number of them cannot carry
-the area law on the null cone (`covariant_whole_crossings_vanish`). Here each emitter `i` has a
-weight `w i ≥ 0`, and the count is `Σ w i × (lost count of i)`. A weight in `ℕ` is a number of
-copies (`WeightedFamily.expand_count`). A weight `w > 0` is also one emitter with `ħ/w` in place of
-`ħ` (`Emitter.scale_lost`).
+the area law on the null cone (`covariant_whole_crossings_vanish`). A weight on each emitter can.
 
-* `countWSum_elapsed`, `ledgerWSum_reversible`: weighted sums of counts, and of reversible ledgers
-  at one temperature.
-* `WeightedFamily.lostHeat_ge`, `lostHeat_eq`: Landauer's floor for the weighted count, met exactly
-  by reversible emitters.
-* `WeightedLostRegistrars`, with the NAMED HYPOTHESIS `flux_is_lost_heat` (the flux is the weighted
-  lost heat): `heat_law`, `nullEnergy`, `einstein_of_lost_registrations`.
-* `WeightedBalance`: `weighted_balance_iff_clausius` at a point, `weighted_balance_iff_einstein`
-  over a region.
-* `WeightedHorizonCut`: `balance_iff`, `weighted_einstein_iff_deficit_eq_merged`,
-  `weighted_einstein_of_horizonSaturated_mergeFree`.
-* `weight_density_law`, `WeightedLostRegistrars.density_law`: if the bits are `W k · b k` with
-  `b (t k) = |t| b k`, and the area law holds, then `W (t k) = |t| W k`.
+**A weight needs no structure of its own.** An emitter of weight `w > 0` is an emitter with `ħ/w` in
+place of `ħ` (`Emitter.scale_lost`, `Emitter.scale_lostHeat`). So a family with weights `≥ 0` is a
+family (`EmitterFamily.weigh`), with the weighted count (`weigh_elapsed`), the weighted lost heat
+(`weigh_lostHeat`), and the same `k_B`, temperature and reversibility (`weigh_ledger`). All that is
+proved of `LostRegistrars` and the balance holds for weighted counts as it stands.
+
+* `weight_density_law`: if the bits are `W k · b k` with `b (t k) = |t| b k`, and the area law holds,
+  then `W (t k) = |t| W k`.
 
 **NOT SHOWN.** That a weight that is not a whole number counts the registrations of a finite cut.
 -/
@@ -29,81 +22,6 @@ copies (`WeightedFamily.expand_count`). A weight `w > 0` is also one emitter wit
 namespace Unification.RegistrationCore.HorizonPencil
 
 open Real TickCount Horizon Jacobson Matrix
-
-/-! ## Weighted sums of counts and ledgers -/
-
-section Ledgers
-
-variable {P : Type*} [Preorder P] {ι : Type*}
-
-/-- The weighted sum of a finite family of counts, with weights `w i ≥ 0`. -/
-noncomputable def countWSum (s : Finset ι) (w : ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i)
-    (A : ι → TickCount P) : TickCount P :=
-  ⟨fun p => ∑ i ∈ s, w i * (A i).count p, fun _ _ h =>
-    Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_left ((A i).mono h) (hw i hi)⟩
-
-/-- **THEOREM**. Ticks of a weighted sum are the weighted sum of the ticks. -/
-theorem countWSum_elapsed (s : Finset ι) (w : ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i)
-    (A : ι → TickCount P) (p q : P) :
-    (countWSum s w hw A).elapsed p q = ∑ i ∈ s, w i * (A i).elapsed p q := by
-  simp only [countWSum, TickCount.elapsed, ← Finset.sum_sub_distrib, mul_sub]
-
-/-- **THEOREM**. Weights `1` give the unweighted sum. -/
-theorem countWSum_one (s : Finset ι) (A : ι → TickCount P) :
-    countWSum s (fun _ => 1) (fun _ _ => zero_le_one) A = countSum s A := by
-  apply tickCount_ext
-  funext p
-  simp [countWSum, countSum]
-
-/-- A finite family of ledgers at one `k_B` and one temperature `T`, summed with weights `≥ 0`. -/
-noncomputable def ledgerWSum (s : Finset ι) (w : ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i)
-    (L : ι → RegistrationHeat P) {kB T ħ : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hħ : 0 < ħ)
-    (hk : ∀ i ∈ s, (L i).kB = kB) (hTi : ∀ i ∈ s, (L i).T = T) : RegistrationHeat P where
-  count := countWSum s w hw fun i => (L i).count
-  kB := kB
-  kB_pos := hkB
-  T := T
-  T_pos := hT
-  ħ := ħ
-  ħ_pos := hħ
-  heat p := ∑ i ∈ s, w i * (L i).heat p
-  clausius p q h := by
-    rw [countWSum_elapsed, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
-    refine Finset.sum_le_sum fun i hi => ?_
-    have h1 := (L i).clausius p q h
-    rw [hk i hi, hTi i hi] at h1
-    have h2 := mul_le_mul_of_nonneg_left h1 (hw i hi)
-    calc T * (kB * Real.log 2 * (w i * (L i).count.elapsed p q))
-        = w i * (T * (kB * Real.log 2 * (L i).count.elapsed p q)) := by ring
-      _ ≤ w i * ((L i).heat q - (L i).heat p) := h2
-      _ = w i * (L i).heat q - w i * (L i).heat p := by ring
-  paid_only_registered p q h h0 := by
-    rw [countWSum_elapsed] at h0
-    have h0' := (Finset.sum_eq_zero_iff_of_nonneg fun i hi =>
-      mul_nonneg (hw i hi) ((L i).count.elapsed_nonneg h)).1 h0
-    rw [← Finset.sum_sub_distrib]
-    refine Finset.sum_eq_zero fun i hi => ?_
-    rcases mul_eq_zero.1 (h0' i hi) with hw0 | hc
-    · rw [hw0]; ring
-    · rw [← mul_sub, (L i).paid_only_registered p q h hc, mul_zero]
-
-/-- **THEOREM**. A weighted sum of reversible ledgers is reversible. -/
-theorem ledgerWSum_reversible (s : Finset ι) (w : ι → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i)
-    (L : ι → RegistrationHeat P) {kB T ħ : ℝ} (hkB : 0 < kB) (hT : 0 < T) (hħ : 0 < ħ)
-    (hk : ∀ i ∈ s, (L i).kB = kB) (hTi : ∀ i ∈ s, (L i).T = T)
-    (hR : ∀ i ∈ s, (L i).Reversible) : (ledgerWSum s w hw L hkB hT hħ hk hTi).Reversible := by
-  intro p q h
-  change ∑ i ∈ s, w i * (L i).heat q - ∑ i ∈ s, w i * (L i).heat p =
-    T * (kB * Real.log 2 * (countWSum s w hw fun i => (L i).count).elapsed p q)
-  rw [countWSum_elapsed, ← Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  have h1 := hR i hi p q h
-  unfold RegistrationHeat.entropy at h1
-  rw [hk i hi, hTi i hi] at h1
-  rw [← mul_sub, h1]
-  ring
-
-end Ledgers
 
 /-! ## A weight is a registration rate: one emitter with `ħ / w` -/
 
@@ -159,432 +77,71 @@ theorem Emitter.scale_lost (E : Emitter) {w : ℝ} (hw : 0 < w) (τ : ℝ) :
   have := hw.ne'
   field_simp
 
-/-! ## A weighted family of emitters -/
-
-/-- Emitters crossing one pencil, each standing for `weight i ≥ 0` registrars. -/
-structure WeightedFamily (ι : Type*) extends EmitterFamily ι where
-  weight : ι → ℝ
-  weight_nonneg : ∀ i ∈ emitters, 0 ≤ weight i
-
-namespace WeightedFamily
-
-variable {ι : Type*} (F : WeightedFamily ι)
-
-/-- **The weighted pencil count**: `Σ w i ×` (emitter `i`'s lost count read along the label). -/
-noncomputable def pencilCount : TickCount ℝ :=
-  countWSum F.emitters F.weight F.weight_nonneg F.lostAlong
-
-/-- **THEOREM**. The weighted bits over an interval are `Σ w i ×` each emitter's lost-count
-increment on its own clock. -/
-theorem pencilCount_elapsed (p q : ℝ) :
-    F.pencilCount.elapsed p q =
-      ∑ i ∈ F.emitters, F.weight i * (F.emitter i).lost.elapsed (F.clock i p) (F.clock i q) :=
-  countWSum_elapsed _ _ _ _ p q
-
-/-- The total weight of the family: the real number of registrars crossing. -/
-noncomputable def totalWeight : ℝ := ∑ i ∈ F.emitters, F.weight i
-
-/-- **THEOREM**. If every emitter loses the same `b` over `[p, q]`, the bits are
-(total weight) × `b`. -/
-theorem pencilBits_common {p q b : ℝ}
-    (hb : ∀ i ∈ F.emitters, (F.emitter i).lost.elapsed (F.clock i p) (F.clock i q) = b) :
-    F.pencilCount.elapsed p q = F.totalWeight * b := by
-  rw [pencilCount_elapsed, totalWeight, Finset.sum_mul]
-  exact Finset.sum_congr rfl fun i hi => by rw [hb i hi]
-
-/-- Heat exported up to the label `s` for the lost registrations, weighted. -/
-noncomputable def lostHeat (s : ℝ) : ℝ :=
-  ∑ i ∈ F.emitters, F.weight i * (F.emitter i).lostHeat.heat (F.clock i s)
-
-/-- The weighted pencil ledger. -/
-noncomputable def pencilLedger {T : ℝ} (hT : 0 < T) {ħ : ℝ} (hħ : 0 < ħ)
-    (hk : ∀ i ∈ F.emitters, (F.emitter i).ledger.kB = 1)
-    (hTi : ∀ i ∈ F.emitters, (F.emitter i).ledger.T = T) : RegistrationHeat ℝ :=
-  ledgerWSum F.emitters F.weight F.weight_nonneg
-    (fun i => ledgerReparam (F.emitter i).lostHeat (F.clock i) (F.clock_mono i))
-    one_pos hT hħ hk hTi
-
-/-- **THEOREM**. The weighted ledger's count is the weighted pencil count. -/
-theorem pencilLedger_count {T : ℝ} (hT : 0 < T) {ħ : ℝ} (hħ : 0 < ħ)
-    (hk : ∀ i ∈ F.emitters, (F.emitter i).ledger.kB = 1)
-    (hTi : ∀ i ∈ F.emitters, (F.emitter i).ledger.T = T) :
-    (F.pencilLedger hT hħ hk hTi).count = F.pencilCount := by
-  apply tickCount_ext
-  funext s
-  change ∑ i ∈ F.emitters, F.weight i * (F.emitter i).lostHeat.count.count (F.clock i s) =
-    ∑ i ∈ F.emitters, F.weight i * (F.emitter i).lost.count (F.clock i s)
-  simp only [Emitter.lost_count]
-
-/-- **THEOREM** (Clausius for the weighted pencil). `T ln 2 · bits ≤` the weighted lost heat. -/
-theorem lostHeat_ge {T : ℝ} (hT : 0 < T) {ħ : ℝ} (hħ : 0 < ħ)
-    (hk : ∀ i ∈ F.emitters, (F.emitter i).ledger.kB = 1)
-    (hTi : ∀ i ∈ F.emitters, (F.emitter i).ledger.T = T) {p q : ℝ} (hpq : p ≤ q) :
-    T * (Real.log 2 * F.pencilCount.elapsed p q) ≤ F.lostHeat q - F.lostHeat p := by
-  have := (F.pencilLedger hT hħ hk hTi).clausius p q hpq
-  rw [pencilLedger_count] at this
-  change T * (1 * Real.log 2 * _) ≤ F.lostHeat q - F.lostHeat p at this
-  rwa [one_mul] at this
-
-/-- **THEOREM** (the heat law, weighted). With reversible emitters the weighted lost heat is
-exactly `T ln 2 ·` the weighted bits. -/
-theorem lostHeat_eq {T : ℝ} (hT : 0 < T) {ħ : ℝ} (hħ : 0 < ħ)
-    (hk : ∀ i ∈ F.emitters, (F.emitter i).ledger.kB = 1)
-    (hTi : ∀ i ∈ F.emitters, (F.emitter i).ledger.T = T)
-    (hR : ∀ i ∈ F.emitters, (F.emitter i).ledger.Reversible) {p q : ℝ} (hpq : p ≤ q) :
-    F.lostHeat q - F.lostHeat p = T * (Real.log 2 * F.pencilCount.elapsed p q) := by
-  have := ledgerWSum_reversible F.emitters F.weight F.weight_nonneg
-    (fun i => ledgerReparam (F.emitter i).lostHeat (F.clock i) (F.clock_mono i))
-    one_pos hT hħ hk hTi
-    (fun i hi => ledgerReparam_reversible (lostLedger_reversible (hR i hi) _) _ _) p q hpq
-  have hc := congrArg (fun A : TickCount ℝ => A.elapsed p q) (F.pencilLedger_count hT hħ hk hTi)
-  change F.lostHeat q - F.lostHeat p =
-    T * (1 * Real.log 2 * (F.pencilLedger hT hħ hk hTi).count.elapsed p q) at this
-  rw [this, hc, one_mul]
-
-end WeightedFamily
-
-/-! ## Whole emitters as weights in ℕ -/
-
-namespace WeightedFamily
-
-variable {ι : Type*}
-
-/-- An unweighted family as a weighted one, every weight `1`. -/
-def ofFamily (F : EmitterFamily ι) : WeightedFamily ι :=
-  { F with weight := fun _ => 1, weight_nonneg := fun _ _ => zero_le_one }
-
-/-- **THEOREM**. At weight `1` the weighted count is the old count. -/
-theorem ofFamily_count (F : EmitterFamily ι) : (ofFamily F).pencilCount = F.pencilCount :=
-  countWSum_one _ _
-
-/-- **THEOREM**. At weight `1` the weighted lost heat is the old lost heat. -/
-theorem ofFamily_lostHeat (F : EmitterFamily ι) (s : ℝ) :
-    (ofFamily F).lostHeat s = F.lostHeat s := by
-  simp [lostHeat, ofFamily, EmitterFamily.lostHeat]
-
-/-- A family with natural-number weights `m i`. -/
-def ofNat (F : EmitterFamily ι) (m : ι → ℕ) : WeightedFamily ι :=
-  { F with weight := fun i => (m i : ℝ), weight_nonneg := fun _ _ => Nat.cast_nonneg _ }
-
-/-- The whole family with `m i` copies of emitter `i`. -/
-def expand (F : EmitterFamily ι) (m : ι → ℕ) : EmitterFamily (Σ i, Fin (m i)) where
-  emitters := F.emitters.sigma fun _ => Finset.univ
-  emitter x := F.emitter x.1
-  clock x := F.clock x.1
-  clock_mono x := F.clock_mono x.1
-
-/-- **THEOREM** (weights in ℕ are whole emitters). The count with weights `m i ∈ ℕ` is the count
-of the whole family with `m i` copies of each emitter. -/
-theorem expand_count (F : EmitterFamily ι) (m : ι → ℕ) :
-    (expand F m).pencilCount = (ofNat F m).pencilCount := by
-  apply tickCount_ext
-  funext s
-  change ∑ x ∈ F.emitters.sigma (fun _ => Finset.univ), (F.lostAlong x.1).count s =
-    ∑ i ∈ F.emitters, (m i : ℝ) * (F.lostAlong i).count s
-  rw [Finset.sum_sigma]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-
-/-- **THEOREM**. The same for the lost heat. -/
-theorem expand_lostHeat (F : EmitterFamily ι) (m : ι → ℕ) (s : ℝ) :
-    (expand F m).lostHeat s = (ofNat F m).lostHeat s := by
-  change ∑ x ∈ F.emitters.sigma (fun _ => Finset.univ),
-      (F.emitter x.1).lostHeat.heat (F.clock x.1 s) =
-    ∑ i ∈ F.emitters, (m i : ℝ) * (F.emitter i).lostHeat.heat (F.clock i s)
-  rw [Finset.sum_sigma]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-
-end WeightedFamily
-
-/-! ## The weighted matter count at a horizon -/
-
-variable {d : ℕ}
-
-/-- For every null generator `k`, a weighted family of emitters crossing its pencil and an
-interval of the pencil's label, every emitter at `T_U` with `k_B = 1`, and the **NAMED
-HYPOTHESIS** `flux_is_lost_heat`: the flux `δQ` across the pencil is the weighted heat its emitters
-export for the registrations the outside can no longer make. -/
-structure WeightedLostRegistrars (H : HorizonGeometry d) (ι : Type*) where
-  family : (Fin d → ℝ) → WeightedFamily ι
-  start : (Fin d → ℝ) → ℝ
-  stop : (Fin d → ℝ) → ℝ
-  start_le : ∀ k, start k ≤ stop k
-  kB_eq : ∀ k, ∀ i ∈ (family k).emitters, ((family k).emitter i).ledger.kB = 1
-  T_eq : ∀ k, ∀ i ∈ (family k).emitters, ((family k).emitter i).ledger.T = H.TU
-  /-- **NAMED HYPOTHESIS** (the flux is lost heat, weighted). -/
-  flux_is_lost_heat : ∀ k, IsNull k →
-    H.deltaQ k = (family k).lostHeat (stop k) - (family k).lostHeat (start k)
-
-namespace WeightedLostRegistrars
-
-variable {H : HorizonGeometry d} {ι : Type*} (L : WeightedLostRegistrars H ι)
-
-/-- The weighted bits lost across the pencil of `k` over its interval. -/
-noncomputable def bits (k : Fin d → ℝ) : ℝ :=
-  (L.family k).pencilCount.elapsed (L.start k) (L.stop k)
-
-theorem bits_nonneg (k : Fin d → ℝ) : 0 ≤ L.bits k :=
-  (L.family k).pencilCount.elapsed_nonneg (L.start_le k)
-
-/-- **THEOREM** (the heat law, inequality). `δQ ≥ T_U ln 2 · bits` on every null generator. -/
-theorem heat_ge (k : Fin d → ℝ) (hk : IsNull k) : H.TU * (Real.log 2 * L.bits k) ≤ H.deltaQ k := by
-  rw [L.flux_is_lost_heat k hk]
-  exact (L.family k).lostHeat_ge (horizon_TU_pos H) H.ħ_pos (L.kB_eq k) (L.T_eq k) (L.start_le k)
-
-/-- Every emitter's ledger is reversible. -/
-def Reversible : Prop :=
-  ∀ k, ∀ i ∈ (L.family k).emitters, ((L.family k).emitter i).ledger.Reversible
-
-/-- **THEOREM** (the heat law). With reversible emitters, `δQ = T_U ln 2 · bits` on every null
-generator. -/
-theorem heat_law (hR : L.Reversible) (k : Fin d → ℝ) (hk : IsNull k) :
-    H.deltaQ k = H.TU * (Real.log 2 * L.bits k) := by
-  rw [L.flux_is_lost_heat k hk]
-  exact (L.family k).lostHeat_eq (horizon_TU_pos H) H.ħ_pos (L.kB_eq k) (L.T_eq k) (hR k)
-    (L.start_le k)
-
-/-- **THEOREM**. The weighted flux identification implies the null energy condition. -/
-theorem nullEnergy (L : WeightedLostRegistrars H ι) (k : Fin d → ℝ) (hk : IsNull k) :
-    NullEnergy H k := by
-  have h1 := L.heat_ge k hk
-  have h2 := mul_nonneg (horizon_TU_pos H).le
-    (mul_nonneg (Real.log_pos one_lt_two).le (L.bits_nonneg k))
-  rw [H.heat_flux k hk] at h1
-  unfold NullEnergy
-  by_contra hn
-  push Not at hn
-  have := mul_neg_of_pos_of_neg (mul_pos H.κ_pos H.c_pos) hn
-  linarith
-
-/-- **CONSTRUCTION**. The weighted bits instantiate `PencilRegistration.bits`; only the area law is
-an input. -/
-noncomputable def toPencilRegistration (hR : L.Reversible)
-    (area : ∀ k, IsNull k → Real.log 2 * L.bits k = H.η * H.deltaA k) : PencilRegistration H where
-  bits := L.bits
-  heat_law := L.heat_law hR
-  area_law := area
-
-/-- **NAMED HYPOTHESIS** (lost bits per unit area, weighted): `bits = σ δA` on every null `k`. -/
-def LostBitsPerArea (σ : ℝ) : Prop := ∀ k, IsNull k → L.bits k = σ * H.deltaA k
-
-/-- **THEOREM**. A density of `σ` weighted lost bits per unit area gives the area law with
-`η = σ ln 2`. -/
-theorem area_law_of_density {σ : ℝ} (hσ : L.LostBitsPerArea σ) (hη : H.η = σ * Real.log 2) :
-    ∀ k, IsNull k → Real.log 2 * L.bits k = H.η * H.deltaA k := by
-  intro k hk; rw [hσ k hk, hη]; ring
-
-/-- **THEOREM**. The area law is a density of `η / ln 2` weighted lost bits per unit area. -/
-theorem density_of_area_law (area : ∀ k, IsNull k → Real.log 2 * L.bits k = H.η * H.deltaA k) :
-    L.LostBitsPerArea (H.η / Real.log 2) := by
-  intro k hk
-  have := (Real.log_pos one_lt_two).ne'
-  rw [div_mul_eq_mul_div, eq_div_iff this, ← area k hk, mul_comm]
-
-/-- **THEOREM** (Einstein from weighted lost registrations). In `d ≥ 3`: the weighted bits, the
-named flux identification, reversible emitters at `T_U` and `σ` bits per unit area change (named),
-with `η = σ ln 2`, give `(2π / ħη) T = R + f G` for a unique `f`. -/
-theorem einstein_of_lost_registrations (hd : 3 ≤ d) (hR : L.Reversible) {σ : ℝ}
-    (hσ : L.LostBitsPerArea σ) (hη : H.η = σ * Real.log 2) :
-    ∃! f : ℝ, couplingConstant H.ħ H.η • H.T = H.R + f • minkowskiMatrix d :=
-  einstein_of_registration hd (L.toPencilRegistration hR (L.area_law_of_density hσ hη))
-
-end WeightedLostRegistrars
-
-/-- Whole emitters as a weighted count, every weight `1`. -/
-def LostRegistrars.toWeighted {H : HorizonGeometry d} {ι : Type*} (L : LostRegistrars H ι) :
-    WeightedLostRegistrars H ι where
-  family k := WeightedFamily.ofFamily (L.family k)
-  start := L.start
-  stop := L.stop
-  start_le := L.start_le
-  kB_eq := L.kB_eq
-  T_eq := L.T_eq
-  flux_is_lost_heat k hk := by
-    rw [WeightedFamily.ofFamily_lostHeat, WeightedFamily.ofFamily_lostHeat]
-    exact L.flux_is_lost_heat k hk
-
-namespace LostRegistrars
-
-variable {H : HorizonGeometry d} {ι : Type*} (L : LostRegistrars H ι)
-
-/-- **THEOREM**. At weight `1` the weighted bits are the whole-emitter bits. -/
-theorem toWeighted_bits (k : Fin d → ℝ) : L.toWeighted.bits k = L.bits k := by
-  change (WeightedFamily.ofFamily (L.family k)).pencilCount.elapsed (L.start k) (L.stop k) = _
-  rw [WeightedFamily.ofFamily_count]; rfl
-
-theorem toWeighted_reversible (hR : L.Reversible) : L.toWeighted.Reversible := hR
-
-end LostRegistrars
-
-/-! ## The weighted balance -/
-
-section Balance
-
-variable {H : HorizonGeometry d} {ι : Type*}
-
-/-- **THE BALANCE**, weighted: on every null generator the weighted lost bits equal the registrars
-the cross-section gains. An input wherever it is used as one. -/
-def WeightedBalance (L : WeightedLostRegistrars H ι) (C : CrossSection H) : Prop :=
-  ∀ k, IsNull k → L.bits k = C.gained k
-
-/-- **THEOREM**. With reversible emitters and the named flux identification, the weighted balance is
-Jacobson's Clausius relation with `η = σ ln 2`. -/
-theorem weighted_balance_iff_clausius (L : WeightedLostRegistrars H ι) (C : CrossSection H)
-    (hR : L.Reversible) :
-    WeightedBalance L C ↔
-      ∀ k, IsNull k → H.deltaQ k = H.TU * (C.σ * Real.log 2) * H.deltaA k := by
-  refine forall_congr' fun k => forall_congr' fun hk => ?_
-  rw [L.heat_law hR k hk, C.gained_eq hk]
-  have hT := horizon_TU_pos H
-  have hl := Real.log_pos one_lt_two
-  constructor
-  · intro h; rw [h]; ring
-  · intro h
-    have : H.TU * Real.log 2 * L.bits k = H.TU * Real.log 2 * (C.σ * H.deltaA k) := by
-      linarith
-    exact mul_left_cancel₀ (mul_pos hT hl).ne' this
-
-/-- **THEOREM** (Einstein's equation ⇔ the weighted balance, over a region). As
-`balance_iff_einstein`, with weighted matter counts. -/
-theorem weighted_balance_iff_einstein {M : Type*} (hd : 3 ≤ d) (F : SpacetimeHorizonField M d)
-    (L : ∀ x, WeightedLostRegistrars (F.horizon x) ι) (C : ∀ x, CrossSection (F.horizon x))
-    {σ : ℝ} (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible) :
-    (∀ x, WeightedBalance (L x) (C x)) ↔
-      ∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x := by
-  have key := clausius_iff_einstein hd (fieldWithEta F (σ * Real.log 2) (densityEta_pos hσ))
-  refine Iff.trans ?_ key
-  refine forall_congr' fun x => ?_
-  rw [weighted_balance_iff_clausius (L x) (C x) (hR x), hCσ x]
-  rfl
-
-end Balance
-
-/-! ## The weighted horizon cut and the capstones -/
-
-/-- **The horizon as a record of what crosses**, for a weighted matter count. The same two
-**NAMED HYPOTHESES** as `HorizonCut`: one bit per registrar at each end (`capacity_start`,
-`capacity_stop`) and `labels_are_lost` (the information absorbed is `ln 2 ×` the weighted bits). -/
-structure WeightedHorizonCut {H : HorizonGeometry d} {ι : Type*} (L : WeightedLostRegistrars H ι)
-    (C : CrossSection H) where
-  pencil : (Fin d → ℝ) → PencilRecord
-  capacity_start : ∀ k, IsNull k →
-    (pencil k).hist.cap (pencil k).p = Real.log 2 * C.held k (C.start k)
-  capacity_stop : ∀ k, IsNull k →
-    (pencil k).hist.cap (pencil k).q = Real.log 2 * C.held k (C.stop k)
-  labels_are_lost : ∀ k, IsNull k →
-    (pencil k).hist.condInfo (pencil k).p (pencil k).q = Real.log 2 * L.bits k
-
-namespace WeightedHorizonCut
-
-variable {H : HorizonGeometry d} {ι : Type*} {L : WeightedLostRegistrars H ι}
-  {C : CrossSection H} (Hc : WeightedHorizonCut L C)
-
-/-- **NAMED HYPOTHESIS** form: the record of the pencil of `k` is saturated at its start. -/
-def SaturatedStart (k : Fin d → ℝ) : Prop := (Hc.pencil k).hist.Saturated (Hc.pencil k).p
-
-/-- **NAMED HYPOTHESIS** form: saturated at its end. -/
-def SaturatedStop (k : Fin d → ℝ) : Prop := (Hc.pencil k).hist.Saturated (Hc.pencil k).q
-
-/-- **NAMED HYPOTHESIS** form: the record of the pencil of `k` merges nothing. -/
-def MergeFree (k : Fin d → ℝ) : Prop :=
-  (Hc.pencil k).hist.MergeFree (Hc.pencil k).p (Hc.pencil k).q
-
-/-- **NAMED HYPOTHESIS** `HorizonSaturated`, weighted cut. -/
-def HorizonSaturated : Prop := ∀ k, IsNull k → Hc.SaturatedStart k ∧ Hc.SaturatedStop k
-
-/-- **NAMED HYPOTHESIS** `HorizonMergeFree`, weighted cut. -/
-def HorizonMergeFree : Prop := ∀ k, IsNull k → Hc.MergeFree k
-
-/-- The record's deficit at the end of the pencil of `k`. -/
-noncomputable def deficitStop (k : Fin d → ℝ) : ℝ := (Hc.pencil k).hist.deficit (Hc.pencil k).q
-
-/-- The information merged on the pencil of `k`. -/
-noncomputable def merged (k : Fin d → ℝ) : ℝ :=
-  (Hc.pencil k).hist.mergedInfo (Hc.pencil k).p (Hc.pencil k).q
-
-/-- **THEOREM**. On a null generator the weighted balance is: capacity growth = information
-absorbed. -/
-theorem balance_at_iff {k : Fin d → ℝ} (hk : IsNull k) :
-    L.bits k = C.gained k ↔
-      (Hc.pencil k).hist.cap (Hc.pencil k).q - (Hc.pencil k).hist.cap (Hc.pencil k).p =
-        (Hc.pencil k).hist.condInfo (Hc.pencil k).p (Hc.pencil k).q := by
-  have hg : (Hc.pencil k).hist.cap (Hc.pencil k).q - (Hc.pencil k).hist.cap (Hc.pencil k).p =
-      Real.log 2 * (C.σ * H.deltaA k) := by
-    rw [Hc.capacity_start k hk, Hc.capacity_stop k hk, ← C.gained_eq hk, CrossSection.gained]
-    ring
-  rw [hg, Hc.labels_are_lost k hk, C.gained_eq hk]
-  have hl := (Real.log_pos one_lt_two).ne'
-  constructor
-  · intro h; rw [h]
-  · intro h; exact (mul_left_cancel₀ hl h).symm
-
-/-- **THEOREM** (the weighted balance, exactly). Saturated at the start of every null pencil, the
-weighted balance holds exactly when every end deficit equals the merged information. -/
-theorem balance_iff (hs : ∀ k, IsNull k → Hc.SaturatedStart k) :
-    WeightedBalance L C ↔ ∀ k, IsNull k → Hc.deficitStop k = Hc.merged k :=
-  forall_congr' fun k => forall_congr' fun hk =>
-    (Hc.balance_at_iff hk).trans ((Hc.pencil k).hist.growth_eq_info_iff (Hc.pencil k).hpq (hs k hk))
-
-/-- **THEOREM**. Saturated at both ends and merge-free on every null pencil ⇒ the weighted
-balance. -/
-theorem balance_of_saturated_mergeFree
-    (h : ∀ k, IsNull k → Hc.SaturatedStart k ∧ Hc.SaturatedStop k ∧ Hc.MergeFree k) :
-    WeightedBalance L C := fun k hk =>
-  (Hc.balance_at_iff hk).2 <| (Hc.pencil k).hist.growth_eq_info_of_saturated_mergeFree
-    (Hc.pencil k).hpq (h k hk).1 (h k hk).2.1 (h k hk).2.2
-
-end WeightedHorizonCut
-
-/-- A whole-emitter horizon cut as a weighted one. -/
-def HorizonCut.toWeighted {H : HorizonGeometry d} {ι : Type*} {L : LostRegistrars H ι}
-    {C : CrossSection H} (Hc : HorizonCut L C) : WeightedHorizonCut L.toWeighted C where
-  pencil := Hc.pencil
-  capacity_start := Hc.capacity_start
-  capacity_stop := Hc.capacity_stop
-  labels_are_lost k hk := by rw [L.toWeighted_bits]; exact Hc.labels_are_lost k hk
-
-section Capstone
-
-variable {ι : Type*}
-
-/-- **THEOREM** (capstone, weighted). As `einstein_iff_deficit_eq_merged`, with weighted matter
-counts: on a connected region of dimension `d ≥ 3` with reversible weighted emitters, the named
-density, area change, capacities and lost labels, one `σ > 0`, and every null pencil's record
-saturated at its start, Einstein's equation with some `Λ` and coupling `2π / (ħ σ ln 2)` holds at
-every point exactly when every end deficit equals the merged information. -/
-theorem weighted_einstein_iff_deficit_eq_merged {M : Type*} (hd : 3 ≤ d)
-    (F : SpacetimeHorizonField M d)
-    (L : ∀ x, WeightedLostRegistrars (F.horizon x) ι) (C : ∀ x, CrossSection (F.horizon x))
-    {σ : ℝ} (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible)
-    (Hc : ∀ x, WeightedHorizonCut (L x) (C x))
-    (hs : ∀ x k, IsNull k → (Hc x).SaturatedStart k) :
-    (∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x) ↔
-      ∀ x k, IsNull k → (Hc x).deficitStop k = (Hc x).merged k :=
-  (weighted_balance_iff_einstein hd F L C hσ hCσ hR).symm.trans
-    (forall_congr' fun x => (Hc x).balance_iff (hs x))
-
-/-- **THEOREM** (capstone in the named hypotheses, weighted). As
-`einstein_of_horizonSaturated_mergeFree`, with weighted matter counts. -/
-theorem weighted_einstein_of_horizonSaturated_mergeFree {M : Type*} (hd : 3 ≤ d)
-    (F : SpacetimeHorizonField M d)
-    (L : ∀ x, WeightedLostRegistrars (F.horizon x) ι) (C : ∀ x, CrossSection (F.horizon x))
-    {σ : ℝ} (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible)
-    (Hc : ∀ x, WeightedHorizonCut (L x) (C x)) (hS : ∀ x, (Hc x).HorizonSaturated)
-    (hM : ∀ x, (Hc x).HorizonMergeFree) :
-    ∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x :=
-  (weighted_balance_iff_einstein hd F L C hσ hCσ hR).1 fun x =>
-    (Hc x).balance_of_saturated_mergeFree fun k hk => ⟨(hS x k hk).1, (hS x k hk).2, hM x k hk⟩
-
-end Capstone
+/-- **THEOREM**. The heat it exports for them is `w` times the original's. -/
+theorem Emitter.scale_lostHeat (E : Emitter) {w : ℝ} (hw : 0 < w) (τ : ℝ) :
+    (E.scale hw).lostHeat.heat τ = w * E.lostHeat.heat τ := by
+  change w * E.ledger.heat _ - w * E.ledger.heat _ = w * (E.ledger.heat _ - E.ledger.heat _)
+  exact (mul_sub ..).symm
+
+/-! ## A family with weights is a family -/
+
+namespace EmitterFamily
+
+variable {ι : Type*} (F : EmitterFamily ι) (w : ι → ℝ)
+
+/-- The family in which each emitter `i` of `F` has the weight `w i`. Those of weight `0` are left
+out. -/
+noncomputable def weigh : EmitterFamily ι := open Classical in
+  { F with
+    emitters := F.emitters.filter fun i => 0 < w i
+    emitter := fun i => if h : 0 < w i then (F.emitter i).scale h else F.emitter i }
+
+variable {w}
+
+theorem weigh_sum (hw : ∀ i ∈ F.emitters, 0 ≤ w i) (g f : ι → ℝ)
+    (h : ∀ i, 0 < w i → g i = w i * f i) :
+    ∑ i ∈ (F.weigh w).emitters, g i = ∑ i ∈ F.emitters, w i * f i := by
+  classical
+  change ∑ i ∈ F.emitters.filter _, g i = _
+  rw [Finset.sum_filter]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  split_ifs with h0
+  · exact h i h0
+  · rw [le_antisymm (not_lt.1 h0) (hw i hi), zero_mul]
+
+/-- **THEOREM**. Its count is `Σ w i ×` (the lost count of `i`). -/
+theorem weigh_elapsed (hw : ∀ i ∈ F.emitters, 0 ≤ w i) (p q : ℝ) :
+    (F.weigh w).pencilCount.elapsed p q =
+      ∑ i ∈ F.emitters, w i * (F.emitter i).lost.elapsed (F.clock i p) (F.clock i q) := by
+  rw [pencilCount_elapsed]
+  refine F.weigh_sum hw _ _ fun i h => ?_
+  simp only [weigh, h, dite_true, TickCount.elapsed, Emitter.scale_lost, mul_sub]
+
+/-- **THEOREM**. Its lost heat is `Σ w i ×` (the lost heat of `i`). -/
+theorem weigh_lostHeat (hw : ∀ i ∈ F.emitters, 0 ≤ w i) (s : ℝ) :
+    (F.weigh w).lostHeat s = ∑ i ∈ F.emitters, w i * (F.emitter i).lostHeat.heat (F.clock i s) := by
+  refine F.weigh_sum hw _ _ fun i h => ?_
+  simp only [weigh, h, dite_true, Emitter.scale_lostHeat]
+
+/-- **THEOREM**. Its emitters have the `k_B` and the temperature of the originals, and are reversible
+if they are. -/
+theorem weigh_ledger (i : ι) : ((F.weigh w).emitter i).ledger.kB = (F.emitter i).ledger.kB ∧
+    ((F.weigh w).emitter i).ledger.T = (F.emitter i).ledger.T ∧
+    ((F.emitter i).ledger.Reversible → ((F.weigh w).emitter i).ledger.Reversible) := by
+  by_cases h : 0 < w i
+  · rw [show (F.weigh w).emitter i = (F.emitter i).scale h from dif_pos h]
+    refine ⟨rfl, rfl, fun hR p q hpq => ?_⟩
+    have := hR p q hpq
+    simp only [Emitter.scale, scaleLedger, RegistrationHeat.entropy, TickCount.elapsed] at this ⊢
+    rw [← mul_sub, this]; ring
+  · rw [show (F.weigh w).emitter i = F.emitter i from dif_neg h]
+    exact ⟨rfl, rfl, id⟩
+
+end EmitterFamily
 
 /-! ## The density law -/
+
+variable {d : ℕ}
 
 /-- **THEOREM** (the density law). Suppose on every null generator the bits are a total weight
 `W k` times a per-emitter lost count `b k > 0`, the per-emitter count is covariant along rays,
@@ -617,53 +174,13 @@ theorem weight_eq_of_area (H : HorizonGeometry d) {W b : (Fin d → ℝ) → ℝ
   have hl := Real.log_pos one_lt_two
   rw [eq_div_iff (mul_pos hl hb).ne', ← area]; ring
 
-/-- **THEOREM** (the density law for a weighted matter count). If on every null pencil every
-emitter loses the same `b k > 0` over the pencil's interval, `b` is covariant along rays, and the
-area law holds, the total weight of the pencil's family scales as `|t|` along every null ray. -/
-theorem WeightedLostRegistrars.density_law {H : HorizonGeometry d} {ι : Type*}
-    (L : WeightedLostRegistrars H ι) (b : (Fin d → ℝ) → ℝ) (hb : ∀ k, IsNull k → 0 < b k)
-    (hcov : ∀ k, IsNull k → ∀ t : ℝ, t ≠ 0 → b (t • k) = |t| * b k)
-    (hcommon : ∀ k, ∀ i ∈ (L.family k).emitters, ((L.family k).emitter i).lost.elapsed
-      ((L.family k).clock i (L.start k)) ((L.family k).clock i (L.stop k)) = b k)
-    (area : ∀ k, IsNull k → Real.log 2 * L.bits k = H.η * H.deltaA k)
-    {k : Fin d → ℝ} (hk : IsNull k) {t : ℝ} (ht : t ≠ 0) :
-    (L.family (t • k)).totalWeight = |t| * (L.family k).totalWeight :=
-  weight_density_law H (fun k => (L.family k).totalWeight) b hb hcov
-    (fun k hk => by
-      rw [← (L.family k).pencilBits_common (hcommon k)]; exact area k hk) hk ht
-
 end Unification.RegistrationCore.HorizonPencil
 
-#print axioms Unification.RegistrationCore.HorizonPencil.countWSum_elapsed
-#print axioms Unification.RegistrationCore.HorizonPencil.countWSum_one
-#print axioms Unification.RegistrationCore.HorizonPencil.ledgerWSum_reversible
 #print axioms Unification.RegistrationCore.HorizonPencil.Emitter.scale_ħ
 #print axioms Unification.RegistrationCore.HorizonPencil.Emitter.scale_lost
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedFamily.pencilCount_elapsed
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedFamily.pencilBits_common
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedFamily.pencilLedger_count
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedFamily.lostHeat_ge
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedFamily.lostHeat_eq
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedFamily.ofFamily_count
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedFamily.ofFamily_lostHeat
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedFamily.expand_count
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedFamily.expand_lostHeat
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedLostRegistrars.bits_nonneg
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedLostRegistrars.heat_ge
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedLostRegistrars.heat_law
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedLostRegistrars.nullEnergy
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedLostRegistrars.area_law_of_density
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedLostRegistrars.density_of_area_law
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedLostRegistrars.einstein_of_lost_registrations
-#print axioms Unification.RegistrationCore.HorizonPencil.LostRegistrars.toWeighted_bits
-#print axioms Unification.RegistrationCore.HorizonPencil.LostRegistrars.toWeighted_reversible
-#print axioms Unification.RegistrationCore.HorizonPencil.weighted_balance_iff_clausius
-#print axioms Unification.RegistrationCore.HorizonPencil.weighted_balance_iff_einstein
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedHorizonCut.balance_at_iff
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedHorizonCut.balance_iff
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedHorizonCut.balance_of_saturated_mergeFree
-#print axioms Unification.RegistrationCore.HorizonPencil.weighted_einstein_iff_deficit_eq_merged
-#print axioms Unification.RegistrationCore.HorizonPencil.weighted_einstein_of_horizonSaturated_mergeFree
+#print axioms Unification.RegistrationCore.HorizonPencil.Emitter.scale_lostHeat
+#print axioms Unification.RegistrationCore.HorizonPencil.EmitterFamily.weigh_elapsed
+#print axioms Unification.RegistrationCore.HorizonPencil.EmitterFamily.weigh_lostHeat
+#print axioms Unification.RegistrationCore.HorizonPencil.EmitterFamily.weigh_ledger
 #print axioms Unification.RegistrationCore.HorizonPencil.weight_density_law
 #print axioms Unification.RegistrationCore.HorizonPencil.weight_eq_of_area
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedLostRegistrars.density_law

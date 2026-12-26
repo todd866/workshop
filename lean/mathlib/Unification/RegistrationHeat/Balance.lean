@@ -42,7 +42,7 @@ null generator the two counts are equal. `balance_iff_area_law`: in entropy unit
   emitters and the named flux identification, the balance is Jacobson's Clausius relation with
   `η = σ ln 2`. `balance_iff_einstein_pointwise`, `einstein_unique_of_balance`: the balance holds
   on every null generator exactly when `(2π / ħ σ ln 2) T = R + f G` for some (then unique) `f`
-  (`d ≥ 3`). `balance_iff_einstein`, `balance_iff_einstein_standard`: over a connected region
+  (`d ≥ 3`). `balance_iff_einstein`: over a connected region
   with conservation and the contracted Bianchi identity, the balance at every point holds exactly
   when Einstein's equation holds with a cosmological constant and `G_N = 1 / (4 ħ σ ln 2)`
   (`newtonG_density`).
@@ -520,6 +520,14 @@ def fieldWithEta {M : Type*} (F : SpacetimeHorizonField M d) (η : ℝ)
 theorem newtonG_density (ħ σ : ℝ) : newtonG ħ (σ * Real.log 2) = 1 / (4 * ħ * σ * Real.log 2) := by
   unfold newtonG; ring_nf
 
+/-- **Einstein's equation over a region**, `R − ½ (tr R) G + Λ G = (2π / ħ σ ln 2) T` for some `Λ`, at
+`σ` registrars per unit area. -/
+abbrev _root_.Unification.Jacobson.SpacetimeHorizonField.FieldEquation {M : Type*} (F : SpacetimeHorizonField M d)
+    (σ : ℝ) : Prop :=
+  ∃ Λ : ℝ, ∀ x : M,
+    F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d + Λ • minkowskiMatrix d =
+      couplingConstant F.ħ (σ * Real.log 2) • F.T x
+
 /-- **THEOREM** (Einstein's equation ⇔ the balance, over a region). On a connected region `M` of
 dimension `d ≥ 3` with `SpacetimeHorizonField` (conservation `∇T = 0`, the contracted Bianchi
 identity, metric compatibility and connectedness are its fields): suppose at every point `x` the
@@ -530,28 +538,12 @@ equation `R − ½ (tr R) G + Λ G = (2π / ħ σ ln 2) T` holds at every point 
 theorem balance_iff_einstein {M : Type*} (hd : 3 ≤ d) (F : SpacetimeHorizonField M d)
     (L : ∀ x, LostRegistrars (F.horizon x) ι) (C : ∀ x, CrossSection (F.horizon x)) {σ : ℝ}
     (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible) :
-    (∀ x, RegistrationBalance (L x) (C x)) ↔
-      ∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x := by
+    (∀ x, RegistrationBalance (L x) (C x)) ↔ F.FieldEquation σ := by
   have key := clausius_iff_einstein hd (fieldWithEta F (σ * Real.log 2) (densityEta_pos hσ))
   refine Iff.trans ?_ key
   refine forall_congr' fun x => ?_
   rw [balance_iff_clausius (L x) (C x) (hR x), hCσ x]
   rfl
-
-/-- **THEOREM** (the same in Newton's units). The coupling is `8π G_N` with
-`G_N = newtonG ħ (σ ln 2) = 1 / (4 ħ σ ln 2)` (`newtonG_density`). -/
-theorem balance_iff_einstein_standard {M : Type*} (hd : 3 ≤ d) (F : SpacetimeHorizonField M d)
-    (L : ∀ x, LostRegistrars (F.horizon x) ι) (C : ∀ x, CrossSection (F.horizon x)) {σ : ℝ}
-    (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible) :
-    (∀ x, RegistrationBalance (L x) (C x)) ↔
-      ∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d =
-            (8 * Real.pi * (1 / (4 * F.ħ * σ * Real.log 2))) • F.T x := by
-  rw [← newtonG_density, ← couplingConstant_eq_eight_pi_newtonG]
-  exact balance_iff_einstein hd F L C hσ hCσ hR
 
 /-! ### The balance is not a consequence of the matter side -/
 
@@ -789,7 +781,6 @@ end Unification.RegistrationCore.HorizonPencil
 #print axioms Unification.RegistrationCore.HorizonPencil.balance_density_unique
 #print axioms Unification.RegistrationCore.HorizonPencil.newtonG_density
 #print axioms Unification.RegistrationCore.HorizonPencil.balance_iff_einstein
-#print axioms Unification.RegistrationCore.HorizonPencil.balance_iff_einstein_standard
 #print axioms Unification.RegistrationCore.HorizonPencil.LostRegistrars.transport_bits
 #print axioms Unification.RegistrationCore.HorizonPencil.LostRegistrars.transport_reversible
 #print axioms Unification.RegistrationCore.HorizonPencil.balance_not_from_matter

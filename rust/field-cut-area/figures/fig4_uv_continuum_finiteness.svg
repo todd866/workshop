@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="900" height="520" fill="#faf8f5"/>
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }</style>
+<text x="36" y="38" font-size="20" font-weight="700" fill="#1f2933">UV-Cutoff Continuum Approach: Bare S(A) vs. Finite I(A:B) and D</text>
+<text x="36" y="59" font-size="12" fill="#52606d">Fixed physical m_phys=0.06, T=0.40  |  S(A) grows +0.148  |  I(A:B) drift (36-&gt;60)=1.1%  |  D drift=9.7%</text>
+<rect x="80.0" y="104.0" width="770.0" height="310.0" fill="#ffffff" stroke="#e4e0d8"/>
+<line x1="80.0" y1="414.0" x2="850.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="74.0" y="418.0" font-size="10" text-anchor="end" fill="#52606d">0.00</text>
+<line x1="80.0" y1="336.5" x2="850.0" y2="336.5" stroke="#e4e0d8"/>
+<text x="74.0" y="340.5" font-size="10" text-anchor="end" fill="#52606d">0.16</text>
+<line x1="80.0" y1="259.0" x2="850.0" y2="259.0" stroke="#e4e0d8"/>
+<text x="74.0" y="263.0" font-size="10" text-anchor="end" fill="#52606d">0.31</text>
+<line x1="80.0" y1="181.5" x2="850.0" y2="181.5" stroke="#e4e0d8"/>
+<text x="74.0" y="185.5" font-size="10" text-anchor="end" fill="#52606d">0.47</text>
+<line x1="80.0" y1="104.0" x2="850.0" y2="104.0" stroke="#e4e0d8"/>
+<text x="74.0" y="108.0" font-size="10" text-anchor="end" fill="#52606d">0.63</text>
+<line x1="150.0" y1="104.0" x2="150.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="150.0" y="432.0" font-size="10.5" text-anchor="middle" fill="#52606d">N=24</text>
+<line x1="360.0" y1="104.0" x2="360.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="360.0" y="432.0" font-size="10.5" text-anchor="middle" fill="#52606d">N=36</text>
+<line x1="570.0" y1="104.0" x2="570.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="570.0" y="432.0" font-size="10.5" text-anchor="middle" fill="#52606d">N=48</text>
+<line x1="780.0" y1="104.0" x2="780.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="780.0" y="432.0" font-size="10.5" text-anchor="middle" fill="#52606d">N=60</text>
+<path d="M150.0,224.5 L360.0,192.3 L570.0,169.3 L780.0,151.3" fill="none" stroke="#b91c1c" stroke-width="2.6"/>
+<path d="M150.0,375.4 L360.0,375.9 L570.0,376.2 L780.0,376.4" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+<path d="M150.0,386.1 L360.0,383.5 L570.0,381.6 L780.0,380.2" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="6,4"/>
+<circle cx="150.0" cy="224.5" r="4.5" fill="#b91c1c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="150.0" cy="375.4" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="150.0" cy="386.1" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="360.0" cy="192.3" r="4.5" fill="#b91c1c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="360.0" cy="375.9" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="360.0" cy="383.5" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="570.0" cy="169.3" r="4.5" fill="#b91c1c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="570.0" cy="376.2" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="570.0" cy="381.6" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="780.0" cy="151.3" r="4.5" fill="#b91c1c" stroke="#ffffff" stroke-width="1"/>
+<circle cx="780.0" cy="376.4" r="4.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="780.0" cy="380.2" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<line x1="80.0" y1="78" x2="98.0" y2="78" stroke="#b91c1c" stroke-width="2.6"/>
+<text x="104.0" y="82" font-size="10.5" fill="#1f2933">Bare S(A) (UV-divergent)</text>
+<line x1="286.0" y1="78" x2="304.0" y2="78" stroke="#1d4ed8" stroke-width="2.6"/>
+<text x="310.0" y="82" font-size="10.5" fill="#1f2933">Mutual info I(A:B) (finite)</text>
+<line x1="496.0" y1="78" x2="514.0" y2="78" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="5,3"/>
+<text x="520.0" y="82" font-size="10.5" fill="#1f2933">Rel. entropy D(rho_T||rho_vac) (finite)</text>
+<text x="465.0" y="452.0" font-size="11" text-anchor="middle" fill="#52606d">Lattice resolution N (fixed physical box &amp; intervals)</text>
+<text x="36.0" y="259.0" font-size="11" text-anchor="middle" fill="#52606d" transform="rotate(-90,36.0,259.0)">Entropy / Information (nats)</text>
+<text x="36" y="486" font-size="11" fill="#52606d">Source: rust/field-cut-area (uv_continuum_limit.rs)  |  Matches ContinuumCutoffApproach.lean theorems 1-4</text>
+</svg>

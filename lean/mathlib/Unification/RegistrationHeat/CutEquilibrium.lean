@@ -122,18 +122,18 @@ end FirstOrder
 
 section Probes
 
-/-- **THEOREM**. If `k² Q + R + T/k²` is bounded for all `k ≥ 1`, then `Q = 0`. -/
-theorem quad_coef_zero (Q R T B : ℝ) (h : ∀ k : ℝ, 1 ≤ k → |k ^ 2 * Q + R + T / k ^ 2| ≤ B) :
-    Q = 0 := by
+/-- **THEOREM**. If `|k² Q + R + T/k²| ≤ A + B k` for all `k ≥ 1`, then `Q = 0`. -/
+theorem quad_coef_zero (Q R T A B : ℝ)
+    (h : ∀ k : ℝ, 1 ≤ k → |k ^ 2 * Q + R + T / k ^ 2| ≤ A + B * k) : Q = 0 := by
   by_contra hQ
   have hQp : 0 < |Q| := abs_pos.mpr hQ
-  set k : ℝ := max 1 ((B + |R| + |T| + 1) / |Q|) with hk
+  set C := |A| + B + |R| + |T|
+  set k : ℝ := max 1 ((C + 1) / |Q|) with hk
   have hk1 : 1 ≤ k := le_max_left _ _
-  have hkQ : B + |R| + |T| + 1 ≤ k * |Q| := by
-    have := le_max_right 1 ((B + |R| + |T| + 1) / |Q|)
+  have hkQ : C + 1 ≤ k * |Q| := by
+    have := le_max_right 1 ((C + 1) / |Q|)
     rw [← hk, div_le_iff₀ hQp] at this
     exact this
-  have hk2 : k ≤ k ^ 2 := by nlinarith
   have hk2pos : 0 < k ^ 2 := by positivity
   have hT : |T / k ^ 2| ≤ |T| := by
     rw [abs_div, abs_of_pos hk2pos]
@@ -145,9 +145,12 @@ theorem quad_coef_zero (Q R T B : ℝ) (h : ∀ k : ℝ, 1 ≤ k → |k ^ 2 * Q 
       _ ≤ |(k ^ 2 * Q + R + T / k ^ 2) - R| + |T / k ^ 2| := abs_sub _ _
       _ ≤ |k ^ 2 * Q + R + T / k ^ 2| + |R| + |T / k ^ 2| := by
           linarith [abs_sub (k ^ 2 * Q + R + T / k ^ 2) R]
-  have habs : |k ^ 2 * Q| = k ^ 2 * |Q| := by rw [abs_mul, abs_of_pos hk2pos]
-  have hkk : k * |Q| ≤ k ^ 2 * |Q| := mul_le_mul_of_nonneg_right hk2 hQp.le
-  linarith
+  have habs : |k ^ 2 * Q| = k * (k * |Q|) := by rw [abs_mul, abs_of_pos hk2pos]; ring
+  have hkk : k * (C + 1) ≤ k * (k * |Q|) := mul_le_mul_of_nonneg_left hkQ (by linarith)
+  have hA : A ≤ |A| * k := (le_abs_self A).trans (le_mul_of_one_le_right (abs_nonneg _) hk1)
+  have hR : |R| ≤ |R| * k := le_mul_of_one_le_right (abs_nonneg _) hk1
+  have hT' : |T| ≤ |T| * k := le_mul_of_one_le_right (abs_nonneg _) hk1
+  nlinarith
 
 variable {d : ℕ}
 
@@ -249,14 +252,15 @@ theorem tiltProbe_quad (hd : 2 ≤ d) {M : Matrix (Fin d) (Fin d) ℝ} (hM : M.I
   field_simp
   ring
 
-/-- **THEOREM**. A symmetric form whose values on the boost and tilted probes are bounded is a
-multiple of the Minkowski metric: `M = −M₀₀ G`. -/
-theorem symm_eq_smul_of_probes_bounded (hd : 2 ≤ d) (M : Matrix (Fin d) (Fin d) ℝ)
-    (hM : M.IsSymm) (B : ℝ)
+/-- **THEOREM**. A symmetric form whose values on the boost and tilted probes grow at most linearly in
+`k` is a multiple of the Minkowski metric: `M = −M₀₀ G`. One that is not grows as `k²` along some
+boost. -/
+theorem symm_eq_smul_of_probes_linear (hd : 2 ≤ d) (M : Matrix (Fin d) (Fin d) ℝ)
+    (hM : M.IsSymm) (A B : ℝ)
     (hb : ∀ i : Fin d, i.val ≠ 0 → ∀ s : ℝ, s ^ 2 = 1 → ∀ k : ℝ, 1 ≤ k →
-      |boostProbe hd i s k ⬝ᵥ (M *ᵥ boostProbe hd i s k)| ≤ B)
+      |boostProbe hd i s k ⬝ᵥ (M *ᵥ boostProbe hd i s k)| ≤ A + B * k)
     (ht : ∀ i j : Fin d, i.val ≠ 0 → j.val ≠ 0 → i ≠ j → ∀ k : ℝ, 1 ≤ k →
-      |tiltProbe hd i j k ⬝ᵥ (M *ᵥ tiltProbe hd i j k)| ≤ B) :
+      |tiltProbe hd i j k ⬝ᵥ (M *ᵥ tiltProbe hd i j k)| ≤ A + B * k) :
     M = (-M (z0 hd) (z0 hd)) • minkowskiMatrix d := by
   set c := M (z0 hd) (z0 hd)
   set P := M + c • minkowskiMatrix d with hP
@@ -271,12 +275,12 @@ theorem symm_eq_smul_of_probes_bounded (hd : 2 ≤ d) (M : Matrix (Fin d) (Fin d
     rw [hP, Matrix.add_mulVec, Matrix.smul_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul]
     have hG : u ⬝ᵥ (minkowskiMatrix d *ᵥ u) = -1 := hu.1
     rw [hG]; ring
-  have hbound : ∀ u, IsRestFrame u → |u ⬝ᵥ (M *ᵥ u)| ≤ B →
-      |u ⬝ᵥ (P *ᵥ u)| ≤ B + |c| := by
-    intro u hu h
+  have hbound : ∀ u, IsRestFrame u → ∀ k : ℝ, |u ⬝ᵥ (M *ᵥ u)| ≤ A + B * k →
+      |u ⬝ᵥ (P *ᵥ u)| ≤ (A + |c|) + B * k := by
+    intro u hu k h
     rw [hPq u hu]
     calc |u ⬝ᵥ (M *ᵥ u) - c| ≤ |u ⬝ᵥ (M *ᵥ u)| + |c| := abs_sub _ _
-      _ ≤ B + |c| := by linarith
+      _ ≤ (A + |c|) + B * k := by linarith
   -- spatial axes
   have hdiag : ∀ i : Fin d, i.val ≠ 0 → P i i = 0 ∧ P (z0 hd) i = 0 := by
     intro i hi
@@ -284,11 +288,11 @@ theorem symm_eq_smul_of_probes_bounded (hd : 2 ≤ d) (M : Matrix (Fin d) (Fin d
         P (z0 hd) (z0 hd) / 4 + s * P (z0 hd) i / 2 + s ^ 2 * P i i / 4 = 0 := by
       intro s hs
       refine quad_coef_zero _ (P (z0 hd) (z0 hd) / 2 - s ^ 2 * P i i / 2)
-        (P (z0 hd) (z0 hd) / 4 - s * P (z0 hd) i / 2 + s ^ 2 * P i i / 4) (B + |c|) ?_
+        (P (z0 hd) (z0 hd) / 4 - s * P (z0 hd) i / 2 + s ^ 2 * P i i / 4) (A + |c|) B ?_
       intro k hk
       have hk0 : (0 : ℝ) < k := by linarith
       rw [← boostProbe_quad hd hPs i s k hk0.ne']
-      exact hbound _ (boostProbe_rest hd i hi hs hk0) (hb i hi s hs k hk)
+      exact hbound _ (boostProbe_rest hd i hi hs hk0) k (hb i hi s hs k hk)
     have h1 := hcoef 1 (by norm_num)
     have h2 := hcoef (-1) (by norm_num)
     rw [hPzz] at h1 h2
@@ -297,11 +301,11 @@ theorem symm_eq_smul_of_probes_bounded (hd : 2 ≤ d) (M : Matrix (Fin d) (Fin d
     intro i j hi hj hij
     obtain ⟨hii, hzi⟩ := hdiag i hi
     obtain ⟨hjj, hzj⟩ := hdiag j hj
-    have h := quad_coef_zero (6 / 25 * P i j) (-(12 / 25) * P i j) (6 / 25 * P i j) (B + |c|)
+    have h := quad_coef_zero (6 / 25 * P i j) (-(12 / 25) * P i j) (6 / 25 * P i j) (A + |c|) B
       (fun k hk => by
         have hk0 : (0 : ℝ) < k := by linarith
         rw [← tiltProbe_quad hd hPs i j k hk0.ne' hPzz hzi hzj hii hjj]
-        exact hbound _ (tiltProbe_rest hd i j hi hj hij hk0) (ht i j hi hj hij k hk))
+        exact hbound _ (tiltProbe_rest hd i j hi hj hij hk0) k (ht i j hi hj hij k hk))
     linarith
   have hP0 : P = 0 := by
     ext i j
@@ -330,9 +334,9 @@ metric. -/
 theorem symm_eq_smul_of_restFrame_bounded (hd : 2 ≤ d) (M : Matrix (Fin d) (Fin d) ℝ)
     (hM : M.IsSymm) (B : ℝ) (h : ∀ u, IsRestFrame u → |u ⬝ᵥ (M *ᵥ u)| ≤ B) :
     M = (-M (z0 hd) (z0 hd)) • minkowskiMatrix d :=
-  symm_eq_smul_of_probes_bounded hd M hM B
-    (fun i hi s hs k hk => h _ (boostProbe_rest hd i hi hs (by linarith)))
-    (fun i j hi hj hij k hk => h _ (tiltProbe_rest hd i j hi hj hij (by linarith)))
+  symm_eq_smul_of_probes_linear hd M hM B 0
+    (fun i hi s hs k hk => by simpa using h _ (boostProbe_rest hd i hi hs (by linarith)))
+    (fun i j hi hj hij k hk => by simpa using h _ (tiltProbe_rest hd i j hi hj hij (by linarith)))
 
 /-- **THEOREM**. A function continuous on `[1, ∞)` with values in a lattice `c ℤ`, `c > 0`, is
 constant there. -/
@@ -383,8 +387,9 @@ theorem symm_eq_smul_of_restFrame_lattice (hd : 2 ≤ d) (M : Matrix (Fin d) (Fi
   -- along each probe family the value is constant, equal to its value `M₀₀` at `k = 1`
   have hk1A : boostA 1 = 1 := by norm_num [boostA]
   have hk1B : boostB 1 = 0 := by norm_num [boostB]
-  refine symm_eq_smul_of_probes_bounded hd M hM |M (z0 hd) (z0 hd)| ?_ ?_
+  refine symm_eq_smul_of_probes_linear hd M hM |M (z0 hd) (z0 hd)| 0 ?_ ?_
   · intro i hi s hs k hk
+    rw [zero_mul, add_zero]
     set F := fun k : ℝ => k ^ 2 * (M (z0 hd) (z0 hd) / 4 + s * M (z0 hd) i / 2 + s ^ 2 * M i i / 4) +
         (M (z0 hd) (z0 hd) / 2 - s ^ 2 * M i i / 2) +
           (M (z0 hd) (z0 hd) / 4 - s * M (z0 hd) i / 2 + s ^ 2 * M i i / 4) / k ^ 2 with hF
@@ -395,6 +400,7 @@ theorem symm_eq_smul_of_restFrame_lattice (hd : 2 ≤ d) (M : Matrix (Fin d) (Fi
     rw [hval k hk, hconst k hk, ← hval 1 le_rfl, boostProbe, hk1A, hk1B, mul_zero, zero_smul,
       add_zero, one_smul, Unification.Jacobson.basisVec_dotProduct_mulVec]
   · intro i j hi hj hij k hk
+    rw [zero_mul, add_zero]
     -- the tilted family through `e₀`
     set F := fun k : ℝ => tiltProbe hd i j k ⬝ᵥ (M *ᵥ tiltProbe hd i j k) with hF
     have hpoly : ∀ k : ℝ, k ≠ 0 → F k =
@@ -437,7 +443,7 @@ end Unification.RegistrationCore.CutEquilibrium
 #print axioms Unification.RegistrationCore.CutEquilibrium.tiltProbe_rest
 #print axioms Unification.RegistrationCore.CutEquilibrium.boostProbe_quad
 #print axioms Unification.RegistrationCore.CutEquilibrium.tiltProbe_quad
-#print axioms Unification.RegistrationCore.CutEquilibrium.symm_eq_smul_of_probes_bounded
+#print axioms Unification.RegistrationCore.CutEquilibrium.symm_eq_smul_of_probes_linear
 #print axioms Unification.RegistrationCore.CutEquilibrium.symm_eq_smul_of_restFrame_bounded
 #print axioms Unification.RegistrationCore.CutEquilibrium.lattice_const
 #print axioms Unification.RegistrationCore.CutEquilibrium.continuousOn_quadForm

@@ -78,7 +78,7 @@ This subsection uses the standard formalism: density matrices, the spectral theo
 | Theorem | Statement | Status |
 | --- | --- | --- |
 | `specEntropy_mul_conjTranspose`, `specEntropy_diagonal`, `vonNeumann_pinch_id` | `X Xᴴ` and `Xᴴ X` have the same spectral entropy (`Matrix.charpoly_mul_comm'`); a pinching to single basis states leaves the Shannon entropy of the diagonal. | THEOREM |
-| `vonNeumann_pinch_sub_le` | `S(Pρ) − S(ρ) ≤ H(p)`, `p = blockDist`. Proof: `X` with columns `√λⱼ Π_b vⱼ` has `X Xᴴ = Pρ`; `Xᴴ X` has diagonal `r(j, b) = λⱼ ‖Π_b vⱼ‖²` with marginals `λ` and `p`; `S(Pρ) = S(Xᴴ X) ≤ H(r) ≤ H(λ) + H(p)`. | THEOREM |
+| `vonNeumann_pinch_sub_le` | `S(Pρ) − S(ρ) ≤ H(p)`, `p = blockDist`. The case of `vonNeumann_kraus_sub_le` whose Kraus operators are the block projections. | THEOREM |
 | `QuantumHistory.entropyCount_step_le` | The quantum count advances at a step by at most the label information of its pinching, in bits. | THEOREM |
 | `torus_collapse_entropy_le` | A state coupled to the prime whole through `κ` and collapsed onto `s` is the label pinching conjugated by the retained phases; its entropy exceeds `S(ρ)` by at most `labelInfo s κ`. The quantum bound is an instance of §A1 with the torus's blocks. | THEOREM |
 | `RecordedQuantumHistory` | A `QuantumHistory` whose pinching labels (`blockDist`) are the labels of a `RecordHistory`. | Definition (uses `fresh`) |
@@ -144,7 +144,7 @@ Standard formalism: `vonNeumann_pinch_sub_le` and its Kraus form (`KrausBound.le
 | `CutRecordedQuantumHistory`, `cut_quantum_clausius` | A quantum history whose labels are a finite cut's observations (`CutRegistrar`): heat `≥ k_B T (ΔS_vN − Σₖ I(obsₖ; memₖ) − ln \|M\|)`. | Definition, THEOREM |
 | `cut_quantum_heat_law` | With each observation independent of the memory: heat `≥ k_B T (ΔS_vN − ln \|M\|)`, in bits `k_B T ln 2 (Δ entropyCount − log₂ \|M\|)`. The capacity is the cut's memory; `n^w` is the case `\|M\| ≤ n^w`. | THEOREM |
 
-| `KrausFamily`, `vonNeumann_kraus_sub_le` | For any Kraus operators (`Σ_b K_bᴴ K_b = 1`): `S(Σ_b K_b ρ K_bᴴ) − S(ρ) ≤ H(p)`, `p(b) = tr(K_b ρ K_bᴴ)`. The `X Xᴴ` proof of `vonNeumann_pinch_sub_le` with Kraus operators in place of projectors; no strong subadditivity. | THEOREM |
+| `KrausFamily`, `vonNeumann_kraus_sub_le` | For any Kraus operators (`Σ_b K_bᴴ K_b = 1`): `S(Σ_b K_b ρ K_bᴴ) − S(ρ) ≤ H(p)`, `p(b) = tr(K_b ρ K_bᴴ)`. Proof: `X` with columns `√λⱼ K_b vⱼ` has `X Xᴴ` the output state; `Xᴴ X` has diagonal `r(j, b)` with marginals `λ` and `p`; the entropy is `≤ H(r) ≤ H(λ) + H(p)`; no strong subadditivity. | THEOREM |
 | `QuantumHistory.seqOp`, `seqOp_complete`, `state_mat_eq_seq` | The first `t` steps of a quantum history are one instrument with operators `Π_{b_{t−1}} U_{t−1} ⋯ Π_{b₀} U₀`, complete, giving the state after `t` steps. `seqDist t` is the sequential (Lüders) law of the outcomes. | Definition, THEOREM |
 | `QuantumHistory.entropy_le_seqDist` | `S(ρ_t) − S(ρ₀) ≤ H(b₀, …, b_{t−1})`. | THEOREM |
 | `seqDist_init`, `seqDist_last`, `seqDist_succ`, `seqDist_eq_sum` | Marginals are consistent; the outcome of step `t` has the block distribution of `pre t`; `H(b₀ … b_{t−1}) = Σ_{k<t} H(b_k \| b₀ … b_{k−1})`. | THEOREM |
@@ -483,7 +483,7 @@ READING. Where the null energy condition fails, the count of lost registrations 
 | `cut_bits`, `cut_bits_depth_free` | Under bifurcation, all crossing by the end, one tick `τ₀` and one window `Δ`: bits = `w h Δ/τ₀`, the same for every depth. Proportional to the cross-section, not to the volume. | THEOREM |
 | `LostRegistrars.LostBitsPerArea σ` | bits = `σ δA` on every null `k`: `σ` lost bits per unit area change. | NAMED HYPOTHESIS |
 | `area_law_of_density`, `density_of_area_law` | It gives the area law with `η = σ ln 2`; the area law is it with `σ = η/ln 2`. The density fixes `η`. | THEOREM |
-| `einstein_of_lost_registrations` | Lost-registration bits, the flux identification, reversible emitters at `T_U` and the density give `(2π/ħη) T = R + f G` for a unique `f` in `d ≥ 3`, with `η = σ ln 2`. READING: with `jacobson_einstein_equation`, `G_N = 1/(4ħη) = 1/(4ħσ ln 2)`. | THEOREM |
+| `einstein_of_registration` with `area_law_of_density` | Lost-registration bits, the flux identification, reversible emitters at `T_U` and the density give `(2π/ħη) T = R + f G` for a unique `f` in `d ≥ 3`, with `η = σ ln 2`. READING: with `jacobson_einstein_equation`, `G_N = 1/(4ħη) = 1/(4ħσ ln 2)`. | THEOREM |
 
 What is proved about area against volume. Locality in the interval is proved: only emitters crossing in the interval count (`pencilBits_of_bifurcation`). On a lattice cut the number crossing is the cross-section, independent of depth (`cut_bits_depth_free`). What is not proved is that this cross-section count is Jacobson's area change `δA = c (k·R k)`; that identification is `LostBitsPerArea`, and `σ` is an input.
 
@@ -540,7 +540,7 @@ Sign convention. `gained > 0` means the cross-section holds more registrars at t
 | `balance_iff_area_law` | The balance is `ln 2 · bits = (σ ln 2) δA`. | THEOREM |
 | `clausius_of_balance`, `balance_of_clausius`, `balance_iff_clausius` | With reversible emitters and `flux_is_lost_heat`, the balance is exactly Jacobson's Clausius relation `δQ = T_U η δA` with `η = σ ln 2`. | THEOREM |
 | `balance_iff_einstein_pointwise`, `einstein_unique_of_balance` | `d ≥ 3`, same hypotheses: the balance holds on every null generator exactly when `(2π/ħσ ln 2) T = R + f G` for some `f`, and then `f` is unique. | THEOREM |
-| `balance_iff_einstein`, `balance_iff_einstein_standard`, `newtonG_density` | On a connected region with `SpacetimeHorizonField` (conservation, the contracted Bianchi identity, metric compatibility, connectedness), with matter and geometry counts at every point under the hypotheses above and one density `σ`: the balance at every point holds exactly when `R − ½(tr R) G + Λ G = 8π G_N T` at every point for some `Λ`, with `G_N = 1/(4ħσ ln 2)`. | THEOREM |
+| `balance_iff_einstein`, `newtonG_density` | On a connected region with `SpacetimeHorizonField` (conservation, the contracted Bianchi identity, metric compatibility, connectedness), with matter and geometry counts at every point under the hypotheses above and one density `σ`: the balance at every point holds exactly when `R − ½(tr R) G + Λ G = 8π G_N T` at every point for some `Λ`, with `G_N = 1/(4ħσ ln 2)`. | THEOREM |
 | `balance_iff_null_einstein` | Given the heat law, the balance is `(2π/ħσ ln 2) k·T k = k·R k` on the null cone: the null–null component of Einstein's equation. | THEOREM |
 | `balance_density_unique` | Two geometry counts that balance the same matter count on a null `k` with `δA ≠ 0` have the same `σ`. | THEOREM |
 | `geometryWithRicci`, `LostRegistrars.transport`, `balance_not_from_matter` | If the balance holds and some null pencil loses a nonzero number of bits, the geometry with the same matter, flux and temperature and curvature `2R` carries the same matter count with every hypothesis of `LostRegistrars`. No geometry count on it at the same density balances. | THEOREM |
@@ -649,9 +649,9 @@ A `HorizonRecord` is a `CorrRecordHistory` (§A3: labels with any joint law agai
 | Result | Statement | Status |
 | --- | --- | --- |
 | `einstein_iff_deficit_eq_merged` | Under the hypotheses listed below and saturation at the start of every null pencil: Einstein's equation with some `Λ` and coupling `2π/(ħσ ln 2)` holds at every point exactly when, at every point and on every null generator, the record's end deficit equals the information it merged. | THEOREM |
-| `einstein_of_saturated_mergeFree`, `einstein_of_horizonSaturated_mergeFree` | `HorizonSaturated` and `HorizonMergeFree` at every point give Einstein's equation. | THEOREM |
+| `einstein_of_saturated_mergeFree` | `HorizonSaturated` and `HorizonMergeFree` at every point give Einstein's equation. | THEOREM |
 | `einstein_iff_saturated_of_mergeFree` | Merge-free everywhere: Einstein ⇔ saturated at the end of every null pencil. | THEOREM |
-| `einstein_iff_mergeFree_of_saturated` | Saturated at both ends everywhere: Einstein ⇔ merge-free everywhere. | THEOREM |
+| `balance_iff_mergeFree_of_saturated` | Saturated at both ends everywhere: Einstein ⇔ merge-free everywhere. | THEOREM |
 
 Every hypothesis of `einstein_iff_deficit_eq_merged`:
 1. `d ≥ 3`.
@@ -694,7 +694,7 @@ No statement in the library fixes `σ`. `landauer_action` gives an action per ti
 
 * `HorizonSaturated` and `HorizonMergeFree` from anything else in the library.
 * A physical record whose capacity is a real number that is not `ln` of a count of states. By `deltaA_eq_zero_of_finite` the capstone needs one wherever `δA ≠ 0`.
-* ~~That all the hypotheses of the capstone can hold together with nonzero bits.~~ Shown in D⁗ (`capstone_inhabited`).
+* ~~That all the hypotheses of the capstone can hold together with nonzero bits.~~ Shown in D⁗ (`merging_inhabited`).
 * `labels_are_lost` from the emitters: that the information the horizon record absorbs is the lost registrations, one bit each. On one pencil, done in D⁷ (`tick_labels_are_lost_iff`, given whole ticks); on every null pencil excluded for whole ticks (`tick_records_vanish`).
 * A value of `σ`.
 
@@ -711,9 +711,9 @@ These are objections an outside referee would raise. Where I hold a view of my o
 
 Lean: `RegistrationHeat/Witness.lean`.
 
-A theorem whose hypotheses cannot hold together says nothing. D″ and D‴ listed as NOT SHOWN that the hypotheses of `balance_iff_einstein` and `einstein_of_horizonSaturated_mergeFree` can be inhabited at once with nonzero bits. They can, on the whole null cone, with whole emitters, in every dimension `d ≥ 3`.
+A theorem whose hypotheses cannot hold together says nothing. D″ and D‴ listed as NOT SHOWN that the hypotheses of `balance_iff_einstein` and `einstein_of_saturated_mergeFree` can be inhabited at once with nonzero bits. They can, on the whole null cone, with whole emitters, in every dimension `d ≥ 3`.
 
-**Verdict: (A).** The capstones' hypotheses, as defined, are jointly satisfiable on the whole null cone with a positive number of lost bits on every null generator (`capstone_inhabited`). Two facts bound what that says, and both are proved or stated below: the region is one point, and each pencil's emitter window depends on the generator as `t²` under `k ↦ t k`. If each whole emitter's lost bits are instead required to scale as `|t|` (covariant linear clocks), whole emitters cannot carry the area law on the whole cone (`covariant_whole_crossings_vanish`), and only a real-valued number of crossings can; for that version the claim would drop to (B), and a real-weighted `LostRegistrars` is not defined here. (Now defined and inhabited: D⁶, `capstone_inhabited_covariant`.)
+**Verdict: (A).** The capstones' hypotheses, as defined, are jointly satisfiable on the whole null cone with a positive number of lost bits on every null generator (`merging_inhabited`). Two facts bound what that says, and both are proved or stated below: the region is one point, and each pencil's emitter window depends on the generator as `t²` under `k ↦ t k`. If each whole emitter's lost bits are instead required to scale as `|t|` (covariant linear clocks), whole emitters cannot carry the area law on the whole cone (`covariant_whole_crossings_vanish`), and only a real-valued number of crossings can; for that version the claim would drop to (B), and a real-weighted `LostRegistrars` is not defined here. (Now defined and inhabited: D⁶, `capstone_inhabited_covariant`.)
 
 ### (a) The witness
 
@@ -726,7 +726,7 @@ A theorem whose hypotheses cannot hold together says nothing. D″ and D‴ list
 | Region | One point. `div` and `extDeriv` are the zero maps; conservation, the contracted Bianchi identity and metric compatibility are `0 = 0`, connectedness is "a function on one point is constant". | `WitnessData.field` |
 | Matter count | For every null `k`, one whole thermal emitter at `T_U`, crossing at label `0`, on the interval `[0, τ₀ σ δA(k)]`. `flux_is_lost_heat` is proved: `κ c ρ k₀² = T_U ln 2 σ c α ρ k₀²`. | `WitnessData.lost`, `lost_reversible`, `lost_bits`, `lost_bits_pos` |
 | Cross-section | Area `A₀ + s δA(k)` for label `s ∈ [0, 1]`, `σ` registrars per unit area. `density` and `area_change` are proved. | `WitnessData.crossSection`, `WitnessData.balance` |
-| Horizon record | At step 0 the record holds a law of entropy `ln 2 σ A₀` with an empty slot; the label has entropy `ln 2 σ δA(k)`; the update writes the label into the slot (injective). Capacity `ln 2 σ ×` area at each end; `entropy_le`, `capacity_start`, `capacity_stop`, `labels_are_lost` are proved. | `appendRecord`, `WitnessData.pencilRecord`, `WitnessData.cut` |
+| Horizon record | At step 0 the record holds a law of entropy `ln 2 σ A₀` with an empty slot; the label has entropy `ln 2 σ δA(k)`; the update writes the label into the slot (injective). Capacity `ln 2 σ ×` area at each end; `entropy_le`, `capacity_start`, `capacity_stop`, `labels_are_lost` are proved. | `mergeRecord` with `f = id`, `WitnessData.pencilRecord`, `WitnessData.cut` |
 
 ### (b) Results
 
@@ -736,10 +736,9 @@ A theorem whose hypotheses cannot hold together says nothing. D″ and D‴ list
 | `WitnessData.einstein_direct` | In the witness, `R − ½ (tr R) G + Λ G = (2π / ħ σ ln 2) T` with `Λ = ½ tr_G R`. | THEOREM |
 | `WitnessData.lost_bits`, `lost_bits_pos` | The witness's bits on the pencil of `k` are `σ δA(k)`, positive on every null generator. | THEOREM |
 | `WitnessData.balance` | The balance holds on every null generator. | THEOREM |
-| `appendRecord_condInfo`, `appendRecord_mergeFree`, `appendRecord_saturated_zero`, `appendRecord_saturated_one` | The appending record absorbs `H(ν)`, merges nothing, and is saturated at both ends when its capacities equal its entropies. | THEOREM |
+| `mergeRecord_condInfo`, `WitnessData.cut_mergeFree`, `WitnessData.cut_saturated` | The record that writes the label itself (`mergeRecord` with `f = id`) absorbs `H(ν)`, merges nothing, and is saturated at both ends when its capacities equal its entropies. | THEOREM |
 | `WitnessData.cut_saturated`, `cut_mergeFree` | `HorizonSaturated` and `HorizonMergeFree` hold in the witness. | THEOREM |
-| `WitnessData.capstone_hypotheses` | For every choice of the data (`ρ, σ, ħ, κ, c > 0`, `A₀ ≥ 0`) and every `d ≥ 3`, all the hypotheses of `einstein_of_horizonSaturated_mergeFree` hold, with the balance and positive bits on every null generator; Einstein's equation follows from that capstone. | THEOREM |
-| `capstone_inhabited` | There exist a horizon field, matter counts, cross-sections with one `σ > 0` and horizon cuts satisfying every hypothesis of `balance_iff_einstein` and `einstein_of_horizonSaturated_mergeFree`, with positive bits on every null generator, and Einstein's equation. | THEOREM |
+| `merging_inhabited` at `θ = l = 1` | There exist a horizon field, matter counts, cross-sections with one `σ > 0` and horizon cuts satisfying every hypothesis of `balance_iff_einstein` and `einstein_of_saturated_mergeFree`, with positive bits on every null generator, and Einstein's equation. | THEOREM |
 | `constantCurvature_deltaA_zero`, `constantCurvature_bits_zero` | If `R = f G` (de Sitter-like), `δA = 0` on every null generator, and under the balance no null pencil loses a bit. Constant curvature cannot be the witness. | THEOREM |
 | `covariant_whole_crossings_vanish` | If the bits of every null pencil are `N(k) b(k)` with `N(k)` natural, `b > 0` and `b(t k) = \|t\| b(k)`, and the area law holds on the whole cone, then `N ≡ 0` and `δA ≡ 0`. | THEOREM (obstruction) |
 | `WitnessData.lost_bits_smul` | The witness's emitter loses `t²` times as much on `t k`: it is not covariant in the sense of `covariant_whole_crossings_vanish`. | THEOREM |
@@ -820,10 +819,10 @@ The choice is what the cross-section's capacity follows: what the record holds (
 | `gained_of_saturated` | Branch S: the cross-section gains `θ · bits` registrars on each null pencil. | THEOREM |
 | `bits_sub_gained`, `balance_fails_of_saturated` | Branch S: the balance fails by exactly `(1 − θ) · bits`; for `θ ≠ 1` and nonzero bits it fails. | THEOREM |
 | `balance_rescaled` | Branch S, one `θ > 0`: the balance holds at the density `σ/θ`. | THEOREM |
-| `einstein_of_saturated_merging`, `newtonG_merging` | (ii) Branch S, one `θ > 0` everywhere: Einstein's equation holds with `G_N = θ/(4ħσ ln 2)`. At `θ = 3/4`, `G_N = 3/(16 ħσ ln 2)`. | THEOREM |
-| `not_einstein_of_saturated_merging` | Branch S, `θ ≠ 1`, nonzero bits somewhere: Einstein's equation with `G_N = 1/(4ħσ ln 2)` fails. | THEOREM |
-| `no_balance_of_varying`, `not_einstein_of_varying` | (iii) Branch S with `θ k₁ ≠ θ k₂` for two null directions that lose bits at one point: no density balances, and Einstein's equation fails for every coupling. The null–null equation reads `k·R k = θ(k) (2π/ħσ ln 2) k·T k`. | THEOREM |
-| `balance_at_iff_deficit`, `einstein_iff_deficit_merging` | (i) Branch D: Einstein's equation with `G_N = 1/(4ħσ ln 2)` holds exactly when every record ends short of its capacity by `(1 − θ) ln 2 · bits`, the merged information. | THEOREM |
+| `balance_iff_einstein` with `balance_rescaled`, `newtonG_merging` | (ii) Branch S, one `θ > 0` everywhere: Einstein's equation holds with `G_N = θ/(4ħσ ln 2)`. At `θ = 3/4`, `G_N = 3/(16 ħσ ln 2)`. | THEOREM |
+| `balance_fails_of_saturated` | Branch S, `θ ≠ 1`, nonzero bits somewhere: Einstein's equation with `G_N = 1/(4ħσ ln 2)` fails. | THEOREM |
+| `no_balance_of_varying` | (iii) Branch S with `θ k₁ ≠ θ k₂` for two null directions that lose bits at one point: no density balances, and Einstein's equation fails for every coupling. The null–null equation reads `k·R k = θ(k) (2π/ħσ ln 2) k·T k`. | THEOREM |
+| `balance_at_iff_deficit`, `einstein_iff_deficit_eq_merged` with `merged_eq` | (i) Branch D: Einstein's equation with `G_N = 1/(4ħσ ln 2)` holds exactly when every record ends short of its capacity by `(1 − θ) ln 2 · bits`, the merged information. | THEOREM |
 
 **Verdict on (1).**
 * (i) **Exact, at `σ`**, in branch D. The mechanism: the cross-section's capacity grows by everything that crosses, `ln 2 · σ δA = ln 2 · bits`; the record fills `θ` of it; the unfilled `1 − θ` is exactly the information the registration merged, exported as heat (`heat_ge_flux`), and kept by the whole (`erased_goes_to_whole`). The horizon is then never saturated after a crossing: it holds `θ` of its new capacity.
@@ -871,8 +870,7 @@ The quantity that does not depend on the branch is the split of the Clausius ent
 
 | Result | Statement | Status |
 | --- | --- | --- |
-| `merging_saturated_inhabited` | Every `d ≥ 3`, every `0 < θ ≤ 1`: all named fields proved, `HorizonSaturated`, `MergingLaw θ`, positive bits on every null generator, Einstein's equation with `G_N = θ/(4ħσ ln 2)`, and for `θ < 1` failure at `σ`. | THEOREM |
-| `merging_unsaturated_inhabited` | Every `d ≥ 3`, every `0 ≤ θ < 1`: all named fields proved, saturated at the start, `MergingLaw θ`, positive bits, end deficit `(1 − θ) ln 2 · bits > 0`, Einstein's equation at `σ`. | THEOREM |
+| `merging_inhabited` | Every `d ≥ 3`, every `0 ≤ θ ≤ 1`, every `l ≥ θ`, `l > 0`: all named fields proved, saturated at the start, `MergingLaw θ`, positive bits on every null generator, cross-section density `l σ`, end deficit `(l − θ) ln 2 · bits`; Einstein's equation holds at `σ` and at no other density. `l = θ` is saturated at both ends, `l = 1` is the balance. | THEOREM |
 
 The pencil record writes the first component of a history `(a, b)` whose components have entropies `θ h` and `(1 − θ) h`, `h = ln 2 σ δA(k)` (`exists_probDist_entropy`). These laws are chosen to meet the hypotheses: a consistency proof on a one-point region, as in D⁗.
 
@@ -908,32 +906,23 @@ These are objections an outside referee would raise. Where I hold a view of my o
 
 Lean: `RegistrationHeat/Weighted.lean`, `RegistrationHeat/WitnessCovariant.lean`, `RegistrationHeat/WitnessExtended.lean`.
 
-D⁗ left two limits on `capstone_inhabited`: the region is one point, and each whole emitter's window grows as `t²` under `k ↦ t k`, while emitters whose lost count scales as `|t|` cannot carry the area law in whole numbers (`covariant_whole_crossings_vanish`). Both are removed here, separately and together.
+D⁗ left two limits on `merging_inhabited`: the region is one point, and each whole emitter's window grows as `t²` under `k ↦ t k`, while emitters whose lost count scales as `|t|` cannot carry the area law in whole numbers (`covariant_whole_crossings_vanish`). Both are removed here, separately and together.
 
 **Answers.** The capstones' hypotheses are jointly satisfiable (i) with covariant clocks, (ii) on an extended region with non-constant fields, and (iii) with both at once. In (i) the number of crossings per pencil is real. In (ii) and (iii) the region is the lattice `ℤ × ℤ` with difference operators. The Fréchet derivative on `ℝ` cannot serve, because `SpacetimeDiffGeom` takes its operators on all functions (proved below). `R` is the trace-reversed `T`, not the Ricci tensor of a constructed metric.
 
 ### (a) The weighted count
 
-`WeightedFamily` gives each emitter `i` a weight `w i ≥ 0`. The pencil's count is `Σ w i ×` (the lost count of `i`). It is a `TickCount`, and the weighted ledger is a `RegistrationHeat`: Clausius and `paid_only_registered` both survive nonnegative weights. `WeightedLostRegistrars` is `LostRegistrars` with weighted families. Its named hypothesis is the same `flux_is_lost_heat`, now with weighted heat.
+`EmitterFamily.weigh` gives each emitter `i` a weight `w i ≥ 0`. The pencil's count is `Σ w i ×` (the lost count of `i`). It is a `TickCount`, and the weighted ledger is a `RegistrationHeat`: Clausius and `paid_only_registered` both survive nonnegative weights. `WeightedLostRegistrars` is `LostRegistrars` with weighted families. Its named hypothesis is the same `flux_is_lost_heat`, now with weighted heat.
 
 What a weight counts: `w i` is the number of registrars that emitter `i` stands for, as a density per unit cross-section times the pencil's cross-section (the reading of `ContinuumPencils`). In ℕ the weight is a multiplicity of whole emitters (`expand_count`). There is also a formal equivalent, proved: a weight `w > 0` on one emitter gives the same lost count as one emitter with `ħ / w` in its ledger, which registers `w` times per original thermal tick (`Emitter.scale_lost`, `Emitter.scale_ħ`). Read that way a weight is a registration rate (premise 1). But that emitter no longer ticks at the horizon's `2π / κ`, and its count is not covariant. The covariant witness keeps every emitter at the horizon's `ħ` (`AtHorizonTick`), so its weights are not a change of `ħ`.
 
 | Result | Statement | Status |
 | --- | --- | --- |
-| `countWSum_elapsed`, `ledgerWSum`, `ledgerWSum_reversible` | A weighted sum (weights `≥ 0`) of counts is a count; of ledgers at one temperature, a ledger; reversible if each is. | THEOREM |
+| `EmitterFamily.weigh`, `weigh_elapsed`, `weigh_lostHeat`, `weigh_ledger` | A family with weights `≥ 0` is a family, with the weighted count and heat and the same `k_B`, temperature and reversibility. So the heat law, the balance and Einstein's equation hold for weighted counts as they stand. (23 Dec 2026: this replaces `WeightedFamily`, `WeightedLostRegistrars` and `WeightedBalance`, which repeated them.) | THEOREM |
 | `Emitter.scale_lost`, `Emitter.scale_ħ` | Weight `w > 0` on an emitter = one emitter with `ħ / w`: lost count `w ×` the original's at every reading. | THEOREM |
-| `WeightedFamily.pencilCount_elapsed`, `pencilBits_common` | Weighted bits are `Σ w i ×` each emitter's lost ticks; with one common loss `b`, (total weight) `× b`. | THEOREM |
-| `WeightedFamily.lostHeat_ge`, `lostHeat_eq` | Clausius for the weighted pencil; equality with reversible emitters. | THEOREM |
-| `ofFamily_count`, `ofFamily_lostHeat`, `expand_count`, `expand_lostHeat` | Weights `1` give the old count and heat; weights `m i ∈ ℕ` give the count and heat of the whole family with `m i` copies of each emitter. | THEOREM |
-| `WeightedLostRegistrars.heat_ge`, `heat_law`, `nullEnergy` | `δQ ≥ T_U ln 2 · bits`; `=` with reversible emitters; the flux identification implies the null energy condition. | THEOREM |
-| `WeightedLostRegistrars.einstein_of_lost_registrations` | Weighted bits, flux identification, reversible emitters, `σ` bits per unit area (named): `(2π/ħη) T = R + f G`, unique `f`, `d ≥ 3`. | THEOREM |
-| `weighted_balance_iff_clausius`, `weighted_balance_iff_einstein` | The weighted balance is Clausius with `η = σ ln 2`; over a connected region, it holds everywhere exactly when Einstein's equation holds with some `Λ`. | THEOREM |
-| `WeightedHorizonCut.balance_iff`, `balance_of_saturated_mergeFree` | Saturated at the start: balance ⇔ end deficit = merged information; saturated and merge-free ⇒ balance. | THEOREM |
-| `weighted_einstein_iff_deficit_eq_merged`, `weighted_einstein_of_horizonSaturated_mergeFree` | The capstones with weighted matter counts. | THEOREM |
-| `LostRegistrars.toWeighted`, `toWeighted_bits`, `heat_law_of_weighted`, `einstein_of_lost_registrations_of_weighted`, `balance_iff_einstein_of_weighted`, `einstein_iff_deficit_eq_merged_of_weighted`, `einstein_of_horizonSaturated_mergeFree_of_weighted` | The whole-emitter statements are the weighted ones at weight `1`. | THEOREM (corollaries) |
+| `WeightedHorizonCut` and its two capstones (removed 23 Dec 2026) | A copy of `HorizonCut` for weighted counts, with nothing resting on it. | removed |
 | `weight_density_law` | Bits `= W(k) b(k)`, `b > 0`, `b(t k) = \|t\| b(k)`, area law on the null cone ⇒ `W(t k) = \|t\| W(k)`. | THEOREM |
 | `weight_eq_of_area` | Under the area law `W(k) = η δA(k) / (ln 2 · b(k))`: the weight is fixed by the geometry. | THEOREM |
-| `WeightedLostRegistrars.density_law` | The same for a weighted matter count whose emitters all lose `b(k)` over the pencil: the total weight scales as `\|t\|`. | THEOREM |
 
 **The density law is content.** A covariant per-emitter count forces the number of crossings per pencil to scale as the normalisation of the generator: `W(t k) = |t| W(k)`. This is the |t| of the label running `1/|t|` as fast (`continuumBits_smul_rates`). Whole numbers cannot do it (`covariant_whole_crossings_vanish`), and real weights can.
 
@@ -973,13 +962,13 @@ A region is `SpacetimeDiffGeom`. Its `div` and `extDeriv` are linear maps on all
 | `LatticeData.connected` | `extDeriv f = 0` ⇒ `f` constant on `ℤ × ℤ`. | THEOREM |
 | `T_ne_time`, `T_ne_space`, `R_ne_space` | `T` changes along both labels; `R` along `x^j`. | THEOREM |
 | `LatticeData.point` | Every lattice point carries a `WitnessPoint` (`flux_eq` from `k·R k = α k·T k` on the null cone). | THEOREM |
-| `capstone_inhabited_extended` | In every `d ≥ 3`: a horizon field on `ℤ × ℤ` with difference operators, non-constant `T`, `R`, `div R ≠ 0`, `extDeriv (tr R) ≠ 0`, and whole-emitter counts, cross-sections and cuts satisfying every hypothesis of `einstein_of_horizonSaturated_mergeFree`, with positive bits and Einstein's equation. | THEOREM (ii) |
+| `capstone_inhabited_extended` | In every `d ≥ 3`: a horizon field on `ℤ × ℤ` with difference operators, non-constant `T`, `R`, `div R ≠ 0`, `extDeriv (tr R) ≠ 0`, and whole-emitter counts, cross-sections and cuts satisfying every hypothesis of `einstein_of_saturated_mergeFree`, with positive bits and Einstein's equation. | THEOREM (ii) |
 | `capstone_inhabited_extended_covariant` | The same region with covariant weighted counts at the horizon's `ħ`, total weight scaling as `\|t\|`, and every hypothesis of `weighted_einstein_of_horizonSaturated_mergeFree`. | THEOREM (iii) |
 | `no_linearMap_eq_deriv`, `no_extDeriv_component_deriv`, `deriv_not_additive`, `deriv_step` | The continuum obstruction above. | THEOREM (obstruction) |
 
 ### Named hypotheses (D⁶)
 
-New: `WeightedLostRegistrars.flux_is_lost_heat`, `WeightedLostRegistrars.LostBitsPerArea`, `WeightedBalance`, and `WeightedHorizonCut`'s `capacity_start`, `capacity_stop`, `labels_are_lost`, `HorizonSaturated`, `HorizonMergeFree`. These are the D′–D‴ hypotheses with weighted bits. Every one is proved in the witnesses. `WitnessPoint.flux_eq` is a hypothesis of the construction only, and each instance proves it.
+New: `WeightedLostRegistrars.flux_is_lost_heat`, `WeightedLostRegistrars.LostBitsPerArea`, and `WeightedBalance`. These are the D′–D‴ hypotheses with weighted bits. Every one is proved in the witnesses. `WitnessPoint.flux_eq` is a hypothesis of the construction only, and each instance proves it.
 
 ### NOT SHOWN (D⁶)
 
@@ -1068,7 +1057,7 @@ Both records below absorb the same thing, `ln 2` per fair tick, and both are `ce
 | `GainsCrossers` | The registrars the cross-section gains are the crossing emitters (weights `W`), each losing `b k` ticks: `gained = W`, `bits = W b`. The lattice-cut reading of `cutFamily` and `cut_bits` (one emitter per crossing link, `ℓ = Δ/τ₀`). | NAMED HYPOTHESIS |
 | `gainsCrossers_not_covariant` | With the heat law and `GainsCrossers`, per-emitter losses that scale as `\|t\|` (the covariant clocks of D⁶) force zero bits on every null pencil. | THEOREM (obstruction) |
 
-**Verdict on (3).** The model does not decide. Both branches are inhabited by the built record on one pencil, with the same arriving ticks and the same write map; they differ in whether the cross-section's capacity counts a registrar for every arriving tick (D: `countRecordTick_branchD`) or for every written cell (S: `countRecordCell_branchS`). On the whole null cone neither can be inhabited by tick records (`tick_records_vanish`). The fact that would decide is the number `ℓ` of lost ticks per registrar the cross-section gains: the balance at `σ`, and so Einstein's equation with `G_N = 1/(4ħσ ln 2)`, holds exactly when `ℓ = 1` (`balance_iff_one_tick`); saturation at the end holds exactly when `θ ℓ = 1`, and then the cross-section gains `θ · bits` (`gained_of_saturated`); with that on every null pencil and one `θ`, `einstein_of_saturated_merging` gives `G_N = θ/(4ħσ ln 2)`. In the lattice cut, `ℓ = Δ/τ₀`: the window of own proper time after crossing, in thermal ticks. With `θ < 1` the two are exclusive for nonzero bits, and `θ ℓ ≤ 1` always (`theta_le_inv_ell`). Under `GainsCrossers` the per-emitter loss must be invariant under `k ↦ t k`, not covariant (`gainsCrossers_not_covariant`), so the covariant witness of D⁶ is not a `GainsCrossers` model.
+**Verdict on (3).** The model does not decide. Both branches are inhabited by the built record on one pencil, with the same arriving ticks and the same write map; they differ in whether the cross-section's capacity counts a registrar for every arriving tick (D: `countRecordTick_branchD`) or for every written cell (S: `countRecordCell_branchS`). On the whole null cone neither can be inhabited by tick records (`tick_records_vanish`). The fact that would decide is the number `ℓ` of lost ticks per registrar the cross-section gains: the balance at `σ`, and so Einstein's equation with `G_N = 1/(4ħσ ln 2)`, holds exactly when `ℓ = 1` (`balance_iff_one_tick`); saturation at the end holds exactly when `θ ℓ = 1`, and then the cross-section gains `θ · bits` (`gained_of_saturated`); with that on every null pencil and one `θ`, `balance_iff_einstein` with `balance_rescaled` gives `G_N = θ/(4ħσ ln 2)`. In the lattice cut, `ℓ = Δ/τ₀`: the window of own proper time after crossing, in thermal ticks. With `θ < 1` the two are exclusive for nonzero bits, and `θ ℓ ≤ 1` always (`theta_le_inv_ell`). Under `GainsCrossers` the per-emitter loss must be invariant under `k ↦ t k`, not covariant (`gainsCrossers_not_covariant`), so the covariant witness of D⁶ is not a `GainsCrossers` model.
 
 ### (f) The bath
 
@@ -1232,7 +1221,7 @@ The forced heat of each inhabited case, per crossing bit, in units of `k_B T ln 
 | `least_saturatedStop_iff_balance` | For a selected member, saturated at the end ⇔ the balance, on every null pencil: branches S and D are one condition. | THEOREM |
 | `slackRecord_facts` | On one pencil: the count record of `a ≥ 1` ticks, all written, with capacity slack `e ≥ 0`, is saturated at the start, absorbs `a ln 2`, merges nothing, exports zero heat, gains `a ln 2 + e` of capacity, and is saturated at the end iff `e = 0`. So `ℓ = 1` (`e = 0`) and `ℓ < 1` (`e > 0`) are both minimisers, at zero heat. | THEOREM |
 | `least_balance_rescaled` | A member whose bits are `ℓ ×` the gain on every null pencil, one `ℓ > 0`, balances at the density `ℓ σ`. No selection used. | THEOREM |
-| `einstein_iff_saturatedStop_of_least` | `d ≥ 3`, `SpacetimeHorizonField`, reversible `LostRegistrars` (named flux identification), at every point a family containing a member with `θ = 1` and a selected member of density `σ`: Einstein's equation with coupling `2π/(ħ σ ln 2)` ⇔ every selected record is saturated at the end of every null pencil. | THEOREM |
+| `einstein_iff_saturated_of_mergeFree` with `least_mergeFree` | `d ≥ 3`, `SpacetimeHorizonField`, reversible `LostRegistrars` (named flux identification), at every point a family containing a member with `θ = 1` and a selected member of density `σ`: Einstein's equation with coupling `2π/(ħ σ ln 2)` ⇔ every selected record is saturated at the end of every null pencil. | THEOREM |
 
 **Verdict, form H.** It selects (iii), the merge-free record, and nothing else among `θ`: wherever bits cross, `θ = 1`. With it the branches coincide (S ≡ D), the `R(n)` record and every `θ < 1` record are excluded, and the bath is not selected (at `θ = 1` the forced heat is zero at every bath). It does not select (i): `ℓ` is left anywhere in `(0, 1]`, with the same zero heat (`slackRecord_facts`), and the coupling is then `2π/(ħ σ ℓ ln 2)` (`least_balance_rescaled`, with `balance_iff_einstein`). Einstein's equation at `σ` needs `ℓ = 1`, which holds with or without the principle as `balance_iff_one_tick`, and which under form H is the same as saturation at the end. The selection is conditional on the family containing a merge-free member (a hypothesis of `least_mergeFree`); the witness supplies one.
 
@@ -1258,7 +1247,7 @@ COMPARISON (existing, a different accounting). Per job, with each class merged o
 
 ### (d) The hypotheses of the capstones after D⁹
 
-For `einstein_of_horizonSaturated_mergeFree` and `einstein_iff_deficit_merging`.
+For `einstein_of_saturated_mergeFree` and `einstein_iff_deficit_eq_merged` with `merged_eq`.
 
 | Hypothesis | Status |
 | --- | --- |
@@ -1518,7 +1507,6 @@ D¹¹ built `arrivalCut N`, a finite cut of the reversible shift that writes eac
 | `wholeTicks`, `wholeTicks_sub_lt` | The whole numbers a `TickCount` passes over `[p, q]`, `⌊A(q)⌋ − ⌊A(p)⌋`; within less than one of `A.elapsed p q`. | Definition, THEOREM |
 | `wholeTicks_eq_iff`, `wholeTicks_add` | Exact exactly when the fractional parts at the two ends agree. Additive along the label: the ticks of `[p, r]` are those of `[p, q]` followed by those of `[q, r]`. | THEOREM |
 | `LostRegistrars.arrivals`, `arrivals_sub_lt` (and the weighted forms) | The pencil's arrivals: the whole ticks of its lost count, `(L.family k).pencilCount`, over its interval; within one tick of `L.bits k`. | Definition, THEOREM |
-| `WeightedLostRegistrars.bits_smul` | The weighted count is quadratic along null rays (from its heat law). | THEOREM |
 | `tickRecord`, `tick_condInfo`, `tick_mergedInfo`, `tick_heat`, `tick_mergeFree` | The record of fair ticks with `N` cells and its own capacity. It absorbs `J ln 2`, merges `(J − min(J, N)) ln 2`, and exports `k_B T ln 2` per dropped arrival; with room, nothing. | Definition, THEOREM |
 | `tick_core`, `tick_least` | Its records are the core cut's memories, with count zero. With room it exports no heat, so no record pays less. | THEOREM |
 | `arrival_labels_are_lost_iff` | Run for `J` arrivals, it absorbs `ln 2 ×` the lost bits exactly when the pencil loses `J` whole ticks. | THEOREM |
@@ -1575,7 +1563,7 @@ D¹¹ built `arrivalCut N`, a finite cut of the reversible shift that writes eac
 | Result | Statement | Status |
 | --- | --- | --- |
 | `einstein_of_arrival_cells` | `d ≥ 3`; `SpacetimeHorizonField`; at every point reversible `LostRegistrars` and a `CrossSection` at one `σ`; `CellsAreRegistrars C J` at every point. Then `R − ½(tr R) G + Λ G = (2π/ħσ ln 2) T` for some `Λ`: `G_N = 1/(4ħσ ln 2)`. | THEOREM |
-| `einstein_iff_bounded_mismatch` | The same, any whole cell count `c`: Einstein's equation at `σ` ⇔ at every point `J − c` is bounded along every null ray. | THEOREM |
+| `balance_iff_bounded_mismatch` | The same, any whole cell count `c`: Einstein's equation at `σ` ⇔ at every point `J − c` is bounded along every null ray. | THEOREM |
 | `weighted_einstein_of_arrival_cells` | The same with weighted matter counts (arrivals = whole ticks of the weighted count). | THEOREM |
 | `arrival_capstone` | Records with room on every pencil, the cross-section gaining their filled cells to within one: Einstein's equation, and on every null pencil the balance, `ℓ = 1`, a record that merges nothing, exports no heat, is full against its own capacity, and absorbs `ln 2 × bits` to within one bit. | THEOREM |
 | `arrival_inhabited`, `arrival_inhabited_metric` | The one-point witness of D⁗ and the metric region `e^{2x⁰} η` of D¹⁰ (light-ray `δA`, non-constant fields) satisfy `CellsAreRegistrars` with the arrivals at every point, with positive bits on every null generator. | THEOREM |
@@ -1589,7 +1577,7 @@ D¹¹ built `arrivalCut N`, a finite cut of the reversible shift that writes eac
 
 It also uses three constructions: the arrivals as whole ticks presented in the order of the label (the presentation, D¹¹'s named choice); fair independent ticks; and the first-blank write.
 
-**Which identification carries the content.** `CellsAreRegistrars` carries the balance: given 3, it is equivalent to it (`cells_iff_balance`). `flux_is_lost_heat` carries the matter side (the heat law), and `density` with `σ` carries the coupling. So this is not a derivation of Einstein's equation from the premises. It is an exact reduction: Einstein's equation at `σ` holds exactly when, at every point and along every null ray, the cells the cross-section gains and the registrations that cross it differ by a bounded whole number (`einstein_iff_bounded_mismatch`). Least forced heat is not used. The record with room pays zero heat and no record pays less (`tick_least`), which agrees with form H. `Member` cannot host it on the cone, because `Member` needs exact `labels_are_lost` (`tick_labels_vanish`).
+**Which identification carries the content.** `CellsAreRegistrars` carries the balance: given 3, it is equivalent to it (`cells_iff_balance`). `flux_is_lost_heat` carries the matter side (the heat law), and `density` with `σ` carries the coupling. So this is not a derivation of Einstein's equation from the premises. It is an exact reduction: Einstein's equation at `σ` holds exactly when, at every point and along every null ray, the cells the cross-section gains and the registrations that cross it differ by a bounded whole number (`balance_iff_bounded_mismatch`). Least forced heat is not used. The record with room pays zero heat and no record pays less (`tick_least`), which agrees with form H. `Member` cannot host it on the cone, because `Member` needs exact `labels_are_lost` (`tick_labels_vanish`).
 
 ### Named hypotheses (D¹²)
 
@@ -1823,7 +1811,7 @@ The inputs of `einstein_of_crossings`, all still in place: `d ≥ 3`; `Spacetime
 | `crossingTime_quadratic_iff` | Same reading: crossings over a crossing time `b T^D` are quadratic exactly when `D = 2`. | THEOREM (under the reading) |
 | `cut_and_crossingTime_not_both` | No `D` makes both quadratic. | THEOREM |
 
-The `t²` has one source: the bits and the gain are values of quadratic forms in `k` (`deltaA_smul`, `LostRegistrars.bits_smul`). The dimension of the cut enters both through the shared pencil weight `c = ∫(−λ) dλ dA` of `HorizonGeometry`, and it cancels from the balance. So `quadratic_bounded_vanish`, `count_balance_iff`, `balance_iff_bounded_mismatch` and `einstein_iff_bounded_mismatch` hold for every `d`, and `arrival_inhabited` inhabits them for every `d ≥ 3`. The balance is consistent in every dimension. It does not select one.
+The `t²` has one source: the bits and the gain are values of quadratic forms in `k` (`deltaA_smul`, `LostRegistrars.bits_smul`). The dimension of the cut enters both through the shared pencil weight `c = ∫(−λ) dλ dA` of `HorizonGeometry`, and it cancels from the balance. So `quadratic_bounded_vanish`, `count_balance_iff`, `balance_iff_bounded_mismatch` and `balance_iff_bounded_mismatch` hold for every `d`, and `arrival_inhabited` inhabits them for every `d ≥ 3`. The balance is consistent in every dimension. It does not select one.
 
 The reading "ray parameter = linear size" is not in the model. Under it, the horizon's `t²` matches the cut's cells at `D = 3` and the crossings over a crossing time at `D = 2`. Which count is the pencil's lost count depends on the pencil's interval: one step, or one crossing time. The library leaves that interval free (`LostRegistrars.start`, `stop`).
 
@@ -2437,7 +2425,7 @@ Against it, `swap_dichotomy`: for a swap of the cut's mode with a mode beyond it
 
 ### (f) Consequences for the unification path
 
-**(1) `AreaIsCount` / `CellsAreRegistrars` for the model's horizon: not supplied.** The model's horizon record is a count whose size is the number of crossing links, by theorem: cells exist only on the horizon. But what it gives is a rate fixed by the links the horizon holds (`horizon_desc_heat`: `|Y| log₂ |S|` per step), the held-not-gained situation of D¹⁵ again, now with the bulk unregistered. `fixed_rate_not_gain` (THEOREM): reading the step count as the parameter along a null generator, a horizon registering at a fixed rate per step stays within a bounded distance of a `CrossSection`'s gain (`σ δA`, quadratic along the ray) only if that generator does not focus and the rate is zero. So `einstein_iff_bounded_mismatch` and `einstein_of_arrival_cells` cannot be applied with the model's count as `c`. Remaining inputs: (i) a horizon whose link number grows by what crosses it (a gain, which D¹⁶'s growth rule supplies for the record but `growth_rule_not_balance` shows is not enough); (ii) the geometric `δA = c k·R k`, still supplied by `HorizonGeometry` from a metric not built from the exchange; (iii) the identification of the record's step with the ray parameter.
+**(1) `AreaIsCount` / `CellsAreRegistrars` for the model's horizon: not supplied.** The model's horizon record is a count whose size is the number of crossing links, by theorem: cells exist only on the horizon. But what it gives is a rate fixed by the links the horizon holds (`horizon_desc_heat`: `|Y| log₂ |S|` per step), the held-not-gained situation of D¹⁵ again, now with the bulk unregistered. `fixed_rate_not_gain` (THEOREM): reading the step count as the parameter along a null generator, a horizon registering at a fixed rate per step stays within a bounded distance of a `CrossSection`'s gain (`σ δA`, quadratic along the ray) only if that generator does not focus and the rate is zero. So `balance_iff_bounded_mismatch` and `einstein_of_arrival_cells` cannot be applied with the model's count as `c`. Remaining inputs: (i) a horizon whose link number grows by what crosses it (a gain, which D¹⁶'s growth rule supplies for the record but `growth_rule_not_balance` shows is not enough); (ii) the geometric `δA = c k·R k`, still supplied by `HorizonGeometry` from a metric not built from the exchange; (iii) the identification of the record's step with the ray parameter.
 
 **(2) Event horizon or every record's own horizon.** Every theorem above is quantified over the cut `π`: what makes a cut register is that content crosses it and does not return to it (`LostForever`, `FreshInflow`). Nothing in the model refers to a horizon shared by all outside records. An accelerated record loses access to what crosses its own horizon in the kinematics (`rindler_receives_iff`, `rindler_two_clocks`: the same capped `outsideRecord` as `Schwarzschild.record_eq_outsideRecord`), so if the substrate content beyond it never returns to that record, (c) and (e) apply and it registers. **Reading used: cut-relative.** On it, premise 18's "black hole event horizon" is the case in which the one-way cut is the same for every outside record, and the local theorems (a horizon through every point for the record accelerated there) stand. That the accelerated record's cut is `LostForever` in the substrate is NOT SHOWN: it needs the exchange graph to carry the record's worldline. **The choice is the author's.** If only event horizons register, the local derivation of Einstein's equation at every point loses its registrations, and what replaces it is NOT SHOWN.
 
@@ -2631,12 +2619,12 @@ There are three ways to charge the matter side of the balance.
 | `settled_rescaled` | One `θ₀ > 0` on a pencil: the full charge is the settled gain over `θ₀` (the form of D⁵'s `balance_rescaled`). | THEOREM |
 | `settled_no_constant_of_varying` | Two ringing pencils with different `θ`: no single constant relates the settled gain to the full charge on both (the form of D⁵'s `no_balance_of_varying`). | THEOREM |
 
-**Stated precisely.** On the route of D¹² and D¹⁶, Einstein's equation at `σ` holds exactly when, at every point, the registrations charged and the cells gained differ by an amount bounded along every null ray (`einstein_iff_bounded_mismatch`). For a ringdown:
+**Stated precisely.** On the route of D¹² and D¹⁶, Einstein's equation at `σ` holds exactly when, at every point, the registrations charged and the cells gained differ by an amount bounded along every null ray (`balance_iff_bounded_mismatch`). For a ringdown:
 * With the programme's own charge (lost registrations), the mismatch is zero at every label. Ringing does not break the balance. What ringing does is delay the area: the area at label `n` is short of its settled value by `θ × swinging(n)`.
 * With a charge made when energy reaches the horizon's exchange, net of what escapes, the mismatch at every finite label is `θ × swinging(n)`, quadratic along rays and nonzero on every pencil that rings. So it is not bounded, and the reduction gives Einstein's equation only for the settled horizon (the label limit). The lead's reading that "the unregistered remainder along a ray is bounded" is **false at every finite label**. The nearest true statements are that its sum over labels is finite (`mismatch_hasSum`) and that it tends to zero (`mismatch_tendsto`).
 * With the full charge `E₀`, the settled horizon is balanced only at `θ = 1`. One `θ` rescales the charge, which is D⁵'s branch S. A direction-dependent `θ` admits no constant.
 
-**`θ` against D⁵.** D⁵'s `MergesFraction θ` splits what the record absorbs into the part kept (`θ`) and the part merged (`1 − θ`), and the merged part is paid: heat `≥ k_B T ln 2` per bit (`heat_ge_merging`). The ringdown's `1 − θ` is not absorbed by the horizon at all. It leaves unread and pays nothing: the horizon ledger's heat is the registered energy only (`horizon_heat_eq_registered_iff`). So `θ_ring` is D⁵'s `θ` in the balance algebra (the three theorems above have the same form), and it is not D⁵'s `θ` in the heat. The two agree only at `θ = 1`. The composition with `einstein_iff_bounded_mismatch` is not built in Lean: there the cell counts are whole numbers, and here the counts are real.
+**`θ` against D⁵.** D⁵'s `MergesFraction θ` splits what the record absorbs into the part kept (`θ`) and the part merged (`1 − θ`), and the merged part is paid: heat `≥ k_B T ln 2` per bit (`heat_ge_merging`). The ringdown's `1 − θ` is not absorbed by the horizon at all. It leaves unread and pays nothing: the horizon ledger's heat is the registered energy only (`horizon_heat_eq_registered_iff`). So `θ_ring` is D⁵'s `θ` in the balance algebra (the three theorems above have the same form), and it is not D⁵'s `θ` in the heat. The two agree only at `θ = 1`. The composition with `balance_iff_bounded_mismatch` is not built in Lean: there the cell counts are whole numbers, and here the counts are real.
 
 COMPARISON (standard, not proved here). In general relativity the horizon area grows during ringdown at second order in the perturbation, as the square of the mode's amplitude, so it approaches its final value at twice the amplitude decay rate (Hawking and Hartle, Commun. Math. Phys. 27, 283 (1972), for the tidal heating of a horizon; the area theorem, Hawking, Phys. Rev. Lett. 26, 1344 (1971)). The model's area deficit `θ s^n E₀/price` decays at rate `2γ` per unit label, the same structure.
 
@@ -2700,7 +2688,7 @@ COMPARISON (standard, not proved here). The membrane paradigm gives a horizon a 
 * `ThermalMonodromy` from the model, its sign, and why it could hold only asymptotically.
 * What one ringing quantum pays (content `ln 2` or state count `ln 3`). See (e).
 * The registered energy as `MatterSubstrate`'s tied-up energy of prime-torus patterns.
-* The composition with `einstein_iff_bounded_mismatch` (whole-number cell counts there, real counts here).
+* The composition with `balance_iff_bounded_mismatch` (whole-number cell counts there, real counts here).
 * That a ringing horizon's shear is registered with the ringdown's `θ`.
 * Polarisation, angular dependence and the `ℓ` of the mode. The model has one mode.
 
@@ -3962,7 +3950,7 @@ So unabsorbed light gravitates in full on this ledger, as premise 1 requires ("C
 
 | Result | Statement | Status |
 | --- | --- | --- |
-| `einstein_of_capacity_area` | At a point, `d ≥ 3`: `NullEnergy` on every null generator and the area law `ln 2 · capacityBits = η δA` give `(2π/ħη) T = R + f G`, unique `f` (through `einstein_of_registration`). | THEOREM |
+| `einstein_of_registration` with `toPencilRegistration` | At a point, `d ≥ 3`: `NullEnergy` on every null generator and the area law `ln 2 · capacityBits = η δA` give `(2π/ħη) T = R + f G`, unique `f` (through `einstein_of_registration`). | THEOREM |
 | `einstein_iff_capacity_area` | On a region with `SpacetimeHorizonField` and `NullEnergy` everywhere: Einstein's equation with coupling `2π/(ħ σ ln 2)` holds for some `Λ` **exactly when** `capacityBits = σ δA` on every null generator at every point (through `clausius_iff_einstein`). | THEOREM |
 | `CapacityBoundary`, `linkGain_eq` | The boundary record of section R with one entry per whole bit of lost capacity (`wholeCapacity 1 T_U δQ`; `EntryPerBit` built into the entry type) and `NoInterior`: links gained = whole bits of lost capacity. `mk'`: every horizon carries one. | CONSTRUCTION, NAMED HYPOTHESIS `NoInterior` |
 | `LinksAreCapacity B a` | On every null generator `|δA − a · linkGain| < a`: "links cut = lost capacity", to within one link's area. | NAMED HYPOTHESIS |

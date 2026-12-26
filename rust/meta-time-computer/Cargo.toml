@@ -1,0 +1,12 @@
+[package]
+name = "meta-time-computer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-std verification of reversible Fredkin/Toffoli compute fidelity, coupled bistable hysteresis memory loops, and entangled anchor tick dilation"
+license = "MIT"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -1,0 +1,12 @@
+[package]
+name = "dm-landscape"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-std multi-architecture discovery engine for transient prime dimension, 1-1/D scaling laws, Bullet Cluster architectures, and 2D patch orientation phases"
+license = "MIT"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

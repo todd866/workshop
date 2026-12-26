@@ -20,7 +20,7 @@ partly rebuilt in Lean here.
 - *How we read it.* The seven curled-up directions are ways for the whole to change, not small places. What the four-dimensional record sees is one
   number: the energy locked into how they are set.
 - *What Lean says.* Given the paper's own error estimates, the dip exists and its energy is positive. In our terms, vacuum energy that is locked
-  in this way fits in a whole exactly when it is not negative. ([#451](https://github.com/todd866/nine-fourths/pull/451))
+  in this way fits in a whole exactly when it is not negative. ([the census](DESITTER_M_CENSUS.md))
 - *Where we differ.* The paper starts with space and time and hides seven directions. We start with no space and no time. We do not predict the size
   of the acceleration: it is a free number for us.
 
@@ -34,7 +34,7 @@ partly rebuilt in Lean here.
   back has never been registered. The `t` in the equations is a label, and not a clock.
 - *What Lean says.* To read the pairing at any set of sites costs at least half the energy gap, which is more than the energy at which the mirrors
   are kept out. So nobody can look at the pairing for free. The paper's hardest step, that this works on a grid of any size, is not checked.
-  ([#453](https://github.com/todd866/nine-fourths/pull/453))
+  ([the census](CHIRAL_LATTICE_CENSUS.md))
 - *Where we differ.* This is a theory of a force, and we do not have one yet.
 
 ## The main programmes

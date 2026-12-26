@@ -173,6 +173,19 @@ def frame (p : Vec (m + 1)) : PointFrame (R.metric pos) p where
   E := R.axes p
   orthonormal := R.orthonormal pos p
 
+/-- **A field is read when only its light cone is blind.** Nothing is asked of its lengths but that they are quadratic and that a tick has the
+interval `-1`. -/
+def ofCone {m : ℕ} {T : ℝ} {L : Fin m → ℝ} {g : Vec (m + 1) → Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (pos : 0 < T ∧ ∀ X, 0 < L X)
+    (smooth : ∀ a b, ContDiff ℝ ∞ fun p => g p a b) (E : Vec (m + 1) → Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ)
+    (symm : ∀ p, ((E p)ᵀ * g p * E p).IsSymm) (tick : ∀ p, ((E p)ᵀ * g p * E p) 0 0 = -1)
+    (cone : ∀ p (X : Fin m) v, RecordCone.quad ((E p)ᵀ * g p * E p) v = 0 →
+      RecordCone.quad ((E p)ᵀ * g p * E p) (Function.update v X.succ (-v X.succ)) = 0)
+    (light : ∀ p X, RecordCone.quad ((E p)ᵀ * g p * E p) (RecordCone.turn T L X) = 0) : ReadBy T L g where
+  smooth := smooth
+  E := E
+  interval p := .of_cone (symm p) (by rw [tick p]; norm_num) pos.1.ne' (fun X => (pos.2 X).ne') (cone p) (light p)
+  tick := tick
+
 end ReadBy
 
 section
@@ -308,68 +321,40 @@ end Gravity
 
 /-! ## The record -/
 
-open DimensionalUnification.S6b Finset
+open DimensionalUnification.S6b
 
-variable {m : ℕ}
-
-/-- **A synchronised record** of a job with `m` indices, so of `n^m` histories. It has one direction for each index, and it writes
-every phase that its counts pass through. -/
-structure SyncRecord (m : ℕ) where
-  n : ℕ
-  [n_ne : NeZero n]
+/-- **Everything that the chain from a record to Einstein's equation starts from.** A synchronised record of a job with `m` indices, so of
+`n^m` histories, with one direction for each index, and what it reads. The two halves share the record: its count, its directions and
+their extents. -/
+structure Premises (m n : ℕ) [NeZero n] extends SyncRecord (Fin m → ZMod n) m,
+    Gravity (toSyncRecord.T : ℝ) (fun X => (L X : ℝ)) toSyncRecord.positive where
   many : 1 < n
-  /-- The extent of each direction. -/
-  L : Fin m → ℕ
-  [L_ne : ∀ X, NeZero (L X)]
-  record : (Fin m → ZMod n) → Phase L
-  ζ : Fin m → ℂ
-  root : ∀ X, IsPrimitiveRoot (ζ X) (L X)
-  /-- Along each direction, a registration's own count separates the phases and does not wind. -/
-  sync : ∀ a ∈ univ.image record, ∀ X,
-    Separates (ζ X) (L X) (univ.filter (record · = a)).card ∧ NoWinding (ζ X) (univ.filter (record · = a)).card
-  r : Phase L
-  written : r ∈ univ.image record
-  /-- Every phase that a registration's own count passes through is written. -/
-  shared : SeparationsShared (univ.image record : Set (Phase L)) (univ.filter (record · = r)).card
-
-attribute [instance] SyncRecord.n_ne SyncRecord.L_ne
-
-/-- The count of a registration: how many histories leave it. -/
-def SyncRecord.count (R : SyncRecord m) : ℝ := (univ.filter (R.record · = R.r)).card
-
-theorem SyncRecord.positive (R : SyncRecord m) : 0 < R.count ∧ ∀ X, 0 < (R.L X : ℝ) := by
-  obtain ⟨x, -, hx⟩ := Finset.mem_image.1 R.written
-  exact ⟨Nat.cast_pos.mpr (Finset.card_pos.2 ⟨x, by simp [hx]⟩), fun X => Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne _))⟩
-
-/-- **Everything that the chain from a record to Einstein's equation starts from.** A synchronised record with `m` directions, and what
-it reads. The two halves share the record: its count, its directions and their extents. -/
-structure Premises (m : ℕ) extends SyncRecord m, Gravity toSyncRecord.count (fun X => (L X : ℝ)) toSyncRecord.positive
 
 namespace Premises
 
-variable (S : Premises m)
+variable {m n : ℕ} [NeZero n] (S : Premises m n)
 
 /-- **From a record to Einstein's equation.** The record is synchronised and shares its separations, so it holds `n^(m²/(m+1))`
 registrations. For what it reads, `Gravity.einstein` says the rest. -/
 theorem einstein (hm : 2 ≤ m) :
-    Real.logb S.n (univ.image S.record).card = m * m / (m + 1) ∧
+    Real.logb n S.V = m * m / (m + 1) ∧
       ∃ η : ℝ, 0 < η ∧ (∀ P, (S.limit.most P).toReal = η * (volume P).toReal) ∧
         ((∀ p k, IsNull k → Holds (S.bath p) (S.heat p k) (η * S.area p k)) ↔
           ∃ Λ : ℝ, ∀ a b, einsteinTensor S.spacetime.metric a b + C Λ * S.spacetime.metric.g a b =
             C (8 * Real.pi * newtonG S.ħ η) * S.spacetime.T a b) :=
-  ⟨(routeB_of_sync (by omega) S.many S.record S.root S.sync S.written S.shared).1, S.toGravity.einstein hm⟩
+  ⟨(S.toSyncRecord.registrations (by omega) S.many).1, S.toGravity.einstein hm⟩
 
 /-- **From prime modes to Einstein's equation.** The record is that of a registration `J` whose holders are prime modes in one exact
 phase: the two merge the same histories. Then there are two holders and three directions, and the record holds `n^(9/4)`
 registrations. So the metric has one direction of time and three of space, and `einstein` says the rest. -/
-theorem einstein_of_primes {H : Type*} [Fintype H] [DecidableEq H] (J : PrimeRegistration H (Fin m) S.n)
-    (same : ∀ x y, S.record x = S.record y ↔ J.toRegistration.record x = J.toRegistration.record y) :
-    Fintype.card H = 2 ∧ m = 3 ∧ Real.logb S.n (univ.image S.record).card = 9 / 4 ∧
+theorem einstein_of_primes {H : Type*} [Fintype H] [DecidableEq H] (J : PrimeRegistration H (Fin m) n)
+    (same : ∀ x y, S.record x = S.record y ↔ J.record x = J.record y) :
+    Fintype.card H = 2 ∧ m = 3 ∧ Real.logb n S.V = 9 / 4 ∧
       ∃ η : ℝ, 0 < η ∧ (∀ P, (S.limit.most P).toReal = η * (volume P).toReal) ∧
         ((∀ p k, IsNull k → Holds (S.bath p) (S.heat p k) (η * S.area p k)) ↔
           ∃ Λ : ℝ, ∀ a b, einsteinTensor S.spacetime.metric a b + C Λ * S.spacetime.metric.g a b =
             C (8 * Real.pi * newtonG S.ħ η) * S.spacetime.T a b) := by
-  obtain ⟨two, three, hw⟩ := nine_fourths_of_primes J S.many S.record same S.root S.sync S.written S.shared
+  obtain ⟨two, three, hw⟩ := nine_fourths_of_primes J S.many S.toSyncRecord same
   exact ⟨two, three, hw, (S.einstein (by omega)).2⟩
 
 end Premises

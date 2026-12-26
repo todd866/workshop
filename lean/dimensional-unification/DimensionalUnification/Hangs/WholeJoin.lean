@@ -3,16 +3,16 @@ import DimensionalUnification.Whole
 /-!
 # The joins between records are in the whole
 
-"The joins between things are high-dimensional." (Ian Todd, 22 December 2026.) `Thesis` counts: if every pair of readings occurs,
-the join of two records is the product. Here that is not assumed. It is what the whole does (`Whole.visits_after`): one
-reversible history of all the prime modes, read by records that each see a few modes, `N` windows to a turn.
+"The joins between things are high-dimensional." (Ian Todd, 22 December 2026.) `Thesis` counts: if every pair of readings occurs, the join of two
+records is the product. Here that is not assumed. It is what the whole does (`Whole.visits_after`): one reversible evolution of all the prime modes,
+read by records that each see a few modes, `N` windows to a turn.
 
-* `every_pair`: two records with no mode in common see every pair of readings, after any label.
-* `never_translates`: so neither can be read off from the other, by any rule, however late in the history.
-* `join_needs`: what produces both, whatever it is, has at least `N ^ (d + e)` states. For two three-dimensional records that is
-  `N ^ 6` (`two_records_need_six`).
-* `no_finite_stand_in`: no finite system produces what every finite record sees. The whole is not replaced by a large enough
-  record, or by any finite number of them.
+* `every_pair`: two records with no mode in common see every pair of readings, after any `t`.
+* `never_translates`: so neither can be read off from the other, by any rule, however late in the evolution.
+* `join_needs`: what produces both, whatever it is, has at least `N ^ (d + e)` states. For two three-dimensional records that is `N ^ 6`
+  (`two_records_need_six`).
+* `no_finite_stand_in`: no finite system produces what every finite record sees. The whole is not replaced by a large enough record, or by any
+  finite number of them.
 
 **What this is about.** Records read different modes of the prime whole (premise 4). That the records of this world do is the
 programme's premise, and is not shown. A record here is a reading. When a reading is written down is a separate question
@@ -34,17 +34,17 @@ theorem windowOf_eq {N : ℕ} [NeZero N] {θ : ModePhase} {k : ZMod N} (h : θ �
   rw [windowOf, dite_eq_left h']
   exact arc_inj h'.choose_spec h
 
-/-- What a record that sees the modes `p` reads of the whole at label `t`. -/
+/-- What a record that sees the modes `p` reads of the whole at `t`. -/
 def sees {d : ℕ} (N : ℕ) (p : Fin d → Nat.Primes) (t : ℝ) : Fin d → ZMod N := fun X => windowOf N (flow t (p X))
 
 variable {d e N : ℕ} [NeZero N] {p : Fin d → Nat.Primes} {q : Fin e → Nat.Primes}
 
-/-- A record of distinct modes sees every reading, after any label. -/
+/-- A record of distinct modes sees every reading, after any `t`. -/
 theorem every_reading (hp : Injective p) (a : Fin d → ZMod N) (s : ℝ) : ∃ t > s, sees N p t = a := by
   obtain ⟨t, ht, h⟩ := visits_after p hp (fun _ => N) a s
   exact ⟨t, ht, funext fun X => windowOf_eq (h X (Set.mem_univ X))⟩
 
-/-- **THEOREM** (every pair). Two records with no mode in common see every pair of readings, after any label. -/
+/-- **THEOREM** (every pair). Two records with no mode in common see every pair of readings, after any `t`. -/
 theorem every_pair (hp : Injective p) (hq : Injective q) (hpq : ∀ X Y, p X ≠ q Y) (a : Fin d → ZMod N) (b : Fin e → ZMod N)
     (s : ℝ) : ∃ t > s, sees N p t = a ∧ sees N q t = b := by
   obtain ⟨t, ht, h⟩ := every_reading (N := N) (Fin.append_injective_iff.2 ⟨hp, hq, hpq⟩) (Fin.append a b) s
@@ -52,8 +52,8 @@ theorem every_pair (hp : Injective p) (hq : Injective q) (hpq : ∀ X Y, p X ≠
   · simpa [sees] using congrFun h (Fin.castAdd e X)
   · simpa [sees] using congrFun h (Fin.natAdd d Y)
 
-/-- **THEOREM** (no translation). Let two records have no mode in common, and let the second see at least one mode in at least two
-windows. Then after no label is there a rule that gives the second from the first. -/
+/-- **THEOREM** (no translation). Let two records have no mode in common, and let the second see at least one mode in at least two windows. Then
+after no `t` is there a rule that gives the second from the first. -/
 theorem never_translates (hp : Injective p) (hq : Injective q) (hpq : ∀ X Y, p X ≠ q Y) (he : 0 < e) (hN : 2 ≤ N) (s : ℝ) :
     ¬ ∃ τ : (Fin d → ZMod N) → (Fin e → ZMod N), ∀ t > s, τ (sees N p t) = sees N q t := by
   rintro ⟨τ, h⟩

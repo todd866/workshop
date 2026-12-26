@@ -44,7 +44,7 @@ most `E`.
 **§3. The capacity ledger at a horizon.** `capacityBits H k`: the lost capacity of `δQ(k)` at
 `T_U` (`k_B = 1`).
 * `capacity_heat_law_iff`: `δQ = T_U ln 2 · bits` holds exactly where `δQ ≥ 0` (`NullEnergy`). With
-  it: `capacity_heat_law`, `toPencilRegistration`, `einstein_of_capacity_area`.
+  it: `capacity_heat_law`, `toPencilRegistration`.
 * `capacity_tick_cost`, `energyIsTickCost_capacity`, `lostTicks_capacity`,
   `capacity_lostHeat_eq_boostFlux`: section N's `EnergyIsTickCost` is a theorem of the ledger (the
   capacity per unit label of a crossing of energy `e` is `κ e / (T ln 2)`);
@@ -561,14 +561,6 @@ def toPencilRegistration (H : HorizonGeometry d) (hN : ∀ k, IsNull k → NullE
   heat_law k hk := capacity_heat_law H hk (hN k hk)
   area_law := area
 
-/-- **THEOREM** (Einstein at a point, capacity ledger). `d ≥ 3`, the null energy condition and the
-area law for the lost capacity. -/
-theorem einstein_of_capacity_area (hd : 3 ≤ d) (H : HorizonGeometry d)
-    (hN : ∀ k, IsNull k → NullEnergy H k)
-    (area : ∀ k, IsNull k → Real.log 2 * capacityBits H k = H.η * H.deltaA k) :
-    ∃! f : ℝ, couplingConstant H.ħ H.η • H.T = H.R + f • minkowskiMatrix d :=
-  einstein_of_registration hd (toPencilRegistration H hN area)
-
 /-! ### `EnergyIsTickCost` and the boost flux -/
 
 /-- The lost capacity per unit label of a crossing of energy `e` (boost energy `κ e`). -/
@@ -712,9 +704,7 @@ generator, the lost capacity is `σ δA`. -/
 theorem einstein_iff_capacity_area {M : Type*} (hd : 3 ≤ d) (F : SpacetimeHorizonField M d)
     {σ : ℝ} (hσ : 0 < σ) (hN : ∀ x k, IsNull k → NullEnergy (F.horizon x) k) :
     (∀ x k, IsNull k → capacityBits (F.horizon x) k = σ * (F.horizon x).deltaA k) ↔
-      ∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x := by
+      F.FieldEquation σ := by
   have key := clausius_iff_einstein hd (fieldWithEta F (σ * Real.log 2) (densityEta_pos hσ))
   refine Iff.trans ?_ key
   refine forall_congr' fun x => forall_congr' fun k => forall_congr' fun hk => ?_
@@ -834,9 +824,7 @@ one area per link `a`. Then Einstein's equation holds with coupling `2π a/(ħ l
 theorem einstein_of_capacity_links {M : Type*} (hd : 3 ≤ d) (F : SpacetimeHorizonField M d)
     (hN : ∀ x k, IsNull k → NullEnergy (F.horizon x) k) (B : ∀ x, CapacityBoundary (F.horizon x))
     {a : ℝ} (ha : 0 < a) (hM : ∀ x, LinksAreCapacity (B x) a) :
-    ∃ Λ : ℝ, ∀ x : M,
-      F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-        Λ • minkowskiMatrix d = couplingConstant F.ħ (1 / a * Real.log 2) • F.T x :=
+    F.FieldEquation (1 / a) :=
   (einstein_iff_capacity_area hd F (by positivity) hN).1 fun x =>
     capacity_area_of_links (B x) ha (hN x) (hM x)
 
@@ -1037,7 +1025,6 @@ end Unification.RegistrationCore.LostCapacity
 #print axioms Unification.RegistrationCore.LostCapacity.deltaQ_nonneg_iff
 #print axioms Unification.RegistrationCore.LostCapacity.capacity_heat_law_iff
 #print axioms Unification.RegistrationCore.LostCapacity.capacity_heat_law
-#print axioms Unification.RegistrationCore.LostCapacity.einstein_of_capacity_area
 #print axioms Unification.RegistrationCore.LostCapacity.capRate_eq
 #print axioms Unification.RegistrationCore.LostCapacity.capacity_tick_cost
 #print axioms Unification.RegistrationCore.LostCapacity.energyIsTickCost_capacity

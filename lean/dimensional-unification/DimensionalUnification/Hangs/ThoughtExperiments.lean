@@ -1,3 +1,4 @@
+import DimensionalUnification.Core.Chain
 import DimensionalUnification.Hangs.RecordCone
 
 /-!
@@ -6,17 +7,16 @@ import DimensionalUnification.Hangs.RecordCone
 Each puzzle below appears when something true of the system is read as something true of a record, or the reverse. Each theorem
 says which of the two a statement belongs to. The list, with what is not covered, is in `docs/THOUGHT_EXPERIMENTS.md`.
 
-* **Relativity**, for the interval of `RecordCone`. Order is shared by every clock exactly for displacements inside the light
-  cone (`simultaneous_iff`, `order_shared`). A count belongs to the path that made it (`twins`). The points behind a record have
-  no identity of their own: the same coincidences are the same system up to relabelling (`same_coincidences_iff_relabel`).
-* **Heat.** A record with finitely many readings and a law of its own runs both ways (`own_law_reversible`), and a finite system
-  returns (`returns`). A one-way law of a record needs infinitely many readings, and then a reversible system can produce it
-  (`one_way_law`). A demon gains what its records waste, with a minus sign (`gain_eq`), so Einstein's equation says that a demon
-  at a horizon breaks even (`einstein_iff_demon_breaks_even`).
-* **Quantum.** Fringes are what the record does not tell apart (`onScreen_eq`). Nothing done to one part, reading it included,
-  changes the record of the other (`record_unmoved`). A pair can be certain as a whole in every basis while neither side's record
-  holds anything (`pair_every_basis`, `pair_side`). All later readers of one record agree, with the same weights (`reader_weight`,
-  `readers_agree`).
+* **Relativity**, for the interval of `RecordCone`. Order is shared by every clock exactly for displacements inside the light cone
+  (`simultaneous_iff`, `order_shared`). A count belongs to the path that made it (`twins`). The points behind a record have no identity of their
+  own: the same coincidences are the same system up to relabelling (`same_coincidences_iff_relabel`).
+* **Heat.** A record with finitely many readings and autonomous dynamics runs both ways (`autonomous_reversible`), and a finite system returns
+  (`returns`). Irreversible dynamics of a record needs infinitely many readings, and then a reversible system can produce it
+  (`irreversible_dynamics`). A demon gains what its records waste, with a minus sign (`gain_eq`), so Einstein's equation says that a demon at a
+  horizon breaks even (`einstein_iff_demon_breaks_even`).
+* **Quantum.** Fringes are what the record does not distinguish (`onScreen_eq`). Nothing done to one part, reading it included, changes the record
+  of the other (`record_unmoved`). A pair can be certain as a whole in every basis while neither side's record holds anything (`pair_every_basis`,
+  `pair_side`). All later readers of one record agree, with the same weights (`reader_weight`, `readers_agree`).
 
 No theorem here says which of the possible readings is written.
 -/
@@ -175,11 +175,11 @@ theorem same_coincidences_iff_relabel {W W' A : Type*} [Fintype W] [Fintype W'] 
     exact card_bij (fun w _ => σ w) (fun w hw => by simpa [h] using hw) (fun _ _ _ _ e => σ.injective e)
       fun w hw => ⟨σ.symm w, by simpa [← h] using hw, by simp⟩
 
-/-! ## 2. Heat: the reversible law belongs to the system, the one-way law to the record -/
+/-! ## 2. Heat: the reversible law belongs to the system, the irreversible one to the record -/
 
-/-- **Loschmidt (1876).** Let a record of a reversible system have finitely many readings and a law `τ` of its own. Then `τ` runs
-both ways too. -/
-theorem own_law_reversible {W A : Type*} (U : W ≃ W) (r : W → A) (hr : (Set.range r).Finite) (τ : A → A)
+/-- **Loschmidt (1876).** Let a record of a reversible system have finitely many readings and autonomous dynamics `τ`. Then `τ` is reversible too.
+-/
+theorem autonomous_reversible {W A : Type*} (U : W ≃ W) (r : W → A) (hr : (Set.range r).Finite) (τ : A → A)
     (h : ∀ w, r (U w) = τ (r w)) : Set.InjOn τ (Set.range r) := by
   have himg : τ '' Set.range r = Set.range r := by
     ext a
@@ -190,9 +190,9 @@ theorem own_law_reversible {W A : Type*} (U : W ≃ W) (r : W → A) (hr : (Set.
       exact ⟨_, ⟨U.symm w, rfl⟩, by rw [← h, U.apply_symm_apply]⟩
   exact Set.injOn_of_ncard_image_eq (by rw [himg]) hr
 
-/-- A record can have a one-way law of its own while the system behind it is reversible. By `own_law_reversible` it then has
-infinitely many readings. -/
-theorem one_way_law : ∃ (U : (ℤ → Bool) ≃ (ℤ → Bool)) (r : (ℤ → Bool) → ℕ → Bool) (τ : (ℕ → Bool) → ℕ → Bool),
+/-- A record can have irreversible autonomous dynamics while the whole system is reversible. By `autonomous_reversible` it then has infinitely many
+readings. -/
+theorem irreversible_dynamics : ∃ (U : (ℤ → Bool) ≃ (ℤ → Bool)) (r : (ℤ → Bool) → ℕ → Bool) (τ : (ℕ → Bool) → ℕ → Bool),
     Function.Surjective r ∧ (∀ w, r (U w) = τ (r w)) ∧ ¬ Function.Injective τ := by
   refine ⟨(Equiv.addRight (1 : ℤ)).symm.arrowCongr (Equiv.refl _), fun w n => w n, fun a n => a (n + 1), ?_, ?_, ?_⟩
   · exact fun a => ⟨fun z => a z.toNat, by simp⟩
@@ -253,11 +253,10 @@ variable {Ω K S : Type*} [Fintype Ω] [Fintype K]
 /-- The weight at the point `x` of a screen. Path `i` has amplitude `u i` there and leaves the record in the state `R i`. -/
 def onScreen (u : Ω → ℂ) (R : Ω → K → ℂ) : ℝ := ∑ k, Complex.normSq (∑ i, u i * R i k)
 
-/-- How far the record fails to tell path `i` from path `j`. -/
+/-- The overlap of the record states of path `i` and path `j`: how far the record fails to distinguish them. -/
 def overlap (R : Ω → K → ℂ) (i j : Ω) : ℂ := ∑ k, R i k * conj (R j k)
 
-/-- **Two slits, the recoiling slit, the microscope (1927).** Two paths interfere by exactly as much as the record fails to tell
-them apart. -/
+/-- **Two slits, the recoiling slit, the microscope (1927).** Two paths interfere by exactly as much as the record fails to distinguish them . -/
 theorem onScreen_eq (u : Ω → ℂ) (R : Ω → K → ℂ) :
     (onScreen u R : ℂ) = ∑ i, ∑ j, u i * conj (u j) * overlap R i j := by
   simp only [onScreen, overlap, Complex.ofReal_sum, ← Complex.mul_conj, map_sum, map_mul, sum_mul_sum]
@@ -368,8 +367,8 @@ end DimensionalUnification.ThoughtExperiments
 #print axioms DimensionalUnification.ThoughtExperiments.simultaneous_iff
 #print axioms DimensionalUnification.ThoughtExperiments.twins
 #print axioms DimensionalUnification.ThoughtExperiments.same_coincidences_iff_relabel
-#print axioms DimensionalUnification.ThoughtExperiments.own_law_reversible
-#print axioms DimensionalUnification.ThoughtExperiments.one_way_law
+#print axioms DimensionalUnification.ThoughtExperiments.autonomous_reversible
+#print axioms DimensionalUnification.ThoughtExperiments.irreversible_dynamics
 #print axioms DimensionalUnification.ThoughtExperiments.returns
 #print axioms DimensionalUnification.ThoughtExperiments.szilard
 #print axioms DimensionalUnification.ThoughtExperiments.einstein_iff_demon_breaks_even

@@ -1,0 +1,12 @@
+[package]
+name = "ninefourths-seam"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-std numerical verification of the 9/4ths anchor-network to link-metric gravity seam, n^(9/4) capacity bottleneck, and K41 turbulence intersection"
+license = "MIT"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

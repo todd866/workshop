@@ -1,6 +1,7 @@
 use dimensional_unification_domains::{
     cosmology_dark_bulk, criticality, finite_time_thermo, game_theory, landauer_bit,
-    machine_learning, metric_graph_gravity, molecular_bio, neurophysiology, quantum_chemistry,
+    machine_learning, metric_graph_gravity, molecular_bio, neurophysiology,
+    one_setting_saturation, quantum_chemistry,
     quantum_error_correction, quantum_horizon, turbulence_fluids, K_B,
 };
 
@@ -62,6 +63,10 @@ fn main() {
     let (_, _, gt_eq_heat) = game_theory::silent_equilibrium_cost();
     let (gt_states, gt_heat) = game_theory::strategy_interrogation_floor(8, 300.0);
 
+    let os_room = one_setting_saturation::mode_room(&[2, 3, 5]);
+    let (os_g, os_alpha, os_gamma_sq, os_c_sq, os_ch) =
+        one_setting_saturation::gravity_setting_scales(os_room, 1.0, 0.2, 2.0, 0.5, 3.0);
+
     if json_mode {
         println!(
             "{{\n\
@@ -76,7 +81,8 @@ fn main() {
              \x20 \"quantum_error_correction\": {{\"steane_syndrome_bits\": {}, \"steane_heat_15mk_j\": {:.6e}, \"steane_area_m2\": {:.6e}, \"surface_d7_syndrome_bits\": {}}},\n\
              \x20 \"finite_time_thermo\": {{\"alpha_eff\": {:.6}, \"goldilocks_k_min\": {}, \"floor_min_j\": {:.6e}}},\n\
              \x20 \"metric_graph_gravity\": {{\"site0_ticks\": {}, \"site1_ticks\": {}, \"max_area_grad_m2_per_m\": {:.6e}}},\n\
-             \x20 \"game_theory\": {{\"silent_heat_j\": {:.6}, \"n8_states\": {}, \"n8_probe_heat_300k_j\": {:.6e}}}\n\
+             \x20 \"game_theory\": {{\"silent_heat_j\": {:.6}, \"n8_states\": {}, \"n8_probe_heat_300k_j\": {:.6e}}},\n\
+             \x20 \"one_setting_saturation\": {{\"mode_room_235\": {:.6}, \"g\": {:.6}, \"alpha\": {:.6}, \"gamma_sq\": {:.6}, \"c_sq\": {:.6}, \"chandrasekhar_max\": {:.4}}}\n\
              }}",
             neurophysiology::BODY_TEMP_K,
             neuro_bit,
@@ -133,7 +139,13 @@ fn main() {
             mg_grad,
             gt_eq_heat,
             gt_states,
-            gt_heat
+            gt_heat,
+            os_room,
+            os_g,
+            os_alpha,
+            os_gamma_sq,
+            os_c_sq,
+            os_ch
         );
         return;
     }
@@ -186,5 +198,9 @@ fn main() {
     println!(
         "[GameTheory]       silent_heat={:.1}J  n=8: states={} probe_heat(300K)={:.3e}J",
         gt_eq_heat, gt_states, gt_heat
+    );
+    println!(
+        "[OneSettingSat]    room(2,3,5)={:.3}  G={:.3}  alpha={:.4}  gamma_sq={:.3}  c_sq={:.4}  ch_max={:.1}",
+        os_room, os_g, os_alpha, os_gamma_sq, os_c_sq, os_ch
     );
 }

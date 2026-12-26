@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Georgia, 'Times New Roman', serif">
+<rect x="0" y="0" width="900" height="520" fill="#faf8f5"/>
+<text x="36" y="34" font-size="18" font-weight="bold" fill="#1f2933">Fig. 9 — 2,048-Patch 3D Spatial Halo &amp; Post-Merger Relaxation</text>
+<text x="36" y="54" font-size="12" fill="#52606d">Equilibrium radial phase separation (left) and coherent tidal merger kick relaxation at J_0 = 0.8 (right)</text>
+<rect x="64.0" y="92.0" width="368.0" height="344.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="64.0" y="83.0" font-size="12.5" font-weight="bold" fill="#1f2933">A. Equilibrium S_2 vs. coupling J_0 (N = 2048)</text>
+<line x1="64" y1="436.0" x2="432" y2="436.0" stroke="#e4e7eb"/>
+<text x="58" y="439.0" font-size="10" text-anchor="end" fill="#52606d">0.00</text>
+<line x1="64" y1="354.1" x2="432" y2="354.1" stroke="#e4e7eb"/>
+<text x="58" y="357.1" font-size="10" text-anchor="end" fill="#52606d">0.25</text>
+<line x1="64" y1="272.2" x2="432" y2="272.2" stroke="#e4e7eb"/>
+<text x="58" y="275.2" font-size="10" text-anchor="end" fill="#52606d">0.50</text>
+<line x1="64" y1="190.3" x2="432" y2="190.3" stroke="#e4e7eb"/>
+<text x="58" y="193.3" font-size="10" text-anchor="end" fill="#52606d">0.75</text>
+<line x1="64" y1="108.4" x2="432" y2="108.4" stroke="#e4e7eb"/>
+<text x="58" y="111.4" font-size="10" text-anchor="end" fill="#52606d">1.00</text>
+<text x="64.0" y="451" font-size="10" text-anchor="middle" fill="#52606d">0.0</text>
+<text x="133.4" y="451" font-size="10" text-anchor="middle" fill="#52606d">0.5</text>
+<text x="202.9" y="451" font-size="10" text-anchor="middle" fill="#52606d">1.0</text>
+<text x="272.3" y="451" font-size="10" text-anchor="middle" fill="#52606d">1.5</text>
+<text x="341.7" y="451" font-size="10" text-anchor="middle" fill="#52606d">2.0</text>
+<text x="411.2" y="451" font-size="10" text-anchor="middle" fill="#52606d">2.5</text>
+<rect x="64" y="354.1" width="368" height="81.9" fill="#2f855a" fill-opacity="0.14"/>
+<polyline fill="none" stroke="#2f855a" stroke-width="2.4" points="91.8,426.7 133.4,424.9 175.1,420.9 230.6,389.8 314.0,326.6 411.2,304.6"/>
+<polyline fill="none" stroke="#2b6cb0" stroke-width="2.2" stroke-dasharray="5,3" points="91.8,428.5 133.4,408.4 175.1,405.2 230.6,337.7 314.0,179.2 411.2,130.7"/>
+<polyline fill="none" stroke="#9b2c2c" stroke-width="2.4" points="91.8,424.9 133.4,416.2 175.1,382.9 230.6,277.1 314.0,118.1 411.2,112.8"/>
+<circle cx="91.8" cy="426.7" r="3.2" fill="#2f855a"/>
+<circle cx="133.4" cy="424.9" r="3.2" fill="#2f855a"/>
+<circle cx="175.1" cy="420.9" r="3.2" fill="#2f855a"/>
+<circle cx="230.6" cy="389.8" r="3.2" fill="#2f855a"/>
+<circle cx="314.0" cy="326.6" r="3.2" fill="#2f855a"/>
+<circle cx="411.2" cy="304.6" r="3.2" fill="#2f855a"/>
+<circle cx="91.8" cy="424.9" r="3.2" fill="#9b2c2c"/>
+<circle cx="133.4" cy="416.2" r="3.2" fill="#9b2c2c"/>
+<circle cx="175.1" cy="382.9" r="3.2" fill="#9b2c2c"/>
+<circle cx="230.6" cy="277.1" r="3.2" fill="#9b2c2c"/>
+<circle cx="314.0" cy="118.1" r="3.2" fill="#9b2c2c"/>
+<circle cx="411.2" cy="112.8" r="3.2" fill="#9b2c2c"/>
+<text x="76" y="110" font-size="9.5" fill="#2f855a">Inner (2-12 kpc)</text>
+<text x="76" y="124" font-size="9.5" fill="#2b6cb0">Mid (12-28 kpc)</text>
+<text x="76" y="138" font-size="9.5" fill="#9b2c2c">Outer (28-50 kpc)</text>
+<text x="248" y="468" font-size="11" text-anchor="middle" fill="#1f2933">Local alignment coupling J_0</text>
+<text x="20" y="264" font-size="11" text-anchor="middle" fill="#1f2933" transform="rotate(-90 20 264)">Nematic order S_2</text>
+<rect x="496.0" y="92.0" width="368.0" height="344.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="496.0" y="83.0" font-size="12.5" font-weight="bold" fill="#1f2933">B. Tidal merger kick &amp; relaxation (J_0 = 0.8)</text>
+<line x1="496" y1="436.0" x2="864" y2="436.0" stroke="#e4e7eb"/>
+<text x="490" y="439.0" font-size="10" text-anchor="end" fill="#52606d">0.00</text>
+<line x1="496" y1="354.1" x2="864" y2="354.1" stroke="#e4e7eb"/>
+<text x="490" y="357.1" font-size="10" text-anchor="end" fill="#52606d">0.25</text>
+<line x1="496" y1="272.2" x2="864" y2="272.2" stroke="#e4e7eb"/>
+<text x="490" y="275.2" font-size="10" text-anchor="end" fill="#52606d">0.50</text>
+<line x1="496" y1="190.3" x2="864" y2="190.3" stroke="#e4e7eb"/>
+<text x="490" y="193.3" font-size="10" text-anchor="end" fill="#52606d">0.75</text>
+<line x1="496" y1="108.4" x2="864" y2="108.4" stroke="#e4e7eb"/>
+<text x="490" y="111.4" font-size="10" text-anchor="end" fill="#52606d">1.00</text>
+<text x="496.0" y="451" font-size="10" text-anchor="middle" fill="#52606d">0</text>
+<text x="577.8" y="451" font-size="10" text-anchor="middle" fill="#52606d">100</text>
+<text x="659.6" y="451" font-size="10" text-anchor="middle" fill="#52606d">200</text>
+<text x="741.3" y="451" font-size="10" text-anchor="middle" fill="#52606d">300</text>
+<text x="823.1" y="451" font-size="10" text-anchor="middle" fill="#52606d">400</text>
+<line x1="618.7" y1="92.0" x2="618.7" y2="436.0" stroke="#7b8794" stroke-dasharray="4,3" stroke-width="1.4"/>
+<polyline fill="none" stroke="#9b2c2c" stroke-width="2.3" points="496.0,429.6 500.1,425.1 504.2,423.9 508.3,423.0 512.4,422.4 516.4,418.7 520.5,416.0 524.6,413.3 528.7,410.4 532.8,407.7 536.9,405.2 541.0,403.7 545.1,402.4 549.2,402.6 553.2,404.1 557.3,407.8 561.4,410.9 565.5,411.4 569.6,409.1 573.7,405.3 577.8,401.3 581.9,397.3 586.0,391.8 590.0,387.4 594.1,383.7 598.2,381.1 602.3,381.7 606.4,382.1 610.5,383.0 614.6,382.4 618.7,206.4 622.8,192.9 626.8,185.8 630.9,183.0 635.0,183.0 639.1,186.1 643.2,190.8 647.3,196.9 651.4,203.6 655.5,210.8 659.6,219.6 663.6,228.3 667.7,238.9 671.8,251.2 675.9,265.6 680.0,281.3 684.1,298.0 688.2,313.5 692.3,328.2 696.4,340.8 700.4,351.4 704.5,359.9 708.6,367.7 712.7,376.8 716.8,385.5 720.9,394.8 725.0,403.7 729.1,409.0 733.2,413.0 737.2,420.1 741.3,436.0 745.4,428.8 749.5,419.5 753.6,410.3 757.7,400.2 761.8,392.6 765.9,385.6 770.0,378.0 774.0,369.6 778.1,361.2 782.2,351.1 786.3,340.4 790.4,330.3 794.5,322.0 798.6,317.1 802.7,313.5 806.8,308.6 810.8,302.1 814.9,294.8 819.0,286.9 823.1,281.0 827.2,276.8 831.3,275.6 835.4,275.4 839.5,277.3 843.6,281.0 847.6,284.6 851.7,287.7 855.8,290.1 859.9,294.1"/>
+<polyline fill="none" stroke="#2f855a" stroke-width="2.3" points="496.0,436.0 500.1,431.1 504.2,430.5 508.3,432.9 512.4,425.0 516.4,428.2 520.5,436.0 524.6,429.5 528.7,412.9 532.8,435.7 536.9,427.1 541.0,428.0 545.1,432.6 549.2,423.3 553.2,417.7 557.3,418.2 561.4,424.3 565.5,425.2 569.6,426.2 573.7,417.4 577.8,426.6 581.9,418.3 586.0,416.5 590.0,418.1 594.1,414.6 598.2,424.2 602.3,423.6 606.4,429.9 610.5,423.7 614.6,417.4 618.7,216.0 622.8,292.2 626.8,349.9 630.9,398.9 635.0,418.7 639.1,421.2 643.2,420.8 647.3,396.8 651.4,385.2 655.5,385.5 659.6,384.6 663.6,397.9 667.7,385.8 671.8,376.2 675.9,364.6 680.0,371.3 684.1,367.3 688.2,360.7 692.3,363.6 696.4,372.1 700.4,373.7 704.5,374.7 708.6,387.7 712.7,389.0 716.8,393.7 720.9,394.0 725.0,390.8 729.1,378.5 733.2,369.0 737.2,369.7 741.3,377.2 745.4,385.2 749.5,387.9 753.6,390.8 757.7,375.9 761.8,370.0 765.9,362.2 770.0,360.6 774.0,367.8 778.1,375.4 782.2,375.0 786.3,385.8 790.4,384.2 794.5,386.4 798.6,396.5 802.7,384.1 806.8,378.4 810.8,371.6 814.9,385.1 819.0,377.4 823.1,368.4 827.2,375.9 831.3,371.6 835.4,370.3 839.5,374.4 843.6,371.1 847.6,367.4 851.7,374.2 855.8,380.8 859.9,383.5"/>
+<text x="632" y="112" font-size="9.5" fill="#2f855a">Inner tau_1/2 = 10 steps</text>
+<text x="632" y="126" font-size="9.5" fill="#9b2c2c">Outer tau_1/2 = 80 steps</text>
+<text x="612.7" y="112" font-size="9" text-anchor="end" fill="#52606d">Merger kick</text>
+<text x="680" y="468" font-size="11" text-anchor="middle" fill="#1f2933">Timestep</text>
+<text x="454" y="264" font-size="11" text-anchor="middle" fill="#1f2933" transform="rotate(-90 454 264)">Nematic order S_2(t)</text>
+<text x="36" y="502" font-size="10.5" fill="#52606d">N=2,048 patches: inner core heals faster (tau_1/2 = 10 steps) than outer halo (80 steps) after coherent tidal alignment.</text>
+</svg>

@@ -87,8 +87,6 @@ theorem exact_zero_waste_forces_zero_heat {d : ℕ} {A M : Type*} [Fintype A] [D
 /-- Standard two-level energy `E 0 = 0`, `E 1 = 1`. -/
 def E2 : Fin 2 → ℝ := fun i => (i : ℝ)
 
-theorem E2_nonconst : ∃ c e : Fin 2, E2 c ≠ E2 e := ⟨0, 1, by simp [E2]⟩
-
 /-- Pauli `X` (bit-flip) on `ℂ²`. -/
 def pauliX : Matrix (Fin 2) (Fin 2) ℂ := Matrix.of fun i j => if i ≠ j then 1 else 0
 

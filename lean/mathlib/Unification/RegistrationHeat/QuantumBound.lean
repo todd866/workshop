@@ -9,11 +9,14 @@ Neumann entropy as in `MeasurementAsErasure`).
 
 **The bound** (`vonNeumann_pinch_sub_le`, THEOREM). For a density matrix `ρ` and a pinching `P`
 onto blocks `blk` with block distribution `p` (`MeasurementAsErasure.blockDist`),
-`S(P ρ) − S(ρ) ≤ H(p)`. Proof: write `ρ = Σⱼ λⱼ vⱼ vⱼᴴ`; the matrix `X` with columns
-`√λⱼ Π_b vⱼ` has `X Xᴴ = P ρ`; `Xᴴ X` has the same nonzero spectrum (`Matrix.charpoly_mul_comm'`)
-and diagonal `r(j, b) = λⱼ ‖Π_b vⱼ‖²`, so `S(P ρ) = S(Xᴴ X) ≤ H(r)` (a pinching to the diagonal
-never lowers the entropy, `vonNeumann_pinch_ge`); `r` has marginals `λ` and `p`, so
-`H(r) ≤ H(λ) + H(p) = S(ρ) + H(p)` (`shannonEntropy_le_add_marginals`).
+`S(P ρ) − S(ρ) ≤ H(p)`. A pinching is an instrument whose operators are the block projectors, and the
+bound holds for every instrument (`vonNeumann_kraus_sub_le`, THEOREM): for operators `K_b` with
+`Σ_b K_bᴴ K_b = 1` (`KrausFamily`), the state `Σ_b K_b ρ K_bᴴ` (`krausDensity`) and the outcome law
+`p(b) = tr(K_b ρ K_bᴴ)` (`krausDist`), `S(Σ_b K_b ρ K_bᴴ) − S(ρ) ≤ H(p)`. Proof: `X` with columns
+`K_b U √λⱼ eⱼ` (`ρ = U Λ Uᴴ`) has `X Xᴴ = Σ_b K_b ρ K_bᴴ`; `Xᴴ X` has the same nonzero spectrum
+(`Matrix.charpoly_mul_comm'`) and diagonal `r(j, b)`, with marginals `λ` (completeness) and `p`
+(cyclicity of the trace); so `S = S(Xᴴ X) ≤ H(r) ≤ H(λ) + H(p)` (`vonNeumann_pinch_ge`,
+`shannonEntropy_le_add_marginals`). No strong subadditivity of quantum entropy is used.
 
 **On the torus** (`torus_collapse_entropy_le`). For a state coupled to the prime whole through
 characters `κ`, the collapse onto a cut is the pinching onto label blocks followed by the retained
@@ -143,33 +146,18 @@ theorem pushDist_snd_prob {α γ : Type*} [Fintype α] [Fintype γ] [DecidableEq
 
 end Diag
 
-/-! ## The bound -/
+/-! ## The bound, for any instrument -/
+
+theorem densityMatrix_ext {ι : Type*} [Fintype ι] [DecidableEq ι] {ρ σ : DensityMatrix ι}
+    (h : ρ.mat = σ.mat) : ρ = σ := by
+  cases ρ; cases σ; subst h; rfl
 
 section Bound
 
 variable {ι β : Type*} [Fintype ι] [DecidableEq ι] [Fintype β] [DecidableEq β]
 
-/-- The matrix whose columns are `√λⱼ Π_b vⱼ`. -/
-def branchMatrix (blk : ι → β) (ρ : DensityMatrix ι) : Matrix ι (ι × β) ℂ :=
-  fun i x => if blk i = x.2 then
-    ρ.isHermitian.eigenvectorUnitary.val i x.1 * ((Real.sqrt (ρ.isHermitian.eigenvalues x.1) : ℝ) : ℂ)
-  else 0
-
 theorem eigenvalues_nonneg (ρ : DensityMatrix ι) (j : ι) : 0 ≤ ρ.isHermitian.eigenvalues j :=
   ρ.posSemidef.eigenvalues_nonneg j
-
-/-- The spectral expansion entrywise: `ρᵢₖ = Σⱼ Uᵢⱼ λⱼ conj Uₖⱼ`. -/
-theorem density_apply_spectral (ρ : DensityMatrix ι) (i k : ι) :
-    ρ.mat i k = ∑ j, ρ.isHermitian.eigenvectorUnitary.val i j *
-      ((ρ.isHermitian.eigenvalues j : ℝ) : ℂ) * star (ρ.isHermitian.eigenvectorUnitary.val k j) := by
-  have hspec : ρ.mat = ρ.isHermitian.eigenvectorUnitary.val *
-      diagonal (RCLike.ofReal ∘ ρ.isHermitian.eigenvalues) * star ρ.isHermitian.eigenvectorUnitary.val := by
-    simpa [Unitary.conjStarAlgAut_apply] using ρ.isHermitian.spectral_theorem
-  conv_lhs => rw [hspec]
-  rw [Matrix.mul_apply]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Matrix.mul_diagonal, Matrix.star_apply]
-  rfl
 
 theorem sqrt_mul_star (ρ : DensityMatrix ι) (j : ι) :
     ((Real.sqrt (ρ.isHermitian.eigenvalues j) : ℝ) : ℂ) *
@@ -178,112 +166,147 @@ theorem sqrt_mul_star (ρ : DensityMatrix ι) (j : ι) :
   rw [Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul,
     Real.mul_self_sqrt (eigenvalues_nonneg ρ j)]
 
-/-- **THEOREM**. `X Xᴴ = P ρ`. -/
-theorem branchMatrix_mul_conjTranspose (blk : ι → β) (ρ : DensityMatrix ι) :
-    branchMatrix blk ρ * (branchMatrix blk ρ)ᴴ = pinch blk ρ.mat := by
-  ext i k
-  rw [pinch_apply, Matrix.mul_apply, Fintype.sum_prod_type]
-  simp only [conjTranspose_apply, branchMatrix]
-  by_cases h : blk i = blk k
-  · rw [if_pos h, density_apply_spectral]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Finset.sum_eq_single (blk i)]
-    · rw [if_pos rfl, if_pos h.symm, star_mul', ← sqrt_mul_star ρ j]; ring
-    · intro b _ hb; rw [if_neg (Ne.symm hb), zero_mul]
-    · intro hb; exact absurd (Finset.mem_univ _) hb
-  · rw [if_neg h]
-    refine Finset.sum_eq_zero fun j _ => Finset.sum_eq_zero fun b _ => ?_
-    by_cases hb : blk i = b
-    · have hk : blk k ≠ b := fun e => h (hb.trans e.symm)
-      rw [if_neg hk, star_zero, mul_zero]
-    · rw [if_neg hb, zero_mul]
+/-- A family of Kraus operators: `Σ_b K_bᴴ K_b = 1`. -/
+structure KrausFamily (ι β : Type*) [Fintype ι] [DecidableEq ι] [Fintype β] where
+  /-- The operator of outcome `b`. -/
+  op : β → Matrix ι ι ℂ
+  complete : ∑ b, (op b)ᴴ * op b = 1
 
-/-- `Xᴴ X` as a density matrix on (eigen-index, block). -/
-def branchGram (blk : ι → β) (ρ : DensityMatrix ι) : DensityMatrix (ι × β) where
-  mat := (branchMatrix blk ρ)ᴴ * branchMatrix blk ρ
+variable (K : KrausFamily ι β) (ρ : DensityMatrix ι)
+
+/-- The matrix `K_b U √Λ`, `ρ = U Λ Uᴴ`. -/
+def krausFactor (b : β) : Matrix ι ι ℂ :=
+  K.op b * ρ.isHermitian.eigenvectorUnitary.val *
+    diagonal (fun j => ((Real.sqrt (ρ.isHermitian.eigenvalues j) : ℝ) : ℂ))
+
+/-- The matrix with columns `K_b U √Λ eⱼ`, indexed by `(j, b)`. -/
+def krausBranch : Matrix ι (ι × β) ℂ := fun i x => krausFactor K ρ x.2 i x.1
+
+theorem sqrtDiag_mul_conjTranspose :
+    diagonal (fun j => ((Real.sqrt (ρ.isHermitian.eigenvalues j) : ℝ) : ℂ)) *
+        (diagonal (fun j => ((Real.sqrt (ρ.isHermitian.eigenvalues j) : ℝ) : ℂ)))ᴴ =
+      diagonal (fun j => ((ρ.isHermitian.eigenvalues j : ℝ) : ℂ)) := by
+  rw [diagonal_conjTranspose, diagonal_mul_diagonal]
+  congr 1; ext j
+  exact sqrt_mul_star ρ j
+
+theorem spectral_mat :
+    ρ.mat = ρ.isHermitian.eigenvectorUnitary.val *
+      diagonal (fun j => ((ρ.isHermitian.eigenvalues j : ℝ) : ℂ)) *
+        (ρ.isHermitian.eigenvectorUnitary.val)ᴴ := by
+  have hspec : ρ.mat = ρ.isHermitian.eigenvectorUnitary.val *
+      diagonal (RCLike.ofReal ∘ ρ.isHermitian.eigenvalues) *
+        star ρ.isHermitian.eigenvectorUnitary.val := by
+    simpa [Unitary.conjStarAlgAut_apply] using ρ.isHermitian.spectral_theorem
+  conv_lhs => rw [hspec]
+  rw [star_eq_conjTranspose]
+  rfl
+
+omit [DecidableEq ι] in
+theorem factor_gram {K U D L : Matrix ι ι ℂ} (h : D * Dᴴ = L) :
+    K * U * D * (K * U * D)ᴴ = K * (U * L * Uᴴ) * Kᴴ := by
+  rw [conjTranspose_mul, conjTranspose_mul, ← h]
+  simp only [Matrix.mul_assoc]
+
+omit [DecidableEq β] in
+theorem krausFactor_mul_conjTranspose (b : β) :
+    krausFactor K ρ b * (krausFactor K ρ b)ᴴ = K.op b * ρ.mat * (K.op b)ᴴ := by
+  unfold krausFactor
+  conv_rhs => rw [spectral_mat ρ]
+  exact factor_gram (sqrtDiag_mul_conjTranspose ρ)
+
+omit [DecidableEq β] in
+theorem krausBranch_mul_conjTranspose :
+    krausBranch K ρ * (krausBranch K ρ)ᴴ = ∑ b, K.op b * ρ.mat * (K.op b)ᴴ := by
+  ext i k
+  rw [Matrix.sum_apply, Matrix.mul_apply, Fintype.sum_prod_type, Finset.sum_comm]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  rw [← krausFactor_mul_conjTranspose, Matrix.mul_apply]
+  rfl
+
+/-- The state after the instrument: `Σ_b K_b ρ K_bᴴ`. -/
+def krausDensity : DensityMatrix ι where
+  mat := ∑ b, K.op b * ρ.mat * (K.op b)ᴴ
+  posSemidef := by
+    rw [← krausBranch_mul_conjTranspose]; exact posSemidef_self_mul_conjTranspose _
+  trace_eq_one := by
+    rw [Matrix.trace_sum]
+    have : ∀ b, (K.op b * ρ.mat * (K.op b)ᴴ).trace = ((K.op b)ᴴ * K.op b * ρ.mat).trace := by
+      intro b; rw [Matrix.trace_mul_comm, Matrix.mul_assoc]
+    simp_rw [this]
+    rw [← Matrix.trace_sum, ← Finset.sum_mul, K.complete, Matrix.one_mul, ρ.trace_eq_one]
+
+/-- The outcome distribution `p(b) = tr(K_b ρ K_bᴴ)`. -/
+def krausDist : ProbDist β where
+  prob b := ((K.op b * ρ.mat * (K.op b)ᴴ).trace).re
+  nonneg b := (Complex.nonneg_iff.1
+    (ρ.posSemidef.mul_mul_conjTranspose_same (K.op b)).trace_nonneg).1
+  sum_eq_one := by
+    rw [← Complex.re_sum, ← Matrix.trace_sum]
+    change ((krausDensity K ρ).mat.trace).re = 1
+    rw [(krausDensity K ρ).trace_eq_one, Complex.one_re]
+
+/-- `Xᴴ X` as a density matrix on (eigen-index, outcome). -/
+def krausGram : DensityMatrix (ι × β) where
+  mat := (krausBranch K ρ)ᴴ * krausBranch K ρ
   posSemidef := posSemidef_conjTranspose_mul_self _
   trace_eq_one := by
-    rw [trace_mul_comm, branchMatrix_mul_conjTranspose, pinch_trace, ρ.trace_eq_one]
+    rw [Matrix.trace_mul_comm, krausBranch_mul_conjTranspose]
+    exact (krausDensity K ρ).trace_eq_one
 
-/-- The diagonal of `Xᴴ X`: `r(j, b) = λⱼ Σ_{blk i = b} ‖Uᵢⱼ‖²`. -/
-theorem branchGram_diag (blk : ι → β) (ρ : DensityMatrix ι) (j : ι) (b : β) :
-    (diagDist (branchGram blk ρ)).prob (j, b) =
-      ρ.isHermitian.eigenvalues j *
-        ∑ i, if blk i = b then ‖ρ.isHermitian.eigenvectorUnitary.val i j‖ ^ 2 else 0 := by
-  simp only [diagDist, branchGram, Matrix.mul_apply, conjTranspose_apply, branchMatrix,
-    Complex.re_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  split_ifs with h
-  · set u := ρ.isHermitian.eigenvectorUnitary.val i j
-    set sq := ((Real.sqrt (ρ.isHermitian.eigenvalues j) : ℝ) : ℂ)
-    have : star (u * sq) * (u * sq) = ((ρ.isHermitian.eigenvalues j * ‖u‖ ^ 2 : ℝ) : ℂ) := by
-      rw [star_mul']
-      have e1 : star u * u = ((‖u‖ ^ 2 : ℝ) : ℂ) := by
-        rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq]
-      have e2 : star sq * sq = ((ρ.isHermitian.eigenvalues j : ℝ) : ℂ) := by
-        rw [mul_comm]; exact sqrt_mul_star ρ j
-      calc star u * star sq * (u * sq) = (star u * u) * (star sq * sq) := by ring
-        _ = _ := by rw [e1, e2]; push_cast; ring
-    rw [this, Complex.ofReal_re]
-  · simp
+theorem krausGram_diag (j : ι) (b : β) :
+    (diagDist (krausGram K ρ)).prob (j, b) =
+      (((krausFactor K ρ b)ᴴ * krausFactor K ρ b) j j).re := by
+  simp only [diagDist, krausGram, Matrix.mul_apply, conjTranspose_apply, krausBranch]
 
-theorem unitary_col_norm_sq (ρ : DensityMatrix ι) (j : ι) :
-    ∑ i, ‖ρ.isHermitian.eigenvectorUnitary.val i j‖ ^ 2 = 1 := by
-  have hU : star ρ.isHermitian.eigenvectorUnitary.val * ρ.isHermitian.eigenvectorUnitary.val = 1 :=
-    ρ.isHermitian.eigenvectorUnitary.2.1
-  have hent := congrArg Complex.re (congrFun (congrFun hU j) j)
-  simp only [Matrix.mul_apply, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply,
-    Matrix.one_apply_eq, Complex.re_sum, Complex.one_re] at hent
-  rw [← hent]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [mul_comm, Complex.star_def, Complex.mul_conj, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+omit [DecidableEq β] in
+theorem sum_factor_gram (Kop : β → Matrix ι ι ℂ) (hK : ∑ b, (Kop b)ᴴ * Kop b = 1)
+    (U D : Matrix ι ι ℂ) (hU : Uᴴ * U = 1) :
+    ∑ b, (Kop b * U * D)ᴴ * (Kop b * U * D) = Dᴴ * D := by
+  have h : ∀ b, (Kop b * U * D)ᴴ * (Kop b * U * D) = (Dᴴ * Uᴴ) * ((Kop b)ᴴ * Kop b) * (U * D) := by
+    intro b; simp only [conjTranspose_mul, Matrix.mul_assoc]
+  rw [Finset.sum_congr rfl (fun b _ => h b), ← Finset.sum_mul, ← Finset.mul_sum, hK,
+    Matrix.mul_one]
+  simp only [Matrix.mul_assoc]
+  rw [← Matrix.mul_assoc Uᴴ, hU, Matrix.one_mul]
 
-/-- The first marginal of `r` is the spectrum of `ρ`. -/
-theorem branchGram_fst (blk : ι → β) (ρ : DensityMatrix ι) (j : ι) :
-    (fstDist (diagDist (branchGram blk ρ))).prob j = ρ.isHermitian.eigenvalues j := by
+theorem krausGram_fst (j : ι) :
+    (fstDist (diagDist (krausGram K ρ))).prob j = ρ.isHermitian.eigenvalues j := by
   unfold fstDist
   rw [pushDist_fst_prob]
-  simp_rw [branchGram_diag]
-  rw [← Finset.mul_sum, Finset.sum_comm]
-  have : ∀ i, (∑ b, if blk i = b then ‖ρ.isHermitian.eigenvectorUnitary.val i j‖ ^ 2 else 0) =
-      ‖ρ.isHermitian.eigenvectorUnitary.val i j‖ ^ 2 := fun i => by
-    rw [Finset.sum_ite_eq]; simp
-  rw [Finset.sum_congr rfl fun i _ => this i, unitary_col_norm_sq, mul_one]
+  simp_rw [krausGram_diag]
+  rw [← Complex.re_sum]
+  have hU : (ρ.isHermitian.eigenvectorUnitary.val)ᴴ * ρ.isHermitian.eigenvectorUnitary.val = 1 :=
+    ρ.isHermitian.eigenvectorUnitary.2.1
+  have hsum := sum_factor_gram K.op K.complete _
+    (diagonal (fun j => ((Real.sqrt (ρ.isHermitian.eigenvalues j) : ℝ) : ℂ))) hU
+  have e : ∑ b, ((krausFactor K ρ b)ᴴ * krausFactor K ρ b) j j =
+      (∑ b, (krausFactor K ρ b)ᴴ * krausFactor K ρ b) j j := by rw [Matrix.sum_apply]
+  rw [e]
+  unfold krausFactor
+  rw [hsum, diagonal_conjTranspose, diagonal_mul_diagonal, diagonal_apply_eq, Pi.star_apply,
+    mul_comm, sqrt_mul_star, Complex.ofReal_re]
 
-/-- The second marginal of `r` is the block distribution of `ρ`. -/
-theorem branchGram_snd (blk : ι → β) (ρ : DensityMatrix ι) :
-    sndDist (diagDist (branchGram blk ρ)) = blockDist blk ρ := by
+theorem krausGram_snd : sndDist (diagDist (krausGram K ρ)) = krausDist K ρ := by
   ext b
   unfold sndDist
-  rw [pushDist_snd_prob, blockDist_eq_pushDist, pushDist_prob, Finset.sum_filter]
-  simp_rw [branchGram_diag, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  have hdiag : (diagDist ρ).prob i =
-      ∑ j, ρ.isHermitian.eigenvalues j * ‖ρ.isHermitian.eigenvectorUnitary.val i j‖ ^ 2 := by
-    simp only [diagDist]
-    rw [density_apply_spectral, Complex.re_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    set u := ρ.isHermitian.eigenvectorUnitary.val i j
-    have : u * ((ρ.isHermitian.eigenvalues j : ℝ) : ℂ) * star u =
-        ((ρ.isHermitian.eigenvalues j * ‖u‖ ^ 2 : ℝ) : ℂ) := by
-      rw [Complex.star_def, mul_comm u, mul_assoc, Complex.mul_conj, Complex.normSq_eq_norm_sq]
-      push_cast; ring
-    rw [this, Complex.ofReal_re]
-  split_ifs with h
-  · rw [hdiag]
-  · simp
+  rw [pushDist_snd_prob]
+  simp_rw [krausGram_diag]
+  rw [← Complex.re_sum]
+  change (((krausFactor K ρ b)ᴴ * krausFactor K ρ b).trace).re = _
+  rw [Matrix.trace_mul_comm, krausFactor_mul_conjTranspose]
+  rfl
 
-/-- **THEOREM** (a pinching produces at most the label's information).
-`S(P ρ) − S(ρ) ≤ H(p)`, `p` the block distribution of `ρ`. -/
-theorem vonNeumann_pinch_sub_le (blk : ι → β) (ρ : DensityMatrix ι) :
-    vonNeumannEntropy (pinchDensity blk ρ) - vonNeumannEntropy ρ ≤
-      shannonEntropy (blockDist blk ρ) := by
-  set G := branchGram blk ρ
-  have h1 : vonNeumannEntropy (pinchDensity blk ρ) = vonNeumannEntropy G := by
+/-- **THEOREM** (an instrument produces at most its outcome's information). For any family of
+Kraus operators, `S(Σ_b K_b ρ K_bᴴ) − S(ρ) ≤ H(p)`, `p(b) = tr(K_b ρ K_bᴴ)`. -/
+theorem vonNeumann_kraus_sub_le :
+    vonNeumannEntropy (krausDensity K ρ) - vonNeumannEntropy ρ ≤
+      shannonEntropy (krausDist K ρ) := by
+  set G := krausGram K ρ
+  have h1 : vonNeumannEntropy (krausDensity K ρ) = vonNeumannEntropy G := by
     rw [vonNeumannEntropy_eq_specEntropy, vonNeumannEntropy_eq_specEntropy,
-      specEntropy_congr _ (isHermitian_mul_conjTranspose_self (branchMatrix blk ρ))
-        (by rw [pinchDensity_mat, branchMatrix_mul_conjTranspose]),
+      specEntropy_congr _ (isHermitian_mul_conjTranspose_self (krausBranch K ρ))
+        (by rw [krausBranch_mul_conjTranspose]; rfl),
       specEntropy_mul_conjTranspose]
     rfl
   have h2 : vonNeumannEntropy G ≤ shannonEntropy (diagDist G) := by
@@ -291,9 +314,36 @@ theorem vonNeumann_pinch_sub_le (blk : ι → β) (ρ : DensityMatrix ι) :
   have h3 := shannonEntropy_le_add_marginals (diagDist G)
   have h4 : shannonEntropy (fstDist (diagDist G)) = vonNeumannEntropy ρ := by
     unfold shannonEntropy vonNeumannEntropy
-    exact Finset.sum_congr rfl fun j _ => by rw [branchGram_fst]
-  rw [branchGram_snd] at h3
+    exact Finset.sum_congr rfl fun j _ => by rw [krausGram_fst]
+  rw [krausGram_snd] at h3
   linarith
+
+/-! ## A pinching is one instrument -/
+
+theorem sum_blockProj_sq (blk : ι → β) :
+    ∑ x, (blockProj blk x)ᴴ * blockProj blk x = 1 := by
+  simp_rw [blockProj_conjTranspose, blockProj_mul_same]
+  exact sum_blockProj blk
+
+/-- A pinching as an instrument: its operators are the block projectors. -/
+def pinchKraus (blk : ι → β) : KrausFamily ι β := ⟨blockProj blk, sum_blockProj_sq blk⟩
+
+/-- **THEOREM** (a pinching produces at most the label's information).
+`S(P ρ) − S(ρ) ≤ H(p)`, `p` the block distribution of `ρ`. -/
+theorem vonNeumann_pinch_sub_le (blk : ι → β) (ρ : DensityMatrix ι) :
+    vonNeumannEntropy (pinchDensity blk ρ) - vonNeumannEntropy ρ ≤
+      shannonEntropy (blockDist blk ρ) := by
+  have h1 : pinchDensity blk ρ = krausDensity (pinchKraus blk) ρ := densityMatrix_ext <| by
+    rw [pinchDensity_mat, pinch]
+    exact Finset.sum_congr rfl fun b _ => by rw [pinchKraus, blockProj_conjTranspose]
+  have h2 : blockDist blk ρ = krausDist (pinchKraus blk) ρ := by
+    ext b
+    rw [blockDist_prob]
+    change _ = ((blockProj blk b * ρ.mat * (blockProj blk b)ᴴ).trace).re
+    rw [blockProj_conjTranspose, Matrix.trace_mul_comm (blockProj blk b * ρ.mat), ← Matrix.mul_assoc,
+      blockProj_mul_same]
+  rw [h1, h2]
+  exact vonNeumann_kraus_sub_le _ _
 
 /-- **THEOREM** (in bits). The quantum history's count advances at step `k` by at most the label
 information of the pinching there, in bits. -/
@@ -452,8 +502,9 @@ end Unification.RegistrationCore
 #print axioms Unification.RegistrationCore.specEntropy_diagonal
 #print axioms Unification.RegistrationCore.vonNeumann_pinch_id
 #print axioms Unification.RegistrationCore.blockDist_eq_pushDist
-#print axioms Unification.RegistrationCore.branchMatrix_mul_conjTranspose
 #print axioms Unification.RegistrationCore.vonNeumann_pinch_sub_le
+#print axioms Unification.RegistrationCore.krausBranch_mul_conjTranspose
+#print axioms Unification.RegistrationCore.vonNeumann_kraus_sub_le
 #print axioms Unification.RegistrationCore.QuantumHistory.entropyCount_step_le
 #print axioms Unification.RegistrationCore.torus_collapse_entropy_le
 #print axioms Unification.RegistrationCore.RecordedQuantumHistory.quantum_clausius

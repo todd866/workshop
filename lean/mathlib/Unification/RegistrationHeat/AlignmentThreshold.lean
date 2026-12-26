@@ -133,9 +133,6 @@ end Finite
 lemma term_re (i : ι) (t : ℝ) : (M.term i t).re = M.amp i * Real.cos (M.angle i t) := by
   simp [term, Complex.exp_ofReal_mul_I_re]
 
-lemma term_im (i : ι) (t : ℝ) : (M.term i t).im = M.amp i * Real.sin (M.angle i t) := by
-  simp [term, Complex.exp_ofReal_mul_I_im]
-
 lemma norm_term (i : ι) (t : ℝ) : ‖M.term i t‖ = |M.amp i| := by
   simp [term, Complex.norm_exp_ofReal_mul_I]
 

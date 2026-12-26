@@ -1,0 +1,5 @@
+{
+"redshift_drift": {"ah0":1.042198e-10,"vboost_z2_lcdm":1.319515,"vboost_z2_w0wa":1.315600,"max_rel_diff_pct":0.4477},
+"living_ingress": {"leverage_at_12":315.0769,"cap_low_bits":4.0,"cap_mid_bits":10.0},
+"horizon_eos": {"z_acc_lcdm":0.6327,"z_acc_w0wa":0.7446}
+}

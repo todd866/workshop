@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Georgia, 'Times New Roman', serif">
+<rect x="0" y="0" width="900" height="520" fill="#faf8f5"/>
+<text x="36" y="34" font-size="18" font-weight="bold" fill="#1f2933">Fig. 8 — External Field Effect (EFE) on Ultra-Diffuse Galaxies</text>
+<text x="36" y="54" font-size="12" fill="#52606d">Parameter-free a_H(0) = c H_0 / (2pi) suppresses group-embedded DF2/DF4 while flagging Dragonfly 44 tension</text>
+<rect x="64.0" y="92.0" width="368.0" height="344.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="64.0" y="83.0" font-size="12.5" font-weight="bold" fill="#1f2933">A. UDG 1D velocity dispersion (km/s)</text>
+<line x1="64" y1="436.0" x2="432" y2="436.0" stroke="#e4e7eb"/>
+<text x="58" y="439.0" font-size="10" text-anchor="end" fill="#52606d">0</text>
+<line x1="64" y1="350.0" x2="432" y2="350.0" stroke="#e4e7eb"/>
+<text x="58" y="353.0" font-size="10" text-anchor="end" fill="#52606d">10</text>
+<line x1="64" y1="264.0" x2="432" y2="264.0" stroke="#e4e7eb"/>
+<text x="58" y="267.0" font-size="10" text-anchor="end" fill="#52606d">20</text>
+<line x1="64" y1="178.0" x2="432" y2="178.0" stroke="#e4e7eb"/>
+<text x="58" y="181.0" font-size="10" text-anchor="end" fill="#52606d">30</text>
+<line x1="64" y1="92.0" x2="432" y2="92.0" stroke="#e4e7eb"/>
+<text x="58" y="95.0" font-size="10" text-anchor="end" fill="#52606d">40</text>
+<rect x="84.0" y="370.7" width="16.0" height="65.3" fill="#7b8794"/>
+<rect x="102.0" y="296.5" width="16.0" height="139.5" fill="#2b6cb0"/>
+<rect x="120.0" y="255.3" width="16.0" height="180.7" fill="#9b2c2c"/>
+<line x1="110.0" y1="382.7" x2="110.0" y2="343.1" stroke="#1f2933" stroke-width="2.0"/>
+<circle cx="110.0" cy="362.9" r="4.0" fill="#1f2933" stroke="#fff" stroke-width="1.0"/>
+<text x="110.0" y="452" font-size="10" text-anchor="middle" fill="#1f2933">DF2</text>
+<rect x="176.0" y="369.7" width="16.0" height="66.3" fill="#7b8794"/>
+<rect x="194.0" y="278.0" width="16.0" height="158.0" fill="#2b6cb0"/>
+<rect x="212.0" y="266.7" width="16.0" height="169.3" fill="#9b2c2c"/>
+<line x1="202.0" y1="436.0" x2="202.0" y2="362.0" stroke="#1f2933" stroke-width="2.0"/>
+<circle cx="202.0" cy="399.9" r="4.0" fill="#1f2933" stroke="#fff" stroke-width="1.0"/>
+<text x="202.0" y="452" font-size="10" text-anchor="middle" fill="#1f2933">DF4</text>
+<rect x="268.0" y="380.7" width="16.0" height="55.3" fill="#7b8794"/>
+<rect x="286.0" y="311.3" width="16.0" height="124.7" fill="#2b6cb0"/>
+<rect x="304.0" y="238.8" width="16.0" height="197.2" fill="#9b2c2c"/>
+<line x1="294.0" y1="178.0" x2="294.0" y2="126.4" stroke="#1f2933" stroke-width="2.0"/>
+<circle cx="294.0" cy="152.2" r="4.0" fill="#1f2933" stroke="#fff" stroke-width="1.0"/>
+<text x="294.0" y="452" font-size="10" text-anchor="middle" fill="#1f2933">DF44</text>
+<rect x="360.0" y="370.7" width="16.0" height="65.3" fill="#7b8794"/>
+<rect x="378.0" y="255.3" width="16.0" height="180.7" fill="#2b6cb0"/>
+<rect x="396.0" y="255.3" width="16.0" height="180.7" fill="#9b2c2c"/>
+<text x="386.0" y="452" font-size="10" text-anchor="middle" fill="#1f2933">Iso DF2</text>
+<text x="76" y="110" font-size="9.5" fill="#7b8794">Grey: Newton</text>
+<text x="156" y="110" font-size="9.5" fill="#2b6cb0">Blue: EFE (a_H)</text>
+<text x="246" y="110" font-size="9.5" fill="#9b2c2c">Red: Isolated</text>
+<text x="342" y="110" font-size="9.5" fill="#1f2933">Dot: Obs +/-1s</text>
+<text x="20" y="264" font-size="11" text-anchor="middle" fill="#1f2933" transform="rotate(-90 20 264)">Velocity dispersion sigma (km/s)</text>
+<rect x="496.0" y="92.0" width="368.0" height="344.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="496.0" y="83.0" font-size="12.5" font-weight="bold" fill="#1f2933">B. DF2-twin dispersion vs. external field</text>
+<line x1="496" y1="436.0" x2="864" y2="436.0" stroke="#e4e7eb"/>
+<text x="490" y="439.0" font-size="10" text-anchor="end" fill="#52606d">0</text>
+<line x1="496" y1="350.0" x2="864" y2="350.0" stroke="#e4e7eb"/>
+<text x="490" y="353.0" font-size="10" text-anchor="end" fill="#52606d">7</text>
+<line x1="496" y1="264.0" x2="864" y2="264.0" stroke="#e4e7eb"/>
+<text x="490" y="267.0" font-size="10" text-anchor="end" fill="#52606d">14</text>
+<line x1="496" y1="178.0" x2="864" y2="178.0" stroke="#e4e7eb"/>
+<text x="490" y="181.0" font-size="10" text-anchor="end" fill="#52606d">21</text>
+<line x1="496" y1="92.0" x2="864" y2="92.0" stroke="#e4e7eb"/>
+<text x="490" y="95.0" font-size="10" text-anchor="end" fill="#52606d">28</text>
+<text x="496.0" y="451" font-size="10" text-anchor="middle" fill="#52606d">-3</text>
+<text x="569.6" y="451" font-size="10" text-anchor="middle" fill="#52606d">-2</text>
+<text x="643.2" y="451" font-size="10" text-anchor="middle" fill="#52606d">-1</text>
+<text x="716.8" y="451" font-size="10" text-anchor="middle" fill="#52606d">0</text>
+<text x="790.4" y="451" font-size="10" text-anchor="middle" fill="#52606d">1</text>
+<text x="864.0" y="451" font-size="10" text-anchor="middle" fill="#52606d">2</text>
+<polyline fill="none" stroke="#9b2c2c" stroke-width="2.0" stroke-dasharray="5,3" points="496.0,177.8 508.3,177.8 520.5,177.8 532.8,177.8 545.1,177.8 557.3,177.8 569.6,177.8 581.9,177.8 594.1,177.8 606.4,177.8 618.7,177.8 630.9,177.8 643.2,177.8 655.5,177.8 667.7,177.8 680.0,177.8 692.3,177.8 704.5,177.8 716.8,177.8 729.1,177.8 741.3,177.8 753.6,177.8 765.9,177.8 778.1,177.8 790.4,177.8 802.7,177.8 814.9,177.8 827.2,177.8 839.5,177.8 851.7,177.8 864.0,177.8"/>
+<polyline fill="none" stroke="#2f855a" stroke-width="2.2" points="496.0,179.3 508.3,179.9 520.5,180.9 532.8,182.2 545.1,183.9 557.3,186.3 569.6,189.2 581.9,192.9 594.1,197.1 606.4,201.8 618.7,206.7 630.9,211.6 643.2,216.3 655.5,220.6 667.7,224.5 680.0,227.9 692.3,230.8 704.5,233.2 716.8,235.2 729.1,236.8 741.3,238.1 753.6,239.1 765.9,239.9 778.1,240.4 790.4,240.9 802.7,241.2 814.9,241.4 827.2,241.5 839.5,241.6 851.7,241.7 864.0,241.8"/>
+<polyline fill="none" stroke="#2b6cb0" stroke-width="2.5" points="496.0,180.8 508.3,182.1 520.5,184.0 532.8,186.6 545.1,190.2 557.3,195.0 569.6,201.3 581.9,209.0 594.1,218.2 606.4,228.6 618.7,239.9 630.9,251.6 643.2,263.2 655.5,274.5 667.7,285.0 680.0,294.7 692.3,303.4 704.5,311.1 716.8,317.7 729.1,323.3 741.3,328.0 753.6,331.7 765.9,334.7 778.1,336.9 790.4,338.6 802.7,339.8 814.9,340.7 827.2,341.4 839.5,341.8 851.7,342.1 864.0,342.3"/>
+<polyline fill="none" stroke="#7b8794" stroke-width="1.7" stroke-dasharray="4,3" points="496.0,342.8 508.3,342.8 520.5,342.8 532.8,342.8 545.1,342.8 557.3,342.8 569.6,342.8 581.9,342.8 594.1,342.8 606.4,342.8 618.7,342.8 630.9,342.8 643.2,342.8 655.5,342.8 667.7,342.8 680.0,342.8 692.3,342.8 704.5,342.8 716.8,342.8 729.1,342.8 741.3,342.8 753.6,342.8 765.9,342.8 778.1,342.8 790.4,342.8 802.7,342.8 814.9,342.8 827.2,342.8 839.5,342.8 851.7,342.8 864.0,342.8"/>
+<line x1="615.3" y1="92.0" x2="615.3" y2="436.0" stroke="#9b2c2c" stroke-width="1.3" stroke-dasharray="3,3"/>
+<text x="567.3" y="428.0" font-size="9.5" fill="#9b2c2c">DF2 g_ext</text>
+<text x="508" y="110" font-size="9.5" fill="#9b2c2c">Isolated (f = 0)</text>
+<text x="508" y="124" font-size="9.5" fill="#2f855a">Hybrid (f = 0.5)</text>
+<text x="508" y="138" font-size="9.5" fill="#2b6cb0">Pure EFE (f = 1)</text>
+<text x="680" y="468" font-size="11" text-anchor="middle" fill="#1f2933">log10(g_ext / a_H(0))</text>
+<text x="454" y="264" font-size="11" text-anchor="middle" fill="#1f2933" transform="rotate(-90 454 264)">sigma_1D (km/s)</text>
+<text x="36" y="502" font-size="10.5" fill="#52606d">Isotropic total-field bound g_tot = g_int + g_ext with a_H(0) = 1.042e-10 m/s^2. Dragonfly 44 tension flags hybrid fraction f &lt; 1.</text>
+</svg>

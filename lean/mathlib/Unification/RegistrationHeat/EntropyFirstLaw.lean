@@ -114,38 +114,8 @@ theorem entropy_gain_eq_iff {ρ : DensityMatrix ι} (hf : Faithful ρ) (σ : Den
 theorem re_trace_spec_mul_spec (σ ρ : DensityMatrix ι) (a b : ℝ → ℝ) :
     ((spec σ (fun x => ((a x : ℝ) : ℂ)) * spec ρ (fun x => ((b x : ℝ) : ℂ))).trace).re =
       ∑ i, ∑ j, ‖ovl σ ρ i j‖ ^ 2 * (a (ew σ i) * b (ew ρ j)) := by
-  set U := eb σ
-  set V := eb ρ
-  set C : Matrix ι ι ℂ := ovl σ ρ
-  have hC : C = star U * V := rfl
-  have hCstar : star C = star V * U := by
-    simp [hC, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_mul]
-  have htr : (spec σ (fun x => ((a x : ℝ) : ℂ)) * spec ρ (fun x => ((b x : ℝ) : ℂ))).trace =
-      (diagonal (fun i => ((a (ew σ i) : ℝ) : ℂ)) * C *
-        diagonal (fun j => ((b (ew ρ j) : ℝ) : ℂ)) * star C).trace := by
-    unfold spec
-    rw [hCstar, hC]
-    rw [show U * diagonal (fun i => ((a (ew σ i) : ℝ) : ℂ)) * star U *
-        (V * diagonal (fun j => ((b (ew ρ j) : ℝ) : ℂ)) * star V) =
-        U * (diagonal (fun i => ((a (ew σ i) : ℝ) : ℂ)) * (star U * V) *
-        diagonal (fun j => ((b (ew ρ j) : ℝ) : ℂ)) * star V) by simp only [Matrix.mul_assoc]]
-    rw [Matrix.trace_mul_comm]
-    simp only [Matrix.mul_assoc]
-  rw [htr]
-  simp only [Matrix.trace, Matrix.diag, Complex.re_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Matrix.mul_apply, Complex.re_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  simp only [Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.star_eq_conjTranspose,
-    Matrix.conjTranspose_apply]
-  have hnorm : C i j * star (C i j) = ((‖C i j‖ ^ 2 : ℝ) : ℂ) := by
-    rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
-  have hterm : ((a (ew σ i) : ℝ) : ℂ) * C i j * ((b (ew ρ j) : ℝ) : ℂ) * star (C i j) =
-      ((‖C i j‖ ^ 2 * (a (ew σ i) * b (ew ρ j)) : ℝ) : ℂ) := by
-    calc ((a (ew σ i) : ℝ) : ℂ) * C i j * ((b (ew ρ j) : ℝ) : ℂ) * star (C i j)
-        = ((a (ew σ i) : ℝ) : ℂ) * ((b (ew ρ j) : ℝ) : ℂ) * (C i j * star (C i j)) := by ring
-      _ = _ := by rw [hnorm]; push_cast; ring
-  rw [hterm, Complex.ofReal_re]
+  refine (re_trace_spectralMap_mul_spectralMap σ.isHermitian ρ.isHermitian a b).trans ?_
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => mul_comm _ _
 
 /-- `χ²(σ, ρ) = Re tr((σ − ρ) ρ^{−1} (σ − ρ))`. -/
 def chiSq (σ ρ : DensityMatrix ι) : ℝ :=

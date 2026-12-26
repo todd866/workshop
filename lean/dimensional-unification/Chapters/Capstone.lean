@@ -144,11 +144,9 @@ end DimensionalUnification
 #print axioms DimensionalUnification.S6.clausius_iff_einstein_standard
 #print axioms DimensionalUnification.S6b.count_eq_extent
 #print axioms DimensionalUnification.S6b.all_written
-#print axioms DimensionalUnification.S6b.isotropy_cover
-#print axioms DimensionalUnification.S6b.exponent
-#print axioms DimensionalUnification.S6b.routeB_of_sync
-#print axioms DimensionalUnification.S6b.nine_fourths_of_sync
-#print axioms DimensionalUnification.S6b.witness
+#print axioms DimensionalUnification.S6b.SyncRecord.cover
+#print axioms DimensionalUnification.S6b.SyncRecord.registrations
+#print axioms DimensionalUnification.S6b.SyncRecord.ofEven
 #print axioms DimensionalUnification.S7.finite_resolution_fails
 #print axioms DimensionalUnification.S7.one_exact_direction_suffices
 #print axioms DimensionalUnification.S7.compactified_dim_dilemma

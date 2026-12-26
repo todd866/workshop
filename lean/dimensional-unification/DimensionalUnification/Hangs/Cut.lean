@@ -3,33 +3,33 @@ import DimensionalUnification.Hangs.FirstLaw
 /-!
 # A horizon is a cut of a wave, not a record
 
-Spacetime is not made of registrations. Here the whole is one wave, and nothing in it is registered. A horizon is where a view of
-the wave is cut: one side is seen and the other is not. Heat and entropy belong to what is seen, and the whole has neither.
-The unseen side has infinitely many dimensions. Only the view is finite.
+Spacetime is not made of registrations. Here the whole is one wave, and nothing in it is registered. A horizon is where a view of the wave is cut:
+one side is seen and the other is not. Heat and entropy belong to what is seen, and the whole has neither. The unseen side has infinitely many
+dimensions. Only the view is finite.
 
 * `cut_blind`: whatever is done reversibly to the unseen side, what is seen does not change.
-* `thermalWave_still`: the wave of a vacuum does not change under the boost, which runs one way on one side and the other way on the
-  other. Only a view of one side has a clock.
-* `gibbs_of_thermal`: if the correlations that are seen are thermal (the KMS condition), what is seen is in its thermal state. So
-  that is not a separate input, and no record has to stand there.
-* `Change.first_law`: when the wave changes, the entropy of what is seen changes by its energy over the temperature, to first order.
-  This is for von Neumann's entropy, so for waves whose parts interfere.
+* `thermalWave_still`: the wave of a vacuum, the thermofield double, does not change under the boost, which runs one way on one side and the other
+  way on the other. Only a view of one side has a clock.
+* `gibbs_of_thermal`: if the correlations that are seen are thermal (the KMS condition), what is seen is in its thermal state. So that is not a
+  separate input, and no record has to stand there.
+* `Change.first_law`: when the wave changes, the entropy of what is seen changes by its energy over the temperature, to first order. This is for von
+  Neumann's entropy, so for waves whose parts interfere.
 
-**Area is a cap, not a tally.** Let the area of a horizon limit the entropy that a view cut there can have. The room left is the cap
-less the entropy. It need not be zero.
-* `balance_of_least_room`: suppose that a small change of the wave, in either direction, never leaves less room than the vacuum does.
-  Then the energy is **exactly** the temperature times the change of the cap, to first order. A least value has no slope.
+**Area is a cap, not a tally.** Let the area of a horizon limit the entropy that a view cut there can have. The room left is the cap less the
+entropy. It need not be zero.
+* `balance_of_least_room`: suppose that a small change of the wave, in either direction, never leaves less room than the vacuum does. Then the
+  energy is **exactly** the temperature times the change of the cap, to first order. A least value has no slope.
 * `le_of_least_room_ahead`: suppose it for changes in one direction only. Then the energy is at most that, and no more follows.
 * `exists_unreached`, `holds_iff`: the cap is never reached, and says as much as an equation.
 
-`Spacetime.einstein_iff_cut`: at every horizon let the vacuum leave the least room under the cap `η × area`, against the wave that
-brings the energy that crosses. That is possible at all of them **exactly when** Einstein's equation holds.
+`Spacetime.einstein_iff_cut`: at every horizon let the vacuum leave the least room under the cap `η × area`, against the wave that brings the energy
+that crosses. That is possible at all of them **exactly when** Einstein's equation holds.
 
-**What this does and does not remove.** The equality between entropy and area is no longer assumed, and nothing is registered. What
-stands in its place is that the vacuum leaves the least room. This is Jacobson's maximal vacuum entanglement (2015), put for a
-cap, and here it is an assumption. So the input is weaker in form and as strong in effect (`holds_iff`). The view here has finitely
-many levels, which a field's does not, though the whole has infinitely many dimensions. The
-proofs do not use how many there are. `WholeCut` takes the wave from the prime modes. The change of the wave is one that brings the given energy, and it is not computed from the field.
+**What this does and does not remove.** The equality between entropy and area is no longer assumed, and nothing is registered. What stands in its
+place is that the vacuum leaves the least room. This is Jacobson's maximal vacuum entanglement (2015), put for a cap, and here it is an assumption.
+So the input is weaker in form and as strong in effect (`holds_iff`). The view here has finitely many levels, which a field's does not.
+`InfiniteView` has infinitely many, and takes in return that the thermal state exists and that the entropy has a slope at the vacuum. `WholeCut`
+takes the wave from the prime modes. The change of the wave is one that brings the given energy, and it is not computed from the field.
 -/
 
 namespace DimensionalUnification.Cut
@@ -44,8 +44,8 @@ variable {H B : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Fintype
 
 /-! ## The whole and the view -/
 
-/-- What is seen of a wave. `ψ i` is the state of the unseen side that goes with reading `i`, and it lives in a space `H` of any
-dimension. Two readings interfere as far as their unseen partners overlap. -/
+/-- What is seen of a wave: its reduced density matrix. `ψ i` is the state of the unseen side that goes with reading `i`, and it lives in a space
+`H` of any dimension. Two readings interfere as far as their unseen partners overlap. -/
 def seen (ψ : B → H) : Matrix B B ℂ := (gram ℂ ψ)ᵀ
 
 omit [Fintype B] [DecidableEq B] in
@@ -107,7 +107,7 @@ theorem gibbs_of_thermal [Nonempty B] {E : B → ℝ} {β : ℝ} {ρ : Matrix B 
     rw [diagonal_apply_eq, diag i, gibbsDist, Complex.ofReal_div, eq_div_iff hZ0, mul_assoc, mul_comm c, hZ, mul_one]
   · rw [diagonal_apply_ne _ hij, off i j hij]
 
-/-- A wave with the shares `p`. Each level that is seen goes with a direction of its own, `e i`, on the side that is not. -/
+/-- A wave with the weights `p`, in Schmidt form. Each level that is seen goes with a direction of its own, `e i`, on the side that is not. -/
 def paired (e : B → H) (p : B → ℝ) (i : B) : H := ((√(p i) : ℝ) : ℂ) • e i
 
 omit [Fintype B] in
@@ -121,7 +121,7 @@ theorem seen_paired {e : B → H} (he : Orthonormal ℂ e) {p : B → ℝ} (hp :
     rw [← Complex.ofReal_mul, Real.mul_self_sqrt (hp i)]
   · simp [h, Ne.symm h]
 
-/-- **The wave of a vacuum.** -/
+/-- **The wave of a vacuum**: the thermofield double. -/
 def thermalWave [Nonempty B] (e : B → H) (E : B → ℝ) (β : ℝ) : B → H := paired e (gibbsDist E β).prob
 
 omit [DecidableEq B] in
@@ -159,7 +159,7 @@ section bounds
 
 variable {ρ : Matrix B B ℂ} (h : ρ.IsHermitian)
 
-/-- The share of level `j` in the `i`-th eigenvector. -/
+/-- The weight of level `j` in the `i`-th eigenvector. -/
 def share (i j : B) : ℝ := ‖(h.eigenvectorUnitary : Matrix B B ℂ) j i‖ ^ 2
 
 theorem share_nonneg (i j : B) : 0 ≤ share h i j := sq_nonneg _
@@ -214,7 +214,7 @@ theorem sq_diag_eq (j : B) : ((ρ * ρ) j j).re = ∑ i, share h i j * h.eigenva
     ring
   rw [e, conj_diag, Complex.ofReal_re]
 
-/-- What the entropy falls short of, against levels with the shares `q`: the relative entropy. -/
+/-- What the entropy falls short of, against levels with the weights `q`: the relative entropy. -/
 def shortfall (q : B → ℝ) : ℝ := -∑ j, (ρ j j).re * Real.log (q j) - entropy h
 
 theorem shortfall_eq (q : B → ℝ) : shortfall h q =
@@ -278,6 +278,13 @@ end bounds
 
 /-! ## A change of the wave -/
 
+/-- **A least value has no slope.** For any entropy that obeys the first law, whatever has it. -/
+theorem balance {kT Q A : ℝ} (hT : 0 < kT) {S cap : ℝ → ℝ} (hS : HasDerivAt S (Q / kT) 0) (hA : HasDerivAt cap A 0)
+    (least : ∀ᶠ x in 𝓝 0, cap 0 - S 0 ≤ cap x - S x) : Q = kT * A := by
+  have h0 : A - Q / kT = 0 := IsLocalMin.hasDerivAt_eq_zero (f := fun x => cap x - S x) least (hA.sub hS)
+  field_simp at h0
+  linarith
+
 /-- **A change of the whole wave**, by an amount `x` in either direction. At `x = 0` it is the vacuum: what is seen has thermal
 correlations at the temperature of `b`. -/
 structure Change (b : ThermalBath) where
@@ -312,7 +319,7 @@ def energy (x : ℝ) : ℝ := Cut.energy X.level (X.view x)
 
 def entropy (x : ℝ) : ℝ := Cut.entropy (X.view_herm x)
 
-/-- The thermal shares of the levels. -/
+/-- The Boltzmann weights of the levels. -/
 def q (i : X.B) : ℝ := (gibbsDist X.level (1 / b.kT)).prob i
 
 theorem q_pos (i : X.B) : 0 < X.q i := gibbsDist_pos _ _ i
@@ -396,12 +403,8 @@ def room (cap : ℝ → ℝ) (x : ℝ) : ℝ := cap x - X.entropy x
 
 /-- **If the vacuum leaves the least room, the balance is exact.** The cap need not be reached. -/
 theorem balance_of_least_room {cap : ℝ → ℝ} {Q A : ℝ} (hQ : HasDerivAt X.energy Q 0) (hA : HasDerivAt cap A 0)
-    (least : ∀ᶠ x in 𝓝 0, X.room cap 0 ≤ X.room cap x) : Q = b.kT * A := by
-  have h := hA.sub (X.first_law hQ)
-  have h0 : A - Q / b.kT = 0 := IsLocalMin.hasDerivAt_eq_zero (f := X.room cap) least h
-  have := b.hkT.ne'
-  field_simp at h0
-  linarith
+    (least : ∀ᶠ x in 𝓝 0, X.room cap 0 ≤ X.room cap x) : Q = b.kT * A :=
+  balance b.hkT (X.first_law hQ) hA least
 
 /-- **A cap on changes in one direction gives one side only.** -/
 theorem le_of_least_room_ahead {cap : ℝ → ℝ} {Q A : ℝ} (hQ : HasDerivAt X.energy Q 0) (hA : HasDerivAt cap A 0)

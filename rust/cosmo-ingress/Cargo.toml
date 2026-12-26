@@ -1,0 +1,12 @@
+[package]
+name = "cosmo-ingress"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-std cosmological horizon drift (LambdaCDM vs DESI-like w0-wa), BTFR v_flat(z) evolution, and living thermodynamic ingress budgets"
+license = "MIT"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

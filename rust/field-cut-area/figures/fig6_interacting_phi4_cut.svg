@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="900" height="520" fill="#faf8f5"/>
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }</style>
+<text x="36" y="38" font-size="20" font-weight="700" fill="#1f2933">Interacting lambda*phi^4 Hartree-Fock Cut &amp; 3D Area-Law Persistence</text>
+<text x="36" y="59" font-size="12" fill="#52606d">1D N=36 (m0=0.08): S(A) 0.398-&gt;0.047  |  3D c_area: 0.252 (lam=0) -&gt; 0.125 (lam=8), R^2 &gt;= 0.9904</text>
+<text x="72.0" y="86" font-size="12" font-weight="700" fill="#1f2933">A. 1D Hartree-Fock cut observables vs. lambda</text>
+<rect x="72.0" y="114.0" width="348.0" height="298.0" fill="#ffffff" stroke="#e4e0d8"/>
+<line x1="72.0" y1="412.0" x2="420.0" y2="412.0" stroke="#e4e0d8"/>
+<text x="66.0" y="415.5" font-size="9.5" text-anchor="end" fill="#52606d">0.00</text>
+<line x1="72.0" y1="337.5" x2="420.0" y2="337.5" stroke="#e4e0d8"/>
+<text x="66.0" y="341.0" font-size="9.5" text-anchor="end" fill="#52606d">3.74</text>
+<line x1="72.0" y1="263.0" x2="420.0" y2="263.0" stroke="#e4e0d8"/>
+<text x="66.0" y="266.5" font-size="9.5" text-anchor="end" fill="#52606d">7.47</text>
+<line x1="72.0" y1="188.5" x2="420.0" y2="188.5" stroke="#e4e0d8"/>
+<text x="66.0" y="192.0" font-size="9.5" text-anchor="end" fill="#52606d">11.21</text>
+<line x1="72.0" y1="114.0" x2="420.0" y2="114.0" stroke="#e4e0d8"/>
+<text x="66.0" y="117.5" font-size="9.5" text-anchor="end" fill="#52606d">14.94</text>
+<line x1="80.1" y1="114.0" x2="80.1" y2="412.0" stroke="#e4e0d8"/>
+<text x="80.1" y="428.0" font-size="9.5" text-anchor="middle" fill="#52606d">0</text>
+<line x1="161.0" y1="114.0" x2="161.0" y2="412.0" stroke="#e4e0d8"/>
+<text x="161.0" y="428.0" font-size="9.5" text-anchor="middle" fill="#52606d">2</text>
+<line x1="242.0" y1="114.0" x2="242.0" y2="412.0" stroke="#e4e0d8"/>
+<text x="242.0" y="428.0" font-size="9.5" text-anchor="middle" fill="#52606d">4</text>
+<line x1="322.9" y1="114.0" x2="322.9" y2="412.0" stroke="#e4e0d8"/>
+<text x="322.9" y="428.0" font-size="9.5" text-anchor="middle" fill="#52606d">6</text>
+<line x1="403.8" y1="114.0" x2="403.8" y2="412.0" stroke="#e4e0d8"/>
+<text x="403.8" y="428.0" font-size="9.5" text-anchor="middle" fill="#52606d">8</text>
+<path d="M80.1,404.1 L90.2,407.5 L100.3,408.4 L120.6,409.2 L161.0,409.9 L242.0,410.5 L403.8,411.1" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+<path d="M80.1,411.0 L90.2,411.9 L100.3,412.0 L120.6,412.0 L161.0,412.0 L242.0,412.0 L403.8,412.0" fill="none" stroke="#1d4ed8" stroke-width="2.3"/>
+<path d="M80.1,412.0 L90.2,402.9 L100.3,392.0 L120.6,370.8 L161.0,331.9 L242.0,264.4 L403.8,152.9" fill="none" stroke="#0f766e" stroke-width="2.3" stroke-dasharray="6,4"/>
+<circle cx="80.1" cy="404.1" r="3.2" fill="#b91c1c"/>
+<circle cx="80.1" cy="411.0" r="3.0" fill="#1d4ed8"/>
+<circle cx="80.1" cy="412.0" r="3.0" fill="#0f766e"/>
+<circle cx="90.2" cy="407.5" r="3.2" fill="#b91c1c"/>
+<circle cx="90.2" cy="411.9" r="3.0" fill="#1d4ed8"/>
+<circle cx="90.2" cy="402.9" r="3.0" fill="#0f766e"/>
+<circle cx="100.3" cy="408.4" r="3.2" fill="#b91c1c"/>
+<circle cx="100.3" cy="412.0" r="3.0" fill="#1d4ed8"/>
+<circle cx="100.3" cy="392.0" r="3.0" fill="#0f766e"/>
+<circle cx="120.6" cy="409.2" r="3.2" fill="#b91c1c"/>
+<circle cx="120.6" cy="412.0" r="3.0" fill="#1d4ed8"/>
+<circle cx="120.6" cy="370.8" r="3.0" fill="#0f766e"/>
+<circle cx="161.0" cy="409.9" r="3.2" fill="#b91c1c"/>
+<circle cx="161.0" cy="412.0" r="3.0" fill="#1d4ed8"/>
+<circle cx="161.0" cy="331.9" r="3.0" fill="#0f766e"/>
+<circle cx="242.0" cy="410.5" r="3.2" fill="#b91c1c"/>
+<circle cx="242.0" cy="412.0" r="3.0" fill="#1d4ed8"/>
+<circle cx="242.0" cy="264.4" r="3.0" fill="#0f766e"/>
+<circle cx="403.8" cy="411.1" r="3.2" fill="#b91c1c"/>
+<circle cx="403.8" cy="412.0" r="3.0" fill="#1d4ed8"/>
+<circle cx="403.8" cy="152.9" r="3.0" fill="#0f766e"/>
+<line x1="72.0" y1="101" x2="87.0" y2="101" stroke="#b91c1c" stroke-width="2.5"/>
+<text x="92.0" y="105" font-size="9.2" fill="#1f2933">S(A)</text>
+<line x1="134.0" y1="101" x2="149.0" y2="101" stroke="#1d4ed8" stroke-width="2.3"/>
+<text x="154.0" y="105" font-size="9.2" fill="#1f2933">I(A:B)</text>
+<line x1="204.0" y1="101" x2="219.0" y2="101" stroke="#0f766e" stroke-width="2.3" stroke-dasharray="5,3"/>
+<text x="224.0" y="105" font-size="9.2" fill="#1f2933">D(rho(lam)||rho(0))</text>
+<text x="516.0" y="86" font-size="12" font-weight="700" fill="#1f2933">B. 3D S(R) vs. R^2 (area law preserved)</text>
+<rect x="516.0" y="114.0" width="344.0" height="298.0" fill="#ffffff" stroke="#e4e0d8"/>
+<line x1="516.0" y1="412.0" x2="860.0" y2="412.0" stroke="#e4e0d8"/>
+<text x="510.0" y="415.5" font-size="9.5" text-anchor="end" fill="#52606d">0</text>
+<line x1="516.0" y1="337.5" x2="860.0" y2="337.5" stroke="#e4e0d8"/>
+<text x="510.0" y="341.0" font-size="9.5" text-anchor="end" fill="#52606d">10</text>
+<line x1="516.0" y1="263.0" x2="860.0" y2="263.0" stroke="#e4e0d8"/>
+<text x="510.0" y="266.5" font-size="9.5" text-anchor="end" fill="#52606d">21</text>
+<line x1="516.0" y1="188.5" x2="860.0" y2="188.5" stroke="#e4e0d8"/>
+<text x="510.0" y="192.0" font-size="9.5" text-anchor="end" fill="#52606d">31</text>
+<line x1="516.0" y1="114.0" x2="860.0" y2="114.0" stroke="#e4e0d8"/>
+<text x="510.0" y="117.5" font-size="9.5" text-anchor="end" fill="#52606d">42</text>
+<line x1="516.0" y1="114.0" x2="516.0" y2="412.0" stroke="#e4e0d8"/>
+<text x="516.0" y="428.0" font-size="9.5" text-anchor="middle" fill="#52606d">0</text>
+<line x1="597.5" y1="114.0" x2="597.5" y2="412.0" stroke="#e4e0d8"/>
+<text x="597.5" y="428.0" font-size="9.5" text-anchor="middle" fill="#52606d">36</text>
+<line x1="678.9" y1="114.0" x2="678.9" y2="412.0" stroke="#e4e0d8"/>
+<text x="678.9" y="428.0" font-size="9.5" text-anchor="middle" fill="#52606d">72</text>
+<line x1="760.4" y1="114.0" x2="760.4" y2="412.0" stroke="#e4e0d8"/>
+<text x="760.4" y="428.0" font-size="9.5" text-anchor="middle" fill="#52606d">108</text>
+<line x1="841.9" y1="114.0" x2="841.9" y2="412.0" stroke="#e4e0d8"/>
+<text x="841.9" y="428.0" font-size="9.5" text-anchor="middle" fill="#52606d">144</text>
+<path d="M525.1,399.4 L552.2,371.5 L597.5,329.9 L660.8,276.9 L742.3,214.8 L841.9,145.9" fill="none" stroke="#b91c1c" stroke-width="2.3"/>
+<circle cx="525.1" cy="399.4" r="3.1" fill="#b91c1c"/>
+<circle cx="552.2" cy="371.5" r="3.1" fill="#b91c1c"/>
+<circle cx="597.5" cy="329.9" r="3.1" fill="#b91c1c"/>
+<circle cx="660.8" cy="276.9" r="3.1" fill="#b91c1c"/>
+<circle cx="742.3" cy="214.8" r="3.1" fill="#b91c1c"/>
+<circle cx="841.9" cy="145.9" r="3.1" fill="#b91c1c"/>
+<line x1="516.0" y1="101" x2="529.0" y2="101" stroke="#b91c1c" stroke-width="2.3"/>
+<text x="533.0" y="105" font-size="9.2" fill="#1f2933">lam=0.0</text>
+<path d="M525.1,400.7 L552.2,375.7 L597.5,338.8 L660.8,292.0 L742.3,237.7 L841.9,177.9" fill="none" stroke="#b45309" stroke-width="2.3"/>
+<circle cx="525.1" cy="400.7" r="3.1" fill="#b45309"/>
+<circle cx="552.2" cy="375.7" r="3.1" fill="#b45309"/>
+<circle cx="597.5" cy="338.8" r="3.1" fill="#b45309"/>
+<circle cx="660.8" cy="292.0" r="3.1" fill="#b45309"/>
+<circle cx="742.3" cy="237.7" r="3.1" fill="#b45309"/>
+<circle cx="841.9" cy="177.9" r="3.1" fill="#b45309"/>
+<line x1="600.0" y1="101" x2="613.0" y2="101" stroke="#b45309" stroke-width="2.3"/>
+<text x="617.0" y="105" font-size="9.2" fill="#1f2933">lam=0.5</text>
+<path d="M525.1,402.3 L552.2,381.1 L597.5,349.9 L660.8,311.1 L742.3,266.6 L841.9,218.4" fill="none" stroke="#0f766e" stroke-width="2.3"/>
+<circle cx="525.1" cy="402.3" r="3.1" fill="#0f766e"/>
+<circle cx="552.2" cy="381.1" r="3.1" fill="#0f766e"/>
+<circle cx="597.5" cy="349.9" r="3.1" fill="#0f766e"/>
+<circle cx="660.8" cy="311.1" r="3.1" fill="#0f766e"/>
+<circle cx="742.3" cy="266.6" r="3.1" fill="#0f766e"/>
+<circle cx="841.9" cy="218.4" r="3.1" fill="#0f766e"/>
+<line x1="684.0" y1="101" x2="697.0" y2="101" stroke="#0f766e" stroke-width="2.3"/>
+<text x="701.0" y="105" font-size="9.2" fill="#1f2933">lam=2.0</text>
+<path d="M525.1,404.7 L552.2,389.2 L597.5,366.9 L660.8,339.9 L742.3,310.0 L841.9,278.9" fill="none" stroke="#1d4ed8" stroke-width="2.3"/>
+<circle cx="525.1" cy="404.7" r="3.1" fill="#1d4ed8"/>
+<circle cx="552.2" cy="389.2" r="3.1" fill="#1d4ed8"/>
+<circle cx="597.5" cy="366.9" r="3.1" fill="#1d4ed8"/>
+<circle cx="660.8" cy="339.9" r="3.1" fill="#1d4ed8"/>
+<circle cx="742.3" cy="310.0" r="3.1" fill="#1d4ed8"/>
+<circle cx="841.9" cy="278.9" r="3.1" fill="#1d4ed8"/>
+<line x1="768.0" y1="101" x2="781.0" y2="101" stroke="#1d4ed8" stroke-width="2.3"/>
+<text x="785.0" y="105" font-size="9.2" fill="#1f2933">lam=8.0</text>
+<text x="246.0" y="448.0" font-size="10.5" text-anchor="middle" fill="#52606d">Quartic coupling lambda</text>
+<text x="688.0" y="448.0" font-size="10.5" text-anchor="middle" fill="#52606d">Boundary area proxy R^2</text>
+<text x="24" y="263.0" font-size="10.5" text-anchor="middle" fill="#52606d" transform="rotate(-90,24,263.0)">Entropy / Information (nats)</text>
+<text x="468" y="263.0" font-size="10.5" text-anchor="middle" fill="#52606d" transform="rotate(-90,468,263.0)">3D S(R) (nats)</text>
+<text x="36" y="486" font-size="11" fill="#52606d">Source: rust/field-cut-area (anharmonic_hartree_cut.rs)  |  Matches InteractingFieldCut.lean theorems 1-5</text>
+</svg>

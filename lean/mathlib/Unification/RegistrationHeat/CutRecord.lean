@@ -193,27 +193,9 @@ theorem indep_of_condEntropy_eq {J : ProbDist (α × β)}
   set g : α × β → ℝ := fun x => P.prob x.1 * Q.prob x.2 - J.prob x -
     (Real.negMulLog (J.prob x) - (-(J.prob x * Real.log (P.prob x.1)) +
       -(J.prob x * Real.log (Q.prob x.2)))) with hg
-  have hPx : ∀ x, J.prob x ≤ P.prob x.1 := fun x => le_pushDist_prob Prod.fst J x
-  have hQx : ∀ x, J.prob x ≤ Q.prob x.2 := fun x => le_pushDist_prob Prod.snd J x
-  have hgnn : ∀ x, 0 ≤ g x := by
-    intro x
-    simp only [hg]
-    rcases (J.nonneg x).eq_or_lt with h0 | hpos
-    · rw [← h0]
-      simp only [Real.negMulLog_zero, zero_mul, neg_zero, add_zero, sub_zero]
-      exact mul_nonneg (P.nonneg _) (Q.nonneg _)
-    · have hPp : 0 < P.prob x.1 := hpos.trans_le (hPx x)
-      have hQp : 0 < Q.prob x.2 := hpos.trans_le (hQx x)
-      have hr : 0 < P.prob x.1 * Q.prob x.2 / J.prob x := by positivity
-      have hlog := Real.log_le_sub_one_of_pos hr
-      rw [Real.log_div (by positivity) hpos.ne', Real.log_mul hPp.ne' hQp.ne'] at hlog
-      have h2 : J.prob x * (Real.log (P.prob x.1) + Real.log (Q.prob x.2) - Real.log (J.prob x))
-          ≤ J.prob x * (P.prob x.1 * Q.prob x.2 / J.prob x - 1) :=
-        mul_le_mul_of_nonneg_left hlog hpos.le
-      have h3 : J.prob x * (P.prob x.1 * Q.prob x.2 / J.prob x - 1) =
-          P.prob x.1 * Q.prob x.2 - J.prob x := by field_simp
-      rw [Real.negMulLog]
-      nlinarith
+  have hG := fun x : α × β => gibbs_term (a := P.prob x.1) (b := Q.prob x.2) (J.nonneg x)
+    (le_pushDist_prob Prod.fst J x) (le_pushDist_prob Prod.snd J x)
+  have hgnn : ∀ x, 0 ≤ g x := fun x => sub_nonneg.2 (hG x).1
   have hPQ : ∑ x : α × β, P.prob x.1 * Q.prob x.2 = 1 := by
     rw [Fintype.sum_prod_type]
     simp_rw [← Finset.mul_sum, Q.sum_eq_one, mul_one, P.sum_eq_one]
@@ -226,32 +208,7 @@ theorem indep_of_condEntropy_eq {J : ProbDist (α × β)}
   have hzero : ∀ x, g x = 0 := fun x =>
     (Finset.sum_eq_zero_iff_of_nonneg (fun y _ => hgnn y)).1 hsum x (Finset.mem_univ x)
   ext x
-  change J.prob x = P.prob x.1 * Q.prob x.2
-  have hx := hzero x
-  simp only [hg] at hx
-  rcases (J.nonneg x).eq_or_lt with h0 | hpos
-  · rw [← h0] at hx ⊢
-    simp only [Real.negMulLog_zero, zero_mul, neg_zero, add_zero, sub_zero] at hx
-    linarith
-  · have hPp : 0 < P.prob x.1 := hpos.trans_le (hPx x)
-    have hQp : 0 < Q.prob x.2 := hpos.trans_le (hQx x)
-    set r := P.prob x.1 * Q.prob x.2 / J.prob x with hrdef
-    have hr : 0 < r := by positivity
-    by_contra hne
-    have hr1 : r ≠ 1 := by
-      intro h1
-      apply hne
-      rw [hrdef, div_eq_one_iff_eq hpos.ne'] at h1
-      exact h1.symm
-    have hlt := Real.log_lt_sub_one_of_pos hr hr1
-    rw [hrdef, Real.log_div (by positivity) hpos.ne', Real.log_mul hPp.ne' hQp.ne'] at hlt
-    have h2 : J.prob x * (Real.log (P.prob x.1) + Real.log (Q.prob x.2) - Real.log (J.prob x))
-        < J.prob x * (P.prob x.1 * Q.prob x.2 / J.prob x - 1) :=
-      mul_lt_mul_of_pos_left hlt hpos
-    have h3 : J.prob x * (P.prob x.1 * Q.prob x.2 / J.prob x - 1) =
-        P.prob x.1 * Q.prob x.2 - J.prob x := by field_simp
-    rw [Real.negMulLog] at hx
-    nlinarith
+  exact (hG x).2 (sub_eq_zero.1 (hzero x)).symm
 
 /-- **THEOREM** (fresh is the case of equality). `H(b | a) = H(b)` exactly when `J` is the
 product of its marginals. -/

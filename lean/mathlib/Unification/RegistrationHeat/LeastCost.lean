@@ -34,7 +34,7 @@ every selected member is merge-free on every null pencil (`least_mergeFree`), ke
 lost tick per gained registrar (`least_ell_le_one`), and the two branches coincide for it: its
 record is saturated at the end exactly when the balance holds (`least_saturatedStop_iff_balance`).
 Consequence: Einstein's equation at `σ` holds for selected members exactly when every record is
-saturated at the end of its pencil (`einstein_iff_saturatedStop_of_least`); for a constant `ℓ` the
+saturated at the end of its pencil (`einstein_iff_saturated_of_mergeFree`); for a constant `ℓ` the
 balance holds at the density `ℓ σ` (`least_balance_rescaled`), so the coupling is
 `2π/(ħσℓ ln 2)` and `θ` does not enter it. The principle does **not** select
 `ℓ`: on one pencil, merge-free records with `ℓ = 1` and with `ℓ < 1` both export zero heat
@@ -407,25 +407,6 @@ section Capstone
 
 variable {ι : Type*}
 
-/-- **THEOREM** (Einstein's equation under form H). Hypotheses 1–3 of
-`einstein_iff_deficit_eq_merged` (`d ≥ 3`, `SpacetimeHorizonField`, reversible `LostRegistrars`
-with the named flux identification) and, at every point `x`, a family `S x` of horizon members on
-`L x` that contains a merge-free member, with a member `m x` selected by `LeastForcedHeat` whose
-cross-section has the density `σ`. Then Einstein's equation with coupling `2π/(ħ σ ln 2)` holds
-exactly when every selected record is saturated at the end of every null pencil. -/
-theorem einstein_iff_saturatedStop_of_least {M : Type*} (hd : 3 ≤ d)
-    (F : SpacetimeHorizonField M d) (L : ∀ x, LostRegistrars (F.horizon x) ι) {σ : ℝ}
-    (hσ : 0 < σ) (hR : ∀ x, (L x).Reversible) (S : ∀ x, Set (Member (L x)))
-    (m : ∀ x, Member (L x)) (hm : ∀ x, LeastForcedHeat (S x) (m x))
-    (m₀ : ∀ x, Member (L x)) (h₀ : ∀ x, m₀ x ∈ S x) (h₀1 : ∀ x k, IsNull k → (m₀ x).θ k = 1)
-    (hCσ : ∀ x, (m x).C.σ = σ) :
-    (∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x) ↔
-      ∀ x k, IsNull k → (m x).cut.SaturatedStop k :=
-  einstein_iff_saturated_of_mergeFree hd F L (fun x => (m x).C) hσ hCσ hR (fun x => (m x).cut)
-    (fun x => (m x).sat) (fun x => (least_mergeFree (hm x) (h₀ x) (h₀1 x)).1)
-
 end Capstone
 
 end
@@ -761,7 +742,6 @@ end Unification.RegistrationCore
 #print axioms Unification.RegistrationCore.HorizonPencil.least_of_one
 #print axioms Unification.RegistrationCore.HorizonPencil.not_least_of_merging
 #print axioms Unification.RegistrationCore.HorizonPencil.witness_least
-#print axioms Unification.RegistrationCore.HorizonPencil.einstein_iff_saturatedStop_of_least
 #print axioms Unification.MergingRecord.clockSlots_eq
 #print axioms Unification.MergingRecord.readoutCost_of_injective
 #print axioms Unification.MergingRecord.readoutCost_of_not_injective

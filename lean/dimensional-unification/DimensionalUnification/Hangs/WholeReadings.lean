@@ -7,8 +7,8 @@ import DimensionalUnification.Hangs.OneRule
 crossing registers, straight to another, the area gained. Here nothing is assumed between the two. Both are read off the whole
 that produces them, and each is compared with the whole only.
 
-**The whole.** `W` is what a reversible whole can do, of any size. Independent doings add. The whole's own measure of a doing is
-its energy, `E ≥ 0`, and energy adds. A **reading** adds over independent doings, and never falls when the energy grows.
+**The whole.** `W` is what a reversible whole can do, of any size. Independent excitations add. The whole's own measure of an excitation is its
+energy, `E ≥ 0`, and energy adds. A **reading** adds over independent excitations, and never falls when the energy grows.
 
 * `one_reading`: a whole has one reading, up to a factor. Every reading is a multiple of the energy.
 * `prime_whole`: for the infinite system of prime modes (premise 4) a state is a whole number, the product of the primes that are
@@ -33,8 +33,7 @@ open Matrix
 
 noncomputable section
 
-/-- **One whole, one reading.** What adds over independent doings and never falls as the energy grows is a multiple of the
-energy. -/
+/-- **One whole, one reading.** What adds over independent excitations and never falls as the energy grows is a multiple of the energy. -/
 theorem one_reading {W : Type*} [AddCommMonoid W] (E r : W →+ ℝ) (hE : ∀ w, 0 ≤ E w)
     (hr : ∀ v w, E v ≤ E w → r v ≤ r w) : ∃ c : ℝ, 0 ≤ c ∧ ∀ w, r w = c * E w := by
   have r0 : ∀ w, 0 ≤ r w := fun w => by simpa using hr 0 w (by simpa using hE w)

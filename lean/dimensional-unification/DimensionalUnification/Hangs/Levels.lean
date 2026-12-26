@@ -1,29 +1,29 @@
 import DimensionalUnification.Hangs.WholeCut
 
 /-!
-# The levels of the whole, and the most that a view of them can hold
+# The energy levels of the whole, and the entropy bound on a view of them
 
-`WholeCut` cuts a state of the phases of all the prime modes. The levels are waves over those phases. The level `n` winds round each
-prime's phase as often as that prime divides `n`. So a level is a whole number, the product of the primes that are excited.
+`WholeCut` cuts a state of the phases of all the prime modes. The energy levels are waves over those phases. The level `n` has as its winding number
+on each prime's circle the power of that prime in `n`. So a level is a whole number, the product of the primes that are excited.
 
-* `level_flow`: the whole's one history turns the level `n` at the rate `log n`. So its energy is `log n` (premise 4; the "primon gas"
-  of Julia 1990 and Spector 1990). Nothing is put in.
-* `level_mul`: independent doings multiply.
-* `level_orthonormal`: different levels do not overlap. The proof is the history itself. It turns two levels at different rates, and the
-  whole's measure does not change, so their overlap can only be zero.
+* `level_flow`: the whole's own evolution multiplies the level `n` by a phase, at the frequency `log n`. So its energy is `log n` (premise 4; the
+  primon gas of Julia 1990 and Spector 1990). Nothing is put in.
+* `level_mul`: independent excitations multiply.
+* `level_orthonormal`: different levels are orthogonal. The proof is the evolution itself. It is unitary and gives two levels different phases, so
+  their overlap can only be zero.
 * `mem_states`: the levels with energy at most `E` are the whole numbers up to `e^E`.
-* `entropy_le_most`: let a view of any wave read those levels. They may interfere, and the unseen side may have any size. Its entropy is
-  at most `most E = log ⌊e^E⌋`. `most_reached`: and some wave reaches that. So the limit in `Cut` is worked out here, not assumed.
-* `most_log`, `most_log_mul`, `most_mono`: at the whole's own energies the limit is the energy, exactly. It adds over independent doings
-  and never falls when the energy grows. `WholeReadings` assumed both of these of area.
-* `tendsto_most`: at any energy `E ≥ 0`, many independent doings hold `E` each.
-* `finite_part_holds_none`: **the infinite whole is needed.** Take only finitely many of the primes. The share of the energy that they
-  can hold as entropy goes to zero. So no finite part of the whole gives a limit that keeps up with energy.
+* `entropy_le_most`: take the reduced state of any wave on those levels. They may interfere, and the unseen side may have any dimension. Its entropy
+  is at most `most E = log ⌊e^E⌋`. `most_reached`: and some wave reaches that. So the limit in `Cut` is worked out here, not assumed.
+* `most_log`, `most_log_mul`, `most_mono`: at the whole's own energies the limit is the energy, exactly. It adds over independent excitations and
+  never falls when the energy grows. `WholeReadings` assumed both of these of area.
+* `tendsto_most`: at any energy `E ≥ 0`, many independent excitations hold `E` each.
+* `finite_part_holds_none`: **the infinite whole is needed.** Take only finitely many of the primes. The share of the energy that they can hold as
+  entropy goes to zero. So no finite part of the whole gives a limit that keeps up with energy.
 
 `Temperature` puts this limit at a horizon.
 
-**What is taken.** That the whole's states wind forwards only (premise 4: each mode is excited or it is not, and energy is not
-negative). Winding backwards too would give every positive fraction, with energy of either sign.
+**What is taken.** That the winding numbers are never negative (premise 4: each mode is excited or it is not, and energy is not negative). Negative
+winding numbers too would give every positive fraction, with energy of either sign.
 -/
 
 namespace DimensionalUnification.Levels
@@ -55,7 +55,7 @@ theorem level_eq {n : ℕ} {s : Finset Nat.Primes} (h : primesOf n ⊆ s) (θ : 
   rw [mem_primesOf, ← Nat.support_factorization, Finsupp.notMem_support_iff] at hp
   rw [hp, Nat.cast_zero, fourier_zero]
 
-/-- Independent doings multiply. -/
+/-- Independent excitations multiply. -/
 theorem level_mul {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) (θ : State) : level (m * n) θ = level m θ * level n θ := by
   classical
   have h : primesOf (m * n) ⊆ primesOf m ∪ primesOf n := fun p hp => by
@@ -76,7 +76,7 @@ theorem level_norm (n : ℕ) (θ : State) : level n θ * conj (level n θ) = 1 :
   · simp
   · rw [fourier_apply]; exact Circle.norm_coe _
 
-/-- **The history turns the level `n` at the rate `log n`.** -/
+/-- **The evolution multiplies the level `n` by a phase, at the frequency `log n`.** -/
 theorem level_flow {n : ℕ} (hn : n ≠ 0) (t : ℝ) : level n (flow t) = Complex.exp (t * Real.log n * Complex.I) := by
   have hlog : (Real.log n : ℝ) = ∑ p ∈ primesOf n, (n.factorization p : ℝ) * Real.log (p : ℕ) := by
     conv_lhs => rw [← Nat.prod_factorization_pow_eq_self hn]
@@ -94,7 +94,7 @@ theorem level_flow {n : ℕ} (hn : n ≠ 0) (t : ℝ) : level n (flow t) = Compl
   push_cast
   field_simp
 
-/-- **Different levels do not overlap.** -/
+/-- **Different levels are orthogonal.** -/
 theorem level_orthonormal {m n : ℕ} (hm : m ≠ 0) (hn : n ≠ 0) :
     ∫ θ, level m θ * conj (level n θ) ∂haar = if m = n then 1 else 0 := by
   split_ifs with h
@@ -142,7 +142,7 @@ theorem one_le_floor {E : ℝ} (hE : 0 ≤ E) : 1 ≤ ⌊Real.exp E⌋₊ :=
 theorem most_log {n : ℕ} (hn : 0 < n) : most (Real.log n) = Real.log n := by
   rw [most, card_states, Real.exp_log (Nat.cast_pos.mpr hn), Nat.floor_natCast]
 
-/-- It adds over independent doings. -/
+/-- It adds over independent excitations. -/
 theorem most_log_mul {m n : ℕ} (hm : 0 < m) (hn : 0 < n) :
     most (Real.log (m * n : ℕ)) = most (Real.log m) + most (Real.log n) := by
   rw [most_log (Nat.mul_pos hm hn), most_log hm, most_log hn, Nat.cast_mul,
@@ -164,7 +164,7 @@ theorem le_most {E : ℝ} (hE : 0 ≤ E) : E - Real.log 2 ≤ most E := by
   rw [most, card_states, sub_le_iff_le_add, ← Real.log_mul (by linarith) two_ne_zero, Real.le_log_iff_exp_le (by linarith)]
   linarith
 
-/-- **Many independent doings of energy `E` hold `E` each.** -/
+/-- **Many independent excitations of energy `E` hold `E` each.** -/
 theorem tendsto_most {E : ℝ} (hE : 0 ≤ E) : Tendsto (fun N : ℕ => most (N * E) / N) atTop (𝓝 E) := by
   have low : Tendsto (fun N : ℕ => E - Real.log 2 / N) atTop (𝓝 E) := by
     simpa using tendsto_const_nhds.sub (tendsto_const_div_atTop_nhds_zero_nat (Real.log 2))
@@ -177,7 +177,7 @@ theorem tendsto_most {E : ℝ} (hE : 0 ≤ E) : Tendsto (fun N : ℕ => most (N 
     rw [div_le_iff₀ hN', mul_comm E]
     exact most_le (mul_nonneg hN'.le hE)
 
-/-! ## The limit on a view -/
+/-! ## The entropy bound -/
 
 theorem card_pos {E : ℝ} (hE : 0 ≤ E) : (0 : ℝ) < (states E).card := by
   rw [card_states]
@@ -201,7 +201,7 @@ theorem entropy_le_most (hE : 0 ≤ E) (ψ : states E → H) (h1 : (Cut.seen ψ)
   rw [shortfall_equal ψ h1] at this
   linarith
 
-/-- **And some wave reaches it**: each level seen goes with a direction of its own that is not seen. -/
+/-- **And some wave reaches it**: each level seen goes with an orthogonal state of its own on the unseen side. -/
 theorem most_reached (hE : 0 ≤ E) {e : states E → H} (he : Orthonormal ℂ e) : ∃ ψ : states E → H,
     (Cut.seen ψ).trace = 1 ∧ Cut.entropy (Cut.seen_posSemidef ψ).isHermitian = most E := by
   have hN := card_pos hE

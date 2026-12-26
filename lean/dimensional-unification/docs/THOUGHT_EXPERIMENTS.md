@@ -53,7 +53,7 @@ nothing done on one side, reading included, changes the record on the other (`re
 |---|---|---|---|---|
 | Laplace's demon, 1814 | the whole state | a reading of it | The state fixes its future. A reading fixes the next reading exactly when the two together are no bigger than the first. | `Thesis.translates_iff_join_card`, with the next reading as the second record |
 | Maxwell's demon, 1867 | the gas | what the demon has written | The demon's best gain is its record's waste with a minus sign, so it is never positive. | `gain_eq`, `gain_nonpos` |
-| Loschmidt, 1876 | a reversible law | a one-way law | A record with finitely many readings and a law of its own runs both ways. With infinitely many, a reversible system can give it a one-way law. | `own_law_reversible`, `one_way_law` |
+| Loschmidt, 1876 | reversible dynamics | irreversible dynamics | A record with finitely many readings and autonomous dynamics runs both ways. With infinitely many, a reversible system can give it irreversible dynamics. | `autonomous_reversible`, `irreversible_dynamics` |
 | Zermelo, 1896 | a finite system, which returns | anything written in it, which returns too | A permanent record needs a system that is not finite. | `returns`, `S0.finite_injective_whole_no_arrow` |
 | Szilard, 1929 | one molecule | one bit | Clearing `n` equally likely readings costs at least `kT ln n`. | `szilard` |
 | Gibbs's paradox, 1875 | molecules with labels | a count of molecules | Relabelling changes nothing recorded. The entropy of mixing is not derived. | in part, by `same_coincidences_iff_relabel` |

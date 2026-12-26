@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Georgia, 'Times New Roman', serif">
+<rect x="0" y="0" width="900" height="520" fill="#faf8f5"/>
+<text x="36" y="34" font-size="18" font-weight="bold" fill="#1f2933">Fig. 7 — 512-Patch 3D Spatial Halo with Orbital Precession Omega(r) = v_c / r</text>
+<text x="36" y="54" font-size="12" fill="#52606d">Locally coupled Maier-Saupe alignment vs. radius-dependent precession across inner (2-12), mid (12-28), and outer (28-50 kpc) shells</text>
+<rect x="64.0" y="92.0" width="368.0" height="344.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="64.0" y="83.0" font-size="12.5" font-weight="bold" fill="#1f2933">A. Radial order S_2 vs. coupling J_0</text>
+<line x1="64" y1="436.0" x2="432" y2="436.0" stroke="#e4e7eb"/>
+<text x="58" y="439.0" font-size="10" text-anchor="end" fill="#52606d">0.00</text>
+<line x1="64" y1="354.1" x2="432" y2="354.1" stroke="#e4e7eb"/>
+<text x="58" y="357.1" font-size="10" text-anchor="end" fill="#52606d">0.25</text>
+<line x1="64" y1="272.2" x2="432" y2="272.2" stroke="#e4e7eb"/>
+<text x="58" y="275.2" font-size="10" text-anchor="end" fill="#52606d">0.50</text>
+<line x1="64" y1="190.3" x2="432" y2="190.3" stroke="#e4e7eb"/>
+<text x="58" y="193.3" font-size="10" text-anchor="end" fill="#52606d">0.75</text>
+<line x1="64" y1="108.4" x2="432" y2="108.4" stroke="#e4e7eb"/>
+<text x="58" y="111.4" font-size="10" text-anchor="end" fill="#52606d">1.00</text>
+<text x="64.0" y="451" font-size="10" text-anchor="middle" fill="#52606d">0.0</text>
+<text x="132.1" y="451" font-size="10" text-anchor="middle" fill="#52606d">0.5</text>
+<text x="200.3" y="451" font-size="10" text-anchor="middle" fill="#52606d">1.0</text>
+<text x="268.4" y="451" font-size="10" text-anchor="middle" fill="#52606d">1.5</text>
+<text x="336.6" y="451" font-size="10" text-anchor="middle" fill="#52606d">2.0</text>
+<text x="404.7" y="451" font-size="10" text-anchor="middle" fill="#52606d">2.5</text>
+<rect x="64" y="354.1" width="368" height="81.9" fill="#2f855a" fill-opacity="0.14"/>
+<polyline fill="none" stroke="#2f855a" stroke-width="2.4" points="91.3,410.8 145.8,402.8 227.6,390.9 404.7,299.3"/>
+<polyline fill="none" stroke="#2b6cb0" stroke-width="2.2" stroke-dasharray="5,3" points="91.3,417.6 145.8,412.7 227.6,332.5 404.7,133.4"/>
+<polyline fill="none" stroke="#9b2c2c" stroke-width="2.4" points="91.3,424.4 145.8,382.9 227.6,216.3 404.7,113.1"/>
+<circle cx="91.3" cy="410.8" r="3.4" fill="#2f855a"/>
+<circle cx="145.8" cy="402.8" r="3.4" fill="#2f855a"/>
+<circle cx="227.6" cy="390.9" r="3.4" fill="#2f855a"/>
+<circle cx="404.7" cy="299.3" r="3.4" fill="#2f855a"/>
+<circle cx="91.3" cy="424.4" r="3.4" fill="#9b2c2c"/>
+<circle cx="145.8" cy="382.9" r="3.4" fill="#9b2c2c"/>
+<circle cx="227.6" cy="216.3" r="3.4" fill="#9b2c2c"/>
+<circle cx="404.7" cy="113.1" r="3.4" fill="#9b2c2c"/>
+<text x="76" y="110" font-size="9.5" fill="#2f855a">Inner (2-12 kpc, fast Omega)</text>
+<text x="76" y="124" font-size="9.5" fill="#2b6cb0">Mid (12-28 kpc)</text>
+<text x="76" y="138" font-size="9.5" fill="#9b2c2c">Outer (28-50 kpc, slow Omega)</text>
+<text x="248" y="468" font-size="11" text-anchor="middle" fill="#1f2933">Local alignment coupling J_0</text>
+<text x="20" y="264" font-size="11" text-anchor="middle" fill="#1f2933" transform="rotate(-90 20 264)">Nematic order S_2</text>
+<rect x="496.0" y="92.0" width="368.0" height="344.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="496.0" y="83.0" font-size="12.5" font-weight="bold" fill="#1f2933">B. Strong coupling J_0 = 2.5: Omega=0 vs Omega(r)</text>
+<line x1="496" y1="436.0" x2="864" y2="436.0" stroke="#e4e7eb"/>
+<text x="490" y="439.0" font-size="10" text-anchor="end" fill="#52606d">0.00</text>
+<line x1="496" y1="354.1" x2="864" y2="354.1" stroke="#e4e7eb"/>
+<text x="490" y="357.1" font-size="10" text-anchor="end" fill="#52606d">0.25</text>
+<line x1="496" y1="272.2" x2="864" y2="272.2" stroke="#e4e7eb"/>
+<text x="490" y="275.2" font-size="10" text-anchor="end" fill="#52606d">0.50</text>
+<line x1="496" y1="190.3" x2="864" y2="190.3" stroke="#e4e7eb"/>
+<text x="490" y="193.3" font-size="10" text-anchor="end" fill="#52606d">0.75</text>
+<line x1="496" y1="108.4" x2="864" y2="108.4" stroke="#e4e7eb"/>
+<text x="490" y="111.4" font-size="10" text-anchor="end" fill="#52606d">1.00</text>
+<rect x="526.4" y="108.4" width="54.0" height="327.6" fill="#9b2c2c"/>
+<text x="553.4" y="103.4" font-size="10" text-anchor="middle" fill="#1f2933">1.00</text>
+<text x="553.4" y="452.0" font-size="10" text-anchor="middle" fill="#52606d">No prec</text>
+<rect x="610.8" y="299.3" width="54.0" height="136.7" fill="#2f855a"/>
+<text x="637.8" y="294.3" font-size="10" text-anchor="middle" fill="#1f2933">0.42</text>
+<text x="637.8" y="452.0" font-size="10" text-anchor="middle" fill="#52606d">Inner</text>
+<rect x="695.2" y="133.4" width="54.0" height="302.6" fill="#2b6cb0"/>
+<text x="722.2" y="128.4" font-size="10" text-anchor="middle" fill="#1f2933">0.92</text>
+<text x="722.2" y="452.0" font-size="10" text-anchor="middle" fill="#52606d">Mid</text>
+<rect x="779.6" y="113.1" width="54.0" height="322.9" fill="#c05621"/>
+<text x="806.6" y="108.1" font-size="10" text-anchor="middle" fill="#1f2933">0.99</text>
+<text x="806.6" y="452.0" font-size="10" text-anchor="middle" fill="#52606d">Outer</text>
+<text x="454" y="264" font-size="11" text-anchor="middle" fill="#1f2933" transform="rotate(-90 454 264)">Nematic order S_2</text>
+<text x="36" y="502" font-size="10.5" fill="#52606d">N=512 patches, 450 steps. At J_0=2.5: no-precession control S_2=1.00 vs. inner=0.42, outer=0.99.</text>
+</svg>

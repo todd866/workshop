@@ -496,30 +496,16 @@ theorem gravity_holds (p k : Vec (m + 1)) (hk : IsNull k) :
 their registration, as `PrimePairs.witness` gives it. Every premise of `Together.Premises.einstein_of_primes` holds at once. The
 metric is the expanding one, both sides of the equivalence are true, and heat crosses every horizon. -/
 theorem primes_hold {s : ℕ} [NeZero s] (hs : 2 ≤ s) (K : Scales 4) :
-    ∃ (S : Together.Premises 3) (J : PrimePairs.PrimeRegistration Bool (Fin 3) S.n), Finset.univ.image J.mode = {2, 3} ∧
-      (∀ x y, S.record x = S.record y ↔ J.toRegistration.record x = J.toRegistration.record y) ∧
+    ∃ (S : Together.Premises 3 (s ^ 4)) (J : PrimePairs.PrimeRegistration Bool (Fin 3) (s ^ 4)), Finset.univ.image J.mode = {2, 3} ∧
+      (∀ x y, S.record x = S.record y ↔ J.record x = J.record y) ∧
       S.spacetime.metric = metric 4 ∧
       (∀ a b, einsteinTensor S.spacetime.metric a b + C 0 * S.spacetime.metric.g a b =
         C (8 * Real.pi * newtonG S.ħ K.η) * S.spacetime.T a b) ∧
       ∀ p k, IsNull k → Cut.Holds (S.bath p) (S.heat p k) (K.η * S.area p k) ∧ 0 < S.heat p k := by
   have hm : 2 ≤ 3 := by norm_num
-  obtain ⟨R, J, modes, same⟩ : ∃ (R : Together.SyncRecord 3) (J : PrimePairs.PrimeRegistration Bool (Fin 3) R.n),
-      Finset.univ.image J.mode = {2, 3} ∧
-        ∀ x y, R.record x = R.record y ↔ J.toRegistration.record x = J.toRegistration.record y := by
-    obtain ⟨J, φ, modes, same, sync, r, written, shared⟩ := PrimePairs.witness hs
-    exact ⟨{
-      n := s ^ 4
-      many := Nat.one_lt_pow (by norm_num) (by omega)
-      L := fun _ => s ^ 3
-      record := φ
-      ζ := fun _ => Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))
-      root := fun _ => Complex.isPrimitiveRoot_exp _ (NeZero.ne _)
-      sync := sync
-      r := r
-      written := written
-      shared := shared }, J, modes, same⟩
-  obtain ⟨S, rfl, e⟩ : ∃ S : Together.Premises 3, S.toSyncRecord = R ∧ S.toGravity = gravity S.positive hm K :=
-    ⟨⟨R, gravity R.positive hm K⟩, rfl, rfl⟩
+  obtain ⟨J, R, modes, same⟩ := PrimePairs.witness hs
+  obtain ⟨S, rfl, e⟩ : ∃ S : Together.Premises 3 (s ^ 4), S.toSyncRecord = R ∧ S.toGravity = gravity S.positive hm K :=
+    ⟨⟨R, gravity R.positive hm K, Nat.one_lt_pow (by norm_num) (by omega)⟩, rfl, rfl⟩
   refine ⟨S, J, modes, same, ?_⟩
   rw [e]
   exact ⟨gravity_metric S.positive hm K, gravity_einstein S.positive hm K, gravity_holds S.positive hm K⟩

@@ -1,0 +1,104 @@
+{
+  "suite": "fold-search",
+  "prime_resonances": [
+    {"dim": 2, "max_l1": 40, "checked": 1640, "decay_slope": 0.1191, "best_at_l8": 1.177830e-1, "frontier_len": 6},
+    {"dim": 3, "max_l1": 24, "checked": 9824, "decay_slope": 0.2615, "best_at_l8": 4.082199e-2, "frontier_len": 9},
+    {"dim": 4, "max_l1": 14, "checked": 14980, "decay_slope": 0.6328, "best_at_l8": 7.968170e-3, "frontier_len": 9},
+    {"dim": 5, "max_l1": 10, "checked": 18182, "decay_slope": 0.7231, "best_at_l8": 4.123717e-3, "frontier_len": 9},
+    {"dim": 6, "max_l1": 8, "checked": 20040, "decay_slope": 0.9254, "best_at_l8": 1.270648e-3, "frontier_len": 7}
+  ],
+  "s8_bridges": {
+    "total_permutations": 40320,
+    "num_cycle_classes": 22,
+    "global_mean_join": 7.428571,
+    "global_mean_bits": 0.857143,
+    "prime_cycle_mean_bits": 0.859954,
+    "pow2_cycle_mean_bits": 0.860795,
+    "count_perfect_translatable": 384,
+    "count_max_incompatible": 23040
+  },
+  "crust_partitions": {
+    "three_way_total": 59049,
+    "three_way_hits_r03": 99,
+    "three_way_best_dist": 0.002975,
+    "betas": [
+      {"beta": 1.1000, "hits_5pct": 6369, "null_rate": 0.097186, "best_canonical": "prefix K=3", "best_canonical_ratio": 5.7241},
+      {"beta": 1.2500, "hits_5pct": 1608, "null_rate": 0.024537, "best_canonical": "prefix K=1", "best_canonical_ratio": 5.8942},
+      {"beta": 1.3333, "hits_5pct": 1147, "null_rate": 0.017502, "best_canonical": "twin {5,7}", "best_canonical_ratio": 5.6990},
+      {"beta": 1.5000, "hits_5pct": 908, "null_rate": 0.013855, "best_canonical": "singleton {3}", "best_canonical_ratio": 4.7493},
+      {"beta": 2.0000, "hits_5pct": 1116, "null_rate": 0.017029, "best_canonical": "primes 1 mod 4 (first 16)", "best_canonical_ratio": 4.5640}
+    ]
+  },
+  "graphs": [
+    {"name": "1D Ring C_27", "family": "Spatial", "n": 27, "avg_deg": 2.000, "lambda_2": 0.0539, "efficiency": 0.0270, "spectral_dim_eff": 1.1894, "cheeger_est": 0.1538},
+    {"name": "2D Torus 4x4 (16)", "family": "Spatial", "n": 16, "avg_deg": 4.000, "lambda_2": 2.0000, "efficiency": 0.5000, "spectral_dim_eff": 1.5645, "cheeger_est": 1.0000},
+    {"name": "3D Torus 3x3x3 (27)", "family": "Spatial", "n": 27, "avg_deg": 6.000, "lambda_2": 3.0000, "efficiency": 0.5000, "spectral_dim_eff": 1.6500, "cheeger_est": 2.1538},
+    {"name": "4D Hypercube Q_4 (16)", "family": "High-D", "n": 16, "avg_deg": 4.000, "lambda_2": 2.0000, "efficiency": 0.5000, "spectral_dim_eff": 1.5645, "cheeger_est": 1.0000},
+    {"name": "5D Hypercube Q_5 (32)", "family": "High-D", "n": 32, "avg_deg": 5.000, "lambda_2": 2.0000, "efficiency": 0.4000, "spectral_dim_eff": 1.6289, "cheeger_est": 1.0000},
+    {"name": "Binary Tree (15)", "family": "Hyperbolic", "n": 15, "avg_deg": 1.867, "lambda_2": 0.0968, "efficiency": 0.0519, "spectral_dim_eff": 1.0475, "cheeger_est": 0.1429},
+    {"name": "Prime Resonance (16)", "family": "Prime", "n": 16, "avg_deg": 4.125, "lambda_2": 0.7556, "efficiency": 0.1832, "spectral_dim_eff": 1.4440, "cheeger_est": 1.0000},
+    {"name": "Prime Resonance (24)", "family": "Prime", "n": 24, "avg_deg": 4.000, "lambda_2": 0.3687, "efficiency": 0.0922, "spectral_dim_eff": 1.4248, "cheeger_est": 0.6667},
+    {"name": "Complete K_16", "family": "Complete", "n": 16, "avg_deg": 15.000, "lambda_2": 16.0000, "efficiency": 1.0667, "spectral_dim_eff": 1.7240, "cheeger_est": 8.0000},
+    {"name": "4-Reg Expander #111 (16)", "family": "Expander", "n": 16, "avg_deg": 4.000, "lambda_2": 1.7482, "efficiency": 0.4371, "spectral_dim_eff": 1.5618, "cheeger_est": 1.2500}
+  ],
+  "yang_baxter": {
+    "grid_points_checked": 27240,
+    "raw_hits": 2575,
+    "found_fibonacci": true,
+    "found_ising": true,
+    "max_jones_curve_err": 2.442491e-15,
+    "solutions": [
+      {"delta_over_pi": 1.000000, "cos_theta": 0.500000, "yb_err": 3.24e-16, "commutator": 2.4495, "class": "SU(2)_1 / Semion-like"},
+      {"delta_over_pi": 0.930561, "cos_theta": 0.502989, "yb_err": 1.59e-15, "commutator": 2.4301, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.904681, "cos_theta": 0.505657, "yb_err": 1.39e-16, "commutator": 2.4129, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.865949, "cos_theta": 0.511293, "yb_err": 2.81e-15, "commutator": 2.3771, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.836728, "cos_theta": 0.516907, "yb_err": 2.86e-15, "commutator": 2.3421, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.812500, "cos_theta": 0.522499, "yb_err": 4.47e-15, "commutator": 2.3078, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.772830, "cos_theta": 0.533615, "yb_err": 2.03e-15, "commutator": 2.2414, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.740457, "cos_theta": 0.544639, "yb_err": 6.49e-15, "commutator": 2.1777, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.712833, "cos_theta": 0.555570, "yb_err": 7.87e-15, "commutator": 2.1165, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.688633, "cos_theta": 0.566406, "yb_err": 4.73e-15, "commutator": 2.0577, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.667059, "cos_theta": 0.577145, "yb_err": 1.61e-15, "commutator": 2.0011, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.638513, "cos_theta": 0.593068, "yb_err": 2.95e-15, "commutator": 1.9199, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.613546, "cos_theta": 0.608761, "yb_err": 6.39e-15, "commutator": 1.8430, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.591396, "cos_theta": 0.624221, "yb_err": 4.22e-15, "commutator": 1.7700, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.565354, "cos_theta": 0.644457, "yb_err": 7.41e-16, "commutator": 1.6779, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.542523, "cos_theta": 0.664252, "yb_err": 1.30e-15, "commutator": 1.5915, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.522294, "cos_theta": 0.683592, "yb_err": 4.28e-15, "commutator": 1.5099, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.500000, "cos_theta": 0.707107, "yb_err": 1.24e-16, "commutator": 1.4142, "class": "Ising / Majorana SU(2)_2"},
+      {"delta_over_pi": 0.479952, "cos_theta": 0.730468, "yb_err": 7.94e-15, "commutator": 1.3222, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.464164, "cos_theta": 0.750521, "yb_err": 3.83e-15, "commutator": 1.2452, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.448609, "cos_theta": 0.771861, "yb_err": 1.92e-15, "commutator": 1.1649, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.431969, "cos_theta": 0.796619, "yb_err": 2.49e-15, "commutator": 1.0731, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.408520, "cos_theta": 0.835339, "yb_err": 2.11e-16, "commutator": 0.9307, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.391507, "cos_theta": 0.866640, "yb_err": 4.53e-16, "commutator": 0.8142, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.378546, "cos_theta": 0.892549, "yb_err": 2.16e-15, "commutator": 0.7145, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.368793, "cos_theta": 0.913347, "yb_err": 3.32e-15, "commutator": 0.6305, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.356831, "cos_theta": 0.940526, "yb_err": 6.70e-16, "commutator": 0.5108, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.342596, "cos_theta": 0.975519, "yb_err": 1.31e-15, "commutator": 0.3188, "class": "Non-Abelian YB branch"},
+      {"delta_over_pi": 0.334906, "cos_theta": 0.995742, "yb_err": 2.87e-16, "commutator": 0.1309, "class": "Non-Abelian YB branch"}
+    ]
+  },
+  "composite_vs_prime": {
+    "beta_at_d2_4": 2.0262,
+    "beta_at_d2_3": 2.4251,
+    "beta_at_d2_9_4": 3.0643,
+    "bases": [
+      {"name": "3D Primes", "kind": "prime", "zero_locks": 0, "min_nonzero_delta": 1.242252e-2, "indep_dim": 3},
+      {"name": "Composite 6=2*3", "kind": "composite", "zero_locks": 4, "min_nonzero_delta": 4.682948e-3, "indep_dim": 3},
+      {"name": "Prime Power 4=2^2", "kind": "composite", "zero_locks": 4, "min_nonzero_delta": 1.129401e-2, "indep_dim": 3},
+      {"name": "Prime Power 9=3^2", "kind": "composite", "zero_locks": 4, "min_nonzero_delta": 1.242252e-2, "indep_dim": 3},
+      {"name": "4th Prime 7", "kind": "prime", "zero_locks": 0, "min_nonzero_delta": 4.165799e-4, "indep_dim": 4},
+      {"name": "Transcendental pi", "kind": "irrational", "zero_locks": 0, "min_nonzero_delta": 2.148832e-3, "indep_dim": 4},
+      {"name": "Golden Ratio phi", "kind": "irrational", "zero_locks": 0, "min_nonzero_delta": 1.214324e-3, "indep_dim": 4}
+    ]
+  },
+  "dynamical_freezeout": {
+    "crossings": [
+      {"alpha": 0.50, "h_star": 8.019858e-2, "sensitivity": 2.5992},
+      {"alpha": 1.00, "h_star": 6.747869e-3, "sensitivity": 1.2032},
+      {"alpha": 1.50, "h_star": 8.576959e-4, "sensitivity": 0.5938},
+      {"alpha": 2.00, "h_star": 7.216612e-5, "sensitivity": 0.4843}
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+[package]
+name = "dark-substrate"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-std simulation suite testing dark matter as 2D collapsed substrate against Newtonian baryons, NFW CDM, lensing isotropy, Bullet Cluster dynamics, and Solar-System screening"
+license = "MIT"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

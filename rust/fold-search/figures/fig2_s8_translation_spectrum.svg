@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Georgia, 'Times New Roman', serif">
+<rect x="0" y="0" width="900" height="520" fill="#faf8f5"/>
+<text x="36" y="34" font-size="18" font-weight="bold" fill="#1f2933">Fig. 2 — Exhaustive S_8 (40,320 Permutations) Translation Spectrum</text>
+<text x="36" y="54" font-size="12" fill="#52606d">All 22 conjugacy classes sorted by mean record-join cardinality |J(U)| across two incompatible 2-bit shadows</text>
+<rect x="68.0" y="92.0" width="480.0" height="344.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="68.0" y="83.0" font-size="12.5" font-weight="bold" fill="#1f2933">A. Mean join size |J(U)| across all 22 cycle types</text>
+<line x1="68" y1="404.7" x2="548" y2="404.7" stroke="#e4e7eb"/>
+<text x="62" y="407.7" font-size="10" text-anchor="end" fill="#52606d">6.0</text>
+<line x1="68" y1="342.2" x2="548" y2="342.2" stroke="#e4e7eb"/>
+<text x="62" y="345.2" font-size="10" text-anchor="end" fill="#52606d">6.4</text>
+<line x1="68" y1="279.6" x2="548" y2="279.6" stroke="#e4e7eb"/>
+<text x="62" y="282.6" font-size="10" text-anchor="end" fill="#52606d">6.8</text>
+<line x1="68" y1="217.1" x2="548" y2="217.1" stroke="#e4e7eb"/>
+<text x="62" y="220.1" font-size="10" text-anchor="end" fill="#52606d">7.2</text>
+<line x1="68" y1="154.5" x2="548" y2="154.5" stroke="#e4e7eb"/>
+<text x="62" y="157.5" font-size="10" text-anchor="end" fill="#52606d">7.6</text>
+<line x1="68" y1="92.0" x2="548" y2="92.0" stroke="#e4e7eb"/>
+<text x="62" y="95.0" font-size="10" text-anchor="end" fill="#52606d">8.0</text>
+<rect x="71.0" y="185.8" width="15.8" height="250.2" fill="#2b6cb0" fill-opacity="0.85"/>
+<rect x="92.8" y="185.8" width="15.8" height="250.2" fill="#2b6cb0" fill-opacity="0.85"/>
+<rect x="114.6" y="185.8" width="15.8" height="250.2" fill="#2b6cb0" fill-opacity="0.85"/>
+<rect x="136.5" y="185.8" width="15.8" height="250.2" fill="#2b6cb0" fill-opacity="0.85"/>
+<rect x="158.3" y="181.4" width="15.8" height="254.6" fill="#c05621" fill-opacity="0.85"/>
+<rect x="180.1" y="181.4" width="15.8" height="254.6" fill="#c05621" fill-opacity="0.85"/>
+<rect x="201.9" y="181.4" width="15.8" height="254.6" fill="#2b6cb0" fill-opacity="0.85"/>
+<rect x="223.7" y="181.4" width="15.8" height="254.6" fill="#2b6cb0" fill-opacity="0.85"/>
+<rect x="245.5" y="181.4" width="15.8" height="254.6" fill="#2f855a" fill-opacity="0.85"/>
+<rect x="267.4" y="181.4" width="15.8" height="254.6" fill="#c05621" fill-opacity="0.85"/>
+<rect x="289.2" y="176.9" width="15.8" height="259.1" fill="#2b6cb0" fill-opacity="0.85"/>
+<rect x="311.0" y="176.9" width="15.8" height="259.1" fill="#2b6cb0" fill-opacity="0.85"/>
+<rect x="332.8" y="176.9" width="15.8" height="259.1" fill="#2f855a" fill-opacity="0.85"/>
+<rect x="354.6" y="176.9" width="15.8" height="259.1" fill="#2b6cb0" fill-opacity="0.85"/>
+<rect x="376.5" y="172.4" width="15.8" height="263.6" fill="#c05621" fill-opacity="0.85"/>
+<rect x="398.3" y="172.4" width="15.8" height="263.6" fill="#c05621" fill-opacity="0.85"/>
+<rect x="420.1" y="172.4" width="15.8" height="263.6" fill="#c05621" fill-opacity="0.85"/>
+<rect x="441.9" y="163.5" width="15.8" height="272.5" fill="#c05621" fill-opacity="0.85"/>
+<rect x="463.7" y="163.5" width="15.8" height="272.5" fill="#2f855a" fill-opacity="0.85"/>
+<rect x="485.5" y="159.0" width="15.8" height="277.0" fill="#2b6cb0" fill-opacity="0.85"/>
+<rect x="507.4" y="136.7" width="15.8" height="299.3" fill="#c05621" fill-opacity="0.85"/>
+<rect x="529.2" y="92.0" width="15.8" height="344.0" fill="#c05621" fill-opacity="0.85"/>
+<text x="308" y="460" font-size="11" text-anchor="middle" fill="#1f2933">22 conjugacy classes (sorted by mean |J|)</text>
+<text x="20" y="264" font-size="11" text-anchor="middle" fill="#1f2933" transform="rotate(-90 20 264)">Mean join |J(U)| (4..8)</text>
+<rect x="576.0" y="92.0" width="288.0" height="344.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="576.0" y="83.0" font-size="12.5" font-weight="bold" fill="#1f2933">B. Prime vs power-of-2 cycle summary</text>
+<rect x="602.0" y="217.6" width="58" height="174.4" fill="#2b6cb0"/>
+<text x="631.0" y="211.6" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2933">0.8571</text>
+<text x="631.0" y="412.0" font-size="9.5" text-anchor="middle" fill="#52606d">Global</text>
+<rect x="686.0" y="217.0" width="58" height="175.0" fill="#2f855a"/>
+<text x="715.0" y="211.0" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2933">0.8600</text>
+<text x="715.0" y="412.0" font-size="9.5" text-anchor="middle" fill="#52606d">Prime cycles</text>
+<rect x="770.0" y="216.8" width="58" height="175.2" fill="#c05621"/>
+<text x="799.0" y="210.8" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#1f2933">0.8608</text>
+<text x="799.0" y="412.0" font-size="9.5" text-anchor="middle" fill="#52606d">Power-of-2</text>
+<text x="590" y="114" font-size="9.5" fill="#1f2933">Perfect (|J|=4): 384 / 40,320</text>
+<text x="590" y="130" font-size="9.5" fill="#1f2933">Max incompatible (|J|=8): 23040 / 40,320</text>
+<text x="36" y="502" font-size="10.5" fill="#52606d">Green = pure prime cycles, Orange = power-of-2 cycles, Blue = mixed. Shows exact mean Landauer cost (bits).</text>
+</svg>

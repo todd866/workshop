@@ -4,21 +4,20 @@ import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 /-!
 # Each mode records the other
 
-In `WholeMaking` one mode is read and the other turns. Here neither leads. Two modes of the one state beat against each other: the
-state is turned by a phase that depends on both their steps together, and on neither first (`make_both`).
-
+In `WholeMaking` one mode is recorded and the other is phase-shifted. Here neither leads. Two modes of the one state are coupled by a controlled
+phase: the state gets a phase that depends on both their steps together, and on neither first (`make_both`).
 * `both_symm`: exchange the two modes, and it is the same change of the same state.
-* `each_shows`: so each mode comes to show the other. A mode shows by its **beat**, which is how the state answers when that mode is
-  turned (`beat`), and not by its place.
-* `undisturbed_blank`: undisturbed, the whole shows nothing at any mode.
-* `unending`: start from the undisturbed whole, and let each mode beat with the next, for ever. Every record is new and says something.
-  So the whole of the prime modes never comes back (`unending_never_returns`), in an order that needs no clock.
-  The records do change what is read next (`unending_coloured`).
+* `each_shows`: so each mode comes to record the other. The record is in the conjugate variable of a mode, its **beat** (`beat`): how the state
+  responds when that mode is phase-shifted, and not its position.
+* `uniformState_blank`: the uniform state shows nothing at any mode.
+* `unending`: start from the uniform state, and couple each mode with the next, for ever. Every record is new and says something. So the whole of
+  the prime modes never returns (`unending_never_returns`), in an order that needs no clock. The records do change what is found next
+  (`unending_coloured`).
 
-This is a bridge to the controlled phase of quantum information, which is symmetric in its two parties.
+The controlled phase is the one of quantum information, which is symmetric in its two parties.
 
-**Not shown.** That the modes do beat in this way, which ones, and when. The change is still put in by hand, one pair at a time, and it
-is not `Whole.flow`. The state keeps every alternative, and nothing here says why one of them is met.
+**Not shown.** That the modes do couple in this way, which ones, and when. The change is still put in by hand, one pair at a time, and it is not
+`Whole.flow`. The state keeps every alternative, and nothing here says why one of them is met.
 -/
 
 namespace DimensionalUnification.Mutual
@@ -41,14 +40,14 @@ theorem sum_χ (a : ZMod N) : ∑ k : ZMod N, χ (a * k) = if a = 0 then (N : �
   refine h.trans ?_
   split_ifs <;> simp
 
-/-! ## A mode read by its beat -/
+/-! ## The beat of a mode -/
 
-/-- What a set of turns `T` is to be: turns that add. -/
-structure Turns (T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗) : Prop where
+/-- Phase shifts that add: a representation `T` of the steps. -/
+structure PhaseShifts (T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗) : Prop where
   zero : ∀ x, T 0 x = x
   add : ∀ a b x, T a (T b x) = T (a + b) x
 
-/-- The part of the state that answers a turn of `k` steps with the phase `-c k`. -/
+/-- The part of the state that is an eigenvector of the phase shifts: a shift by `k` steps multiplies it by the phase `-c k`. -/
 def beatPart (T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗) (c : ZMod N) : 𝓗 →ₗ[ℂ] 𝓗 := (N : ℂ)⁻¹ • ∑ k, χ (c * k) • (T k).toLinearMap
 
 theorem beatPart_apply (T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗) (c : ZMod N) (x : 𝓗) :
@@ -56,7 +55,7 @@ theorem beatPart_apply (T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗) (c : ZMod N) (x
 
 theorem N_ne : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
 
-theorem turn_beatPart {T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗} (h : Turns T) (c k : ZMod N) (x : 𝓗) :
+theorem turn_beatPart {T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗} (h : PhaseShifts T) (c k : ZMod N) (x : 𝓗) :
     T k (beatPart T c x) = χ (-(c * k)) • beatPart T c x := by
   rw [beatPart_apply, map_smul, map_sum, smul_comm]
   congr 1
@@ -66,7 +65,7 @@ theorem turn_beatPart {T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗} (h : Turns T) (c
   congr 2
   ring
 
-/-- If every turn answers with the phase `-c k`, the state beats at `c` and at nothing else. -/
+/-- If every phase shift multiplies the state by the phase `-c k`, it has the beat `c` and no other. -/
 theorem beatPart_of {T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗} {c : ZMod N} {x : 𝓗} (h : ∀ k, T k x = χ (-(c * k)) • x) (b : ZMod N) :
     beatPart T b x = if b = c then x else 0 := by
   have e : ∀ k, χ (b * k) • T k x = χ ((b - c) * k) • x := fun k => by
@@ -78,8 +77,8 @@ theorem beatPart_of {T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗} {c : ZMod N} {x : 
   · rw [ite_eq_left (sub_eq_zero.mpr hb), ite_eq_left hb, inv_mul_cancel₀ N_ne, one_smul]
   · rw [ite_eq_right (sub_ne_zero.mpr hb), ite_eq_right hb, mul_zero, zero_smul]
 
-/-- **A mode read by its beat**: how the state answers when the mode is turned. -/
-def beat {T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗} (h : Turns T) : Reading 𝓗 (ZMod N) where
+/-- **The beat of a mode**, its conjugate variable: how the state responds when the mode is phase-shifted. -/
+def beat {T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗} (h : PhaseShifts T) : Reading 𝓗 (ZMod N) where
   at_ := beatPart T
   symm c x y := by
     have hT : ∀ k, inner ℂ (T k x) y = inner ℂ x (T (-k) y) := fun k => by
@@ -101,7 +100,7 @@ def beat {T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗} (h : Turns T) : Reading 𝓗 
     · exact fun k _ hk => by rw [ite_eq_right hk, zero_smul]
     · simp
 
-/-! ## Turned by a phase -/
+/-! ## Multiplied by a phase -/
 
 theorem norm_sq_parts (R : Reading 𝓗 (ZMod N)) (x : 𝓗) : ‖x‖ ^ 2 = ∑ s, ‖R.at_ s x‖ ^ 2 := by
   have : (inner ℂ x x : ℂ) = ∑ s, inner ℂ (R.at_ s x) (R.at_ s x) := by
@@ -110,7 +109,7 @@ theorem norm_sq_parts (R : Reading 𝓗 (ZMod N)) (x : 𝓗) : ‖x‖ ^ 2 = ∑
   simp only [inner_self_eq_norm_sq_to_K] at this
   exact_mod_cast this
 
-/-- Each part of the state, turned by a phase of `c` times what is read there. -/
+/-- Each part of the state gets a phase of `c` times its reading. -/
 def tiltMap (R : Reading 𝓗 (ZMod N)) (c : ZMod N) : 𝓗 →ₗ[ℂ] 𝓗 := ∑ s, χ (c * s) • R.at_ s
 
 theorem tiltMap_apply (R : Reading 𝓗 (ZMod N)) (c : ZMod N) (x : 𝓗) : tiltMap R c x = ∑ s, χ (c * s) • R.at_ s x := by simp [tiltMap]
@@ -129,13 +128,13 @@ def tilt (R : Reading 𝓗 (ZMod N)) (c : ZMod N) : 𝓗 →ₗᵢ[ℂ] 𝓗 whe
 
 theorem tilt_apply (R : Reading 𝓗 (ZMod N)) (c : ZMod N) (x : 𝓗) : tilt R c x = ∑ s, χ (c * s) • R.at_ s x := tiltMap_apply R c x
 
-/-- What leaves the readings alone leaves the tilt alone. -/
+/-- What leaves the readings alone commutes with these phases. -/
 theorem tilt_comm {R : Reading 𝓗 (ZMod N)} {f : 𝓗 →ₗ[ℂ] 𝓗} (h : ∀ s x, f (R.at_ s x) = R.at_ s (f x)) (c : ZMod N) (x : 𝓗) :
     f (tilt R c x) = tilt R c (f x) := by
   rw [tilt_apply, tilt_apply, map_sum]
   exact sum_congr rfl fun s _ => by rw [map_smul, h]
 
-/-- A turn of the mode, seen through the tilt. -/
+/-- A phase shift of the mode, conjugated by these phases. -/
 theorem turn_tilt {R : Reading 𝓗 (ZMod N)} {T : ZMod N → 𝓗 →ₗᵢ[ℂ] 𝓗} (h : ∀ s k x, T k (R.at_ s x) = R.at_ (k + s) (T k x))
     (c k : ZMod N) (x : 𝓗) : T k (tilt R c x) = χ (-(c * k)) • tilt R c (T k x) := by
   rw [tilt_apply, tilt_apply, map_sum, smul_sum,
@@ -162,21 +161,21 @@ theorem turn_add (a b : ZMod N) : turn (a + b) = turn a + turn b := by
 theorem by_add (q : Nat.Primes) (a b : ZMod N) : by_ q (a + b) = by_ q a + by_ q b := by
   rw [by_, by_, by_, turn_add, Pi.single_add]
 
-theorem turned_turns (q : Nat.Primes) : Turns (turned (N := N) q) where
+theorem phaseShifted_phaseShifts (q : Nat.Primes) : PhaseShifts (phaseShifted (N := N) q) where
   zero ψ := Lp.ext <| by
     filter_upwards [turned_ae q (0 : ZMod N) ψ] with θ h
     have : by_ q (0 : ZMod N) = 0 := by simp [by_, turn]
     rw [h, this, neg_zero, zero_add]
   add a b ψ := Lp.ext <| by
-    filter_upwards [turned_ae q a (turned q b ψ), turned_ae q (a + b) ψ,
+    filter_upwards [turned_ae q a (phaseShifted q b ψ), turned_ae q (a + b) ψ,
       (measurePreserving_add_left haar (-by_ q a)).quasiMeasurePreserving.ae (turned_ae q b ψ)] with θ h1 h2 h3
     rw [h1, h2, h3, by_add, neg_add_rev, add_assoc]
 
-theorem turned_mode (q : Nat.Primes) (s k : ZMod N) (ψ : Amp) :
-    turned q k ((mode N q).at_ s ψ) = (mode N q).at_ (k + s) (turned q k ψ) := Lp.ext <| by
+theorem phaseShifted_mode (q : Nat.Primes) (s k : ZMod N) (ψ : Amp) :
+    phaseShifted q k ((mode N q).at_ s ψ) = (mode N q).at_ (k + s) (phaseShifted q k ψ) := Lp.ext <| by
   filter_upwards [turned_part q k (measurableSet_on q s) ψ, turned_ae q k ψ,
-    part_ae (on q (k + s)) (measurableSet_on q (k + s)) (turned q k ψ)] with θ h1 h2 h3
-  change turned q k (part (on q s) (measurableSet_on q s) ψ) θ = part (on q (k + s)) (measurableSet_on q (k + s)) (turned q k ψ) θ
+    part_ae (on q (k + s)) (measurableSet_on q (k + s)) (phaseShifted q k ψ)] with θ h1 h2 h3
+  change phaseShifted q k (part (on q s) (measurableSet_on q s) ψ) θ = part (on q (k + s)) (measurableSet_on q (k + s)) (phaseShifted q k ψ) θ
   have e : -by_ q k + θ ∈ on q s ↔ θ ∈ on q (k + s) := by
     have h := step_turn k (-turn k + θ q)
     rw [add_neg_cancel_left] at h
@@ -186,26 +185,26 @@ theorem turned_mode (q : Nat.Primes) (s k : ZMod N) (ψ : Amp) :
   · rw [indicator_of_mem hθ, indicator_of_mem (e.mpr hθ), h2]
   · rw [indicator_of_notMem hθ, indicator_of_notMem (mt e.mp hθ)]
 
-/-- **Two modes beat against each other.** What is read at `p` is shown in the beat of `q`. -/
+/-- **A controlled phase of two modes.** The reading at `p` is shown in the beat of `q`. -/
 def both (N : ℕ) [NeZero N] {p q : Nat.Primes} (h : p ≠ q) : Making Amp (ZMod N) where
   what := mode N p
-  shown := beat (turned_turns q)
+  shown := beat (phaseShifted_phaseShifts q)
   blank := 0
   turn c := tilt (mode N q) c
   keeps a c ψ := tilt_comm (f := (mode N p).at_ a) (fun s x => (align N h).apart a s x) c ψ
   apart a b ψ := by
-    change (mode N p).at_ a (beatPart (turned q) b ψ) = beatPart (turned q) b ((mode N p).at_ a ψ)
+    change (mode N p).at_ a (beatPart (phaseShifted q) b ψ) = beatPart (phaseShifted q) b ((mode N p).at_ a ψ)
     rw [beatPart_apply, beatPart_apply, map_smul, map_sum]
     exact congrArg _ (sum_congr rfl fun k _ => by rw [map_smul]; exact congrArg _ ((align N h).keeps a k ψ))
   shows c ψ hψ := by
-    replace hψ : beatPart (turned q) 0 ψ = ψ := hψ
-    have h0 : ∀ k : ZMod N, turned q k ψ = ψ := fun k => by
-      have := turn_beatPart (turned_turns q) 0 k ψ
+    replace hψ : beatPart (phaseShifted q) 0 ψ = ψ := hψ
+    have h0 : ∀ k : ZMod N, phaseShifted q k ψ = ψ := fun k => by
+      have := turn_beatPart (phaseShifted_phaseShifts q) 0 k ψ
       rwa [hψ, zero_mul, neg_zero, χ, AddChar.map_zero_eq_one, one_smul] at this
-    change beatPart (turned q) c (tilt (mode N q) c ψ) = tilt (mode N q) c ψ
-    rw [beatPart_of (c := c) fun k => by rw [turn_tilt (turned_mode q), h0], ite_eq_left rfl]
+    change beatPart (phaseShifted q) c (tilt (mode N q) c ψ) = tilt (mode N q) c ψ
+    rw [beatPart_of (c := c) fun k => by rw [turn_tilt (phaseShifted_mode q), h0], ite_eq_left rfl]
 
-/-- **Neither mode comes first.** The state is turned by a phase, the product of the two readings. -/
+/-- **Neither mode comes first.** The state gets a phase, the product of the two readings. -/
 theorem make_both {p q : Nat.Primes} (h : p ≠ q) (ψ : Amp) :
     (both N h).make ψ = ∑ c, ∑ s, χ (c * s) • (mode N q).at_ s ((mode N p).at_ c ψ) := by
   rw [Making.make_apply]
@@ -217,41 +216,42 @@ theorem both_symm {p q : Nat.Primes} (h : p ≠ q) (ψ : Amp) : (both N h).make 
   exact sum_congr rfl fun s _ => sum_congr rfl fun c _ =>
     congrArg₂ (fun z v => χ z • v) (mul_comm c s) ((align N h).apart c s ψ).symm
 
-/-- **Each shows the other.** Where neither mode beat before, `q` now shows what `p` reads and `p` shows what `q` reads, each with
-the weight it had. -/
-theorem each_shows {p q : Nat.Primes} (h : p ≠ q) {ψ : Amp} (hq : (beat (turned_turns (N := N) q)).at_ 0 ψ = ψ)
-    (hp : (beat (turned_turns (N := N) p)).at_ 0 ψ = ψ) (c : ZMod N) :
-    ‖(beat (turned_turns q)).at_ c ((both N h).make ψ)‖ = ‖(mode N p).at_ c ψ‖ ∧
-      ‖(beat (turned_turns p)).at_ c ((both N h).make ψ)‖ = ‖(mode N q).at_ c ψ‖ :=
+/-- **Each records the other.** Where neither mode had a beat before, `q` now shows the reading of `p` and `p` shows that of `q`, each with the
+weight it had. -/
+theorem each_shows {p q : Nat.Primes} (h : p ≠ q) {ψ : Amp} (hq : (beat (phaseShifted_phaseShifts (N := N) q)).at_ 0 ψ = ψ)
+    (hp : (beat (phaseShifted_phaseShifts (N := N) p)).at_ 0 ψ = ψ) (c : ZMod N) :
+    ‖(beat (phaseShifted_phaseShifts q)).at_ c ((both N h).make ψ)‖ = ‖(mode N p).at_ c ψ‖ ∧
+      ‖(beat (phaseShifted_phaseShifts p)).at_ c ((both N h).make ψ)‖ = ‖(mode N q).at_ c ψ‖ :=
   ⟨Making.norm_shown_make (M := both N h) hq c, by rw [both_symm]; exact Making.norm_shown_make (M := both N h.symm) hp c⟩
 
-/-! ## From the undisturbed whole, for ever -/
+/-! ## From the uniform state, for ever -/
 
-/-- The undisturbed whole: the same amplitude everywhere. -/
-def undisturbed : Amp := (memLp_const (1 : ℂ)).toLp
+/-- The uniform state of the whole: the same amplitude everywhere. -/
+def uniformState : Amp := (memLp_const (1 : ℂ)).toLp
 
-theorem undisturbed_ae : undisturbed =ᵐ[haar] fun _ => (1 : ℂ) := (memLp_const (1 : ℂ)).coeFn_toLp
+theorem uniformState_ae : uniformState =ᵐ[haar] fun _ => (1 : ℂ) := (memLp_const (1 : ℂ)).coeFn_toLp
 
 omit [NeZero N] in
-theorem turned_undisturbed (q : Nat.Primes) (k : ZMod N) : turned q k undisturbed = undisturbed := Lp.ext <| by
-  filter_upwards [turned_ae q k undisturbed, undisturbed_ae,
-    (measurePreserving_add_left haar (-by_ q k)).quasiMeasurePreserving.ae undisturbed_ae] with θ h1 h2 h3
+theorem shifted_uniformState (q : Nat.Primes) (k : ZMod N) : phaseShifted q k uniformState = uniformState := Lp.ext <| by
+  filter_upwards [turned_ae q k uniformState, uniformState_ae,
+    (measurePreserving_add_left haar (-by_ q k)).quasiMeasurePreserving.ae uniformState_ae] with θ h1 h2 h3
   rw [h1, h2, h3]
 
-theorem blank_of {q : Nat.Primes} {ψ : Amp} (h : ∀ k : ZMod N, turned q k ψ = ψ) : (beat (turned_turns (N := N) q)).at_ 0 ψ = ψ := by
-  change beatPart (turned q) 0 ψ = ψ
+theorem blank_of {q : Nat.Primes} {ψ : Amp} (h : ∀ k : ZMod N, phaseShifted q k ψ = ψ) : (beat (phaseShifted_phaseShifts (N := N) q)).at_ 0 ψ = ψ
+    := by
+  change beatPart (phaseShifted q) 0 ψ = ψ
   rw [beatPart_of (c := 0) fun k => by rw [h, zero_mul, neg_zero, χ, AddChar.map_zero_eq_one, one_smul], ite_eq_left rfl]
 
-/-- **Undisturbed, the whole shows nothing at any mode.** -/
-theorem undisturbed_blank (q : Nat.Primes) : (beat (turned_turns (N := N) q)).at_ 0 undisturbed = undisturbed :=
-  blank_of (turned_undisturbed q)
+/-- **The uniform state shows nothing at any mode.** -/
+theorem uniformState_blank (q : Nat.Primes) : (beat (phaseShifted_phaseShifts (N := N) q)).at_ 0 uniformState = uniformState :=
+  blank_of (shifted_uniformState q)
 
-/-- Each mode beats with the next, and the next with the one after. -/
+/-- Each mode is coupled with the next, and the next with the one after. -/
 def chain (N : ℕ) [NeZero N] (p : ℕ ↪ Nat.Primes) : ℕ → Amp
-  | 0 => undisturbed
+  | 0 => uniformState
   | n + 1 => (both N (p.injective.ne n.lt_succ_self.ne)).make (chain N p n)
 
-/-- What leaves both modes alone passes through their making. -/
+/-- What leaves both modes alone commutes with their coupling. -/
 theorem make_comm {p q : Nat.Primes} (h : p ≠ q) {f : Amp →ₗ[ℂ] Amp} (hp : ∀ s ψ, f ((mode N p).at_ s ψ) = (mode N p).at_ s (f ψ))
     (hq : ∀ s ψ, f ((mode N q).at_ s ψ) = (mode N q).at_ s (f ψ)) (ψ : Amp) :
     f ((both N h).make ψ) = (both N h).make (f ψ) := by
@@ -260,13 +260,13 @@ theorem make_comm {p q : Nat.Primes} (h : p ≠ q) {f : Amp →ₗ[ℂ] Amp} (hp
   rw [map_sum]
   exact sum_congr rfl fun s _ => by rw [map_smul, hq, hp]
 
-theorem chain_turned (p : ℕ ↪ Nat.Primes) (m : ℕ) (k : ZMod N) (n : ℕ) (h : n < m) : turned (p m) k (chain N p n) = chain N p n := by
+theorem chain_turned (p : ℕ ↪ Nat.Primes) (m : ℕ) (k : ZMod N) (n : ℕ) (h : n < m) : phaseShifted (p m) k (chain N p n) = chain N p n := by
   induction n with
-  | zero => exact turned_undisturbed _ _
+  | zero => exact shifted_uniformState _ _
   | succ n ih =>
-    have c : ∀ i, i ≠ m → ∀ s ψ, (turned (p m) k).toLinearMap ((mode N (p i)).at_ s ψ) = (mode N (p i)).at_ s (turned (p m) k ψ) :=
+    have c : ∀ i, i ≠ m → ∀ s ψ, (phaseShifted (p m) k).toLinearMap ((mode N (p i)).at_ s ψ) = (mode N (p i)).at_ s (phaseShifted (p m) k ψ) :=
       fun i hi s ψ => ((align N (p.injective.ne hi)).keeps s k ψ).symm
-    change (turned (p m) k).toLinearMap _ = _
+    change (phaseShifted (p m) k).toLinearMap _ = _
     rw [chain, make_comm _ (c n (by omega)) (c (n + 1) (by omega))]
     exact congrArg _ (ih (by omega))
 
@@ -279,13 +279,13 @@ theorem mode_comm (p q : Nat.Primes) (a b : ZMod N) (ψ : Amp) :
     · rw [(mode N p).other a b ψ hab, (mode N p).other b a ψ (Ne.symm hab)]
   · exact (align N h).apart a b ψ
 
-theorem undisturbed_reads (q : Nat.Primes) (c : ZMod N) : (mode N q).at_ c undisturbed ≠ 0 := fun h0 => by
-  replace h0 : part (on q c) (measurableSet_on q c) undisturbed = 0 := h0
+theorem uniformState_reads (q : Nat.Primes) (c : ZMod N) : (mode N q).at_ c uniformState ≠ 0 := fun h0 => by
+  replace h0 : part (on q c) (measurableSet_on q c) uniformState = 0 := h0
   have hs := share (N := N) (p := fun _ : Fin 1 => q) (Function.injective_of_subsingleton _) fun _ => c
   have hz : haar.real (WholeRecord.read N (fun _ : Fin 1 => q) ⁻¹' {fun _ => c}) = 0 := by
     rw [measureReal_def, ENNReal.toReal_eq_zero_iff]
     refine Or.inl (measure_eq_zero_iff_ae_notMem.mpr ?_)
-    filter_upwards [part_ae (on q c) (measurableSet_on q c) undisturbed, undisturbed_ae, Lp.coeFn_zero ℂ 2 haar] with θ h1 h2 h3 hm
+    filter_upwards [part_ae (on q c) (measurableSet_on q c) uniformState, uniformState_ae, Lp.coeFn_zero ℂ 2 haar] with θ h1 h2 h3 hm
     have hq : θ ∈ on q c := congrFun (show WholeRecord.read N (fun _ : Fin 1 => q) θ = fun _ => c from hm) 0
     rw [h0, h3, indicator_of_mem hq, h2] at h1
     exact zero_ne_one h1
@@ -294,13 +294,13 @@ theorem undisturbed_reads (q : Nat.Primes) (c : ZMod N) : (mode N q).at_ c undis
 
 theorem chain_reads (p : ℕ ↪ Nat.Primes) (q : Nat.Primes) (c : ZMod N) (n : ℕ) : (mode N q).at_ c (chain N p n) ≠ 0 := by
   induction n with
-  | zero => exact undisturbed_reads q c
+  | zero => exact uniformState_reads q c
   | succ n ih =>
     rw [chain, make_comm _ (fun s ψ => mode_comm _ _ _ _ ψ) (fun s ψ => mode_comm _ _ _ _ ψ)]
     exact fun h => ih (Making.make_injective (h.trans (map_zero _).symm))
 
-/-- **THEOREM** (the prime whole goes on making records for ever). It starts undisturbed. Each mode beats with the next. Each record is
-new, says something, and is made by the state that the last one left. -/
+/-- **THEOREM** (the prime whole goes on making records for ever). It starts in the uniform state. Each mode is coupled with the next. Each record
+is new, says something, and is made by the state that the last one left. -/
 def unending (hN : 2 ≤ N) (p : ℕ ↪ Nat.Primes) : History Amp (ZMod N) where
   making n := both N (p.injective.ne n.lt_succ_self.ne)
   state := chain N p
@@ -310,34 +310,34 @@ def unending (hN : 2 ≤ N) (p : ℕ ↪ Nat.Primes) : History Amp (ZMod N) wher
     have : Fact (1 < N) := ⟨hN⟩
     exact ⟨1, one_ne_zero, chain_reads p _ _ n⟩
 
-/-- **The whole of the prime modes never comes back.** -/
+/-- **The whole of the prime modes never returns to an earlier state.** -/
 theorem unending_never_returns (hN : 2 ≤ N) (p : ℕ ↪ Nat.Primes) : Function.Injective (chain N p) := (unending hN p).never_returns
 
-/-- **THEOREM** (the records colour what comes next). Turn the first mode by a step. That does not look at the record, which is in the beat
-of the second. Before the record the whole answered the turn as if nothing had been done, and after it, it does not. -/
+/-- **THEOREM** (the records change what comes next). Phase-shift the first mode by a step. That does not touch the record, which is in the beat of
+the second. Before the record the whole responded as if nothing had been done, and after it, it does not. -/
 theorem unending_coloured (hN : 2 ≤ N) (p : ℕ ↪ Nat.Primes) :
-    inner ℂ (chain N p 0) (turned (p 0) (1 : ZMod N) (chain N p 0)) = 1 ∧
-      inner ℂ (chain N p 1) (turned (p 0) (1 : ZMod N) (chain N p 1)) ≠ 1 := by
+    inner ℂ (chain N p 0) (phaseShifted (p 0) (1 : ZMod N) (chain N p 0)) = 1 ∧
+      inner ℂ (chain N p 1) (phaseShifted (p 0) (1 : ZMod N) (chain N p 1)) ≠ 1 := by
   have : Fact (1 < N) := ⟨hN⟩
   have n0 : ‖chain N p 0‖ = 1 := by
-    rw [chain, undisturbed, Lp.norm_toLp, eLpNorm_const _ two_ne_zero (IsProbabilityMeasure.ne_zero _)]
+    rw [chain, uniformState, Lp.norm_toLp, eLpNorm_const _ two_ne_zero (IsProbabilityMeasure.ne_zero _)]
     simp
   have n1 : ‖chain N p 1‖ = 1 := (Making.norm_make _).trans n0
   constructor
   · rw [inner_eq_one_iff_of_norm_eq_one n0 ((LinearIsometry.norm_map _ _).trans n0)]
-    exact (turned_undisturbed _ _).symm
+    exact (shifted_uniformState _ _).symm
   · intro h
     rw [inner_eq_one_iff_of_norm_eq_one n1 ((LinearIsometry.norm_map _ _).trans n1)] at h
-    -- then no turn of the first mode does anything, so it shows nothing; but it shows the second
-    have all : ∀ n : ℕ, turned (p 0) (n : ZMod N) (chain N p 1) = chain N p 1 := fun n => by
+    -- then no phase shift of the first mode does anything, so it shows nothing; but it shows the second
+    have all : ∀ n : ℕ, phaseShifted (p 0) (n : ZMod N) (chain N p 1) = chain N p 1 := fun n => by
       induction n with
-      | zero => rw [Nat.cast_zero, (turned_turns _).zero]
-      | succ n ih => rw [Nat.cast_succ, ← (turned_turns _).add, ← h, ih]
+      | zero => rw [Nat.cast_zero, (phaseShifted_phaseShifts _).zero]
+      | succ n ih => rw [Nat.cast_succ, ← (phaseShifted_phaseShifts _).add, ← h, ih]
     have b := blank_of fun k : ZMod N => ZMod.natCast_zmod_val k ▸ all k.val
-    have s := (each_shows (N := N) (p.injective.ne (Nat.lt_succ_self 0).ne) (undisturbed_blank _) (undisturbed_blank _) 1).2
-    refine undisturbed_reads (p 1) (1 : ZMod N) (norm_eq_zero.1 (s.symm.trans ?_))
-    change ‖(beat (turned_turns (p 0))).at_ 1 (chain N p 1)‖ = 0
-    rw [← b, (beat (turned_turns (p 0))).other _ _ _ one_ne_zero, norm_zero]
+    have s := (each_shows (N := N) (p.injective.ne (Nat.lt_succ_self 0).ne) (uniformState_blank _) (uniformState_blank _) 1).2
+    refine uniformState_reads (p 1) (1 : ZMod N) (norm_eq_zero.1 (s.symm.trans ?_))
+    change ‖(beat (phaseShifted_phaseShifts (p 0))).at_ 1 (chain N p 1)‖ = 0
+    rw [← b, (beat (phaseShifted_phaseShifts (p 0))).other _ _ _ one_ne_zero, norm_zero]
 
 end
 

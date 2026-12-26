@@ -11,18 +11,17 @@ A record reads `d` modes of the whole, `p`. Take any `N` others, `q`. Each is a 
 `collective`, the energy `|Σ e^{iθ_j}|² / N` of their normalised sum. The `N` waves hold `N` in all, so it is never more (`collective_le`).
 
 **From the whole.**
-* `aligned_visit`: after every label, at one label, the record is in any combination `c` and the `q` carry more than any `E < N`. This holds
-  for every choice of `N` distinct modes outside the record. It is Kronecker's density, on the record's modes and these together.
+* `aligned_visit`: at arbitrarily large `t`, at one value of it, the record is in any combination `c` and the `q` carry more than any `E < N`. This
+  holds for every choice of `N` distinct modes outside the record. It is Kronecker's density, on the record's modes and these together.
 * So if a visit registers when the `q` carry at least `E` (`Registers`), every combination is registered (`visitRegisters`).
-* `kT_eq_one`, `bath_mean`: any other modes `b`, as a bath, carry `1` on average, over the states of the whole and along its history. The
-  cross terms vanish because the modes are distinct.
-* `enough_eq`: a bit costs `kT log 2` (`erase_bit`, the second law). Let only what is above the bath's mean be free to pass. Then the energy
-  that is enough is `kT (1 + log 2) = 1 + log 2`. One mode never carries it (`two_le`), and any two do at some visit to every combination,
-  wherever the bath stands (`aligned_visit_bath`). Without that condition one mode would register at every label (`one_registers`), and
-  nothing would need to line up.
+* `kT_eq_one`, `bath_mean`: any other modes `b`, as a bath, carry `1` on average, over the states of the whole and along its evolution. The cross
+  terms vanish because the modes are distinct.
+* `enough_eq`: a bit costs `kT log 2` (`erase_bit`, the second law). Let only what is above the bath's mean be free to pass. Then the energy that is
+  enough is `kT (1 + log 2) = 1 + log 2`. One mode never carries it (`two_le`), and any two do at some visit to every combination, wherever the bath
+  stands (`aligned_visit_bath`). Without that condition one mode would register at every `t` (`one_registers`), and nothing would need to line up.
 * `selects`: for `0 < E < 2`, two modes register at some visits to each combination and not at others.
-* `exact_two`: a registration at an exact alignment away from the fold has exactly two modes, and every two modes have one (`pair_registers`).
-  Near an alignment any `N ≥ 2` will do.
+* `exact_two`: a registration at an exact alignment away from the fold has exactly two modes, and every two modes have one (`pair_registers`). Near
+  an alignment any `N ≥ 2` will do.
 
 **Not from the whole.** Above `E = N` nothing registers (`never_registers`), by the triangle inequality. At `E = N`, for `N ≥ 3`, only the
 fold does (`edge_registers_iff`), because the frequencies `log p` are independent.
@@ -80,7 +79,7 @@ theorem pair_energy (x y : ℝ) : collective ![(x : ModePhase), (y : ModePhase)]
 
 variable {d M N : ℕ} {L : Fin d → ℕ} [∀ X, NeZero (L X)] {p : Fin d → Nat.Primes} {q : Fin N → Nat.Primes} {b : Fin M → Nat.Primes}
 
-/-- **THEOREM** (joint visit). After every label, at one label, the record is in `c` and the modes `q` are in any open set `U`. -/
+/-- **THEOREM** (joint visit). At arbitrarily large `t`, at one value of it, the record is in `c` and the modes `q` are in any open set `U`. -/
 theorem joint_visit (hp : Injective p) (hq : Injective q) (hpq : ∀ X j, p X ≠ q j) {U : Set (Fin N → ModePhase)} (hU : IsOpen U)
     (hne : U.Nonempty) (c : Phase L) (a : ℝ) : ∃ t > a, Visits p c t ∧ reading q t ∈ U := by
   let A : Set (Fin (d + N) → ModePhase) := {x | (fun X => x (Fin.castAdd N X)) ∈ window L c ∧ (fun j => x (Fin.natAdd d j)) ∈ U}
@@ -93,19 +92,19 @@ theorem joint_visit (hp : Injective p) (hq : Injective q) (hpq : ∀ X j, p X �
   · have h := hx.1; simp only [reading, Fin.append_left] at h; exact h
   · have h := hx.2; simp only [reading, Fin.append_right] at h; exact h
 
-/-- **THEOREM** (aligned visit). After every label, at one label, the record is in `c` and the `q` carry more than `E`. -/
+/-- **THEOREM** (aligned visit). At arbitrarily large `t`, at one value of it, the record is in `c` and the `q` carry more than `E`. -/
 theorem aligned_visit (hp : Injective p) (hq : Injective q) (hpq : ∀ X j, p X ≠ q j) {E : ℝ} (hE : E < N) (c : Phase L) (a : ℝ) :
     ∃ t > a, Visits p c t ∧ E < collective (reading q t) :=
   joint_visit hp hq hpq (isOpen_lt continuous_const continuous_collective) ⟨0, by simpa [collective_zero] using hE⟩ c a
 
-/-- **Assumed** (premise 20): at label `t` the modes `q` register when they carry at least `E`, "enough to erase a bit". -/
+/-- **Assumed** (premise 20): at `t` the modes `q` register when they carry at least `E`, "enough to erase a bit". -/
 def Registers (q : Fin N → Nat.Primes) (E t : ℝ) : Prop := E ≤ collective (reading q t)
 
-/-- The combinations that are visited after `a` at labels where `q` registers. -/
+/-- The combinations that are visited after `a` at values of `t` where `q` registers. -/
 def registered (p : Fin d → Nat.Primes) (L : Fin d → ℕ) (q : Fin N → Nat.Primes) (E a : ℝ) : Set (Phase L) :=
   {c | ∃ t > a, Visits p c t ∧ Registers q E t}
 
-/-- **THEOREM.** For `E < N` every combination is registered, at some label. Not at every visit: `selects`. -/
+/-- **THEOREM.** For `E < N` every combination is registered, at some `t`. Not at every visit: `selects`. -/
 theorem visitRegisters (hp : Injective p) (hq : Injective q) (hpq : ∀ X j, p X ≠ q j) {E : ℝ} (hE : E < N) (a : ℝ) :
     BeatTicks.VisitRegisters p (registered p L q E a) a := fun c _ => by
   obtain ⟨t, ht, hv, he⟩ := aligned_visit hp hq hpq hE c a
@@ -126,7 +125,7 @@ theorem selects (hp : Injective p) {q : Fin 2 → Nat.Primes} (hq : Injective q)
 
 /-! ## At the ceiling and above it -/
 
-/-- **THEOREM.** Above `N` no label registers. -/
+/-- **THEOREM.** Above `N` no `t` registers. -/
 theorem never_registers (q : Fin N → Nat.Primes) {E : ℝ} (hE : (N : ℝ) < E) (t : ℝ) : ¬ Registers q E t :=
   fun h => (h.trans (collective_le _)).not_gt hE
 
@@ -168,7 +167,7 @@ def collectiveOn (b : Fin M → Nat.Primes) : C(State, ℂ) :=
 /-- The bath's temperature: the mean of what its modes `b` carry, over the whole. -/
 def kT (b : Fin M → Nat.Primes) : ℝ := (∫ x, collectiveOn b x ∂haar).re
 
-/-- Turning one of two modes by half a turn leaves the whole as it is, and changes the sign of the cross term. -/
+/-- Phase-shifting one of two modes by `π` leaves the whole as it is, and changes the sign of the cross term. -/
 theorem integral_cross (hb : Injective b) {i j : Fin M} (hij : i ≠ j) :
     ∫ x, unit (x (b i)) * starRingEnd ℂ (unit (x (b j))) ∂haar = 0 := by
   classical
@@ -199,7 +198,7 @@ theorem integral_collectiveOn [NeZero M] (hb : Injective b) : ∫ x, collectiveO
 
 theorem kT_eq_one [NeZero M] (hb : Injective b) : kT b = 1 := by simp [kT, integral_collectiveOn hb]
 
-/-- **THEOREM** (the temperature is the whole's own average). Along the history, from any state, what the bath carries averages to `1`. -/
+/-- **THEOREM** (the temperature is the whole's own average). Along the evolution, from any state, what the bath carries averages to `1`. -/
 theorem bath_mean [NeZero M] (hb : Injective b) :
     TendstoUniformly (fun T x => timeAvg (fun t => collectiveOn b (x + flow t)) T) (fun _ => (1 : ℂ)) atTop := by
   simpa [integral_collectiveOn hb] using flow_uniform_haar (collectiveOn b)
@@ -221,7 +220,7 @@ theorem enough_eq [NeZero M] (hb : Injective b) : enough b = 1 + Real.log 2 := b
 
 theorem enough_lt_two [NeZero M] (hb : Injective b) : enough b < 2 := by linarith [enough_eq hb, Real.log_two_lt_d9]
 
-/-- **THEOREM.** If the bath's mean could pass too, one mode would register at every label. -/
+/-- **THEOREM.** If the bath's mean could pass too, one mode would register at every `t`. -/
 theorem one_registers [NeZero M] (hb : Injective b) (q : Fin 1 → Nat.Primes) (t : ℝ) : Registers q (kT b * Real.log 2) t := by
   rw [Registers, kT_eq_one hb, collective_one, one_mul]
   linarith [Real.log_two_lt_d9]
@@ -231,8 +230,8 @@ theorem two_le [NeZero M] (hb : Injective b) {t : ℝ} (h : Registers q (enough 
   have : (1 : ℝ) < N := by linarith [h.trans (collective_le _), enough_eq hb, Real.log_pos one_lt_two]
   exact_mod_cast this
 
-/-- **THEOREM** (registering visits, with the bath anywhere). Record `p`, supply `q` of two or more, bath `b`, all distinct. After every
-label, at one label, the record is in `c`, the supply carries enough, and the bath is in any open set `V`. -/
+/-- **THEOREM** (registering visits, with the bath anywhere). Record `p`, supply `q` of two or more, bath `b`, all distinct. At arbitrarily large
+`t`, at one value of it, the record is in `c`, the supply carries enough, and the bath is in any open set `V`. -/
 theorem aligned_visit_bath [NeZero M] (hp : Injective p) (hq : Injective q) (hb : Injective b) (hpq : ∀ X j, p X ≠ q j)
     (hpb : ∀ X k, p X ≠ b k) (hqb : ∀ j k, q j ≠ b k) (hN : 2 ≤ N) {V : Set (Fin M → ModePhase)} (hV : IsOpen V) (hne : V.Nonempty)
     (c : Phase L) (a : ℝ) : ∃ t > a, Visits p c t ∧ Registers q (enough b) t ∧ reading b t ∈ V := by
@@ -257,7 +256,7 @@ theorem exact_two [NeZero M] (hb : Injective b) (hq : Injective q) {t : ℝ} (ht
   by_contra hne
   exact ht ((collective_eq_iff (by omega) hq t).1 hx)
 
-/-- **THEOREM.** Every two modes align exactly at some label away from the fold, and register there. -/
+/-- **THEOREM.** Every two modes align exactly at some `t` away from the fold, and register there. -/
 theorem pair_registers [NeZero M] (hb : Injective b) {q : Fin 2 → Nat.Primes} (hq : Injective q) :
     ∃ t ≠ 0, collective (reading q t) = 2 ∧ Registers q (enough b) t := by
   have hne : ((q 0 : Nat.Primes) : ℕ) ≠ q 1 := fun e => by have := hq (Subtype.ext e); simp at this

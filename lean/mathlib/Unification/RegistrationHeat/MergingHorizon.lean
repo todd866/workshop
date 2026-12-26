@@ -11,7 +11,7 @@ its named hypotheses, holds exactly when each horizon record's end deficit equal
 it merged (`einstein_iff_deficit_eq_merged`). This module puts the merging record on the horizon
 and computes both sides.
 
-**§1 The merging record** (`mergeRecord`). A `HorizonRecord` that, at its one registration, writes
+**§1 The merging record** (`mergeRecord`, in `Witness.lean`). A `HorizonRecord` that, at its one registration, writes
 the cell `f x` of the arriving history `x` (law `ν`). THEOREMS: it absorbs `H(ν)`
 (`mergeRecord_condInfo`), merges exactly `H(ν) − H(f₊ν)` (`mergeRecord_mergedInfo`), and merges
 nothing exactly when `f` is injective on the histories of positive weight
@@ -38,13 +38,12 @@ with the heat law these are `θ δQ/T_U` and `(1 − θ) δQ/T_U` (`split_clausi
 paid, at least `(1 − θ) δQ` when the record's bath is at `T_U` (`heat_ge_flux`).
 * Branch S (saturated at both ends): the cross-section gains `θ · bits` (`gained_of_saturated`); the
   balance fails by exactly `(1 − θ) · bits` (`bits_sub_gained`, `balance_fails_of_saturated`); with
-  one `θ > 0` it holds at the density `σ/θ` (`balance_rescaled`), so Einstein's equation holds with
-  `G_N = θ/(4ħσ ln 2)` (`einstein_of_saturated_merging`, `newtonG_merging`) and fails at `σ` for
-  `θ ≠ 1` (`not_einstein_of_saturated_merging`); a `θ` that differs between two null directions
-  admits no coupling at all (`no_balance_of_varying`, `not_einstein_of_varying`).
+  one `θ > 0` it holds at the density `σ/θ` (`balance_rescaled`), so by `balance_iff_einstein`
+  Einstein's equation holds with `G_N = θ/(4ħσ ln 2)` (`newtonG_merging`) and fails at `σ` for
+  `θ ≠ 1`; a `θ` that differs between two null directions admits no coupling at all
+  (`no_balance_of_varying`).
 * Branch D (saturated at the start only): Einstein's equation at the density `σ` holds exactly when
-  every record ends short of its capacity by `(1 − θ) ln 2 · bits` (`balance_at_iff_deficit`,
-  `einstein_iff_deficit_merging`).
+  every record ends short of its capacity by `(1 − θ) ln 2 · bits` (`balance_at_iff_deficit`).
 * Obstructions on the whole null cone: a record absorbing `ln` of a natural number on every null
   pencil (uniform labels) forces zero bits (`bits_eq_zero_of_log_nat`); a power law
   `bits = b · gained^α`, `α ≠ 1`, or a logarithmic law `bits = b ln gained`, forces `δA = 0`
@@ -61,8 +60,7 @@ weighted histories with uniform classes give (`mergeRecord_saturated_of_uniform`
 unequal classes do not (`unequal_classes_unsaturated`, a counterexample).
 
 **§6 Witness.** Both branches are inhabited on the whole null cone with positive bits, every named
-field proved, for every `θ` in range (`merging_saturated_inhabited`,
-`merging_unsaturated_inhabited`). The laws there are chosen to meet the hypotheses: a
+field proved, for every `θ` in range (`merging_inhabited`). The laws there are chosen to meet the hypotheses: a
 consistency proof, not a derivation.
 
 What the merged part is: information removed from the record, exported as heat to the record's
@@ -76,148 +74,6 @@ open Landauer Finset Filter
 open scoped Topology
 
 noncomputable section
-
-/-! ## 1. A record that writes the class of what arrives -/
-
-section MergeAppend
-
-variable {R₀ H κ : Type} [Fintype R₀] [DecidableEq R₀] [Fintype H] [DecidableEq H]
-  [Fintype κ] [DecidableEq κ]
-
-/-- The joint law of (record, label) at each step of the merging record: at step `0` the record
-holds `μ₀` with an empty cell `c₀` and a history with law `ν` arrives; from step `1` on the record
-holds `μ₀ × f₊ν` and the arriving label is the blank `h₀`. -/
-def mergeJoint (f : H → κ) (μ₀ : ProbDist R₀) (ν : ProbDist H) (c₀ : κ) (h₀ : H) :
-    ℕ → ProbDist ((R₀ × κ) × H)
-  | 0 => (μ₀.prod (ProbDist.pointMass c₀)).prod ν
-  | _ + 1 => (μ₀.prod (pushDist f ν)).prod (ProbDist.pointMass h₀)
-
-/-- The update of the merging record: at step `0` the cell `f x` of the arriving history `x` is
-written (the registration; it merges the fibre of `f x`); from step `1` on the record is kept. -/
-def mergeAbsorb (f : H → κ) : ℕ → (R₀ × κ) × H → R₀ × κ
-  | 0 => fun x => (x.1.1, f x.2)
-  | _ + 1 => Prod.fst
-
-omit [DecidableEq H] in
-/-- **THEOREM**. Writing the cell of the arriving history gives the record `μ₀ × f₊ν`. -/
-theorem push_merge (f : H → κ) (μ₀ : ProbDist R₀) (ν : ProbDist H) (c₀ : κ) :
-    pushDist (fun x : (R₀ × κ) × H => (x.1.1, f x.2))
-        ((μ₀.prod (ProbDist.pointMass c₀)).prod ν) = μ₀.prod (pushDist f ν) := by
-  ext ⟨r, c⟩
-  simp only [pushDist_prob, ProbDist.prod, ProbDist.pointMass, Finset.sum_filter,
-    Fintype.sum_prod_type, Prod.mk.injEq, ite_and]
-  simp only [Finset.mul_sum]
-  rw [Finset.sum_eq_single r (fun b _ hb => by simp [hb]) (by simp)]
-  rw [Finset.sum_eq_single c₀ (fun b _ hb => by simp [hb]) (by simp)]
-  refine Finset.sum_congr rfl fun y _ => ?_
-  by_cases hy : f y = c <;> simp [hy]
-
-/-- The record history of the merging record. -/
-def mergeHistory (bath : ThermalBath) (f : H → κ) (μ₀ : ProbDist R₀) (ν : ProbDist H) (c₀ : κ)
-    (h₀ : H) : CorrRecordHistory bath (R₀ × κ) H where
-  joint := mergeJoint f μ₀ ν c₀ h₀
-  absorb := mergeAbsorb f
-  slot := h₀
-  proc k := tightProcess bath (mergeJoint f μ₀ ν c₀ h₀ k)
-    ((fstDist (mergeJoint f μ₀ ν c₀ h₀ (k + 1))).prod (ProbDist.pointMass h₀))
-  initial_eq _ := rfl
-  final_eq _ := rfl
-  rec_succ k := by
-    cases k with
-    | zero =>
-      change fstDist ((μ₀.prod (pushDist f ν)).prod (ProbDist.pointMass h₀)) =
-        pushDist (fun x : (R₀ × κ) × H => (x.1.1, f x.2))
-          ((μ₀.prod (ProbDist.pointMass c₀)).prod ν)
-      rw [fstDist_prod, push_merge]
-    | succ k =>
-      change fstDist ((μ₀.prod (pushDist f ν)).prod (ProbDist.pointMass h₀)) =
-        fstDist ((μ₀.prod (pushDist f ν)).prod (ProbDist.pointMass h₀))
-      rfl
-
-theorem mergeHistory_record_zero (bath : ThermalBath) (f : H → κ) (μ₀ : ProbDist R₀)
-    (ν : ProbDist H) (c₀ : κ) (h₀ : H) :
-    (mergeHistory bath f μ₀ ν c₀ h₀).record 0 = μ₀.prod (ProbDist.pointMass c₀) :=
-  fstDist_prod _ _
-
-theorem mergeHistory_record_succ (bath : ThermalBath) (f : H → κ) (μ₀ : ProbDist R₀)
-    (ν : ProbDist H) (c₀ : κ) (h₀ : H) (k : ℕ) :
-    (mergeHistory bath f μ₀ ν c₀ h₀).record (k + 1) = μ₀.prod (pushDist f ν) :=
-  fstDist_prod _ _
-
-/-- **The merging record**, with capacity `cap₀` before the registration and `cap₁` after;
-`entropy_le` is proved from `H(μ₀) ≤ cap₀` and `H(μ₀) + H(f₊ν) ≤ cap₁`. -/
-def mergeRecord (bath : ThermalBath) (f : H → κ) (μ₀ : ProbDist R₀) (ν : ProbDist H) (c₀ : κ)
-    (h₀ : H) (cap₀ cap₁ : ℝ) (hc₀ : shannonEntropy μ₀ ≤ cap₀)
-    (hc₁ : shannonEntropy μ₀ + shannonEntropy (pushDist f ν) ≤ cap₁) :
-    HorizonRecord bath (R₀ × κ) H where
-  toCorrRecordHistory := mergeHistory bath f μ₀ ν c₀ h₀
-  cap k := if k = 0 then cap₀ else cap₁
-  entropy_le k := by
-    cases k with
-    | zero =>
-      change shannonEntropy ((mergeHistory bath f μ₀ ν c₀ h₀).record 0) ≤ _
-      rw [mergeHistory_record_zero, shannonEntropy_prod, shannonEntropy_pointMass, add_zero]
-      simpa using hc₀
-    | succ k =>
-      change shannonEntropy ((mergeHistory bath f μ₀ ν c₀ h₀).record (k + 1)) ≤ _
-      rw [mergeHistory_record_succ, shannonEntropy_prod]
-      simpa using hc₁
-
-section Facts
-
-variable (bath : ThermalBath) (f : H → κ) (μ₀ : ProbDist R₀) (ν : ProbDist H) (c₀ : κ) (h₀ : H)
-  (cap₀ cap₁ : ℝ) (hc₀ : shannonEntropy μ₀ ≤ cap₀)
-  (hc₁ : shannonEntropy μ₀ + shannonEntropy (pushDist f ν) ≤ cap₁)
-
-theorem mergeRecord_cap_zero : (mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).cap 0 = cap₀ :=
-  rfl
-
-theorem mergeRecord_cap_one : (mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).cap 1 = cap₁ :=
-  rfl
-
-theorem mergeRecord_entropy_zero :
-    shannonEntropy ((mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).record 0) =
-      shannonEntropy μ₀ := by
-  change shannonEntropy ((mergeHistory bath f μ₀ ν c₀ h₀).record 0) = _
-  rw [mergeHistory_record_zero, shannonEntropy_prod, shannonEntropy_pointMass, add_zero]
-
-theorem mergeRecord_entropy_one :
-    shannonEntropy ((mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).record 1) =
-      shannonEntropy μ₀ + shannonEntropy (pushDist f ν) := by
-  change shannonEntropy ((mergeHistory bath f μ₀ ν c₀ h₀).record (0 + 1)) = _
-  rw [mergeHistory_record_succ, shannonEntropy_prod]
-
-/-- **THEOREM**. The merging record absorbs `H(ν)` over `[0, 1)`: the whole history's
-information, since the arriving history is independent of the record. -/
-theorem mergeRecord_condInfo :
-    (mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).condInfo 0 1 = shannonEntropy ν := by
-  simp only [CorrRecordHistory.condInfo, Nat.Ico_zero_eq_range, Finset.range_one,
-    Finset.sum_singleton]
-  exact condEntropy_prod _ _
-
-/-- **THEOREM** (what one registration merges). Over `[0, 1)` the merging record merges exactly
-`H(ν) − H(f₊ν)`: the information about the history that its cell does not hold. -/
-theorem mergeRecord_mergedInfo :
-    (mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).mergedInfo 0 1 =
-      shannonEntropy ν - shannonEntropy (pushDist f ν) := by
-  simp only [HorizonRecord.mergedInfo, Nat.Ico_zero_eq_range, Finset.range_one,
-    Finset.sum_singleton, HorizonRecord.merged]
-  rw [mergeRecord_entropy_one]
-  change shannonEntropy ((μ₀.prod (ProbDist.pointMass c₀)).prod ν) - _ = _
-  rw [shannonEntropy_prod, shannonEntropy_prod, shannonEntropy_pointMass]
-  ring
-
-/-- **THEOREM**. The merging record merges nothing exactly when `H(f₊ν) = H(ν)`, that is, when
-`f` is injective on the histories of positive weight. -/
-theorem mergeRecord_mergeFree_iff :
-    (mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).MergeFree 0 1 ↔
-      Set.InjOn f {x | 0 < ν.prob x} := by
-  rw [HorizonRecord.mergeFree_iff, mergeRecord_mergedInfo, sub_eq_zero, eq_comm,
-    shannonEntropy_push_eq_iff_injOn]
-
-end Facts
-
-end MergeAppend
 
 /-! ## 2. The general partition statement: what a readout of equally weighted histories merges -/
 
@@ -663,84 +519,11 @@ section Capstone
 
 variable {ι : Type*}
 
-/-- **THEOREM** (branch S: saturated horizon, rescaled coupling). Hypotheses 1–3 of
-`einstein_iff_deficit_eq_merged`, every null pencil's record saturated at both ends
-(`HorizonSaturated`) and merging with one stored fraction `θ > 0` (`MergingLaw`) at every point.
-Then Einstein's equation holds with the coupling of the density `σ / θ`:
-`R − ½ (tr R) G + Λ G = (2π θ / ħ σ ln 2) T`, i.e. `G_N = θ / (4 ħ σ ln 2)`
-(`newtonG_merging`). -/
-theorem einstein_of_saturated_merging {M : Type*} (hd : 3 ≤ d) (F : SpacetimeHorizonField M d)
-    (L : ∀ x, LostRegistrars (F.horizon x) ι) (C : ∀ x, CrossSection (F.horizon x)) {σ : ℝ}
-    (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible)
-    (Hc : ∀ x, HorizonCut (L x) (C x)) {θ : ℝ} (hθ0 : 0 < θ)
-    (hθ : ∀ x, (Hc x).MergingLaw fun _ => θ) (hS : ∀ x, (Hc x).HorizonSaturated) :
-    ∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (θ⁻¹ * σ * Real.log 2) • F.T x :=
-  (balance_iff_einstein hd F L (fun x => (C x).rescale (inv_pos.2 hθ0))
-      (mul_pos (inv_pos.2 hθ0) hσ) (fun x => by rw [CrossSection.rescale_σ, hCσ x]) hR).1
-    fun x => HorizonCut.balance_rescaled hθ0 (hθ x) (hS x)
-
 /-- **THEOREM**. Newton's constant at the density `σ / θ` is `θ / (4 ħ σ ln 2)`: `θ` times the
 value at `σ`. -/
 theorem newtonG_merging (ħ σ : ℝ) {θ : ℝ} (hθ : θ ≠ 0) :
     newtonG ħ (θ⁻¹ * σ * Real.log 2) = θ * newtonG ħ (σ * Real.log 2) := by
   unfold newtonG; field_simp
-
-/-- **THEOREM** (branch S: the field equation at the density `σ` fails). Under the hypotheses of
-`balance_iff_einstein`, if at some point some null pencil's record is saturated at both ends,
-merges with stored fraction `θ k ≠ 1`, and loses a nonzero number of bits, then Einstein's
-equation with coupling `2π / (ħ σ ln 2)` does not hold. -/
-theorem not_einstein_of_saturated_merging {M : Type*} (hd : 3 ≤ d)
-    (F : SpacetimeHorizonField M d) (L : ∀ x, LostRegistrars (F.horizon x) ι)
-    (C : ∀ x, CrossSection (F.horizon x)) {σ : ℝ} (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ)
-    (hR : ∀ x, (L x).Reversible) (Hc : ∀ x, HorizonCut (L x) (C x)) (x₀ : M)
-    {θ : (Fin d → ℝ) → ℝ} (hθ : (Hc x₀).MergingLaw θ) {k : Fin d → ℝ} (hk : IsNull k)
-    (hs : (Hc x₀).SaturatedStart k) (hq : (Hc x₀).SaturatedStop k) (hθ1 : θ k ≠ 1)
-    (hb : (L x₀).bits k ≠ 0) :
-    ¬ ∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x := by
-  intro hE
-  have hB := (balance_iff_einstein hd F L C hσ hCσ hR).2 hE x₀ k hk
-  exact HorizonCut.balance_fails_of_saturated hθ hk hs hq hθ1 hb hB
-
-/-- **THEOREM** (branch S with a direction-dependent fraction: no coupling works). Under the
-hypotheses of `balance_iff_einstein`, if at some point the horizon is saturated on every null
-pencil and two null generators that lose bits have different stored fractions, then for no
-density `σ' > 0` does Einstein's equation hold with coupling `2π / (ħ σ' ln 2)`. -/
-theorem not_einstein_of_varying {M : Type*} (hd : 3 ≤ d) (F : SpacetimeHorizonField M d)
-    (L : ∀ x, LostRegistrars (F.horizon x) ι) (C : ∀ x, CrossSection (F.horizon x)) {σ : ℝ}
-    (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible)
-    (Hc : ∀ x, HorizonCut (L x) (C x)) (x₀ : M) {θ : (Fin d → ℝ) → ℝ}
-    (hθ : (Hc x₀).MergingLaw θ) (hS : (Hc x₀).HorizonSaturated) {k₁ k₂ : Fin d → ℝ}
-    (h₁ : IsNull k₁) (h₂ : IsNull k₂) (hb₁ : (L x₀).bits k₁ ≠ 0) (hb₂ : (L x₀).bits k₂ ≠ 0)
-    (hne : θ k₁ ≠ θ k₂) {σ' : ℝ} (hσ' : 0 < σ') :
-    ¬ ∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ' * Real.log 2) • F.T x := by
-  intro hE
-  have hl : 0 < σ' / σ := div_pos hσ' hσ
-  have hB := (balance_iff_einstein hd F L (fun x => (C x).rescale hl) hσ'
-    (fun x => by rw [CrossSection.rescale_σ, hCσ x]; field_simp) hR).2 hE x₀
-  exact HorizonCut.no_balance_of_varying hθ hS h₁ h₂ hb₁ hb₂ hne _ hB
-
-/-- **THEOREM** (branch D: unsaturated end, coupling unchanged). Hypotheses 1–4 of
-`einstein_iff_deficit_eq_merged` and the merging law at every point: Einstein's equation with
-coupling `2π / (ħ σ ln 2)` holds exactly when every null pencil's record ends short of its
-capacity by `(1 − θ) ln 2 · bits`, the information it merged. -/
-theorem einstein_iff_deficit_merging {M : Type*} (hd : 3 ≤ d) (F : SpacetimeHorizonField M d)
-    (L : ∀ x, LostRegistrars (F.horizon x) ι) (C : ∀ x, CrossSection (F.horizon x)) {σ : ℝ}
-    (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible)
-    (Hc : ∀ x, HorizonCut (L x) (C x)) (hs : ∀ x k, IsNull k → (Hc x).SaturatedStart k)
-    {θ : M → (Fin d → ℝ) → ℝ} (hθ : ∀ x, (Hc x).MergingLaw (θ x)) :
-    (∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x) ↔
-      ∀ x k, IsNull k → (Hc x).deficitStop k = (1 - θ x k) * (Real.log 2 * (L x).bits k) := by
-  rw [einstein_iff_deficit_eq_merged hd F L C hσ hCσ hR Hc hs]
-  exact forall_congr' fun x => forall_congr' fun k => forall_congr' fun hk => by
-    rw [HorizonCut.merged_eq (hθ x) hk]
 
 end Capstone
 
@@ -761,29 +544,13 @@ theorem bits_eq_zero_of_log_nat (Hc : HorizonCut L C) (hR : L.Reversible)
       (Hc.pencil k).hist.condInfo (Hc.pencil k).p (Hc.pencil k).q = Real.log N) :
     ∀ k, IsNull k → L.bits k = 0 := by
   intro k hk
-  by_contra hb
-  set S : Set ℝ := Set.range (fun N : ℕ => Real.log N)
-  have hS : S.Countable := Set.countable_range _
-  set g : ℝ → ℝ := fun s => Real.log 2 * (Real.exp (2 * s) * L.bits k)
-  have hmaps : Set.MapsTo g Set.univ S := by
-    intro s _
-    have ht : Real.exp s ≠ 0 := (Real.exp_pos s).ne'
-    have htk := (deltaA_smul H hk ht).1
-    obtain ⟨N, hN⟩ := hlog _ htk
-    rw [Hc.labels_are_lost _ htk, L.bits_smul hR hk ht] at hN
-    refine ⟨N, ?_⟩
-    simp only [g]
-    rw [← hN, show Real.exp (2 * s) = Real.exp s ^ 2 by rw [← Real.exp_nat_mul]; norm_num]
-  have hinj : Set.InjOn g Set.univ := by
-    intro s₁ _ s₂ _ h
-    have hc : Real.log 2 * L.bits k ≠ 0 := mul_ne_zero (Real.log_pos one_lt_two).ne' hb
-    have : Real.exp (2 * s₁) = Real.exp (2 * s₂) := by
-      have h' : (Real.log 2 * L.bits k) * Real.exp (2 * s₁) =
-          (Real.log 2 * L.bits k) * Real.exp (2 * s₂) := by simp only [g] at h; linarith
-      exact mul_left_cancel₀ hc h'
-    have := Real.exp_injective this
-    linarith
-  exact Cardinal.not_countable_real (hmaps.countable_of_injOn hinj hS)
+  have := eq_zero_of_countable_ray (Set.countable_range fun N : ℕ => Real.log N)
+    (c := Real.log 2 * L.bits k) fun t ht => by
+      have htk := (deltaA_smul H hk ht).1
+      obtain ⟨N, hN⟩ := hlog _ htk
+      rw [Hc.labels_are_lost _ htk, L.bits_smul hR hk ht] at hN
+      exact ⟨N, hN.symm.trans (by ring)⟩
+  exact (mul_eq_zero.1 this).resolve_left (Real.log_pos one_lt_two).ne'
 
 end HorizonCut
 
@@ -1124,131 +891,90 @@ namespace WitnessData
 
 variable (W : WitnessData) (P : MergeParams)
 
-theorem mh₀_nonneg : 0 ≤ Real.log 2 * (P.l * W.σ * W.A₀) :=
-  mul_nonneg (Real.log_pos one_lt_two).le
-    (mul_nonneg (mul_nonneg P.l_pos.le W.σ_pos.le) W.A₀_nonneg)
+theorem mh₀_nonneg : 0 ≤ Real.log 2 * (P.l * W.σ * W.A₀) := W.h₀At_nonneg (mul_pos P.l_pos W.σ_pos)
 
 theorem ma_nonneg [NeZero d] (k : Fin d → ℝ) :
-    0 ≤ P.θ * (Real.log 2 * (W.σ * (W.horizon d).deltaA k)) :=
-  mul_nonneg P.θ_nonneg (W.h₁_nonneg k)
+    0 ≤ P.θ * (Real.log 2 * (W.σ * (W.horizon d).deltaA k)) := mul_nonneg P.θ_nonneg (W.h₁_nonneg k)
 
 theorem mb_nonneg [NeZero d] (k : Fin d → ℝ) :
     0 ≤ (1 - P.θ) * (Real.log 2 * (W.σ * (W.horizon d).deltaA k)) :=
   mul_nonneg (by linarith [P.θ_le_one]) (W.h₁_nonneg k)
 
 /-- The record's content before the crossing: entropy `ln 2 · l σ A₀`. -/
-def mμ₀ : ProbDist (Fin (entN (W.mh₀_nonneg P) + 1)) := entDist (W.mh₀_nonneg P)
+abbrev mμ₀ : ProbDist (Fin (entN (W.mh₀_nonneg P) + 1)) := W.μ₀At (mul_pos P.l_pos W.σ_pos)
 
 /-- The class part of the crossing history: entropy `θ ln 2 σ δA(k)`. -/
-def ma [NeZero d] (k : Fin d → ℝ) : ProbDist (Fin (entN (W.ma_nonneg P k) + 1)) :=
-  entDist (W.ma_nonneg P k)
+def ma [NeZero d] (k : Fin d → ℝ) : ProbDist (Fin (entN (W.ma_nonneg P k) + 1)) := entDist _
 
 /-- The part merged within the class: entropy `(1 − θ) ln 2 σ δA(k)`. -/
-def mb [NeZero d] (k : Fin d → ℝ) : ProbDist (Fin (entN (W.mb_nonneg P k) + 1)) :=
-  entDist (W.mb_nonneg P k)
+def mb [NeZero d] (k : Fin d → ℝ) : ProbDist (Fin (entN (W.mb_nonneg P k) + 1)) := entDist _
 
 /-- Capacity before the crossing, `ln 2 · l σ A₀`. -/
-def mcap₀ : ℝ := Real.log 2 * (P.l * W.σ * W.A₀)
+abbrev mcap₀ : ℝ := W.cap₀At (P.l * W.σ)
 
 /-- Capacity after the crossing, `ln 2 · l σ (A₀ + δA(k))`. -/
-def mcap₁ [NeZero d] (k : Fin d → ℝ) : ℝ :=
-  Real.log 2 * (P.l * W.σ * (W.A₀ + (W.horizon d).deltaA k))
+abbrev mcap₁ [NeZero d] (k : Fin d → ℝ) : ℝ := W.cap₁At (P.l * W.σ) k
 
-theorem mμ₀_entropy : shannonEntropy (W.mμ₀ P) = W.mcap₀ P := entDist_entropy _
+theorem mμ₀_entropy : shannonEntropy (W.mμ₀ P) = W.mcap₀ P := W.μ₀At_entropy _
 
 theorem mpush_entropy [NeZero d] (k : Fin d → ℝ) :
     shannonEntropy (pushDist Prod.fst ((W.ma P k).prod (W.mb P k))) =
       P.θ * (Real.log 2 * (W.σ * (W.horizon d).deltaA k)) := by
-  change shannonEntropy (fstDist _) = _
-  rw [fstDist_prod]; exact entDist_entropy _
+  change shannonEntropy (fstDist _) = _; rw [fstDist_prod]; exact entDist_entropy _
 
 theorem mν_entropy [NeZero d] (k : Fin d → ℝ) :
     shannonEntropy ((W.ma P k).prod (W.mb P k)) =
       Real.log 2 * (W.σ * (W.horizon d).deltaA k) := by
-  rw [shannonEntropy_prod]
-  unfold ma mb
-  rw [entDist_entropy, entDist_entropy]; ring
+  rw [shannonEntropy_prod]; unfold ma mb; rw [entDist_entropy, entDist_entropy]; ring
 
 theorem m_hc₁ [NeZero d] (k : Fin d → ℝ) :
     shannonEntropy (W.mμ₀ P) + shannonEntropy (pushDist Prod.fst ((W.ma P k).prod (W.mb P k))) ≤
       W.mcap₁ P k := by
   rw [W.mμ₀_entropy, W.mpush_entropy]
-  unfold mcap₀ mcap₁
-  have h := mul_le_mul_of_nonneg_right P.θ_le_l (W.h₁_nonneg (d := d) k)
-  nlinarith
-
-/-- The record of the pencil of `k`: it writes the class (the first component) of the crossing
-history and merges the second. -/
-def mPencilRecord [NeZero d] (k : Fin d → ℝ) : PencilRecord where
-  R := Fin (entN (W.mh₀_nonneg P) + 1) × Fin (entN (W.ma_nonneg P k) + 1)
-  β := Fin (entN (W.ma_nonneg P k) + 1) × Fin (entN (W.mb_nonneg P k) + 1)
-  bath := W.bath
-  hist := mergeRecord W.bath Prod.fst (W.mμ₀ P) ((W.ma P k).prod (W.mb P k)) 0 (0, 0)
-    (W.mcap₀ P) (W.mcap₁ P k) (W.mμ₀_entropy P).le (W.m_hc₁ P k)
-  p := 0
-  q := 1
-  hpq := zero_le_one
+  have h := mul_le_mul_of_nonneg_right P.θ_le_l (W.h₁_nonneg (d := d) k); nlinarith
 
 /-- The cross-section with `l σ` registrars per unit area. -/
-def mCrossSection (d : ℕ) [NeZero d] : CrossSection (W.horizon d) :=
-  (W.crossSection d).rescale P.l_pos
+def mCrossSection (d : ℕ) [NeZero d] : CrossSection (W.horizon d) := (W.crossSection d).rescale P.l_pos
 
 /-- **The merging witness's horizon cut.** Capacities `ln 2 ×` the registrars held at each end
 and the lost-label identification are proved. -/
-def mcut [NeZero d] : HorizonCut (W.lost d) (W.mCrossSection P d) where
-  pencil k := W.mPencilRecord P k
-  capacity_start k _ := by
-    change W.mcap₀ P = Real.log 2 * (P.l * (W.σ * (W.A₀ + 0 * (W.horizon d).deltaA k)))
-    unfold mcap₀; ring
-  capacity_stop k _ := by
-    change W.mcap₁ P k = Real.log 2 * (P.l * (W.σ * (W.A₀ + 1 * (W.horizon d).deltaA k)))
-    unfold mcap₁; ring
-  labels_are_lost k _ := by
-    rw [lost_bits]
-    exact (mergeRecord_condInfo W.bath Prod.fst (W.mμ₀ P) ((W.ma P k).prod (W.mb P k)) 0 (0, 0)
-      (W.mcap₀ P) (W.mcap₁ P k) (W.mμ₀_entropy P).le (W.m_hc₁ P k)).trans (W.mν_entropy P k)
+def mcut [NeZero d] : HorizonCut (W.lost d) (W.mCrossSection P d) :=
+  W.cutAt (W.mCrossSection P d) (fun _ => by simp [mCrossSection, CrossSection.rescale, crossSection])
+    (fun _ => Prod.fst) (fun k => (W.ma P k).prod (W.mb P k)) (fun _ => 0) (fun _ => (0, 0))
+    (W.mν_entropy P) (W.m_hc₁ P)
+
+/-- The record of the pencil of `k`: it writes the class (the first component) of the crossing
+history and merges the second. -/
+def mPencilRecord [NeZero d] (k : Fin d → ℝ) : PencilRecord := (W.mcut P (d := d)).pencil k
 
 /-- **THEOREM**. The merging witness satisfies the merging law with stored fraction `θ`. -/
-theorem mcut_mergingLaw [NeZero d] : (W.mcut P (d := d)).MergingLaw fun _ => P.θ := by
-  intro k _
+theorem mcut_mergingLaw [NeZero d] : (W.mcut P (d := d)).MergingLaw fun _ => P.θ := fun k _ => by
   change (mergeRecord W.bath Prod.fst (W.mμ₀ P) ((W.ma P k).prod (W.mb P k)) 0 (0, 0)
     (W.mcap₀ P) (W.mcap₁ P k) (W.mμ₀_entropy P).le (W.m_hc₁ P k)).MergesFraction P.θ 0 1
-  unfold HorizonRecord.MergesFraction
-  rw [mergeRecord_mergedInfo, mergeRecord_condInfo, W.mν_entropy, W.mpush_entropy]
-  ring
+  rw [HorizonRecord.MergesFraction, mergeRecord_mergedInfo, mergeRecord_condInfo,
+    W.mν_entropy, W.mpush_entropy]; ring
 
-theorem mcut_saturatedStart [NeZero d] (k : Fin d → ℝ) : (W.mcut P (d := d)).SaturatedStart k := by
-  change shannonEntropy ((mergeRecord W.bath Prod.fst (W.mμ₀ P) ((W.ma P k).prod (W.mb P k)) 0
-    (0, 0) (W.mcap₀ P) (W.mcap₁ P k) (W.mμ₀_entropy P).le (W.m_hc₁ P k)).record 0) = W.mcap₀ P
-  rw [mergeRecord_entropy_zero, W.mμ₀_entropy]
+theorem mcut_saturatedStart [NeZero d] (k : Fin d → ℝ) : (W.mcut P (d := d)).SaturatedStart k :=
+  W.cutAt_saturatedStart _ _ _ _ _ _ _ _ k
 
 /-- **THEOREM**. The witness's record ends short of its capacity by `(l − θ) ln 2 σ δA(k)`. -/
 theorem mcut_deficitStop [NeZero d] (k : Fin d → ℝ) :
     (W.mcut P (d := d)).deficitStop k =
-      (P.l - P.θ) * (Real.log 2 * (W.σ * (W.horizon d).deltaA k)) := by
-  change W.mcap₁ P k - shannonEntropy ((mergeRecord W.bath Prod.fst (W.mμ₀ P)
-    ((W.ma P k).prod (W.mb P k)) 0 (0, 0) (W.mcap₀ P) (W.mcap₁ P k) (W.mμ₀_entropy P).le
-    (W.m_hc₁ P k)).record 1) = _
-  rw [mergeRecord_entropy_one, W.mμ₀_entropy, W.mpush_entropy]
-  unfold mcap₀ mcap₁; ring
+      (P.l - P.θ) * (Real.log 2 * (W.σ * (W.horizon d).deltaA k)) :=
+  (W.cutAt_deficitStop _ _ _ _ _ _ _ _ k).trans <| by
+    change W.mcap₁ P k - (W.mcap₀ P + _) = _; rw [W.mpush_entropy]; ring
 
 /-- **THEOREM** (branch S in the witness). With `l = θ` the record is saturated at both ends of
 every null pencil. -/
-theorem mcut_saturated [NeZero d] (hl : P.l = P.θ) : (W.mcut P (d := d)).HorizonSaturated := by
-  intro k _
-  refine ⟨W.mcut_saturatedStart P k, ?_⟩
-  have h := W.mcut_deficitStop P k
-  rw [hl, sub_self, zero_mul] at h
-  unfold HorizonCut.SaturatedStop
-  rw [HorizonRecord.saturated_iff]; exact h
+theorem mcut_saturated [NeZero d] (hl : P.l = P.θ) : (W.mcut P (d := d)).HorizonSaturated :=
+  fun k _ => ⟨W.mcut_saturatedStart P k, (HorizonRecord.saturated_iff _ _).2 <| by
+    change (W.mcut P (d := d)).deficitStop k = 0; rw [W.mcut_deficitStop P k, hl]; ring⟩
 
 /-- **THEOREM** (branch D in the witness). With `l = 1` the matter count balances the
 cross-section. -/
 theorem mcut_balance [NeZero d] (hl : P.l = 1) :
-    RegistrationBalance (W.lost d) (W.mCrossSection P d) := by
-  intro k hk
-  rw [mCrossSection, CrossSection.rescale_gained, hl, one_mul]
-  exact W.balance k hk
+    RegistrationBalance (W.lost d) (W.mCrossSection P d) := fun k hk => by
+  rw [mCrossSection, CrossSection.rescale_gained, hl, one_mul]; exact W.balance k hk
 
 end WitnessData
 
@@ -1256,80 +982,44 @@ end WitnessData
 theorem exists_null {d : ℕ} (hd : 3 ≤ d) : ∃ k : Fin d → ℝ, IsNull k :=
   ⟨_, isNull_time_add_space hd ⟨1, by omega⟩ (by simp) 1 (by norm_num)⟩
 
-/-- **THEOREM** (branch S inhabited). For every `d ≥ 3` and every stored fraction `0 < θ ≤ 1`
-there are a horizon field, matter counts, cross-sections with one density `σ > 0` and horizon
-cuts at every point, with reversible emitters at `T_U` and every named field of `LostRegistrars`,
-`CrossSection` and `HorizonCut` proved, every horizon record saturated at both ends
-(`HorizonSaturated`) and merging with stored fraction `θ` (`MergingLaw`), and positive bits on
-every null generator. Einstein's equation holds with the coupling of the density `σ / θ`; if
-`θ < 1` it fails at the density `σ`. -/
-theorem merging_saturated_inhabited {d : ℕ} (hd : 3 ≤ d) {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ 1) :
+/-- **THEOREM** (every branch is inhabited). For every `d ≥ 3`, every stored fraction `0 ≤ θ ≤ 1` and
+every `l ≥ θ`, `l > 0`, there are a horizon field, reversible matter counts with positive bits on
+every null generator, cross-sections of the density `l σ` and horizon cuts, with every named field
+proved. Every record is saturated at the start, merges with stored fraction `θ`, and ends short of
+its capacity by `(l − θ) ln 2 · bits`. Einstein's equation holds with the coupling of the density `σ`
+and of no other.
+* `l = θ` (branch S): saturated at both ends. For `θ < 1` Einstein's equation then fails at the
+  cross-section's own density.
+* `l = 1` (branch D): the balance holds. For `θ < 1` no record is saturated at its end.
+* `l = θ = 1`: both. These are the hypotheses of the capstones of `Saturation.lean`. -/
+theorem merging_inhabited {d : ℕ} (hd : 3 ≤ d) (P : MergeParams) :
     ∃ (F : SpacetimeHorizonField Unit d) (L : ∀ x, LostRegistrars (F.horizon x) Unit)
       (C : ∀ x, CrossSection (F.horizon x)) (Hc : ∀ x, HorizonCut (L x) (C x)) (σ : ℝ),
-      0 < σ ∧ (∀ x, (C x).σ = σ) ∧ (∀ x, (L x).Reversible) ∧
-      (∀ x, (Hc x).HorizonSaturated) ∧ (∀ x, (Hc x).MergingLaw fun _ => θ) ∧
+      0 < σ ∧ (∀ x, (C x).σ = P.l * σ) ∧ (∀ x, (L x).Reversible) ∧
       (∀ x k, IsNull k → 0 < (L x).bits k) ∧
-      (∃ Λ : ℝ, ∀ x : Unit,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (θ⁻¹ * σ * Real.log 2) • F.T x) ∧
-      (θ < 1 → ¬ ∃ Λ : ℝ, ∀ x : Unit,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x) := by
+      (∀ x k, IsNull k → (Hc x).SaturatedStart k) ∧ (∀ x, (Hc x).MergingLaw fun _ => P.θ) ∧
+      (∀ x k, IsNull k → (Hc x).deficitStop k = (P.l - P.θ) * (Real.log 2 * (L x).bits k)) ∧
+      (P.l = P.θ → ∀ x, (Hc x).HorizonSaturated) ∧
+      (P.l = 1 → ∀ x, RegistrationBalance (L x) (C x)) ∧
+      ∀ σ' : ℝ, 0 < σ' → (F.FieldEquation σ' ↔ σ' = σ) := by
   have : NeZero d := ⟨by omega⟩
-  let P : MergeParams := ⟨θ, θ, h0.le, h1, h0, le_rfl⟩
   let W := unitData
-  have hσ : 0 < θ * W.σ := mul_pos h0 W.σ_pos
-  have hS : ∀ _ : Unit, (W.mcut P (d := d)).HorizonSaturated := fun _ => W.mcut_saturated P rfl
-  have hM : ∀ _ : Unit, (W.mcut P (d := d)).MergingLaw fun _ => θ := fun _ => W.mcut_mergingLaw P
-  refine ⟨W.field d, fun _ => W.lost d, fun _ => W.mCrossSection P d, fun _ => W.mcut P,
-    θ * W.σ, hσ, fun _ => rfl, fun _ => W.lost_reversible, hS, hM,
-    fun _ _ hk => W.lost_bits_pos hk, ?_, ?_⟩
-  · exact einstein_of_saturated_merging hd (W.field d) (fun _ => W.lost d)
-      (fun _ => W.mCrossSection P d) hσ (fun _ => rfl) (fun _ => W.lost_reversible)
-      (fun _ => W.mcut P) h0 hM hS
-  · intro hlt
-    obtain ⟨k, hk⟩ := exists_null hd
-    exact not_einstein_of_saturated_merging hd (W.field d) (fun _ => W.lost d)
-      (fun _ => W.mCrossSection P d) hσ (fun _ => rfl) (fun _ => W.lost_reversible)
-      (fun _ => W.mcut P) () (hM ()) hk ((hS () k hk).1) ((hS () k hk).2) hlt.ne
-      (W.lost_bits_pos hk).ne'
-
-/-- **THEOREM** (branch D inhabited). For every `d ≥ 3` and every stored fraction `0 ≤ θ < 1`
-there are a horizon field, matter counts, cross-sections with one density `σ > 0` and horizon
-cuts at every point, with every named field proved, every record saturated at the start and
-merging with stored fraction `θ`, positive bits on every null generator, the end deficit equal to
-the merged information `(1 − θ) ln 2 · bits > 0` (so no record is saturated at its end), and
-Einstein's equation with coupling `2π / (ħ σ ln 2)`. -/
-theorem merging_unsaturated_inhabited {d : ℕ} (hd : 3 ≤ d) {θ : ℝ} (h0 : 0 ≤ θ) (h1 : θ < 1) :
-    ∃ (F : SpacetimeHorizonField Unit d) (L : ∀ x, LostRegistrars (F.horizon x) Unit)
-      (C : ∀ x, CrossSection (F.horizon x)) (Hc : ∀ x, HorizonCut (L x) (C x)) (σ : ℝ),
-      0 < σ ∧ (∀ x, (C x).σ = σ) ∧ (∀ x, (L x).Reversible) ∧
-      (∀ x k, IsNull k → (Hc x).SaturatedStart k) ∧ (∀ x, (Hc x).MergingLaw fun _ => θ) ∧
-      (∀ x k, IsNull k → 0 < (L x).bits k) ∧
-      (∀ x k, IsNull k → (Hc x).deficitStop k = (1 - θ) * (Real.log 2 * (L x).bits k) ∧
-        0 < (Hc x).deficitStop k) ∧
-      ∃ Λ : ℝ, ∀ x : Unit,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x := by
-  have : NeZero d := ⟨by omega⟩
-  let P : MergeParams := ⟨θ, 1, h0, h1.le, one_pos, h1.le⟩
-  let W := unitData
-  have hσ : 0 < 1 * W.σ := mul_pos one_pos W.σ_pos
-  have hM : ∀ _ : Unit, (W.mcut P (d := d)).MergingLaw fun _ => θ := fun _ => W.mcut_mergingLaw P
-  have hdef : ∀ k, IsNull k →
-      (W.mcut P (d := d)).deficitStop k = (1 - θ) * (Real.log 2 * (W.lost d).bits k) := by
-    intro k _
-    rw [W.mcut_deficitStop P k, W.lost_bits]
-  refine ⟨W.field d, fun _ => W.lost d, fun _ => W.mCrossSection P d, fun _ => W.mcut P,
-    1 * W.σ, hσ, fun _ => rfl, fun _ => W.lost_reversible,
-    fun _ k _ => W.mcut_saturatedStart P k, hM, fun _ _ hk => W.lost_bits_pos hk,
-    fun _ k hk => ⟨hdef k hk, ?_⟩, ?_⟩
-  · change 0 < (W.mcut P (d := d)).deficitStop k
-    rw [hdef k hk]
-    exact mul_pos (by linarith) (mul_pos (Real.log_pos one_lt_two) (W.lost_bits_pos hk))
-  · exact (balance_iff_einstein hd (W.field d) (fun _ => W.lost d)
-      (fun _ => W.mCrossSection P d) hσ (fun _ => rfl) (fun _ => W.lost_reversible)).1
-      fun _ => W.mcut_balance P rfl
+  refine ⟨W.field d, fun _ => W.lost d, fun _ => W.mCrossSection P d, fun _ => W.mcut P, W.σ,
+    W.σ_pos, fun _ => rfl, fun _ => W.lost_reversible, fun _ _ hk => W.lost_bits_pos hk,
+    fun _ k _ => W.mcut_saturatedStart P k, fun _ => W.mcut_mergingLaw P,
+    fun _ k _ => (W.mcut_deficitStop P k).trans
+      (congrArg (fun b => (P.l - P.θ) * (Real.log 2 * b)) (W.lost_bits k).symm), fun h _ => W.mcut_saturated P h,
+    fun h _ => W.mcut_balance P h, fun σ' h' => ⟨fun e => ?_, ?_⟩⟩
+  · obtain ⟨k, hk⟩ := exists_null hd
+    have hb := (balance_iff_einstein hd (W.field d) (fun _ => W.lost d)
+      (fun _ => (W.crossSection d).rescale (div_pos h' W.σ_pos)) h'
+      (fun _ => div_mul_cancel₀ _ W.σ_pos.ne') (fun _ => W.lost_reversible)).2 e () k hk
+    replace hb := (hb.trans (CrossSection.rescale_gained _ _ k)).trans
+      (congrArg (σ' / W.σ * ·) (W.balance k hk).symm)
+    exact (div_eq_one_iff_eq W.σ_pos.ne').1
+      (mul_right_cancel₀ (W.lost_bits_pos hk).ne' (hb.symm.trans (one_mul _).symm))
+  · rintro rfl
+    exact W.einstein_direct
 
 end
 
@@ -1374,11 +1064,7 @@ end Unification.RegistrationCore.HorizonPencil
 #print axioms Unification.RegistrationCore.HorizonPencil.HorizonCut.balance_rescaled
 #print axioms Unification.RegistrationCore.HorizonPencil.HorizonCut.no_balance_of_varying
 #print axioms Unification.RegistrationCore.HorizonPencil.HorizonCut.balance_at_iff_deficit
-#print axioms Unification.RegistrationCore.HorizonPencil.einstein_of_saturated_merging
 #print axioms Unification.RegistrationCore.HorizonPencil.newtonG_merging
-#print axioms Unification.RegistrationCore.HorizonPencil.not_einstein_of_saturated_merging
-#print axioms Unification.RegistrationCore.HorizonPencil.not_einstein_of_varying
-#print axioms Unification.RegistrationCore.HorizonPencil.einstein_iff_deficit_merging
 #print axioms Unification.RegistrationCore.HorizonPencil.HorizonCut.bits_eq_zero_of_log_nat
 #print axioms Unification.RegistrationCore.HorizonPencil.nine_fourths_of_area
 #print axioms Unification.RegistrationCore.HorizonPencil.histories_of_registrations
@@ -1409,5 +1095,4 @@ end Unification.RegistrationCore.HorizonPencil
 #print axioms Unification.RegistrationCore.HorizonPencil.WitnessData.mcut_saturated
 #print axioms Unification.RegistrationCore.HorizonPencil.WitnessData.mcut_balance
 #print axioms Unification.RegistrationCore.HorizonPencil.exists_null
-#print axioms Unification.RegistrationCore.HorizonPencil.merging_saturated_inhabited
-#print axioms Unification.RegistrationCore.HorizonPencil.merging_unsaturated_inhabited
+#print axioms Unification.RegistrationCore.HorizonPencil.merging_inhabited

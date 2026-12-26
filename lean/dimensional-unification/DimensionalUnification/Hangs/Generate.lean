@@ -3,9 +3,9 @@ import DimensionalUnification.Hangs.Program
 /-!
 # How a reversible substrate makes its own layer
 
-Take two parts of one substrate. The first is a set of nested loops (`Program`), and the second is anything at all, `Y`. The second moves by
-what the first loop shows (`turn`). Then the first moves by how the second stands (`carry`). That is the whole `law`. Each half changes one part
-and leaves the other as it was, so each can be undone, and so can the law.
+Take two parts of one substrate. The first is a set of nested loops (`Program`), and the second is anything at all, `Y`. The second moves by what
+the first loop shows (`turn`). Then the first moves by how the second stands (`carry`). That is the whole `law`. Each half changes one part and
+leaves the other as it was, so each can be undone, and so can the law.
 
 **The history is kept in the substrate.** Nothing outside it is needed.
 * `kept_inside`: when the loops wind at each step, what the first loop showed `k` steps ago is what the loop at the depth `N ^ k` shows now.
@@ -13,22 +13,25 @@ and leaves the other as it was, so each can be undone, and so can the law.
 **It can be programmed.**
 * `programmable`: **one law carries out any list of moves.** Which list it is lies in the state of the loops, and not in the law.
 
-**What is seen has a law of its own.** The view is the first loop and `Y`.
-* `view_law`: the view at each step settles the view at the next. So whoever has only the view finds an equation there, and needs no whole.
-* `view_one_way`: **that law cannot be undone**, though the law of the whole can. Different views go to the same one.
+**What is seen has autonomous dynamics.** The view is the first loop and `Y`.
+* `view_autonomous_law`: the view at each step settles the view at the next. So whoever has only the view finds an equation there, and needs no
+  whole.
+* `view_irreversible`: **that law cannot be undone**, though the law of the whole can. Different views go to the same one.
 
 **Hysteresis.** Let `Y` say whether the loops wind or unwind.
 * `hysteresis`: **two states show the same now, and showed different things before. They go on to show different things again.** So what is seen
   next is settled by what was gone through, and not by what is seen. In this smallest case the law only winds and unwinds in turn.
 
-So a layer needs no more than two parts that move by each other in turn. It has a law of its own while the loops wind, and a past that comes back when
-they unwind.
+So a layer needs no more than two parts that move by each other in turn. It has autonomous dynamics while the loops wind, and a past that comes back
+when they unwind.
 
-**What is taken.** The nested loops, and that the parts take turns. A choice made by one part with no turn-taking is not looked at.
+**What is taken.** The nested loops, and that the parts take turns. A choice made by one part with no turn-taking is not looked at. The loops are
+locked to each other: the deeper ones settle all the rest, so together they are one thread, and not the endless free modes of the whole. `Y` is put
+in from outside. `LineProgram` does this with a line of the whole's own modes.
 
-**What is not shown.** That the prime modes of the whole hold such loops. That space and time are a view of this kind, or that the law of the view can
-be Einstein's equation. That this layer is the one that wastes least: `Translate` says what any layer has to keep, and `WhichModes` what a horizon has
-to take.
+**What is not shown.** That the prime modes of the whole hold such loops. That space and time are a view of this kind, or that the law of the view
+can be Einstein's equation. That this layer is the one that wastes least: `Translate` says what any layer has to keep, and `HorizonCoupling` what a
+horizon has to take.
 -/
 
 namespace DimensionalUnification.Generate
@@ -88,8 +91,8 @@ def view (s : Nested × Y) : ModePhase × Y := (s.1.1 1, s.2)
 /-- The law of what is seen. -/
 def seen (v : ModePhase × Y) : ModePhase × Y := ((N : ℕ) • v.1, A (step N v.1) v.2)
 
-/-- **What is seen has a law of its own.** -/
-theorem view_law (s : Nested × Y) : view (winding A s) = seen A (view s) := rfl
+/-- **What is seen has autonomous dynamics.** -/
+theorem view_autonomous_law (s : Nested × Y) : view (winding A s) = seen A (view s) := rfl
 
 /-- Every view is one of some state, so `seen` is the only law that will do. -/
 theorem view_surjective : Surjective (view (Y := Y)) := fun ⟨φ, y⟩ => by
@@ -97,7 +100,7 @@ theorem view_surjective : Surjective (view (Y := Y)) := fun ⟨φ, y⟩ => by
   exact ⟨(x, y), rfl⟩
 
 /-- **That law cannot be undone.** -/
-theorem view_one_way [Nonempty Y] (hN : 2 ≤ (N : ℕ)) : ¬ Injective (seen A) := fun inj => by
+theorem view_irreversible [Nonempty Y] (hN : 2 ≤ (N : ℕ)) : ¬ Injective (seen A) := fun inj => by
   obtain ⟨a, b, hne, he⟩ := view_cannot_unwind hN 1
   let y := Classical.arbitrary Y
   have : seen A (a.1 1, y) = seen A (b.1 1, (A (step N (b.1 1))).symm (A (step N (a.1 1)) y)) :=
@@ -127,5 +130,5 @@ end DimensionalUnification.Generate
 
 #print axioms DimensionalUnification.Generate.kept_inside
 #print axioms DimensionalUnification.Generate.programmable
-#print axioms DimensionalUnification.Generate.view_one_way
+#print axioms DimensionalUnification.Generate.view_irreversible
 #print axioms DimensionalUnification.Generate.hysteresis

@@ -1,0 +1,12 @@
+[package]
+name = "fold-search"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-std combinatorial brute-force pattern discovery engine for prime resonances, S_8 reversible bridges, crust partitions, spectral graph dimension, and 2x2 Yang-Baxter braiding algebras"
+license = "MIT"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

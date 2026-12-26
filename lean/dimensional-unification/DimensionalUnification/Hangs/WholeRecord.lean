@@ -9,13 +9,13 @@ whole is an amplitude `ψ` on the torus of all the prime modes (`Whole.State`). 
 clock, position or metric. A record sees a few modes, each to one of `N` steps of a turn, and the Born weight of a reading is the
 share of `|ψ|²` on it (`weights`).
 
-* `share`: the whole gives every reading of `d` modes the same share, `1 / N ^ d`. So with the whole undisturbed (`|ψ| = 1`) such
-  a record holds `d log N` (`undisturbed`): the same for each mode, whichever modes they are. Records of different modes therefore
-  add (`undisturbed_add`). It comes from the whole, whose modes are separate circles, and is no assumption about records. That one
-  history of the whole spends its labels in these shares is `Whole.flow_uniform_haar` (for continuous readings); that is where the
-  independence of the `log p` is used.
-* `crossing_from_whole`: every crossing of the core is such a reading, of one mode. So the core loses nothing by starting from the
-  whole: record, heat and Einstein's equation then follow as before.
+* `share`: the whole gives every reading of `d` modes the same share, `1 / N ^ d`. So with the whole in the uniform state (`|ψ| = 1`) such a record
+  holds `d log N` (`uniform_entropy`): the same for each mode, whichever modes they are. Records of different modes therefore add
+  (`uniform_entropy_add`). It comes from the whole, whose modes are separate circles, and is no assumption about records. That one evolution of the
+  whole spends these fractions of `t` on them is `Whole.flow_uniform_haar` (for continuous readings); that is where the independence of the `log
+  p` is used.
+* `crossing_from_whole`: every crossing of the core is such a reading, of one mode. So the core loses nothing by starting from the whole: record,
+  heat and Einstein's equation then follow as before.
 
 **Not shown.** Which state the whole is in at a horizon, or which modes a horizon reads. `crossing_from_whole` fits the state to
 the crossing. That there is an amplitude on the torus at all, with Born weights, is quantum mechanics put in by hand.
@@ -82,7 +82,7 @@ theorem sum_integral_read (p : Fin d → Nat.Primes) {f : State → ℝ} (hf : I
     (fun a b hab => Set.disjoint_left.2 fun θ h1 h2 => hab (h1.symm.trans h2)) (fun _ => hf.integrableOn),
     ← Set.preimage_iUnion, Set.iUnion_of_singleton, Set.preimage_univ, setIntegral_univ]
 
-/-- **THEOREM** (the whole favours no reading). Every reading of `d` distinct modes has the share `1 / N ^ d`. -/
+/-- **THEOREM** (the whole favours no reading). Every reading of `d` distinct modes has the probability `1 / N ^ d`. -/
 theorem share {p : Fin d → Nat.Primes} (hp : Injective p) (c : Fin d → ZMod N) :
     haar.real (read N p ⁻¹' {c}) = 1 / (N : ℝ) ^ d := by
   have same : ∀ c, haar.real (read N p ⁻¹' {c}) = haar.real (read N p ⁻¹' {0}) := fun c => by
@@ -100,7 +100,7 @@ theorem share {p : Fin d → Nat.Primes} (hp : Injective p) (c : Fin d → ZMod 
   rw [same, eq_div_iff hN, mul_comm]
   exact h
 
-/-- **The Born weights of a record of the whole**: the share of `|ψ|²` on each reading. -/
+/-- **The Born weights of a record of the whole**: the fraction of `|ψ|²` on each reading. -/
 def weights (N : ℕ) [NeZero N] (p : Fin d → Nat.Primes) (ψ : State → ℂ) (h : ∫ θ, Complex.normSq (ψ θ) ∂haar = 1) :
     ProbDist (Fin d → ZMod N) where
   prob c := ∫ θ in read N p ⁻¹' {c}, Complex.normSq (ψ θ) ∂haar
@@ -111,8 +111,8 @@ def weights (N : ℕ) [NeZero N] (p : Fin d → Nat.Primes) (ψ : State → ℂ)
     rw [integral_undef hne] at h
     exact zero_ne_one h
 
-/-- **THEOREM** (the undisturbed whole). A record of `d` distinct modes holds `d log N`, whichever modes they are. -/
-theorem undisturbed {p : Fin d → Nat.Primes} (hp : Injective p) :
+/-- **THEOREM** (the uniform state). A record of `d` distinct modes has the entropy `d log N`, whichever modes they are. -/
+theorem uniform_entropy {p : Fin d → Nat.Primes} (hp : Injective p) :
     shannonEntropy (weights N p (fun _ => 1) (by simp)) = d * Real.log N := by
   have hN : (N : ℝ) ^ d ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (NeZero.ne N))
   have w : ∀ c, (weights N p (fun _ => 1) (by simp)).prob c = 1 / (N : ℝ) ^ d := fun c => by
@@ -123,11 +123,11 @@ theorem undisturbed {p : Fin d → Nat.Primes} (hp : Injective p) :
   field_simp
 
 /-- Records of different modes add: what `d + e` modes hold is what the first `d` hold and what the other `e` hold. -/
-theorem undisturbed_add {e : ℕ} {p : Fin d → Nat.Primes} {q : Fin e → Nat.Primes} (hp : Injective p) (hq : Injective q)
+theorem uniform_entropy_add {e : ℕ} {p : Fin d → Nat.Primes} {q : Fin e → Nat.Primes} (hp : Injective p) (hq : Injective q)
     (hpq : ∀ X Y, p X ≠ q Y) :
     shannonEntropy (weights N (Fin.append p q) (fun _ => 1) (by simp)) =
       shannonEntropy (weights N p (fun _ => 1) (by simp)) + shannonEntropy (weights N q (fun _ => 1) (by simp)) := by
-  rw [undisturbed (Fin.append_injective_iff.2 ⟨hp, hq, hpq⟩), undisturbed hp, undisturbed hq]
+  rw [uniform_entropy (Fin.append_injective_iff.2 ⟨hp, hq, hpq⟩), uniform_entropy hp, uniform_entropy hq]
   push_cast
   ring
 
@@ -179,6 +179,6 @@ end
 end DimensionalUnification.WholeRecord
 
 #print axioms DimensionalUnification.WholeRecord.share
-#print axioms DimensionalUnification.WholeRecord.undisturbed
+#print axioms DimensionalUnification.WholeRecord.uniform_entropy
 #print axioms DimensionalUnification.WholeRecord.exists_state
 #print axioms DimensionalUnification.WholeRecord.crossing_from_whole

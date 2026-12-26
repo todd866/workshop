@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Georgia, 'Times New Roman', serif">
+<rect x="0" y="0" width="900" height="520" fill="#faf8f5"/>
+<text x="36" y="34" font-size="18" font-weight="bold" fill="#1f2933">SPARC Leave-One-Galaxy-Out CV and Stellar M/L Sensitivity</text>
+<text x="36" y="54" font-size="12" fill="#52606d">SPARC Lelli+ 2016 (real) (170 gal, 3082 pts)  |  paired dRMS = 0.00004 [-0.00001, 0.00008]  |  CI crosses 0: true</text>
+<rect x="68.0" y="104.0" width="368.0" height="310.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="68.0" y="95.0" font-size="12.5" font-weight="bold" fill="#1f2933">A. Out-of-sample LOO-CV RMS (Upsilon_disk=0.5)</text>
+<line x1="68.0" y1="414.0" x2="436.0" y2="414.0" stroke="#e4e7eb"/>
+<text x="62.0" y="418.0" font-size="10" text-anchor="end" fill="#52606d">0.000</text>
+<line x1="68.0" y1="336.5" x2="436.0" y2="336.5" stroke="#e4e7eb"/>
+<text x="62.0" y="340.5" font-size="10" text-anchor="end" fill="#52606d">0.054</text>
+<line x1="68.0" y1="259.0" x2="436.0" y2="259.0" stroke="#e4e7eb"/>
+<text x="62.0" y="263.0" font-size="10" text-anchor="end" fill="#52606d">0.108</text>
+<line x1="68.0" y1="181.5" x2="436.0" y2="181.5" stroke="#e4e7eb"/>
+<text x="62.0" y="185.5" font-size="10" text-anchor="end" fill="#52606d">0.162</text>
+<line x1="68.0" y1="104.0" x2="436.0" y2="104.0" stroke="#e4e7eb"/>
+<text x="62.0" y="108.0" font-size="10" text-anchor="end" fill="#52606d">0.216</text>
+<rect x="95.0" y="186.4" width="68.7" height="227.6" fill="#2f855a" rx="2"/>
+<text x="129.3" y="180.4" font-size="11" text-anchor="middle" fill="#1f2933">0.1586</text>
+<text x="129.3" y="432.0" font-size="10.5" text-anchor="middle" fill="#52606d">a_H(0) (0p)</text>
+<rect x="217.7" y="186.5" width="68.7" height="227.5" fill="#2b6cb0" rx="2"/>
+<text x="252.0" y="180.5" font-size="11" text-anchor="middle" fill="#1f2933">0.1585</text>
+<text x="252.0" y="432.0" font-size="10.5" text-anchor="middle" fill="#52606d">1p g_dag</text>
+<rect x="340.3" y="186.5" width="68.7" height="227.5" fill="#c05621" rx="2"/>
+<text x="374.7" y="180.5" font-size="11" text-anchor="middle" fill="#1f2933">0.1585</text>
+<text x="374.7" y="432.0" font-size="10.5" text-anchor="middle" fill="#52606d">2p Fold+Bulk</text>
+<text x="252.0" y="452.0" font-size="11" text-anchor="middle" fill="#52606d">Model (matched 21-point g_dag grid)</text>
+<rect x="496.0" y="104.0" width="368.0" height="310.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="496.0" y="95.0" font-size="12.5" font-weight="bold" fill="#1f2933">B. Fitted f_bulk across stellar M/L (Upsilon_disk)</text>
+<line x1="496.0" y1="414.0" x2="864.0" y2="414.0" stroke="#e4e7eb"/>
+<text x="490.0" y="418.0" font-size="10" text-anchor="end" fill="#52606d">0.00</text>
+<line x1="496.0" y1="336.5" x2="864.0" y2="336.5" stroke="#e4e7eb"/>
+<text x="490.0" y="340.5" font-size="10" text-anchor="end" fill="#52606d">0.30</text>
+<line x1="496.0" y1="259.0" x2="864.0" y2="259.0" stroke="#e4e7eb"/>
+<text x="490.0" y="263.0" font-size="10" text-anchor="end" fill="#52606d">0.59</text>
+<line x1="496.0" y1="181.5" x2="864.0" y2="181.5" stroke="#e4e7eb"/>
+<text x="490.0" y="185.5" font-size="10" text-anchor="end" fill="#52606d">0.89</text>
+<line x1="496.0" y1="104.0" x2="864.0" y2="104.0" stroke="#e4e7eb"/>
+<text x="490.0" y="108.0" font-size="10" text-anchor="end" fill="#52606d">1.19</text>
+<rect x="525.4" y="166.0" width="63.8" height="248.0" fill="#9b2c2c" rx="2"/>
+<text x="557.3" y="160.0" font-size="11" text-anchor="middle" fill="#1f2933">0.95</text>
+<text x="557.3" y="432.0" font-size="10.5" text-anchor="middle" fill="#52606d">0.3</text>
+<rect x="648.1" y="387.9" width="63.8" height="26.1" fill="#9b2c2c" rx="2"/>
+<text x="680.0" y="381.9" font-size="11" text-anchor="middle" fill="#1f2933">0.10</text>
+<text x="680.0" y="432.0" font-size="10.5" text-anchor="middle" fill="#52606d">0.5</text>
+<rect x="770.8" y="414.0" width="63.8" height="0.0" fill="#9b2c2c" rx="2"/>
+<text x="802.7" y="408.0" font-size="11" text-anchor="middle" fill="#1f2933">0.00</text>
+<text x="802.7" y="432.0" font-size="10.5" text-anchor="middle" fill="#52606d">0.7</text>
+<text x="680.0" y="452.0" font-size="11" text-anchor="middle" fill="#52606d">Upsilon_disk (Upsilon_bul = 1.4 x Upsilon_disk)</text>
+<text x="36" y="502" font-size="10.5" fill="#52606d">Morphology joined before V_flat cut (178 catalog Hubble types, 3082 pts with T). f_bulk trades directly against stellar M/L.</text>
+</svg>

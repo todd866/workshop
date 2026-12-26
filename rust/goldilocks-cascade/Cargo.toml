@@ -1,0 +1,12 @@
+[package]
+name = "goldilocks-cascade"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-std Goldilocks V-curve mediator optimization, 4-domain cascade transfer, and hysteresis SA-bubble contest"
+license = "MIT"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

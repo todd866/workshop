@@ -3,30 +3,30 @@ import DimensionalUnification.Whole
 /-!
 # How many dimensions the whole has
 
-A number of states is not a dimension. One line has room for any number of points, if they may lie as close together as we like. So
-what is said here is about dimension itself (Hausdorff's), and nothing is counted.
+A number of states is not a dimension. One line has room for any number of points, if they may lie as close together as we like. So what is said
+here is about dimension itself (Hausdorff's), and nothing is counted.
 
-**What makes a dimension.** `M` is whatever carries the phases of some modes. It is compact, and each phase can be **read** from it: a
-small change of `M` changes the phase by a small amount at most (`LipschitzWith`). Both are needed. If phases need not be read in this way,
-one line has room for everything. If `M` need not be compact, the bare line of time carries the whole (`line_carries`): the history
-comes back as near as we like to where it was, and the line does not.
+**What makes a dimension.** `M` is whatever carries the phases of some modes. It is compact, and each phase can be **read** from it: a small change
+of `M` changes the phase by a small amount at most (`LipschitzWith`). Both are needed. If phases need not be read in this way, one line has room for
+everything. If `M` need not be compact, the bare line of time carries the whole (`line_carries`): the evolution comes back as near as we like to
+where it was, and the line does not.
 
 * `dimH_torus`: the phases of `m` modes make a space of dimension `m`.
-* `history_is_a_line`: the history of the modes is a line. It has dimension one at most.
-* `dimH_closure_history`: when the history comes near every combination of phases, what it winds through has dimension `m`. So a time
-  with one dimension draws out as many as there are modes.
-* `modes_le_dimH`: whatever such a history is read from has a dimension for each mode.
-* `join_needs_both`: two records of different modes need the dimensions of both together. So two records with three each are joined by
-  nothing with fewer than six.
-* `no_finite_dimension`: if there are infinitely many modes, nothing with finitely many dimensions carries the history.
+* `evolution_is_a_line`: the evolution of the modes is a line. It has dimension one at most.
+* `dimH_closure_evolution`: when the evolution comes near every combination of phases, the closure of its orbit has dimension `m`. So a time with one
+  dimension draws out as many as there are modes.
+* `modes_le_dimH`: whatever such an evolution is read from has a dimension for each mode.
+* `join_needs_both`: two records of different modes need the dimensions of both together. So two records with three each are joined by nothing with
+  fewer than six.
+* `no_finite_dimension`: if there are infinitely many modes, nothing with finitely many dimensions carries the evolution.
 
 **The whole of the prime modes.** `Whole.flow` comes near every combination of its phases, so for it nothing of that kind is assumed.
 * `whole_has_no_finite_dimension`: nothing with finitely many dimensions carries it.
 * `prime_records_need_six`: two records that read three primes each, all different, are joined by nothing with fewer than six.
 * `exists_carrier`: something does carry the whole, so the first of these is not empty.
 
-**Assumed**: that the carrier is compact and the phases can be read from it in this sense. The dimension is that of the states of the whole. It is not a number of
-directions in space, which belongs to a record.
+**Assumed**: that the carrier is compact and the phases can be read from it in this sense. The dimension is that of the states of the whole. It is
+not a number of directions in space, which belongs to a record.
 -/
 
 namespace DimensionalUnification.Dimension
@@ -85,20 +85,20 @@ theorem dimH_torus : dimH (univ : Set (ι → Phase)) = Fintype.card ι := by
 
 /-! ## A line that winds through many dimensions -/
 
-/-- The history of modes with frequencies `ω`. The label `t` only orders it. -/
-def history (ω : ι → ℝ) (t : ℝ) : ι → Phase := wind fun i => t * ω i
+/-- The evolution of modes with frequencies `ω`. The parameter `t` only orders it. -/
+def evolution (ω : ι → ℝ) (t : ℝ) : ι → Phase := wind fun i => t * ω i
 
-/-- **The history is a line.** -/
-theorem history_is_a_line (ω : ι → ℝ) : dimH (range (history ω)) ≤ 1 := by
-  have h : LipschitzWith (1 * ‖ω‖₊) (history ω) := wind_lipschitz.comp <| LipschitzWith.of_dist_le_mul fun s t => by
+/-- **The orbit is a line.** -/
+theorem evolution_is_a_line (ω : ι → ℝ) : dimH (range (evolution ω)) ≤ 1 := by
+  have h : LipschitzWith (1 * ‖ω‖₊) (evolution ω) := wind_lipschitz.comp <| LipschitzWith.of_dist_le_mul fun s t => by
     refine (dist_pi_le_iff (by positivity)).mpr fun i => ?_
     rw [Real.dist_eq, ← sub_mul, abs_mul, mul_comm, ← Real.dist_eq]
     exact mul_le_mul_of_nonneg_right (norm_le_pi_norm ω i) dist_nonneg
   exact h.dimH_range_le.trans_eq Real.dimH_univ
 
-/-- **What it winds through has a dimension for each mode.** -/
-theorem dimH_closure_history {ω : ι → ℝ} (h : Dense (range (history ω))) :
-    dimH (closure (range (history ω))) = Fintype.card ι := by rw [h.closure_eq, dimH_torus]
+/-- **The closure of the orbit has a dimension for each mode.** -/
+theorem dimH_closure_evolution {ω : ι → ℝ} (h : Dense (range (evolution ω))) :
+    dimH (closure (range (evolution ω))) = Fintype.card ι := by rw [h.closure_eq, dimH_torus]
 
 /-! ## What carries it -/
 
@@ -148,7 +148,7 @@ theorem no_finite_dimension {P : Type*} [Infinite P] {read : M → P → Phase} 
 
 /-! ## The whole of the prime modes -/
 
-/-- **`M` carries the modes `p` of the whole.** Each of them can be read from it, and their history runs in it. -/
+/-- **`M` carries the modes `p` of the whole.** Each of them can be read from it, and their evolution runs in it. -/
 structure Carries (M : Type*) [MetricSpace M] {κ : Type*} (p : κ → Nat.Primes) where
   read : M → κ → Phase
   lipschitz : ∀ i, ∃ K, LipschitzWith K fun x => read x i
@@ -225,7 +225,7 @@ end
 end DimensionalUnification.Dimension
 
 #print axioms DimensionalUnification.Dimension.dimH_torus
-#print axioms DimensionalUnification.Dimension.history_is_a_line
+#print axioms DimensionalUnification.Dimension.evolution_is_a_line
 #print axioms DimensionalUnification.Dimension.join_needs_both
 #print axioms DimensionalUnification.Dimension.two_records_need_six_dimensions
 #print axioms DimensionalUnification.Dimension.no_finite_dimension

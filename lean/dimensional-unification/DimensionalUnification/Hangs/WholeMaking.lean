@@ -2,20 +2,20 @@ import DimensionalUnification.Hangs.Making
 import DimensionalUnification.Hangs.WholeCut
 
 /-!
-# A record is made when one prime mode comes into step with another
+# A record is made when one prime mode is aligned with another
 
 `Making` says how one state changes when a record is made. Here the state is that of all the prime modes, an amplitude over their
 phases (`WholeRecord`). Both readings are of modes of that one state. Nothing else is there.
 
-* `align`: mode `q` turns by as many steps as mode `p` reads. This is a making of a record in the sense of `Making`.
-  `Record.sameStep_tells`: two modes at the same step hold a record.
+* `align`: mode `q` is phase-shifted by as many steps as mode `p` reads. This is a making of a record in the sense of `Making`.
+  `Record.sameStep_distinguishes`: two modes at the same step hold a record.
 
-Here `p` is read and `q` turns. In `Mutual` neither leads: each of the two shows the other.
+Here `p` is read and `q` is shifted. In `Mutual` neither leads: each of the two shows the other.
 
-**Not shown.** Why mode `q` turns with mode `p`, and when. That is given here, and it should come from `Alignment`. Also, this
-kind of making should not be able to go on for ever. Every mode still to be used would have to stand on its first step at the start,
-and each such mode leaves the amplitude at most half the room (`WholeRecord.share`). That is an argument and not a theorem here.
-`Mutual.unending` does go on for ever, from the undisturbed whole.
+**Not shown.** Why mode `q` is shifted with mode `p`, and when. That is given here, and it should come from `Alignment`. Also, this kind of making
+should not be able to go on for ever. Every mode still to be used would have to stand on its first step at the start, and each such mode leaves the
+amplitude at most half the room (`WholeRecord.share`). That is an argument and not a theorem here. `Mutual.unending` does go on for ever, from the
+uniform state of the whole.
 -/
 
 namespace DimensionalUnification.WholeMaking
@@ -93,22 +93,22 @@ def mode (N : ℕ) [NeZero N] (p : Nat.Primes) : Reading Amp (ZMod N) where
     · exact fun c _ hc => indicator_of_notMem (fun h : step N (θ p) = c => hc h.symm) _
     · simp
 
-/-! ## Two modes come into step -/
+/-! ## Two modes are aligned -/
 
-/-- Turn mode `q` by `c` steps, and no other mode. -/
+/-- Phase-shift mode `q` by `c` steps, and no other mode. -/
 def by_ (q : Nat.Primes) (c : ZMod N) : State := Pi.single q (turn c)
 
-/-- The state with mode `q` turned by `c` steps. -/
-def turned (q : Nat.Primes) (c : ZMod N) : Amp →ₗᵢ[ℂ] Amp :=
+/-- The state with mode `q` phase-shifted by `c` steps. -/
+def phaseShifted (q : Nat.Primes) (c : ZMod N) : Amp →ₗᵢ[ℂ] Amp :=
   Lp.compMeasurePreservingₗᵢ ℂ (fun θ => -by_ q c + θ) (measurePreserving_add_left haar _)
 
 omit [NeZero N] in
-theorem turned_ae (q : Nat.Primes) (c : ZMod N) (ψ : Amp) : turned q c ψ =ᵐ[haar] fun θ => ψ (-by_ q c + θ) :=
+theorem turned_ae (q : Nat.Primes) (c : ZMod N) (ψ : Amp) : phaseShifted q c ψ =ᵐ[haar] fun θ => ψ (-by_ q c + θ) :=
   Lp.coeFn_compMeasurePreserving ψ (measurePreserving_add_left haar _)
 
 omit [NeZero N] in
 theorem turned_part (q : Nat.Primes) (c : ZMod N) {s : Set State} (hs : MeasurableSet s) (ψ : Amp) :
-    ∀ᵐ θ ∂haar, turned q c (part s hs ψ) θ = s.indicator ψ (-by_ q c + θ) := by
+    ∀ᵐ θ ∂haar, phaseShifted q c (part s hs ψ) θ = s.indicator ψ (-by_ q c + θ) := by
   filter_upwards [turned_ae q c (part s hs ψ),
     (measurePreserving_add_left haar (-by_ q c)).quasiMeasurePreserving.ae (part_ae s hs ψ)] with θ h1 h2
   rw [h1, h2]
@@ -121,16 +121,17 @@ theorem on_self (q : Nat.Primes) (c : ZMod N) (θ : State) : -by_ q c + θ ∈ o
   rw [add_neg_cancel_left] at h
   simp only [on, by_, mem_ofPred_eq, Pi.add_apply, Pi.neg_apply, Pi.single_eq_same, h, add_eq_left]
 
-/-- **Mode `q` turns by as many steps as mode `p` reads.** So `q` comes to show `p`. Both are modes of the one state. -/
+/-- **Mode `q` is phase-shifted by as many steps as mode `p` reads**: a controlled shift. So `q` comes to show `p`. Both are modes of the one state.
+-/
 def align (N : ℕ) [NeZero N] {p q : Nat.Primes} (h : p ≠ q) : Making Amp (ZMod N) where
   what := mode N p
   shown := mode N q
   blank := 0
-  turn c := turned q c
+  turn c := phaseShifted q c
   keeps a c ψ := Lp.ext <| by
-    filter_upwards [part_ae (on p a) (measurableSet_on p a) (turned q c ψ), turned_part q c (measurableSet_on p a) ψ,
+    filter_upwards [part_ae (on p a) (measurableSet_on p a) (phaseShifted q c ψ), turned_part q c (measurableSet_on p a) ψ,
       turned_ae q c ψ] with θ h1 h2 h3
-    change part (on p a) (measurableSet_on p a) (turned q c ψ) θ = turned q c (part (on p a) (measurableSet_on p a) ψ) θ
+    change part (on p a) (measurableSet_on p a) (phaseShifted q c ψ) θ = phaseShifted q c (part (on p a) (measurableSet_on p a) ψ) θ
     rw [h1, h2]
     by_cases hθ : θ ∈ on p a
     · rw [indicator_of_mem hθ, indicator_of_mem ((on_other h a c θ).mpr hθ), h3]
@@ -146,21 +147,21 @@ def align (N : ℕ) [NeZero N] {p q : Nat.Primes} (h : p ≠ q) : Making Amp (ZM
   shows c ψ hψ := by
     refine Lp.ext ?_
     replace hψ : part (on q (0 : ZMod N)) (measurableSet_on q 0) ψ = ψ := hψ
-    filter_upwards [part_ae (on q c) (measurableSet_on q c) (turned q c ψ), turned_part q c (measurableSet_on q (0 : ZMod N)) ψ] with θ h1 h2
-    change part (on q c) (measurableSet_on q c) (turned q c ψ) θ = turned q c ψ θ
+    filter_upwards [part_ae (on q c) (measurableSet_on q c) (phaseShifted q c ψ), turned_part q c (measurableSet_on q (0 : ZMod N)) ψ] with θ h1 h2
+    change part (on q c) (measurableSet_on q c) (phaseShifted q c ψ) θ = phaseShifted q c ψ θ
     rw [hψ] at h2
     rw [h1]
     by_cases hθ : θ ∈ on q c
     · rw [indicator_of_mem hθ]
     · rw [indicator_of_notMem hθ, h2, indicator_of_notMem (mt (on_self q c θ).mp hθ)]
 
-/-- The new amplitude is the old one, with mode `q` turned back by what mode `p` reads. -/
+/-- The new amplitude is the old one, with mode `q` shifted back by what mode `p` reads. -/
 theorem align_apply {p q : Nat.Primes} (h : p ≠ q) (ψ : Amp) :
     (align N h).make ψ =ᵐ[haar] fun θ => ψ (-by_ q (step N (θ p)) + θ) := by
-  have h1 : ∀ᵐ θ ∂haar, ∀ c : ZMod N, turned q c (part (on p c) (measurableSet_on p c) ψ) θ =
+  have h1 : ∀ᵐ θ ∂haar, ∀ c : ZMod N, phaseShifted q c (part (on p c) (measurableSet_on p c) ψ) θ =
       (on p c).indicator ψ (-by_ q c + θ) := ae_all_iff.mpr fun c => turned_part q c _ ψ
   rw [Making.make_apply]
-  filter_upwards [h1, Lp.coeFn_finsetSum Finset.univ fun c : ZMod N => turned q c (part (on p c) (measurableSet_on p c) ψ)]
+  filter_upwards [h1, Lp.coeFn_finsetSum Finset.univ fun c : ZMod N => phaseShifted q c (part (on p c) (measurableSet_on p c) ψ)]
     with θ h1 h2
   refine h2.trans ?_
   rw [Finset.sum_apply, Finset.sum_congr rfl fun c _ => h1 c, Finset.sum_eq_single (step N (θ p))]

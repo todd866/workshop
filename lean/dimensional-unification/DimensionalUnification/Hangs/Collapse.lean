@@ -3,26 +3,26 @@ import DimensionalUnification.Whole
 /-!
 # Where space closes up, the waves of gravity are states of the whole
 
-Let gravity close up a small volume. Einstein's equation then leaves its shape to move freely between three walls (Belinsky, Khalatnikov
-and Lifshitz). Hartnoll and Yang (2025) found that the standing waves of this motion are given by one phase for each prime, on
+Let gravity close up a small volume. Einstein's equation then leaves its shape to move freely between three walls: the billiard of Belinsky,
+Khalatnikov and Lifshitz. Hartnoll and Yang (2025) found that the quantum eigenstates of this motion are given by one phase for each prime, on
 oscillators of energy `log p`. Those are the primes, the energies and the phases of `Whole.lean`.
+* `whole_numbers`: **the bounces off the three walls generate all of `SL(2, ℤ)`.**
+* `heckeOp_wave`: the Hecke operator of the prime `p` takes the wave `n` to `p n`, and to `n / p` when there is one.
+* `eigenform_is_state`: **a Hecke eigenform is a state of the whole**: its Hecke eigenvalues are those of one phase for each prime.
+* `eigenform_eulerProduct`: its `L`-series is an Euler product, the partition function of free oscillators, two for each prime, of energy `log p`.
+* `evolution_series`: the same series on the orbit of the whole's evolution is a product of two zeta functions. That is the series of the Eisenstein
+  waves, the ones that do not vanish on the walls.
+* `eigenform_not_on_orbit`: **so a cusp form, a wave that vanishes on the walls, is never on that orbit.** Its series has no pole, and that of the
+  orbit has one.
+* `orbit_approximates_eigenform`: yet the orbit comes as near to it as we like, on as many of its eigenvalues as we care to compare. This is so for
+  every state of the whole.
 
-* `whole_numbers`: **the bounces off the three walls make all of `SL(2, ℤ)`.**
-* `prime_wave`: Hecke's operation for the prime `p` winds a wave `p` times, and adds every way of unwinding it.
-* `standing_is_state`: **a standing wave of these operations is a state of the whole**, read forwards and backwards.
-* `standing_gas`: its sum over whole numbers is a gas of free oscillators, two for each prime, of energy `log p`.
-* `history_gas`: the same sum for the history of the whole is two zeta functions. That is the series of the Eisenstein waves, the ones that
-  do not vanish on the walls.
-* `never_history`: **so a wave that the walls allow is never on the history.** Its sum has no pole, and the sum of the history has one.
-* `history_reaches`: yet the history comes as near to it as we like, on as many of its strengths as we care to compare. This is so for every
-  state of the whole.
+**What is taken.** That Einstein's equation comes down to this motion where space closes up. That its eigenstates can be chosen to be eigenforms of
+the Hecke operators as well: these are put in here, and are not made from the bounces. That their phases are real (Ramanujan's conjecture, which
+Hartnoll and Yang take too). And that the `L`-series of a cusp form has no pole.
 
-**What is taken.** That Einstein's equation comes down to this motion where space closes up. That its waves can be chosen to be standing waves
-of Hecke's operations as well: these are put in here, and are not made from the bounces. That their phases are real (Ramanujan's
-conjecture, which Hartnoll and Yang take too). And that the sum of a wave that vanishes on the walls has no pole.
-
-**Not shown.** To follow one small region is a partial view of the whole, and it gives one state for each region. That those are one state is
-not shown.
+**Not shown.** To follow one small region is a partial view of the whole, and it gives one state for each region. That those are one state is not
+shown.
 -/
 
 namespace DimensionalUnification.Hangs.Collapse
@@ -96,18 +96,18 @@ theorem whole_numbers (g : SL(2, ℤ)) : ∃ l, ∀ t z, sides t (g • z) = bou
     obtain ⟨l, hl⟩ := hg
     exact ⟨l.reverse, fun t z => by rw [← bounces_reverse l (sides t (g⁻¹ • z)), ← hl, smul_inv_smul]⟩
 
-/-! ## Hecke's operation for each prime -/
+/-! ## The Hecke operator of each prime -/
 
 /-- The wave `n` on a shape `x + i y`, with any profile `K`. -/
 def shapeWave (K : ℝ → ℂ) (n : ℤ) (x y : ℝ) : ℂ := √y * K (n * y) * exp (2 * Real.pi * I * n * x)
 
-/-- **The operation of the prime `p`:** wind `p` times, and add every way of unwinding. -/
-def primeOp (p : ℕ) (f : ℝ → ℝ → ℂ) (x y : ℝ) : ℂ :=
+/-- **The Hecke operator of the prime `p`.** -/
+def heckeOp (p : ℕ) (f : ℝ → ℝ → ℂ) (x y : ℝ) : ℂ :=
   (f (p * x) (p * y) + ∑ j ∈ Finset.range p, f ((x + j) / p) (y / p)) / √p
 
 /-- **THEOREM.** It takes the wave `n` to the wave `p n`, and to the wave `n / p` when there is one. -/
-theorem prime_wave {p : ℕ} (hp : p.Prime) (K : ℝ → ℂ) (n : ℤ) (x y : ℝ) :
-    primeOp p (shapeWave K n) x y = shapeWave K (p * n) x y + if (p : ℤ) ∣ n then shapeWave K (n / p) x y else 0 := by
+theorem heckeOp_wave {p : ℕ} (hp : p.Prime) (K : ℝ → ℂ) (n : ℤ) (x y : ℝ) :
+    heckeOp p (shapeWave K n) x y = shapeWave K (p * n) x y + if (p : ℤ) ∣ n then shapeWave K (n / p) x y else 0 := by
   have hp0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hp.ne_zero
   have hpr : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hp.ne_zero
   have hs : (√p : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 (Nat.cast_pos.2 hp.pos)).ne'
@@ -152,12 +152,12 @@ theorem prime_wave {p : ℕ} (hp : p.Prime) (K : ℝ → ℂ) (n : ℤ) (x y : �
         rw [← Complex.exp_nat_mul]
         exact Complex.exp_eq_one_iff.2 ⟨n, by field_simp⟩
       rw [geom_sum_eq h1, h2, sub_self, zero_div, mul_zero, mul_zero]
-  rw [primeOp, a, b, ← mul_add, mul_div_cancel_left₀ _ hs]
+  rw [heckeOp, a, b, ← mul_add, mul_div_cancel_left₀ _ hs]
 
-/-! ## A standing wave is a state of the whole -/
+/-! ## A Hecke eigenform is a state of the whole -/
 
-/-- **The note `n` of a state of the whole:** the phases of its prime parts, taken together. -/
-def note (θ : State) : ℕ →*₀ ℂ where
+/-- **The multiplicative character of a state of the whole:** at `n`, the product of the phases of its prime factors. -/
+def character (θ : State) : ℕ →*₀ ℂ where
   toFun n := if n = 0 then 0 else n.factorization.prod fun p k => (if h : p.Prime then ((θ ⟨p, h⟩).toCircle : ℂ) else 1) ^ k
   map_zero' := by simp
   map_one' := by simp
@@ -169,32 +169,32 @@ def note (θ : State) : ℕ →*₀ ℂ where
     simp only [hm, hn, mul_eq_zero, or_self, ite_false]
     rw [Nat.factorization_mul hm hn, Finsupp.prod_add_index' (fun _ => pow_zero _) fun _ _ _ => pow_add _ _ _]
 
-theorem note_prime (θ : State) (p : Nat.Primes) : note θ p = (θ p).toCircle := by
-  simp [note, p.2.ne_zero, p.2]
+theorem character_prime (θ : State) (p : Nat.Primes) : character θ p = (θ p).toCircle := by
+  simp [character, p.2.ne_zero, p.2]
   rfl
 
-theorem note_norm (θ : State) {n : ℕ} (hn : n ≠ 0) : ‖note θ n‖ = 1 := by
-  simp only [note, MonoidWithZeroHom.coe_mk, ZeroHom.coe_mk, hn, ite_false, Finsupp.prod, norm_prod, norm_pow]
+theorem character_norm (θ : State) {n : ℕ} (hn : n ≠ 0) : ‖character θ n‖ = 1 := by
+  simp only [character, MonoidWithZeroHom.coe_mk, ZeroHom.coe_mk, hn, ite_false, Finsupp.prod, norm_prod, norm_pow]
   exact Finset.prod_eq_one fun p _ => by split_ifs <;> simp
 
-theorem note_continuous (n : ℕ) : Continuous fun θ => note θ n := by
+theorem character_continuous (n : ℕ) : Continuous fun θ => character θ n := by
   by_cases hn : n = 0
   · simpa [hn] using continuous_const
-  simp only [note, MonoidWithZeroHom.coe_mk, ZeroHom.coe_mk, hn, ite_false, Finsupp.prod]
+  simp only [character, MonoidWithZeroHom.coe_mk, ZeroHom.coe_mk, hn, ite_false, Finsupp.prod]
   refine continuous_finsetProd _ fun p _ => .pow ?_ _
   split_ifs with h
   · exact continuous_subtype_val.comp (AddCircle.continuous_toCircle.comp (continuous_apply _))
   · exact continuous_const
 
-theorem note_prime_neg (θ : State) (p : Nat.Primes) : note θ p * note (-θ) p = 1 := by
-  rw [note_prime, note_prime, Pi.neg_apply, AddCircle.toCircle_neg, ← Circle.coe_mul, mul_inv_cancel, Circle.coe_one]
+theorem character_prime_neg (θ : State) (p : Nat.Primes) : character θ p * character (-θ) p = 1 := by
+  rw [character_prime, character_prime, Pi.neg_apply, AddCircle.toCircle_neg, ← Circle.coe_mul, mul_inv_cancel, Circle.coe_one]
 
-/-- The note `n` of a state read forwards and backwards at once: the sum over all ways to share `n` between the two. -/
-def chord (θ : State) (n : ℕ) : ℂ := ∑ x ∈ n.divisorsAntidiagonal, note θ x.1 * note (-θ) x.2
+/-- The Hecke eigenvalue at `n` that a state gives: the sum over all factorisations `n = a b` of the character at `a` times its conjugate at `b`. -/
+def heckeEigenvalue (θ : State) (n : ℕ) : ℂ := ∑ x ∈ n.divisorsAntidiagonal, character θ x.1 * character (-θ) x.2
 
-/-- **What a standing wave of the prime operations gives:** its strengths `c n`, with `c 1 = 1`. The operation of `p` multiplies
-it by `c p`. Compare the strengths of the wave `n` on both sides, with `prime_wave`, and that is `op`. -/
-structure Standing (c : ℕ → ℝ) : Prop where
+/-- **The Hecke eigenvalues `c n` of an eigenform**, with `c 1 = 1`. The Hecke operator of `p` multiplies the form by `c p`. Compare the
+coefficients of the wave `n` on both sides, with `heckeOp_wave`, and that is `op`. -/
+structure HeckeEigenform (c : ℕ → ℝ) : Prop where
   one : c 1 = 1
   op : ∀ p : Nat.Primes, ∀ n ≠ 0, c p * c n = c (p * n) + if p.val ∣ n then c (n / p) else 0
   phase : ∀ p : Nat.Primes, |c p| ≤ 2
@@ -240,45 +240,45 @@ theorem sum_not_dvd {p m : ℕ} (hp : p.Prime) (F : ℕ × ℕ → ℂ) :
     simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal] at h
     simp [Nat.mul_div_cancel' ((hp.dvd_mul.1 (h.1.1 ▸ dvd_mul_right p m)).resolve_left h.2)]
 
-theorem chord_one (θ : State) : chord θ 1 = 1 := by simp [chord]
+theorem heckeEigenvalue_one (θ : State) : heckeEigenvalue θ 1 = 1 := by simp [heckeEigenvalue]
 
-theorem chord_prime (θ : State) (p : Nat.Primes) : chord θ p = note θ p + note (-θ) p := by
-  rw [chord, Nat.sum_divisorsAntidiagonal (fun a b => note θ a * note (-θ) b), p.2.sum_divisors]
+theorem heckeEigenvalue_prime (θ : State) (p : Nat.Primes) : heckeEigenvalue θ p = character θ p + character (-θ) p := by
+  rw [heckeEigenvalue, Nat.sum_divisorsAntidiagonal (fun a b => character θ a * character (-θ) b), p.2.sum_divisors]
   simp [Nat.div_self p.2.pos]
 
-/-- The chords of every state obey the rule of the prime operations. -/
-theorem chord_op (θ : State) (p : Nat.Primes) (n : ℕ) :
-    chord θ p * chord θ n = chord θ (p * n) + if p.val ∣ n then chord θ (n / p) else 0 := by
-  have h1 : chord θ (p * n) = note θ p * chord θ n +
-      note (-θ) p * ∑ x ∈ n.divisorsAntidiagonal with ¬ p.val ∣ x.1, note θ x.1 * note (-θ) x.2 := by
-    rw [chord, ← Finset.sum_filter_add_sum_filter_not _ (fun x => p.val ∣ x.1), sum_dvd p.2.ne_zero, sum_not_dvd p.2, chord,
+/-- The eigenvalues given by any state obey the Hecke relations. -/
+theorem heckeEigenvalue_op (θ : State) (p : Nat.Primes) (n : ℕ) :
+    heckeEigenvalue θ p * heckeEigenvalue θ n = heckeEigenvalue θ (p * n) + if p.val ∣ n then heckeEigenvalue θ (n / p) else 0 := by
+  have h1 : heckeEigenvalue θ (p * n) = character θ p * heckeEigenvalue θ n +
+      character (-θ) p * ∑ x ∈ n.divisorsAntidiagonal with ¬ p.val ∣ x.1, character θ x.1 * character (-θ) x.2 := by
+    rw [heckeEigenvalue, ← Finset.sum_filter_add_sum_filter_not _ (fun x => p.val ∣ x.1), sum_dvd p.2.ne_zero, sum_not_dvd p.2, heckeEigenvalue,
       Finset.mul_sum, Finset.mul_sum]
     simp only [map_mul]
     congr 1 <;> exact Finset.sum_congr rfl fun _ _ => by ring
-  have h2 : note (-θ) p * chord θ n = (if p.val ∣ n then chord θ (n / p) else 0) +
-      note (-θ) p * ∑ x ∈ n.divisorsAntidiagonal with ¬ p.val ∣ x.1, note θ x.1 * note (-θ) x.2 := by
-    rw [chord, ← Finset.sum_filter_add_sum_filter_not _ (fun x => p.val ∣ x.1), mul_add]
+  have h2 : character (-θ) p * heckeEigenvalue θ n = (if p.val ∣ n then heckeEigenvalue θ (n / p) else 0) +
+      character (-θ) p * ∑ x ∈ n.divisorsAntidiagonal with ¬ p.val ∣ x.1, character θ x.1 * character (-θ) x.2 := by
+    rw [heckeEigenvalue, ← Finset.sum_filter_add_sum_filter_not _ (fun x => p.val ∣ x.1), mul_add]
     congr 1
     split_ifs with h
     · obtain ⟨m, rfl⟩ := h
-      rw [sum_dvd p.2.ne_zero, Nat.mul_div_cancel_left _ p.2.pos, chord, Finset.mul_sum]
+      rw [sum_dvd p.2.ne_zero, Nat.mul_div_cancel_left _ p.2.pos, heckeEigenvalue, Finset.mul_sum]
       refine Finset.sum_congr rfl fun y _ => ?_
       rw [map_mul]
-      linear_combination note θ y.1 * note (-θ) y.2 * note_prime_neg θ p
+      linear_combination character θ y.1 * character (-θ) y.2 * character_prime_neg θ p
     · rw [Finset.sum_eq_zero, mul_zero]
       intro x hx
       simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal] at hx
       exact absurd (hx.2.trans ⟨x.2, hx.1.1.symm⟩) h
-  rw [chord_prime, h1]
+  rw [heckeEigenvalue_prime, h1]
   linear_combination h2
 
-/-- **THEOREM** (a standing wave is a state of the whole). For every standing wave where space closes up there is a state of the whole, a
-phase for each prime, whose chords are the strengths of the wave. -/
-theorem standing_is_state {c : ℕ → ℝ} (h : Standing c) : ∃ θ : State, ∀ n ≠ 0, (c n : ℂ) = chord θ n := by
+/-- **THEOREM** (an eigenform is a state of the whole). For every Hecke eigenform there is a state of the whole, a phase for each prime, that gives
+its eigenvalues. -/
+theorem eigenform_is_state {c : ℕ → ℝ} (h : HeckeEigenform c) : ∃ θ : State, ∀ n ≠ 0, (c n : ℂ) = heckeEigenvalue θ n := by
   let θ : State := fun p => (Real.arccos (c p / 2) : ℝ)
-  have hθ : ∀ p : Nat.Primes, chord θ p = c p := fun p => by
+  have hθ : ∀ p : Nat.Primes, heckeEigenvalue θ p = c p := fun p => by
     have hc := abs_le.1 (h.phase p)
-    rw [chord_prime, note_prime, note_prime, Pi.neg_apply, AddCircle.toCircle_neg, Circle.coe_inv_eq_conj, Complex.add_conj]
+    rw [heckeEigenvalue_prime, character_prime, character_prime, Pi.neg_apply, AddCircle.toCircle_neg, Circle.coe_inv_eq_conj, Complex.add_conj]
     simp only [θ, AddCircle.toCircle_apply_mk, div_self Real.two_pi_pos.ne', one_mul, Circle.coe_exp, Complex.exp_ofReal_mul_I_re]
     rw [Real.cos_arccos (by linarith) (by linarith)]
     push_cast
@@ -288,13 +288,14 @@ theorem standing_is_state {c : ℕ → ℝ} (h : Standing c) : ∃ θ : State, �
   | _ n ih =>
     intro hn
     by_cases h1 : n = 1
-    · rw [h1, h.one, chord_one]; simp
+    · rw [h1, h.one, heckeEigenvalue_one]; simp
     obtain ⟨p, hp, m, rfl⟩ := Nat.exists_prime_and_dvd h1
     have hm := right_ne_zero_of_mul hn
     have hlt : m < p * m := lt_mul_left (Nat.pos_of_ne_zero hm) hp.one_lt
     have e : ((c p * c m : ℝ) : ℂ) = (c (p * m) + if p ∣ m then c (m / p) else 0 : ℝ) := congrArg _ (h.op ⟨p, hp⟩ m hm)
-    have e' : chord θ p * chord θ m = chord θ (p * m) + if p ∣ m then chord θ (m / p) else 0 := chord_op θ ⟨p, hp⟩ m
-    rw [show chord θ p = c p from hθ ⟨p, hp⟩, ← ih m hlt hm] at e'
+    have e' : heckeEigenvalue θ p * heckeEigenvalue θ m = heckeEigenvalue θ (p * m) + if p ∣ m then heckeEigenvalue θ (m / p) else 0
+      := heckeEigenvalue_op θ ⟨p, hp⟩ m
+    rw [show heckeEigenvalue θ p = c p from hθ ⟨p, hp⟩, ← ih m hlt hm] at e'
     push_cast at e
     split_ifs at e e' with hd
     · rw [← ih (m / p) ((Nat.div_le_self _ _).trans_lt hlt)
@@ -303,46 +304,46 @@ theorem standing_is_state {c : ℕ → ℝ} (h : Standing c) : ∃ θ : State, �
     · push_cast at e
       linear_combination e' - e
 
-/-! ## The gas -/
+/-! ## The Euler product -/
 
-theorem note_summable (θ : State) {s : ℂ} (hs : 1 < s.re) : LSeriesSummable (note θ ·) s :=
-  LSeriesSummable_of_bounded_of_one_lt_re (m := 1) (fun _ hn => (note_norm θ hn).le) hs
+theorem character_summable (θ : State) {s : ℂ} (hs : 1 < s.re) : LSeriesSummable (character θ ·) s :=
+  LSeriesSummable_of_bounded_of_one_lt_re (m := 1) (fun _ hn => (character_norm θ hn).le) hs
 
-theorem chord_series (θ : State) {s : ℂ} (hs : 1 < s.re) :
-    LSeries (chord θ) s = LSeries (note θ ·) s * LSeries (note (-θ) ·) s := by
-  rw [← LSeries_convolution' (note_summable θ hs) (note_summable (-θ) hs)]
-  exact LSeries_congr (fun _ => by rw [LSeries.convolution_def, chord]) s
+theorem heckeEigenvalue_series (θ : State) {s : ℂ} (hs : 1 < s.re) :
+    LSeries (heckeEigenvalue θ) s = LSeries (character θ ·) s * LSeries (character (-θ) ·) s := by
+  rw [← LSeries_convolution' (character_summable θ hs) (character_summable (-θ) hs)]
+  exact LSeries_congr (fun _ => by rw [LSeries.convolution_def, heckeEigenvalue]) s
 
-/-- The notes of a state, summed, are one oscillator for each prime. -/
-theorem note_gas (θ : State) {s : ℂ} (hs : 1 < s.re) :
-    HasProd (fun p : Nat.Primes => (1 - note θ p * (p : ℂ) ^ (-s))⁻¹) (LSeries (note θ ·) s) := by
+/-- The `L`-series of a character is an Euler product: one oscillator for each prime. -/
+theorem character_eulerProduct (θ : State) {s : ℂ} (hs : 1 < s.re) :
+    HasProd (fun p : Nat.Primes => (1 - character θ p * (p : ℂ) ^ (-s))⁻¹) (LSeries (character θ ·) s) := by
   have hs0 : s ≠ 0 := Complex.ne_zero_of_one_lt_re hs
-  let f : ℕ →*₀ ℂ := note θ * riemannZetaSummandHom hs0
-  have hf : ∀ n, f n = LSeries.term (note θ ·) s n := fun n => by
+  let f : ℕ →*₀ ℂ := character θ * riemannZetaSummandHom hs0
+  have hf : ∀ n, f n = LSeries.term (character θ ·) s n := fun n => by
     by_cases hn : n = 0
     · simp [hn]
     · rw [LSeries.term_of_ne_zero hn, div_eq_mul_inv, ← cpow_neg]; rfl
-  have := EulerProduct.eulerProduct_completely_multiplicative_hasProd (f := f) (by simpa only [hf] using (note_summable θ hs).norm)
+  have := EulerProduct.eulerProduct_completely_multiplicative_hasProd (f := f) (by simpa only [hf] using (character_summable θ hs).norm)
   rwa [tsum_congr hf] at this
 
-/-- **THEOREM** (the gas of a standing wave). Summed over whole numbers, its strengths are a gas of free oscillators, a pair for each
-prime `p`, with energy `log p` and the phase of the whole at `p`. -/
-theorem standing_gas {c : ℕ → ℝ} (h : Standing c) : ∃ θ : State, ∀ s : ℂ, 1 < s.re →
-    HasProd (fun p : Nat.Primes => (1 - note θ p * (p : ℂ) ^ (-s))⁻¹ * (1 - note (-θ) p * (p : ℂ) ^ (-s))⁻¹)
+/-- **THEOREM** (the Euler product of an eigenform). Its `L`-series is the partition function of free oscillators, a pair for each prime `p`, with
+energy `log p` and the phase of the whole at `p`. -/
+theorem eigenform_eulerProduct {c : ℕ → ℝ} (h : HeckeEigenform c) : ∃ θ : State, ∀ s : ℂ, 1 < s.re →
+    HasProd (fun p : Nat.Primes => (1 - character θ p * (p : ℂ) ^ (-s))⁻¹ * (1 - character (-θ) p * (p : ℂ) ^ (-s))⁻¹)
       (LSeries (fun n => (c n : ℂ)) s) := by
-  obtain ⟨θ, hθ⟩ := standing_is_state h
+  obtain ⟨θ, hθ⟩ := eigenform_is_state h
   refine ⟨θ, fun s hs => ?_⟩
-  rw [LSeries_congr (fun {n} hn => hθ n hn) s, chord_series θ hs]
-  exact (note_gas θ hs).mul (note_gas (-θ) hs)
+  rw [LSeries_congr (fun {n} hn => hθ n hn) s, heckeEigenvalue_series θ hs]
+  exact (character_eulerProduct θ hs).mul (character_eulerProduct (-θ) hs)
 
-/-! ## The history reaches every standing wave -/
+/-! ## The evolution approximates every eigenform -/
 
-theorem note_history (t : ℝ) {n : ℕ} (hn : n ≠ 0) : note (flow t) n = (n : ℂ) ^ (t * I) := by
+theorem character_evolution (t : ℝ) {n : ℕ} (hn : n ≠ 0) : character (flow t) n = (n : ℂ) ^ (t * I) := by
   induction n using Nat.recOnMul with
   | zero => exact absurd rfl hn
   | one => simp
   | prime p hp =>
-    rw [note_prime (flow t) ⟨p, hp⟩, cpow_def_of_ne_zero (Nat.cast_ne_zero.2 hn), ← Complex.natCast_log]
+    rw [character_prime (flow t) ⟨p, hp⟩, cpow_def_of_ne_zero (Nat.cast_ne_zero.2 hn), ← Complex.natCast_log]
     simp only [flow, AddCircle.toCircle_apply_mk, div_self Real.two_pi_pos.ne', one_mul,
       Circle.coe_exp]
     push_cast
@@ -351,29 +352,29 @@ theorem note_history (t : ℝ) {n : ℕ} (hn : n ≠ 0) : note (flow t) n = (n :
   | mul a b ha hb =>
     rw [map_mul, ha (left_ne_zero_of_mul hn), hb (right_ne_zero_of_mul hn), Nat.cast_mul, natCast_mul_natCast_cpow]
 
-/-- The gas of the history itself is two zeta functions, one for each way along it. -/
-theorem history_gas (t : ℝ) {s : ℂ} (hs : 1 < s.re) :
-    LSeries (chord (flow t)) s = riemannZeta (s - t * I) * riemannZeta (s + t * I) := by
-  have e : ∀ u : ℝ, LSeries (note (flow u) ·) s = riemannZeta (s - u * I) := fun u => by
+/-- On the orbit of the evolution the series is a product of two zeta functions. -/
+theorem evolution_series (t : ℝ) {s : ℂ} (hs : 1 < s.re) :
+    LSeries (heckeEigenvalue (flow t)) s = riemannZeta (s - t * I) * riemannZeta (s + t * I) := by
+  have e : ∀ u : ℝ, LSeries (character (flow u) ·) s = riemannZeta (s - u * I) := fun u => by
     rw [← LSeries_one_eq_riemannZeta (by simpa using hs)]
     refine tsum_congr fun n => ?_
     by_cases hn : n = 0
     · simp [hn]
-    · rw [LSeries.term_of_ne_zero hn, LSeries.term_of_ne_zero hn, note_history u hn, cpow_sub _ _ (Nat.cast_ne_zero.2 hn)]
+    · rw [LSeries.term_of_ne_zero hn, LSeries.term_of_ne_zero hn, character_evolution u hn, cpow_sub _ _ (Nat.cast_ne_zero.2 hn)]
       simp
-  rw [chord_series _ hs, ← flow_neg, e, e]
+  rw [heckeEigenvalue_series _ hs, ← flow_neg, e, e]
   push_cast
   rw [neg_mul, sub_neg_eq_add]
 
-/-- **THEOREM** (never on the history). Let the sum of `c` go on without a pole, as it does for a wave that vanishes on the walls. Then `c` is
-not given by any label of the history. -/
-theorem never_history {c : ℕ → ℝ} {F : ℂ → ℂ} (hF : Continuous F) (h : ∀ s, 1 < s.re → F s = LSeries (fun n => (c n : ℂ)) s) (t : ℝ) :
-    ∃ n ≠ 0, (c n : ℂ) ≠ chord (flow t) n := by
+/-- **THEOREM** (never on the orbit). Let the `L`-series of `c` continue without a pole, as it does for a cusp form. Then `c` is not given by any
+`t` of the whole's evolution. -/
+theorem eigenform_not_on_orbit {c : ℕ → ℝ} {F : ℂ → ℂ} (hF : Continuous F) (h : ∀ s, 1 < s.re → F s = LSeries (fun n => (c n : ℂ)) s) (t : ℝ) :
+    ∃ n ≠ 0, (c n : ℂ) ≠ heckeEigenvalue (flow t) n := by
   by_contra! e
   have key : ∀ᶠ ε : ℝ in 𝓝[>] 0, F (1 + t * I + ε) = riemannZeta (1 + ε) * riemannZeta (1 + 2 * t * I + ε) := by
     filter_upwards [self_mem_nhdsWithin] with ε hε
     have hs : 1 < (1 + t * I + ε : ℂ).re := by simpa using hε
-    rw [h _ hs, LSeries_congr (fun {n} hn => e n hn), history_gas t hs]
+    rw [h _ hs, LSeries_congr (fun {n} hn => e n hn), evolution_series t hs]
     congr 2 <;> ring
   have small : Tendsto (fun ε : ℝ => (ε : ℂ)) (𝓝[>] 0) (𝓝 0) :=
     (Complex.continuous_ofReal.tendsto' 0 0 ofReal_zero).mono_left nhdsWithin_le_nhds
@@ -398,14 +399,15 @@ theorem never_history {c : ℕ → ℝ} {F : ℂ → ℂ} (hF : Continuous F) (h
     have := tendsto_nhds_unique_of_eventuallyEq hF' (pole.mul c1) (by filter_upwards [key] with ε hε; rw [hε]; ring)
     simpa using this.symm
 
-/-- **THEOREM** (the history reaches every standing wave). Compare as many of its strengths as we care to, as closely as we like. There
-is a label of the whole's own history that gives the same. -/
-theorem history_reaches {c : ℕ → ℝ} (h : Standing c) (N : ℕ) {ε : ℝ} (hε : 0 < ε) :
-    ∃ t, ∀ n ≤ N, n ≠ 0 → ‖(c n : ℂ) - chord (flow t) n‖ < ε := by
-  obtain ⟨θ, hθ⟩ := standing_is_state h
-  have cont : ∀ n, Continuous fun η => chord η n := fun n =>
-    continuous_finsetSum _ fun x _ => (note_continuous x.1).mul ((note_continuous x.2).comp continuous_neg)
-  obtain ⟨_, ht, t, -, rfl⟩ := (dense_flow_tail 0).inter_open_nonempty (⋂ n ∈ Finset.range (N + 1), {η | ‖chord θ n - chord η n‖ < ε})
+/-- **THEOREM** (the evolution approximates every eigenform). Compare as many of its eigenvalues as we care to, as closely as we like. There is a
+`t` of the whole's own evolution that gives the same. -/
+theorem orbit_approximates_eigenform {c : ℕ → ℝ} (h : HeckeEigenform c) (N : ℕ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ t, ∀ n ≤ N, n ≠ 0 → ‖(c n : ℂ) - heckeEigenvalue (flow t) n‖ < ε := by
+  obtain ⟨θ, hθ⟩ := eigenform_is_state h
+  have cont : ∀ n, Continuous fun η => heckeEigenvalue η n := fun n =>
+    continuous_finsetSum _ fun x _ => (character_continuous x.1).mul ((character_continuous x.2).comp continuous_neg)
+  obtain ⟨_, ht, t, -, rfl⟩ := (dense_flow_tail 0).inter_open_nonempty
+    (⋂ n ∈ Finset.range (N + 1), {η | ‖heckeEigenvalue θ n - heckeEigenvalue η n‖ < ε})
     (isOpen_biInter_finset fun n _ => isOpen_lt (continuous_const.sub (cont n)).norm continuous_const)
     ⟨θ, by simp [hε]⟩
   refine ⟨t, fun n hn h0 => ?_⟩
@@ -417,8 +419,8 @@ end
 end DimensionalUnification.Hangs.Collapse
 
 #print axioms DimensionalUnification.Hangs.Collapse.whole_numbers
-#print axioms DimensionalUnification.Hangs.Collapse.prime_wave
-#print axioms DimensionalUnification.Hangs.Collapse.standing_is_state
-#print axioms DimensionalUnification.Hangs.Collapse.standing_gas
-#print axioms DimensionalUnification.Hangs.Collapse.never_history
-#print axioms DimensionalUnification.Hangs.Collapse.history_reaches
+#print axioms DimensionalUnification.Hangs.Collapse.heckeOp_wave
+#print axioms DimensionalUnification.Hangs.Collapse.eigenform_is_state
+#print axioms DimensionalUnification.Hangs.Collapse.eigenform_eulerProduct
+#print axioms DimensionalUnification.Hangs.Collapse.eigenform_not_on_orbit
+#print axioms DimensionalUnification.Hangs.Collapse.orbit_approximates_eigenform

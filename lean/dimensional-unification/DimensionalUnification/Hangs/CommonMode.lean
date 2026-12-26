@@ -2,40 +2,40 @@ import DimensionalUnification.Hangs.Levels
 import DimensionalUnification.Hangs.WholeMaking
 
 /-!
-# The infinite whole is lonely, and a mode in common is what links things
+# The infinite whole is lonely, and a common mode is what links states
 
-An infinite whole is a lonely place. There is always room for another thing that overlaps with nothing so far. This file says what it takes
-for many things to meet: a mode that they have in common.
+An infinite whole is a lonely place. There is always room for another state that is orthogonal to everything so far. This file says what it takes
+for many states to overlap: a common mode.
 
-A **thing** here is a state of length one of the whole. How far two things **meet** is their overlap, squared: the Born weight of finding
-one where the other is. A **mode** here is any one state that others can overlap with, such as a level. It is not the phase of one prime. The
-**share** of a thing in a mode is how far it meets that mode.
+The states here are unit vectors of the whole. Their **overlap squared** is the transition probability: the Born probability of finding one where
+the other is (`overlapSq`). A **mode** here is any one state that others can overlap with, such as a level. It is not the phase of one prime. The
+**weight** of a state in a mode is its overlap squared with that mode.
 
-* `lonely`: take any thing, and modes that are independent of each other, without end. It meets them less and less, and in the limit not
-  at all. `whole_is_lonely`: the whole has such modes, its own levels.
-* `shares_le`: let `n` things overlap pairwise by at most `δ`. Then their shares in any one mode come to at most `1 + (n - 1) δ`.
-* `independent_meet_little`: so independent things have at most `1` to share out, however many there are.
-* `must_be_common`: turn that round. If one thing meets each of `n` things by `s` or more, then some two of them overlap by at least
-  `(n s - 1) / (n - 1)`. **What meets many things makes some of them meet each other.** It is a mode in common.
-* `common_is_weak`: **endlessly many things that stay distinct can each have only a small share in one mode.** If no two of them overlap by
-  more than `δ`, they cannot all have a share above `δ`.
-* `meet_eq_product`: **let things have only one mode in common. Then two of them meet by the product of their shares.**
-* `any_shares`: the whole has room for endlessly many such things, with any shares. So `common_is_weak` cannot be improved
-  (`weak_is_sharp`), and the shares are not settled by the whole. They are how one universe happens to be linked up.
-* `history_links_nothing`: **the whole's history never changes how far two things meet.** So it does not bring things into a common mode,
-  and it does not take them out. The same is true of any change that keeps lengths and adds up (`reversible_links_nothing`).
+* `lonely`: take any state, and orthonormal modes without end. Its overlap with them goes to zero. `whole_is_lonely`: the whole has such modes, its
+  own levels.
+* `weights_le`: let `n` states overlap pairwise by at most `δ`. Then their weights in any one mode come to at most `1 + (n - 1) δ`.
+* `orthonormal_weights_le`: so the weights of orthonormal states in one mode come to at most `1`, however many there are.
+* `overlap_of_common`: turn that round. If one state has overlap squared `s` or more with each of `n` states, then some two of them overlap by at
+  least `(n s - 1) / (n - 1)`. **What overlaps with many states makes some of them overlap with each other.** It is a common mode.
+* `common_is_weak`: **endlessly many states that stay distinct can each have only a small weight in one mode.** If no two of them overlap by more
+  than `δ`, they cannot all have a weight above `δ`.
+* `overlapSq_eq_product`: **let states have only one common mode. Then the overlap squared of two of them is the product of their weights.**
+* `any_weights`: the whole has room for endlessly many such states, with any weights. So `common_is_weak` cannot be improved (`weak_is_sharp`), and
+  the weights are not settled by the whole. They are how one universe happens to be linked up.
+* `evolution_preserves_overlap`: **the whole's own evolution never changes the overlap of two states.** So it does not bring states into a common
+  mode, and it does not take them out. The same is true of any linear isometry (`isometry_preserves_overlap`).
 
-All but the last of these hold in any space of states. What the whole brings is that it has endlessly many independent levels.
+All but the last of these hold in any space of states. What the whole brings is that it has endlessly many orthonormal levels.
 
-**How this is meant.** The common mode stands for spacetime, and the share for mass: how far a thing's energy takes part in it. Then
-`meet_eq_product` has the form of the product of the masses in Newton's law. This is a reading, and nothing here depends on it. There is no
-energy in this file. A share is at most `1`, and it is not shown that shares add, as masses do. Electric charges multiply too, so the
-product does not tell gravity from electricity.
+**How this is meant.** The common mode stands for spacetime, and the weight for mass: how far the energy of a system takes part in it. Then
+`overlapSq_eq_product` has the form of the product of the masses in Newton's law. This is a reading, and nothing here depends on it. There is no
+energy in this file. A weight is at most `1`, and it is not shown that weights add, as masses do. Electric charges multiply too, so the product does
+not tell gravity from electricity.
 
-**Not shown.** That two parts of one state link in this way. A thing here is a state of the entire whole, so two of them are two ways that
-the whole could be. By `history_links_nothing` a link that forms, and holds, has to be looked for between parts of one state, as in `Mutual`.
-What would hold it there is not shown. Nor is any distance: one common mode links everything alike. Nor any force: an overlap is not yet a
-pull. Nor that such a mode is weaker than any other link: `common_is_weak` compares it only with how far the things overlap each other.
+**Not shown.** That two subsystems of one state are linked in this way. A state here is one of the entire whole, so two of them are two ways that
+the whole could be. By `evolution_preserves_overlap` a link that forms, and holds, has to be looked for between subsystems of one state, as in
+`Mutual`. What would hold it there is not shown. Nor is any distance: one common mode links everything alike. Nor any force: an overlap is not yet
+an attraction. Nor that such a mode is weaker than any other link: `common_is_weak` compares it only with how far the states overlap each other.
 -/
 
 namespace DimensionalUnification.CommonMode
@@ -48,28 +48,27 @@ noncomputable section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- How far two things meet. -/
-def meet (x y : E) : ℝ := ‖⟪x, y⟫_ℂ‖ ^ 2
+/-- The overlap squared of two states: the transition probability. -/
+def overlapSq (x y : E) : ℝ := ‖⟪x, y⟫_ℂ‖ ^ 2
 
-theorem meet_symm (x y : E) : meet x y = meet y x := by rw [meet, meet, norm_inner_symm]
+theorem overlapSq_symm (x y : E) : overlapSq x y = overlapSq y x := by rw [overlapSq, overlapSq, norm_inner_symm]
 
-/-! ## Alone -/
+/-! ## Lonely -/
 
-/-- **THEOREM** (lonely). A thing meets independent modes less and less. -/
-theorem lonely {e : ℕ → E} (he : Orthonormal ℂ e) (x : E) : Tendsto (fun n => meet x (e n)) atTop (𝓝 0) := by
-  simp only [meet_symm x]
+/-- **THEOREM** (lonely). A state has less and less overlap with orthonormal modes, in the limit none. -/
+theorem lonely {e : ℕ → E} (he : Orthonormal ℂ e) (x : E) : Tendsto (fun n => overlapSq x (e n)) atTop (𝓝 0) := by
+  simp only [overlapSq_symm x]
   exact (he.inner_products_summable x).tendsto_atTop_zero
 
-/-! ## What meets many -/
+/-! ## What overlaps with many -/
 
-/-- **THEOREM** (what there is to share). Let `n + 1` things overlap pairwise by at most `δ`. Their shares in one mode come to at most
-`1 + n δ`. -/
-theorem shares_le {n : ℕ} {y : Fin (n + 1) → E} (hy : ∀ i, ‖y i‖ = 1) {u : E} (hu : ‖u‖ = 1) {δ : ℝ}
-    (hd : ∀ i j, i ≠ j → ‖⟪y i, y j⟫_ℂ‖ ≤ δ) : ∑ i, meet u (y i) ≤ 1 + n * δ := by
+/-- **THEOREM** (bound on the weights). Let `n + 1` states overlap pairwise by at most `δ`. Their weights in one mode come to at most `1 + n δ`. -/
+theorem weights_le {n : ℕ} {y : Fin (n + 1) → E} (hy : ∀ i, ‖y i‖ = 1) {u : E} (hu : ‖u‖ = 1) {δ : ℝ}
+    (hd : ∀ i j, i ≠ j → ‖⟪y i, y j⟫_ℂ‖ ≤ δ) : ∑ i, overlapSq u (y i) ≤ 1 + n * δ := by
   classical
   set a : Fin (n + 1) → ℂ := fun i => ⟪y i, u⟫_ℂ with ha
   set P := ∑ i, ‖a i‖ ^ 2 with hP
-  have e : ∑ i, meet u (y i) = P := Finset.sum_congr rfl fun i _ => meet_symm _ _
+  have e : ∑ i, overlapSq u (y i) = P := Finset.sum_congr rfl fun i _ => overlapSq_symm _ _
   rw [e]
   have hP0 : 0 ≤ P := Finset.sum_nonneg fun i _ => sq_nonneg _
   set v : E := ∑ i, a i • y i with hv
@@ -133,20 +132,20 @@ theorem shares_le {n : ℕ} {y : Fin (n + 1) → E} (hy : ∀ i, ‖y i‖ = 1) 
   · have h3 : P * P ≤ P * (1 + n * δ) := by nlinarith [norm_nonneg v]
     exact le_of_mul_le_mul_left h3 hpos
 
-/-- Independent things have at most `1` to share out, however many there are. -/
-theorem independent_meet_little {n : ℕ} {y : Fin (n + 1) → E} (hy : Orthonormal ℂ y) {u : E} (hu : ‖u‖ = 1) :
-    ∑ i, meet u (y i) ≤ 1 := by
-  simpa using shares_le hy.1 hu (δ := 0) fun i j h => by rw [hy.2 h, norm_zero]
+/-- The weights of orthonormal states in one mode come to at most `1`, however many there are. -/
+theorem orthonormal_weights_le {n : ℕ} {y : Fin (n + 1) → E} (hy : Orthonormal ℂ y) {u : E} (hu : ‖u‖ = 1) :
+    ∑ i, overlapSq u (y i) ≤ 1 := by
+  simpa using weights_le hy.1 hu (δ := 0) fun i j h => by rw [hy.2 h, norm_zero]
 
-/-- **THEOREM** (it is a mode in common). If one thing meets each of `n + 2` things by `s` or more, then some two of those overlap by at
-least `((n + 2) s - 1) / (n + 1)`. For many things, that is nearly `s`. -/
-theorem must_be_common {n : ℕ} {y : Fin (n + 2) → E} (hy : ∀ i, ‖y i‖ = 1) {u : E} (hu : ‖u‖ = 1) {s : ℝ}
-    (hs : ∀ i, s ≤ meet u (y i)) : ∃ i j, i ≠ j ∧ ((n + 2) * s - 1) / (n + 1) ≤ ‖⟪y i, y j⟫_ℂ‖ := by
+/-- **THEOREM** (it is a common mode). If one state has overlap squared `s` or more with each of `n + 2` states, then some two of those overlap by
+at least `((n + 2) s - 1) / (n + 1)`. For many states, that is nearly `s`. -/
+theorem overlap_of_common {n : ℕ} {y : Fin (n + 2) → E} (hy : ∀ i, ‖y i‖ = 1) {u : E} (hu : ‖u‖ = 1) {s : ℝ}
+    (hs : ∀ i, s ≤ overlapSq u (y i)) : ∃ i j, i ≠ j ∧ ((n + 2) * s - 1) / (n + 1) ≤ ‖⟪y i, y j⟫_ℂ‖ := by
   by_contra! h
   obtain ⟨⟨i, j⟩, hij, hmax⟩ := (Finset.univ.filter fun q : Fin (n + 2) × Fin (n + 2) => q.1 ≠ q.2).exists_max_image
     (fun q => ‖⟪y q.1, y q.2⟫_ℂ‖) ⟨(0, 1), by simp⟩
-  have h1 := shares_le hy hu fun k l hkl => hmax (k, l) (by simpa using hkl)
-  have h2 : (n + 2 : ℝ) * s ≤ ∑ i, meet u (y i) := by
+  have h1 := weights_le hy hu fun k l hkl => hmax (k, l) (by simpa using hkl)
+  have h2 : (n + 2 : ℝ) * s ≤ ∑ i, overlapSq u (y i) := by
     have := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => hs i
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
     exact_mod_cast this
@@ -155,54 +154,55 @@ theorem must_be_common {n : ℕ} {y : Fin (n + 2) → E} (hy : ∀ i, ‖y i‖ 
   push_cast at h1
   linarith
 
-/-- **THEOREM** (a common mode is weak). Take endlessly many things, no two of which overlap by more than `δ`. They cannot all have a share
-above `δ` in one mode. -/
+/-- **THEOREM** (a common mode is weak). Take endlessly many states, no two of which overlap by more than `δ`. They cannot all have a weight above
+`δ` in one mode. -/
 theorem common_is_weak {y : ℕ → E} (hy : ∀ i, ‖y i‖ = 1) {u : E} (hu : ‖u‖ = 1) {δ s : ℝ}
-    (hd : ∀ i j, i ≠ j → ‖⟪y i, y j⟫_ℂ‖ ≤ δ) (hs : ∀ i, s ≤ meet u (y i)) : s ≤ δ := by
+    (hd : ∀ i j, i ≠ j → ‖⟪y i, y j⟫_ℂ‖ ≤ δ) (hs : ∀ i, s ≤ overlapSq u (y i)) : s ≤ δ := by
   by_contra! h
   obtain ⟨n, hn⟩ := exists_nat_gt ((1 - s) / (s - δ))
   rw [div_lt_iff₀ (sub_pos.mpr h)] at hn
-  have h1 := shares_le (n := n) (y := fun i => y i) (fun i => hy i) hu fun i j hij => hd i j fun e => hij (Fin.ext e)
+  have h1 := weights_le (n := n) (y := fun i => y i) (fun i => hy i) hu fun i j hij => hd i j fun e => hij (Fin.ext e)
   have h2 := Finset.sum_le_sum fun (i : Fin (n + 1)) (_ : i ∈ Finset.univ) => hs i
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h2
   push_cast at h2
   linarith
 
-/-! ## One mode in common -/
+/-! ## One common mode -/
 
-/-- A thing with the share `m` in the mode `u`. The rest of it is in a mode `e` of its own. -/
-def thing (u e : E) (m : ℝ) : E := ((√m : ℝ) : ℂ) • u + ((√(1 - m) : ℝ) : ℂ) • e
+/-- A state with the weight `m` in the mode `u`. The rest of it is in a mode `e` of its own. -/
+def stateIn (u e : E) (m : ℝ) : E := ((√m : ℝ) : ℂ) • u + ((√(1 - m) : ℝ) : ℂ) • e
 
 variable {ι : Type*} {u : E} {e : ι → E} {m : ι → ℝ}
 
 theorem inner_thing (hu : ‖u‖ = 1) (he : Orthonormal ℂ e) (h : ∀ i, ⟪u, e i⟫_ℂ = 0) {i j : ι} (hij : i ≠ j) :
-    ⟪thing u (e i) (m i), thing u (e j) (m j)⟫_ℂ = ((√(m i) * √(m j) : ℝ) : ℂ) := by
+    ⟪stateIn u (e i) (m i), stateIn u (e j) (m j)⟫_ℂ = ((√(m i) * √(m j) : ℝ) : ℂ) := by
   have h' : ⟪e i, u⟫_ℂ = 0 := inner_eq_zero_symm.mp (h i)
-  simp only [thing, inner_add_left, inner_add_right, inner_smul_left, inner_smul_right, h, h', he.2 hij, Complex.conj_ofReal,
+  simp only [stateIn, inner_add_left, inner_add_right, inner_smul_left, inner_smul_right, h, h', he.2 hij, Complex.conj_ofReal,
     inner_self_eq_norm_sq_to_K, hu]
   push_cast
   simp [mul_comm]
 
 theorem norm_thing (hu : ‖u‖ = 1) (he : Orthonormal ℂ e) (h : ∀ i, ⟪u, e i⟫_ℂ = 0) (h0 : ∀ i, 0 ≤ m i) (h1 : ∀ i, m i ≤ 1) (i : ι) :
-    ‖thing u (e i) (m i)‖ = 1 := by
+    ‖stateIn u (e i) (m i)‖ = 1 := by
   have o : ⟪((√(m i) : ℝ) : ℂ) • u, ((√(1 - m i) : ℝ) : ℂ) • e i⟫_ℂ = 0 := by
     rw [inner_smul_left, inner_smul_right, h, mul_zero, mul_zero]
   have := norm_add_sq (𝕜 := ℂ) (((√(m i) : ℝ) : ℂ) • u) (((√(1 - m i) : ℝ) : ℂ) • e i)
   rw [o, norm_smul, norm_smul, hu, he.1, Complex.norm_real, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _),
     Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_one, mul_one, Real.sq_sqrt (h0 i), Real.sq_sqrt (sub_nonneg.mpr (h1 i))] at this
-  have h2 : ‖thing u (e i) (m i)‖ ^ 2 = 1 := by
-    rw [thing, this]
+  have h2 : ‖stateIn u (e i) (m i)‖ ^ 2 = 1 := by
+    rw [stateIn, this]
     simp
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp h2
 
-theorem share_thing (hu : ‖u‖ = 1) (h : ∀ i, ⟪u, e i⟫_ℂ = 0) (h0 : ∀ i, 0 ≤ m i) (i : ι) : meet u (thing u (e i) (m i)) = m i := by
-  rw [meet, thing, inner_add_right, inner_smul_right, inner_smul_right, h, mul_zero, add_zero, inner_self_eq_norm_sq_to_K, hu]
+theorem share_thing (hu : ‖u‖ = 1) (h : ∀ i, ⟪u, e i⟫_ℂ = 0) (h0 : ∀ i, 0 ≤ m i) (i : ι) : overlapSq u (stateIn u (e i) (m i)) = m i := by
+  rw [overlapSq, stateIn, inner_add_right, inner_smul_right, inner_smul_right, h, mul_zero, add_zero, inner_self_eq_norm_sq_to_K, hu]
   simp [Real.sq_sqrt (h0 i), abs_of_nonneg (Real.sqrt_nonneg _)]
 
-/-- **THEOREM** (the product). Let things have one mode in common and nothing else. Two of them meet by the product of their shares. -/
-theorem meet_eq_product (hu : ‖u‖ = 1) (he : Orthonormal ℂ e) (h : ∀ i, ⟪u, e i⟫_ℂ = 0) (h0 : ∀ i, 0 ≤ m i) {i j : ι} (hij : i ≠ j) :
-    meet (thing u (e i) (m i)) (thing u (e j) (m j)) = m i * m j := by
-  rw [meet, inner_thing hu he h hij, Complex.norm_real, Real.norm_of_nonneg (by positivity), mul_pow, Real.sq_sqrt (h0 i),
+/-- **THEOREM** (the product). Let states have one common mode and nothing else. Two of them have the product of their weights as overlap squared.
+-/
+theorem overlapSq_eq_product (hu : ‖u‖ = 1) (he : Orthonormal ℂ e) (h : ∀ i, ⟪u, e i⟫_ℂ = 0) (h0 : ∀ i, 0 ≤ m i) {i j : ι} (hij : i ≠ j) :
+    overlapSq (stateIn u (e i) (m i)) (stateIn u (e j) (m j)) = m i * m j := by
+  rw [overlapSq, inner_thing hu he h hij, Complex.norm_real, Real.norm_of_nonneg (by positivity), mul_pow, Real.sq_sqrt (h0 i),
     Real.sq_sqrt (h0 j)]
 
 /-! ## In the whole -/
@@ -218,37 +218,37 @@ theorem orthonormal_wave : Orthonormal ℂ wave := by
   · simp [h]
   · simp [h, Ne.symm h]
 
-/-- **THEOREM** (the whole is lonely). A state of the whole meets its levels less and less. -/
-theorem whole_is_lonely (ψ : Amp) : Tendsto (fun n => meet ψ (wave n)) atTop (𝓝 0) := lonely orthonormal_wave ψ
+/-- **THEOREM** (the whole is lonely). A state of the whole has less and less overlap with its levels. -/
+theorem whole_is_lonely (ψ : Amp) : Tendsto (fun n => overlapSq ψ (wave n)) atTop (𝓝 0) := lonely orthonormal_wave ψ
 
-/-- **THEOREM.** A change that keeps lengths and adds up leaves how far two things meet as it was. -/
-theorem reversible_links_nothing {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] (U : E →ₗᵢ[ℂ] F) (x y : E) :
-    meet (U x) (U y) = meet x y := by rw [meet, meet, U.inner_map_map]
+/-- **THEOREM.** A change that keeps lengths and is linear leaves the overlap of two states as it was. -/
+theorem isometry_preserves_overlap {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] (U : E →ₗᵢ[ℂ] F) (x y : E) :
+    overlapSq (U x) (U y) = overlapSq x y := by rw [overlapSq, overlapSq, U.inner_map_map]
 
-/-- The whole's history, as it moves the states of the whole. -/
+/-- The whole's own evolution, as it moves the states of the whole. -/
 def along (t : ℝ) : Amp →ₗᵢ[ℂ] Amp := Lp.compMeasurePreservingₗᵢ ℂ (flow t + ·) (measurePreserving_add_left haar (flow t))
 
-/-- **THEOREM** (the history links nothing). Along the whole's history two things meet as far as they did. -/
-theorem history_links_nothing (t : ℝ) (ψ φ : Amp) : meet (along t ψ) (along t φ) = meet ψ φ := reversible_links_nothing _ _ _
+/-- **THEOREM** (the evolution preserves overlaps). Along the whole's own evolution the overlap of two states does not change. -/
+theorem evolution_preserves_overlap (t : ℝ) (ψ φ : Amp) : overlapSq (along t ψ) (along t φ) = overlapSq ψ φ := isometry_preserves_overlap _ _ _
 
-/-- **THEOREM** (any shares). For any shares at all, the whole has room for endlessly many things with those shares in one mode, any two of
-which meet by the product. -/
-theorem any_shares (m : ℕ → ℝ) (h0 : ∀ i, 0 ≤ m i) (h1 : ∀ i, m i ≤ 1) :
-    ∃ (u : Amp) (y : ℕ → Amp), ‖u‖ = 1 ∧ (∀ i, ‖y i‖ = 1) ∧ (∀ i, meet u (y i) = m i) ∧ ∀ i j, i ≠ j → meet (y i) (y j) = m i * m j := by
+/-- **THEOREM** (any weights). For any weights at all, the whole has room for endlessly many states with those weights in one mode, and the overlap
+squared of any two is the product of their weights. -/
+theorem any_weights (m : ℕ → ℝ) (h0 : ∀ i, 0 ≤ m i) (h1 : ∀ i, m i ≤ 1) :
+    ∃ (u : Amp) (y : ℕ → Amp), ‖u‖ = 1 ∧ (∀ i, ‖y i‖ = 1) ∧ (∀ i, overlapSq u (y i) = m i) ∧ ∀ i j, i ≠ j → overlapSq (y i) (y j) = m i * m j := by
   have hu := orthonormal_wave.1 0
   have he := orthonormal_wave.comp _ (add_left_injective 1)
   have h : ∀ i, ⟪wave 0, (wave ∘ fun n => n + 1) i⟫_ℂ = 0 := fun i => orthonormal_wave.2 i.succ_ne_zero.symm
-  exact ⟨wave 0, fun i => thing (wave 0) (wave (i + 1)) (m i), hu, norm_thing hu he h h0 h1, share_thing hu h h0,
-    fun i j hij => meet_eq_product hu he h h0 hij⟩
+  exact ⟨wave 0, fun i => stateIn (wave 0) (wave (i + 1)) (m i), hu, norm_thing hu he h h0 h1, share_thing hu h h0,
+    fun i j hij => overlapSq_eq_product hu he h h0 hij⟩
 
-/-- **THEOREM.** `common_is_weak` cannot be improved: for any `δ` from `0` to `1` the whole has endlessly many things that overlap pairwise
-by `δ`, each with the share `δ` in one mode. -/
+/-- **THEOREM.** `common_is_weak` cannot be improved: for any `δ` from `0` to `1` the whole has endlessly many states that overlap pairwise by `δ`,
+each with the weight `δ` in one mode. -/
 theorem weak_is_sharp {δ : ℝ} (h0 : 0 ≤ δ) (h1 : δ ≤ 1) :
-    ∃ (u : Amp) (y : ℕ → Amp), ‖u‖ = 1 ∧ (∀ i, ‖y i‖ = 1) ∧ (∀ i, meet u (y i) = δ) ∧ ∀ i j, i ≠ j → ‖⟪y i, y j⟫_ℂ‖ = δ := by
-  obtain ⟨u, y, hu, hy, hs, hm⟩ := any_shares (fun _ => δ) (fun _ => h0) fun _ => h1
+    ∃ (u : Amp) (y : ℕ → Amp), ‖u‖ = 1 ∧ (∀ i, ‖y i‖ = 1) ∧ (∀ i, overlapSq u (y i) = δ) ∧ ∀ i j, i ≠ j → ‖⟪y i, y j⟫_ℂ‖ = δ := by
+  obtain ⟨u, y, hu, hy, hs, hm⟩ := any_weights (fun _ => δ) (fun _ => h0) fun _ => h1
   refine ⟨u, y, hu, hy, hs, fun i j hij => ?_⟩
   have := hm i j hij
-  rw [meet, ← sq] at this
+  rw [overlapSq, ← sq] at this
   exact (pow_left_inj₀ (norm_nonneg _) h0 two_ne_zero).mp this
 
 end
@@ -256,8 +256,8 @@ end
 end DimensionalUnification.CommonMode
 
 #print axioms DimensionalUnification.CommonMode.whole_is_lonely
-#print axioms DimensionalUnification.CommonMode.must_be_common
+#print axioms DimensionalUnification.CommonMode.overlap_of_common
 #print axioms DimensionalUnification.CommonMode.common_is_weak
-#print axioms DimensionalUnification.CommonMode.any_shares
+#print axioms DimensionalUnification.CommonMode.any_weights
 #print axioms DimensionalUnification.CommonMode.weak_is_sharp
-#print axioms DimensionalUnification.CommonMode.history_links_nothing
+#print axioms DimensionalUnification.CommonMode.evolution_preserves_overlap

@@ -87,8 +87,8 @@ theorem smul₄ : C.1 v w z (a • u) = a * C.1 v w z u := by rw [C.pairs, C.smu
 theorem self : C.1 u u w z = 0 := by linarith [C.swap u u w z]
 theorem self' : C.1 w z u u = 0 := by rw [C.pairs, C.self]
 
-/-- The same curvature, read in the frame that `A` makes. -/
-def pull (A : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ)) (C : Curvature d) : Curvature d :=
+/-- The same curvature, read in the frame that `A` makes: its pullback. -/
+def pullback (A : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ)) (C : Curvature d) : Curvature d :=
   ⟨fun u v w z => C.1 (A u) (A v) (A w) (A z),
     fun u u' v w z => by simp only [map_add]; exact C.add₁ _ _ _ _ _,
     fun a u v w z => by simp only [map_smul]; exact C.smul₁ _ _ _ _ _,
@@ -105,7 +105,7 @@ def focusing (C : Curvature d) (k : Fin d → ℝ) : ℝ :=
 
 end Curvature
 
-/-- A change of observer: a linear map that keeps the interval. -/
+/-- A change of observer: a Lorentz transformation, a linear map that keeps the interval. -/
 def IsFrameChange (A : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ)) : Prop :=
   ∀ u v, minkowskiForm (A u) (A v) = minkowskiForm u v
 
@@ -113,7 +113,7 @@ def IsFrameChange (A : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ)) : Prop :=
 grows as the square of the size of the crossing, as the heat does. -/
 structure Rule (d : ℕ) where
   read : (Fin d → ℝ) → Curvature d →ₗ[ℝ] ℝ
-  same : ∀ A, IsFrameChange A → ∀ C k, read k (C.pull A) = read (A k) C
+  same : ∀ A, IsFrameChange A → ∀ C k, read k (C.pullback A) = read (A k) C
   size : ∀ (a : ℝ) k C, read (a • k) C = a ^ 2 * read k C
 
 theorem form_eq (u v : Fin d → ℝ) : minkowskiForm u v = ∑ i, minkowskiMatrix d i i * (u i * v i) := by
@@ -218,7 +218,7 @@ theorem eq_zero_of_frame (D : Curvature (m + 2))
 /-- **Boosts leave only the tide across the ray.** Curvature whose tide across the ray is zero is read as zero. -/
 theorem read_eq_zero (S : Rule (m + 2)) (D : Curvature (m + 2))
     (hD : ∀ s t, Across s → Across t → D.1 (ray m) s (ray m) t = 0) : S.read (ray m) D = 0 := by
-  set P := Curvature.pull (boost m)
+  set P := Curvature.pullback (boost m)
   have hP : ∀ X, S.read (ray m) (P X) = 4 * S.read (ray m) X := by
     intro X; rw [S.same _ boost_frame, boost_ray, S.size]; norm_num
   have key : P (P (P (P D))) - (15 / 4 : ℝ) • P (P (P D)) + (35 / 8 : ℝ) • P (P D) - (15 / 8 : ℝ) • P D + (1 / 4 : ℝ) • D = 0 := by
@@ -277,20 +277,20 @@ def wave (i j : Fin m) : Curvature (m + 2) :=
       simp only [tilt, Pi.add_apply, Pi.smul_apply, smul_eq_mul] <;> ring⟩
 
 /-- A quarter turn from `i` to `j`, both across the ray. -/
-def turn (i j : Fin m) : (Fin (m + 2) → ℝ) →ₗ[ℝ] (Fin (m + 2) → ℝ) where
+def rotation (i j : Fin m) : (Fin (m + 2) → ℝ) →ₗ[ℝ] (Fin (m + 2) → ℝ) where
   toFun u a := if a = i.succ.succ then u j.succ.succ else if a = j.succ.succ then -u i.succ.succ else u a
   map_add' u v := by ext a; simp only [Pi.add_apply]; split_ifs <;> ring
   map_smul' a u := by ext a; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; split_ifs <;> ring
 
-theorem turn_apply (i j : Fin m) (u : Fin (m + 2) → ℝ) (a) : turn i j u a =
+theorem turn_apply (i j : Fin m) (u : Fin (m + 2) → ℝ) (a) : rotation i j u a =
     if a = i.succ.succ then u j.succ.succ else if a = j.succ.succ then -u i.succ.succ else u a := rfl
 
-theorem turn_low (i j : Fin m) (u : Fin (m + 2) → ℝ) : turn i j u 0 = u 0 ∧ turn i j u 1 = u 1 := by
+theorem turn_low (i j : Fin m) (u : Fin (m + 2) → ℝ) : rotation i j u 0 = u 0 ∧ rotation i j u 1 = u 1 := by
   have h : ∀ k : Fin m, (1 : Fin (m + 2)) ≠ k.succ.succ := by intro k; simp [Fin.ext_iff]
   have h' : ∀ k : Fin m, (0 : Fin (m + 2)) ≠ k.succ.succ := by intro k; simp [Fin.ext_iff]
   constructor <;> simp [turn_apply, h, h']
 
-theorem turn_frame {i j : Fin m} : IsFrameChange (turn i j) := by
+theorem turn_frame {i j : Fin m} : IsFrameChange (rotation i j) := by
   intro u v
   rw [form_split, form_split, (turn_low i j u).1, (turn_low i j u).2, (turn_low i j v).1, (turn_low i j v).2]
   congr 1
@@ -302,7 +302,7 @@ theorem turn_frame {i j : Fin m} : IsFrameChange (turn i j) := by
     · subst hj; simp [hi]
     · simp [hi, hj, Equiv.swap_apply_of_ne_of_ne hi hj]
 
-theorem turn_ray (i j : Fin m) : turn i j (ray m) = ray m := by
+theorem turn_ray (i j : Fin m) : rotation i j (ray m) = ray m := by
   ext a
   rw [turn_apply, ray_succ, ray_succ]
   split_ifs with h1 h2
@@ -311,7 +311,7 @@ theorem turn_ray (i j : Fin m) : turn i j (ray m) = ray m := by
   · rfl
 
 theorem tilt_turn {i j : Fin m} (hij : i ≠ j) (u v : Fin (m + 2) → ℝ) :
-    tilt i (turn i j u) (turn i j v) = tilt j u v ∧ tilt j (turn i j u) (turn i j v) = -tilt i u v := by
+    tilt i (rotation i j u) (rotation i j v) = tilt j u v ∧ tilt j (rotation i j u) (rotation i j v) = -tilt i u v := by
   simp only [tilt, (turn_low i j u).1, (turn_low i j u).2, (turn_low i j v).1, (turn_low i j v).2, turn_apply,
     Fin.succ_inj, ite_true, hij.symm, ite_false]
   exact ⟨trivial, by ring⟩
@@ -319,11 +319,11 @@ theorem tilt_turn {i j : Fin m} (hij : i ≠ j) (u v : Fin (m + 2) → ℝ) :
 /-- **Turns leave only the trace.** A mixed tide is read as zero, and every direction across the ray is read alike. -/
 theorem read_wave (S : Rule (m + 2)) {i j : Fin m} (hij : i ≠ j) :
     S.read (ray m) (wave i j) = 0 ∧ S.read (ray m) (wave i i) = S.read (ray m) (wave j j) := by
-  have h1 : (wave i j).pull (turn i j) = -wave i j := by
+  have h1 : (wave i j).pullback (rotation i j) = -wave i j := by
     apply Subtype.ext; funext u v w z
     change (tilt i _ _ * tilt j _ _ + tilt j _ _ * tilt i _ _) / 8 = -((tilt i u v * tilt j w z + tilt j u v * tilt i w z) / 8)
     rw [(tilt_turn hij u v).1, (tilt_turn hij u v).2, (tilt_turn hij w z).1, (tilt_turn hij w z).2]; ring
-  have h2 : (wave i i).pull (turn i j) = wave j j := by
+  have h2 : (wave i i).pullback (rotation i j) = wave j j := by
     apply Subtype.ext; funext u v w z
     change (tilt i _ _ * tilt i _ _ + tilt i _ _ * tilt i _ _) / 8 = (tilt j u v * tilt j w z + tilt j u v * tilt j w z) / 8
     rw [(tilt_turn hij u v).1, (tilt_turn hij w z).1]
@@ -443,8 +443,8 @@ theorem mirror_frame {u : Fin d → ℝ} (hu : minkowskiForm u u ≠ 0) : IsFram
   ring
 
 /-- The focusing does not depend on the frame. -/
-theorem focusing_pull {A : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ)} (hA : IsFrameChange A) (C : Curvature d) (k : Fin d → ℝ) :
-    (C.pull A).focusing k = C.focusing (A k) := by
+theorem focusing_pullback {A : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ)} (hA : IsFrameChange A) (C : Curvature d) (k : Fin d → ℝ) :
+    (C.pullback A).focusing k = C.focusing (A k) := by
   set M := LinearMap.toMatrix' A
   set g := minkowskiMatrix d
   have hAe : ∀ i, A (basisVec i) = ∑ j, M j i • basisVec j := by
@@ -471,7 +471,7 @@ theorem focusing_pull {A : (Fin d → ℝ) →ₗ[ℝ] (Fin d → ℝ)} (hA : Is
     rw [← congrFun (congrFun h2 i) j, Matrix.mul_apply]
     refine sum_congr rfl fun a _ => ?_
     simp only [g, minkowskiMatrix, mul_diagonal, diagonal_apply_eq, transpose_apply]; ring
-  have h6 : ∀ a, (C.pull A).1 (basisVec a) k (basisVec a) k =
+  have h6 : ∀ a, (C.pullback A).1 (basisVec a) k (basisVec a) k =
       ∑ i, ∑ j, M i a * (M j a * C.along (A k) (basisVec i) (basisVec j)) := by
     intro a
     change C.along (A k) (A (basisVec a)) (A (basisVec a)) = _
@@ -543,7 +543,7 @@ theorem Rule.eq_focusing (hd : 3 ≤ d) (S : Rule d) :
       rw [hur, huu, show 2 * -minkowskiForm r k / (-2 * minkowskiForm r k) = 1 by field_simp, one_smul]
       abel
     have hA := mirror_frame hu
-    rw [← hm, ← S.same _ hA, hc, focusing_pull hA]
+    rw [← hm, ← S.same _ hA, hc, focusing_pullback hA]
 
 /-- The focusing itself is such a rule. -/
 def focusRule (d : ℕ) (a : ℝ) : Rule d where
@@ -555,7 +555,7 @@ def focusRule (d : ℕ) (a : ℝ) : Rule d where
       map_smul' := fun b C => by
         change a * ∑ i, _ * (b * C.1 _ _ _ _) = b * (a * ∑ i, _ * C.1 _ _ _ _)
         simp only [mul_sum]; exact sum_congr rfl fun i _ => by ring }
-  same A hA C k := by change a * _ = a * _; rw [focusing_pull hA]
+  same A hA C k := by change a * _ = a * _; rw [focusing_pullback hA]
   size b k C := by change a * _ = b ^ 2 * (a * _); rw [focusing_smul]; ring
 
 /-- Every symmetric matrix is, along light, the focusing of some curvature. -/

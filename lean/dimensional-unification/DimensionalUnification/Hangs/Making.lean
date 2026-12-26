@@ -3,27 +3,26 @@ import Mathlib
 /-!
 # How the one state changes when a record is made
 
-There is one wave, and no recorder beside it. A record is made when one reading of the wave comes to show another reading of the
-**same** wave. Each alternative turns the whole in its own way (`Making.turn`), so what the wave is decides how it changes.
+There is one wave, and no recorder beside it. A record is made when one reading of the wave comes to show another reading of the **same** wave. Each
+alternative applies its own isometry to the whole (`Making.turn`), as in a controlled unitary, so what the wave is decides how it changes.
 
 * `norm_make`, `make_injective`: nothing is lost. The whole wave is still there, and the change could be undone.
 * `shown_make`: afterwards the one reading shows the other, with the same weight for each alternative.
 * `make_ne`: **no record is free.** If the reading shows anything, the whole is no longer what it was.
-* `next_reading`, `next_unchanged_iff`: **the record colours what comes next.** Any later reading that does not look at the record has
-  lost the interference between the alternatives, and nothing else. It is unchanged exactly when they did not interfere.
+* `next_reading`, `next_unchanged_iff`: **the record changes what comes next.** Any later reading that does not look at the record has lost the
+  interference between the alternatives, and nothing else. It is unchanged exactly when they did not interfere.
 
 **A history of records** (`History`): each change is made by the state that the last one left. Nothing outside drives it.
 * `History.independent`: if each record is new, every state is independent of all those before it. So the whole never comes back
   (`History.never_returns`). That is an order, before and after, with no clock, though each change could be undone.
-* `History.infinite`: such a history needs a whole with infinitely many dimensions.
-* `Mutual.unending` is one for the prime modes, in which each record is of another mode, and `Mutual.unending_coloured` shows that its
-  records do change what is read next.
+* `History.infinite`: such an evolution needs a whole with infinitely many dimensions.
+* `Mutual.unending` is one for the prime modes, in which each record is of another mode, and `Mutual.unending_coloured` shows that its records do
+  change what is read next.
 
 This is a bridge to von Neumann's account of measurement, with the apparatus taken inside the one state.
 
-**Not shown.** Which way each alternative turns the whole is given. So is when a record is made: that should be alignment
-(`Alignment`). The wave keeps every alternative, and nothing here says why one of them is met. The label `n` of a history only orders
-it.
+**Not shown.** The isometry of each alternative is given. So is when a record is made: that should be alignment (`Alignment`). The wave keeps every
+alternative, and nothing here says why one of them is met. The index `n` of a history only orders it.
 -/
 
 namespace DimensionalUnification.Made
@@ -36,7 +35,7 @@ variable {𝓗 ι : Type*} [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗
 
 local notation "⟪" x ", " y "⟫" => inner ℂ x y
 
-/-- **A reading of the one state.** It splits the state into alternatives that do not overlap. -/
+/-- **A reading of the one state**: a projective measurement. It splits the state into orthogonal parts, one for each result. -/
 structure Reading (𝓗 ι : Type*) [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [Fintype ι] where
   /-- The part of the state in which alternative `i` is read. -/
   at_ : ι → 𝓗 →ₗ[ℂ] 𝓗
@@ -50,8 +49,8 @@ omit [DecidableEq ι] in
 theorem Reading.orth (R : Reading 𝓗 ι) {i j : ι} (h : i ≠ j) {x y : 𝓗} (hx : R.at_ i x = x) (hy : R.at_ j y = y) : ⟪x, y⟫ = 0 := by
   rw [← hx, ← hy, R.symm, R.other i j y h, inner_zero_right]
 
-/-- **The making of a record.** `what` and `shown` are two readings of the same state. Each alternative of the first turns the whole
-in its own way, so that the second comes to show it. -/
+/-- **The making of a record**: a controlled unitary. `what` and `shown` are two readings of the same state. Each result of the first applies its
+own isometry to the whole, so that the second comes to show it. -/
 structure Making (𝓗 ι : Type*) [NormedAddCommGroup 𝓗] [InnerProductSpace ℂ 𝓗] [Fintype ι] where
   what : Reading 𝓗 ι
   shown : Reading 𝓗 ι
@@ -135,8 +134,8 @@ theorem make_ne {x : 𝓗} (h : M.Blank x) {i : ι} (hi : i ≠ M.blank) (hx : M
   rw [e, ← h, M.shown.other i _ x hi, eq_comm, h] at h1
   exact hx ((M.turn i).injective (h1.trans (map_zero _).symm))
 
-/-- **What comes next is coloured by the record.** `Q` is a later reading that does not look at the record. The interference between
-the alternatives has gone from it, and nothing else has. -/
+/-- **What comes next is changed by the record.** `Q` is a later reading that does not look at the record. The interference between the alternatives
+has gone from it, and nothing else has: this is decoherence. -/
 theorem next_reading {x : 𝓗} (h : M.Blank x) {Q : 𝓗 →ₗ[ℂ] 𝓗} (hs : ∀ i y, Q (M.shown.at_ i y) = M.shown.at_ i (Q y))
     (ht : ∀ i y, Q (M.turn i y) = M.turn i (Q y)) :
     ⟪M.make x, Q (M.make x)⟫ = ⟪x, Q x⟫ - ∑ i, ∑ j ∈ univ.erase i, ⟪M.what.at_ i x, Q (M.what.at_ j x)⟫ := by

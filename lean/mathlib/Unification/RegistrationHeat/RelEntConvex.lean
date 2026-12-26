@@ -339,95 +339,58 @@ theorem ovl_row (ρ σ : DensityMatrix ι) (i : ι) : ∑ j, ‖ovl ρ σ i j‖
   rw [star_mul, star_star, Matrix.mul_assoc, ← Matrix.mul_assoc σ.isHermitian.eigenvectorUnitary.val,
     hV, Matrix.one_mul, hU']
 
-/-- Trace pairing of `A` against `spectralMap hB g` expands in the unitary overlap `C = U_Aᴴ U_B`. -/
-theorem re_trace_mul_spectralMap_gen {A B : Matrix ι ι ℂ}
-    (hA : A.IsHermitian) (hB : B.IsHermitian) (g : ℝ → ℝ) :
-    let C : Matrix ι ι ℂ := star hA.eigenvectorUnitary.val * hB.eigenvectorUnitary.val
-    ((A * spectralMap hB g).trace).re =
-      ∑ i : ι, ∑ j : ι, hA.eigenvalues i * g (hB.eigenvalues j) * ‖C i j‖ ^ 2 := by
-  dsimp only
+/-- Two spectral functions pair through the unitary overlap `C = U_Aᴴ U_B`. -/
+theorem re_trace_spectralMap_mul_spectralMap {A B : Matrix ι ι ℂ}
+    (hA : A.IsHermitian) (hB : B.IsHermitian) (f g : ℝ → ℝ) :
+    ((spectralMap hA f * spectralMap hB g).trace).re = ∑ i : ι, ∑ j : ι,
+      f (hA.eigenvalues i) * g (hB.eigenvalues j) *
+        ‖(star hA.eigenvectorUnitary.val * hB.eigenvectorUnitary.val) i j‖ ^ 2 := by
   set U : Matrix ι ι ℂ := hA.eigenvectorUnitary.val
   set V : Matrix ι ι ℂ := hB.eigenvectorUnitary.val
-  set C : Matrix ι ι ℂ := star U * V
+  set C : Matrix ι ι ℂ := star U * V with hC
   set p := hA.eigenvalues
   set q := hB.eigenvalues
-  have hspecA : A = U * Matrix.diagonal (RCLike.ofReal ∘ p) * star U := by
-    simpa [Unitary.conjStarAlgAut_apply] using hA.spectral_theorem
-  have hCstar : star C = star V * U := by
-    simp [C, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_mul]
-  have htr : (A * spectralMap hB g).trace =
-      (Matrix.diagonal (RCLike.ofReal ∘ p) * C *
+  have hCstar : star C = star V * U := by rw [hC, star_mul, star_star]
+  have htr : (spectralMap hA f * spectralMap hB g).trace =
+      (Matrix.diagonal (fun k => (f (p k) : ℂ)) * C *
         Matrix.diagonal (fun k => (g (q k) : ℂ)) * star C).trace := by
-    change (A * (V * Matrix.diagonal (fun k => (g (q k) : ℂ)) * star V)).trace = _
-    rw [hspecA]
-    have h1 : (U * Matrix.diagonal (RCLike.ofReal ∘ p) * star U *
-        (V * Matrix.diagonal (fun k => (g (q k) : ℂ)) * star V)).trace =
-        (star V * (U * Matrix.diagonal (RCLike.ofReal ∘ p) * (star U * V) *
-        Matrix.diagonal (fun k => (g (q k) : ℂ)))).trace := by
-      rw [← Matrix.mul_assoc, Matrix.trace_mul_comm _ (star V)]
-      simp only [Matrix.mul_assoc]
-    rw [h1]
-    have h2 : star V * (U * Matrix.diagonal (RCLike.ofReal ∘ p) * (star U * V) *
-        Matrix.diagonal (fun k => (g (q k) : ℂ))) =
-        star C * (Matrix.diagonal (RCLike.ofReal ∘ p) * C *
-        Matrix.diagonal (fun k => (g (q k) : ℂ))) := by
-      rw [hCstar]
-      simp only [C, Matrix.mul_assoc]
-    rw [h2, Matrix.trace_mul_comm]
+    change (U * Matrix.diagonal (fun k => (f (p k) : ℂ)) * star U *
+      (V * Matrix.diagonal (fun k => (g (q k) : ℂ)) * star V)).trace = _
+    rw [Matrix.mul_assoc U, Matrix.mul_assoc U, Matrix.trace_mul_comm U, hCstar, hC]
+    simp only [Matrix.mul_assoc]
   rw [htr]
   simp only [Matrix.trace, Matrix.diag, Complex.re_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Matrix.mul_apply, Complex.re_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   simp only [Matrix.mul_diagonal, Matrix.diagonal_mul, Matrix.star_eq_conjTranspose,
-    Matrix.conjTranspose_apply, Function.comp_apply, RCLike.ofReal_eq_complex_ofReal]
-  have hterm : (p i : ℂ) * C i j * (g (q j) : ℂ) * star (C i j) =
-      ((p i * g (q j) * ‖C i j‖ ^ 2 : ℝ) : ℂ) := by
-    have hnorm : C i j * star (C i j) = ((‖C i j‖ ^ 2 : ℝ) : ℂ) := by
-      rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
-    calc
-      (p i : ℂ) * C i j * (g (q j) : ℂ) * star (C i j)
-          = (p i : ℂ) * (g (q j) : ℂ) * (C i j * star (C i j)) := by ring
-      _ = (p i : ℂ) * (g (q j) : ℂ) * ((‖C i j‖ ^ 2 : ℝ) : ℂ) := by rw [hnorm]
-      _ = ((p i * g (q j) * ‖C i j‖ ^ 2 : ℝ) : ℂ) := by push_cast; ring
-  rw [hterm, Complex.ofReal_re]
+    Matrix.conjTranspose_apply]
+  have hnorm : C i j * star (C i j) = ((‖C i j‖ ^ 2 : ℝ) : ℂ) := by
+    rw [Complex.star_def, Complex.mul_conj, Complex.normSq_eq_norm_sq]
+  rw [show (f (p i) : ℂ) * C i j * (g (q j) : ℂ) * star (C i j) =
+      (f (p i) : ℂ) * (g (q j) : ℂ) * (C i j * star (C i j)) by ring, hnorm]
+  norm_cast
+
+/-- A Hermitian matrix is its own spectral function. -/
+theorem spectralMap_id {A : Matrix ι ι ℂ} (hA : A.IsHermitian) :
+    spectralMap hA (fun x => x) = A := by
+  conv_rhs => rw [hA.spectral_theorem]
+  rfl
 
 /-- `Re Tr(A * g(A)) = ∑ i, λ_i * g(λ_i)`. -/
 theorem re_trace_self_mul_spectralMap_gen {A : Matrix ι ι ℂ} (hA : A.IsHermitian) (g : ℝ → ℝ) :
     ((A * spectralMap hA g).trace).re = ∑ i : ι, hA.eigenvalues i * g (hA.eigenvalues i) := by
-  set U : Matrix ι ι ℂ := hA.eigenvectorUnitary.val
-  set p := hA.eigenvalues
-  have hUU : star U * U = 1 := hA.eigenvectorUnitary.2.1
-  have hspecA : A = U * Matrix.diagonal (RCLike.ofReal ∘ p) * star U := by
-    simpa [Unitary.conjStarAlgAut_apply] using hA.spectral_theorem
-  have htr : (A * spectralMap hA g).trace =
-      (Matrix.diagonal (RCLike.ofReal ∘ p) * Matrix.diagonal (fun k => (g (p k) : ℂ))).trace := by
-    calc
-      (A * spectralMap hA g).trace
-          = (U * Matrix.diagonal (RCLike.ofReal ∘ p) * (star U * U) *
-              Matrix.diagonal (fun k => (g (p k) : ℂ)) * star U).trace := by
-                change (A * (U * Matrix.diagonal (fun k => (g (p k) : ℂ)) * star U)).trace = _
-                rw [hspecA]
-                simp only [Matrix.mul_assoc]
-      _ = (U * (Matrix.diagonal (RCLike.ofReal ∘ p) *
-              Matrix.diagonal (fun k => (g (p k) : ℂ))) * star U).trace := by
-                rw [hUU, Matrix.mul_one]; simp only [Matrix.mul_assoc]
-      _ = (star U * U * (Matrix.diagonal (RCLike.ofReal ∘ p) *
-              Matrix.diagonal (fun k => (g (p k) : ℂ)))).trace := by
-                rw [Matrix.trace_mul_comm _ (star U)]; simp only [Matrix.mul_assoc]
-      _ = _ := by rw [hUU, Matrix.one_mul]
-  rw [htr, Matrix.diagonal_mul_diagonal, Matrix.trace_diagonal, Complex.re_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  simp only [Function.comp_apply, RCLike.ofReal_eq_complex_ofReal]
-  have : ((p i : ℂ) * (g (p i) : ℂ)) = ((p i * g (p i) : ℝ) : ℂ) := by push_cast; ring
-  rw [this, Complex.ofReal_re]
-
+  have h := re_trace_spectralMap_mul_spectralMap hA hA (fun x => x) g
+  rw [spectralMap_id, show star hA.eigenvectorUnitary.val * hA.eigenvectorUnitary.val = 1 from
+    hA.eigenvectorUnitary.2.1] at h
+  simpa [Matrix.one_apply, apply_ite norm, ite_pow] using h
 
 /-- `Re tr(ρ g(σ)) = Σ_{ij} p_i g(q_j) |⟨u_i, v_j⟩|²`. -/
 theorem re_trace_mul_spectralMap (ρ σ : DensityMatrix ι) (g : ℝ → ℝ) :
     ((ρ.mat * spectralMap σ.isHermitian g).trace).re = ∑ i, ∑ j,
-      ρ.isHermitian.eigenvalues i * g (σ.isHermitian.eigenvalues j) * ‖ovl ρ σ i j‖ ^ 2 :=
-  re_trace_mul_spectralMap_gen ρ.isHermitian σ.isHermitian g
+      ρ.isHermitian.eigenvalues i * g (σ.isHermitian.eigenvalues j) * ‖ovl ρ σ i j‖ ^ 2 := by
+  have h := re_trace_spectralMap_mul_spectralMap ρ.isHermitian σ.isHermitian (fun x => x) g
+  rwa [spectralMap_id] at h
 
 /-- `Re tr(ρ g(ρ)) = Σ_i p_i g(p_i)`. -/
 theorem re_trace_self_mul_spectralMap (ρ : DensityMatrix ι) (g : ℝ → ℝ) :

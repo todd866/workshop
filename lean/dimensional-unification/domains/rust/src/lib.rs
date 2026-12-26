@@ -8,6 +8,7 @@ pub mod machine_learning;
 pub mod metric_graph_gravity;
 pub mod molecular_bio;
 pub mod neurophysiology;
+pub mod one_setting_saturation;
 pub mod quantum_chemistry;
 pub mod quantum_error_correction;
 pub mod quantum_horizon;

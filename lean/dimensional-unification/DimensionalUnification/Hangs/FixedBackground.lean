@@ -16,10 +16,10 @@ there is no gravity.
 * `limit_without_gravity`: on a stage every view can be thermal at the Unruh temperature, take in the energy that crosses, and stay
   under `η × area`, while Einstein's equation fails for every `Λ`.
 
-With the premise in, `WholeReadings` gets gravity: area and what is registered are two readings of one whole, so one constant ties
-them, and Einstein's equation holds exactly when nothing is wasted. There "read from the whole" is made exact as "adds over
-independent doings, and never falls when the whole's energy grows". `Levels` finds a limit of this kind in the prime modes. That the
-area of a horizon is that limit is the premise, made exact.
+With the premise in, `WholeReadings` gets gravity: area and what is registered are two readings of one whole, so one constant ties them, and
+Einstein's equation holds exactly when nothing is wasted. There "read from the whole" is made exact as "adds over independent excitations, and never
+falls when the whole's energy grows". `Levels` finds a limit of this kind in the prime modes. That the area of a horizon is that limit is the
+premise, made exact.
 -/
 
 namespace DimensionalUnification.FixedBackground

@@ -61,8 +61,7 @@ registrar: the capacity is `ln 2 ×` the registrars the cross-section holds at e
   `k ↦ t k`. `balance_finite_trivial`: with finite records the balance holds only with zero bits
   and `δA = 0` on every null generator.
 * (capstone) `einstein_iff_deficit_eq_merged`, `einstein_of_saturated_mergeFree`,
-  `einstein_of_horizonSaturated_mergeFree`, `einstein_iff_saturated_of_mergeFree`,
-  `einstein_iff_mergeFree_of_saturated`: composed with `balance_iff_einstein`. The named forms of
+  `einstein_iff_saturated_of_mergeFree`: composed with `balance_iff_einstein`. The named forms of
   the two inputs are `HorizonCut.HorizonSaturated` and `HorizonCut.HorizonMergeFree`.
 * (σ) `couplingConstant_density`, `couplingConstant_rescale`: `σ` enters the field equation only
   through `ħ σ`; rescaling `ħ ↦ λ ħ`, `σ ↦ σ / λ` changes nothing.
@@ -72,7 +71,7 @@ registrar: the capacity is `ln 2 ×` the registrars the cross-section holds at e
 (`entropy_le` as a hypothesis) is the capacity of a physical record; by
 `deltaA_eq_zero_of_finite` the capstone needs one wherever `δA ≠ 0`. A value of `σ`. (That the
 hypotheses of the capstone can hold together with nonzero bits is shown in
-`RegistrationHeat/Witness.lean`, `capstone_inhabited`.)
+`RegistrationHeat/MergingHorizon.lean`, `merging_inhabited`.)
 -/
 
 namespace Unification.RegistrationCore
@@ -86,6 +85,11 @@ noncomputable section
 section Push
 
 variable {Ω Ω' : Type*} [Fintype Ω] [Fintype Ω'] [DecidableEq Ω']
+
+theorem pushDist_id' (p : ProbDist Ω') : pushDist (fun b => b) p = p := by
+  ext y
+  rw [pushDist_prob, Finset.filter_eq']
+  simp
 
 /-- **THEOREM** (entropy is kept exactly when nothing is merged). `H(f₊ p) = H(p)` exactly when
 `f` is injective on the support of `p`. -/
@@ -615,33 +619,15 @@ theorem deltaA_eq_zero_of_finite
       (Hc.pencil k).hist.cap (Hc.pencil k).q = Real.log b) :
     ∀ k, IsNull k → H.deltaA k = 0 := by
   intro k hk
-  by_contra hA
-  set S : Set ℝ := Set.range (fun ab : ℕ × ℕ => Real.log ab.2 - Real.log ab.1)
-  have hS : S.Countable := Set.countable_range _
-  set g : ℝ → ℝ := fun s => Real.log 2 * (C.σ * (Real.exp (2 * s) * H.deltaA k))
-  have hmaps : Set.MapsTo g Set.univ S := by
-    intro s _
-    have ht : Real.exp s ≠ 0 := (Real.exp_pos s).ne'
-    obtain ⟨htk, hδ⟩ := deltaA_smul H hk ht
-    obtain ⟨a, b, ha, hb⟩ := hfin _ htk
-    have hg := Hc.growth_eq htk
-    rw [ha, hb, hδ] at hg
-    refine ⟨(a, b), ?_⟩
-    simp only [g]
-    rw [hg, show Real.exp (2 * s) = Real.exp s ^ 2 by
-      rw [← Real.exp_nat_mul]; norm_num]
-  have hinj : Set.InjOn g Set.univ := by
-    intro s₁ _ s₂ _ h
-    have hc : Real.log 2 * C.σ * H.deltaA k ≠ 0 :=
-      mul_ne_zero (mul_ne_zero (Real.log_pos one_lt_two).ne' C.σ_pos.ne') hA
-    have : Real.exp (2 * s₁) = Real.exp (2 * s₂) := by
-      have h' : (Real.log 2 * C.σ * H.deltaA k) * Real.exp (2 * s₁) =
-          (Real.log 2 * C.σ * H.deltaA k) * Real.exp (2 * s₂) := by
-        simp only [g] at h; linarith
-      exact mul_left_cancel₀ hc h'
-    have := Real.exp_injective this
-    linarith
-  exact Cardinal.not_countable_real (hmaps.countable_of_injOn hinj hS)
+  have := eq_zero_of_countable_ray (Set.countable_range fun ab : ℕ × ℕ => Real.log ab.2 - Real.log ab.1)
+    (c := Real.log 2 * (C.σ * H.deltaA k)) fun t ht => by
+      obtain ⟨htk, hδ⟩ := deltaA_smul H hk ht
+      obtain ⟨a, b, ha, hb⟩ := hfin _ htk
+      have hg := Hc.growth_eq htk
+      rw [ha, hb, hδ] at hg
+      exact ⟨(a, b), hg.trans (by ring)⟩
+  exact (mul_eq_zero.1 ((mul_eq_zero.1 this).resolve_left (Real.log_pos one_lt_two).ne')).resolve_left
+    C.σ_pos.ne'
 
 /-- **THEOREM** (what the finite case leaves). With finite records on every null pencil, the
 balance holds only where nothing is lost and the area does not change on any null generator. -/
@@ -680,9 +666,7 @@ theorem einstein_iff_deficit_eq_merged {M : Type*} (hd : 3 ≤ d) (F : Spacetime
     (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible)
     (Hc : ∀ x, HorizonCut (L x) (C x))
     (hs : ∀ x k, IsNull k → (Hc x).SaturatedStart k) :
-    (∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x) ↔
+    F.FieldEquation σ ↔
       ∀ x k, IsNull k → (Hc x).deficitStop k = (Hc x).merged k :=
   (balance_iff_einstein hd F L C hσ hCσ hR).symm.trans
     (forall_congr' fun x => (Hc x).balance_iff (hs x))
@@ -697,9 +681,7 @@ theorem einstein_of_saturated_mergeFree {M : Type*} (hd : 3 ≤ d) (F : Spacetim
     (Hc : ∀ x, HorizonCut (L x) (C x))
     (h : ∀ x k, IsNull k →
       (Hc x).SaturatedStart k ∧ (Hc x).SaturatedStop k ∧ (Hc x).MergeFree k) :
-    ∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x :=
+    F.FieldEquation σ :=
   (balance_iff_einstein hd F L C hσ hCσ hR).1 fun x =>
     (Hc x).balance_of_saturated_mergeFree (h x)
 
@@ -713,44 +695,10 @@ theorem einstein_iff_saturated_of_mergeFree {M : Type*} (hd : 3 ≤ d)
     (Hc : ∀ x, HorizonCut (L x) (C x))
     (hs : ∀ x k, IsNull k → (Hc x).SaturatedStart k)
     (hm : ∀ x k, IsNull k → (Hc x).MergeFree k) :
-    (∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x) ↔
+    F.FieldEquation σ ↔
       ∀ x k, IsNull k → (Hc x).SaturatedStop k :=
   (balance_iff_einstein hd F L C hσ hCσ hR).symm.trans
     (forall_congr' fun x => (Hc x).balance_iff_saturated_of_mergeFree (hs x) (hm x))
-
-/-- **THEOREM** (capstone, saturated horizon). Hypotheses 1–4 of
-`einstein_iff_deficit_eq_merged`, and every null pencil's record saturated at its end (named):
-Einstein's equation holds exactly when no null pencil's record merges. -/
-theorem einstein_iff_mergeFree_of_saturated {M : Type*} (hd : 3 ≤ d)
-    (F : SpacetimeHorizonField M d)
-    (L : ∀ x, LostRegistrars (F.horizon x) ι) (C : ∀ x, CrossSection (F.horizon x)) {σ : ℝ}
-    (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible)
-    (Hc : ∀ x, HorizonCut (L x) (C x))
-    (hs : ∀ x k, IsNull k → (Hc x).SaturatedStart k)
-    (hq : ∀ x k, IsNull k → (Hc x).SaturatedStop k) :
-    (∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x) ↔
-      ∀ x k, IsNull k → (Hc x).MergeFree k :=
-  (balance_iff_einstein hd F L C hσ hCσ hR).symm.trans
-    (forall_congr' fun x => (Hc x).balance_iff_mergeFree_of_saturated (hs x) (hq x))
-
-/-- **THEOREM** (capstone in the named hypotheses). Hypotheses 1–3 of
-`einstein_iff_deficit_eq_merged`, `HorizonSaturated` and `HorizonMergeFree` at every point:
-Einstein's equation with some `Λ` and coupling `2π / (ħ σ ln 2)` holds at every point. -/
-theorem einstein_of_horizonSaturated_mergeFree {M : Type*} (hd : 3 ≤ d)
-    (F : SpacetimeHorizonField M d)
-    (L : ∀ x, LostRegistrars (F.horizon x) ι) (C : ∀ x, CrossSection (F.horizon x)) {σ : ℝ}
-    (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible)
-    (Hc : ∀ x, HorizonCut (L x) (C x)) (hS : ∀ x, (Hc x).HorizonSaturated)
-    (hM : ∀ x, (Hc x).HorizonMergeFree) :
-    ∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x :=
-  einstein_of_saturated_mergeFree hd F L C hσ hCσ hR Hc fun x k hk =>
-    ⟨(hS x k hk).1, (hS x k hk).2, hM x k hk⟩
 
 end Capstone
 
@@ -807,7 +755,5 @@ end Unification.RegistrationCore.HorizonPencil
 #print axioms Unification.RegistrationCore.HorizonPencil.einstein_iff_deficit_eq_merged
 #print axioms Unification.RegistrationCore.HorizonPencil.einstein_of_saturated_mergeFree
 #print axioms Unification.RegistrationCore.HorizonPencil.einstein_iff_saturated_of_mergeFree
-#print axioms Unification.RegistrationCore.HorizonPencil.einstein_iff_mergeFree_of_saturated
-#print axioms Unification.RegistrationCore.HorizonPencil.einstein_of_horizonSaturated_mergeFree
 #print axioms Unification.RegistrationCore.HorizonPencil.couplingConstant_density
 #print axioms Unification.RegistrationCore.HorizonPencil.couplingConstant_rescale

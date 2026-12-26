@@ -120,20 +120,15 @@ theorem condEntropy_le_push (J : ProbDist (α × β)) (f : α → γ) [Decidable
       simp only [zero_mul, neg_zero, zero_add, sub_zero, ht]
       exact div_nonneg (mul_nonneg (P.nonneg _) (K.nonneg _)) (Q.nonneg _)
     · have hPp : 0 < P.prob x.1 := hpos.trans_le (hJP x)
-      have hKp : 0 < K.prob (F x) := hpos.trans_le (hJK x)
       have hQp : 0 < Q.prob (f x.1) := hPp.trans_le (hPQ x.1)
-      have hr : 0 < P.prob x.1 * K.prob (F x) / (J.prob x * Q.prob (f x.1)) := by positivity
-      have hlog := Real.log_le_sub_one_of_pos hr
-      rw [Real.log_div (by positivity) (by positivity), Real.log_mul hPp.ne' hKp.ne',
-        Real.log_mul hpos.ne' hQp.ne'] at hlog
-      have h2 := mul_le_mul_of_nonneg_left hlog hpos.le
-      have h3 : J.prob x * (P.prob x.1 * K.prob (F x) / (J.prob x * Q.prob (f x.1)) - 1) =
-          t x - J.prob x := by
-        simp only [ht]; field_simp
-      change -(J.prob x * Real.log (J.prob x / P.prob x.1)) ≤
-        -(J.prob x * Real.log (K.prob (F x) / Q.prob (f x.1))) + (t x - J.prob x)
-      rw [Real.log_div hpos.ne' hPp.ne', Real.log_div hKp.ne' hQp.ne']
-      nlinarith
+      have hb : J.prob x ≤ K.prob (F x) / Q.prob (f x.1) :=
+        (hJK x).trans (le_div_self (K.nonneg _) hQp (Q.prob_le_one _))
+      have h := (gibbs_term hpos.le (hJP x) hb).1
+      rw [Real.negMulLog, ← mul_div_assoc] at h
+      change -(J.prob x * Real.log (J.prob x / P.prob x.1)) ≤ -(J.prob x * Real.log (K.prob (F x) / Q.prob (f x.1))) + (t x - J.prob x)
+      rw [Real.log_div hpos.ne' hPp.ne']
+      simp only [ht]
+      linarith
   -- The Gibbs terms sum to at most one.
   have hsumK : ∀ a, ∑ b, K.prob (f a, b) = Q.prob (f a) := fun a => by
     rw [hQ]; unfold fstDist; rw [pushDist_fst_prob]
@@ -443,11 +438,6 @@ section Counterexample
 
 variable {ι β : Type*} [Fintype ι] [DecidableEq ι] [Fintype β] [DecidableEq β]
 
-theorem pushDist_id' (p : ProbDist β) : pushDist (fun b => b) p = p := by
-  ext y
-  rw [pushDist_prob, Finset.filter_eq']
-  simp
-
 /-- The law of a label together with a copy of it. -/
 def copyJoint (p : ProbDist β) : ProbDist (β × β) := pushDist (fun b => (b, b)) p
 
@@ -659,9 +649,7 @@ theorem entropy_le_area_of_einstein {M : Type*} (hd : 3 ≤ d) (F : SpacetimeHor
     (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible)
     (Hc : ∀ x, HorizonCut (L x) (C x)) {V : Type*} [Fintype V] [DecidableEq V]
     (Qh : ∀ x, QuantumHorizonCut (Hc x) V)
-    (hE : ∃ Λ : ℝ, ∀ x : M,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x) :
+    (hE : F.FieldEquation σ) :
     ∀ x k, IsNull k → (Qh x).entropyProduced k ≤ Real.log 2 * (σ * (F.horizon x).deltaA k) := by
   intro x k hk
   have hB := (balance_iff_einstein hd F L C hσ hCσ hR).2 hE x

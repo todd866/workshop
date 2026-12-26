@@ -1,0 +1,12 @@
+[package]
+name = "non3d-physics"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-std simulation lab testing four non-3D physics sectors (>3D neutrinos, >3D Bell/CHSH entanglement, 2D horizon-capped vacuum energy, 2D Fibonacci anyon braiding)"
+license = "MIT"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

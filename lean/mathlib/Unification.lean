@@ -295,6 +295,7 @@ import Unification.Handover
 import Unification.RegistrationHeat.AreaMetricLorentz
 import Unification.RegistrationHeat.LinkCrofton
 import Unification.RegistrationHeat.LinkMetricField
+import Unification.RegistrationHeat.AreaFormDimension
 import Unification.RegistrationHeat.AlignmentThreshold
 import Unification.RegistrationHeat.AlignmentDensity
 import Unification.RegistrationHeat.FoldThermo
@@ -320,6 +321,7 @@ import Unification.Geometry.NormalJet
 import Unification.RegistrationHeat.BoostedDeficit
 import Unification.RegistrationHeat.RindlerModes
 import Unification.RegistrationHeat.LinkCone
+import Unification.RegistrationHeat.LinkGaussian
 import Unification.RegistrationHeat.LinkMetric
 import Unification.RegistrationHeat.InfiniteLadder
 import Unification.RegistrationHeat.Ball
@@ -582,6 +584,11 @@ import Unification.BlowupOctaves
 import Unification.EffectiveDimensionOrbits
 import Unification.LambdaOrbits
 import Unification.LambdaWitness
+import Unification.ChiralLattice.Gauge
+import Unification.ChiralLattice.Spectrum
+import Unification.ChiralLattice.Anomaly
+import Unification.ChiralLattice.PairedLattice
+import Unification.ChiralLattice.Reading
 import Unification.PhaseSlipClock
 import Unification.SurprisalUniqueness
 import Unification.ModularTime
@@ -631,3 +638,7 @@ import Unification.PrimeDuality
 import Unification.PrimeCollapse
 import Unification.OscillatorLogic
 import Unification.PhaseLogic
+import Unification.DeSitterM.Potential
+import Unification.DeSitterM.Minimum
+import Unification.DeSitterM.Frontier
+import Unification.DeSitterM.WholeRead

@@ -51,14 +51,14 @@ theorem loses_nothing : Injective L.step := by
   rw [hc] at hx
   rw [(L.act _).injective hx]
 
-theorem history_grows (k : ℕ) (s : List C × X) : (L.step^[k] s).1.length = s.1.length + k := by
+theorem record_grows (k : ℕ) (s : List C × X) : (L.step^[k] s).1.length = s.1.length + k := by
   induction k with
   | zero => rfl
   | succ k ih => rw [iterate_succ_apply', step, List.length_cons, ih, add_assoc]
 
 /-- **It never comes back** to where it was. -/
 theorem never_returns {k : ℕ} {s : List C × X} (h : L.step^[k] s = s) : k = 0 := by
-  have := L.history_grows k s
+  have := L.record_grows k s
   rw [h] at this
   omega
 
@@ -83,8 +83,6 @@ end Layer
 open Classical in
 /-- Wind twice if the loop `d` stands at its start, and three times if not. -/
 noncomputable def byView (d : ℕ+) : Layer Nested ℕ+ := ⟨wind, fun _ x => if x.1 d = 0 then 2 else 3⟩
-
-theorem line_zero (d : ℕ+) : (line 0).1 d = 0 := by simp [line]
 
 /-- A state in which the loop `d` stands at its start and the loop inside it does not. -/
 noncomputable def hidden (d : ℕ+) : Nested := line (2 * Real.pi * (d : ℕ))

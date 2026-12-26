@@ -626,33 +626,19 @@ theorem area_is_count_iff_balance (hR : L.Reversible) (G : GrowingCut L)
     rw [← hB _ htk, bits_eq_countForm L hR htk, abs_sub_comm]
     exact hB' t ht
 
-/-- `C` with every registrar counted `r` times: density `r σ`, same area. -/
-noncomputable def scaleCross (C : CrossSection H) {r : ℝ} (hr : 0 < r) : CrossSection H where
-  σ := r * C.σ
-  σ_pos := mul_pos hr C.σ_pos
-  start := C.start
-  stop := C.stop
-  area := C.area
-  held k s := r * C.held k s
-  density k s := by rw [C.density]; ring
-  area_change := C.area_change
-
-theorem scaleCross_gained (C : CrossSection H) {r : ℝ} (hr : 0 < r) (k : Fin d → ℝ) :
-    (scaleCross C hr).gained k = r * C.gained k := by
-  simp only [CrossSection.gained, scaleCross]; ring
-
 /-- **THEOREM** (the growth rule alone does not give the balance). For every `d ≥ 3` some reversible
 emitters with positive bits, some cross-section and a growing record that absorbs every arrival fail
 the balance: the rule is about the record only and carries no geometry. -/
 theorem growth_rule_not_balance (hd : 3 ≤ d) :
     ∃ (H : HorizonGeometry d) (L : LostRegistrars H Unit) (C : CrossSection H) (G : GrowingCut L),
       L.Reversible ∧ G.AllAbsorbed ∧ (∀ k, IsNull k → 0 < L.bits k) ∧ ¬ RegistrationBalance L C := by
-  obtain ⟨F, L, C, -, -, -, -, hR, -, -, hB, hpos, -⟩ := capstone_inhabited hd
-  refine ⟨F.horizon (), L (), scaleCross (C ()) two_pos, GrowingCut.ofArrivals (L ()) fun _ => 0,
+  obtain ⟨F, L, C, -, -, -, -, hR, hpos, -, -, -, -, hB, -⟩ :=
+    merging_inhabited hd ⟨1, 1, zero_le_one, le_rfl, one_pos, le_rfl⟩
+  refine ⟨F.horizon (), L (), (C ()).rescale two_pos, GrowingCut.ofArrivals (L ()) fun _ => 0,
     hR (), GrowingCut.ofArrivals_allAbsorbed _ _, hpos (), fun h => ?_⟩
   have hk := isNull_time_add_space hd ⟨1, by omega⟩ (by simp) 1 (by norm_num)
   have h1 := h _ hk
-  rw [scaleCross_gained, ← hB () _ hk] at h1
+  rw [CrossSection.rescale_gained, ← hB rfl () _ hk] at h1
   have := hpos () _ hk
   linarith
 
@@ -728,5 +714,4 @@ end Unification.RegistrationCore.GrowingRecord
 #print axioms Unification.RegistrationCore.GrowingRecord.exact_count_vanish
 #print axioms Unification.RegistrationCore.GrowingRecord.unit_lattice_sigma
 #print axioms Unification.RegistrationCore.GrowingRecord.count_lattice_vanish
-#print axioms Unification.RegistrationCore.GrowingRecord.scaleCross_gained
 #print axioms Unification.RegistrationCore.GrowingRecord.growth_heat_zero_iff

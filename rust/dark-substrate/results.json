@@ -1,0 +1,121 @@
+{
+  "suite": "dark-substrate",
+  "rotation_curves": {
+    "btfr_slope_newton": 0.485091,
+    "btfr_slope_nfw": 0.279268,
+    "btfr_slope_pinned_2d": 0.257947,
+    "btfr_r2_pinned_2d": 0.999492,
+    "btfr_slope_pockets_2d": 0.509603,
+    "galaxies": [
+      {"name": "Dwarf (DDO-154-like)", "m_baryon_msun": 3.0000e8, "slope_newton_20_40": -0.460363, "slope_nfw_20_40": -0.164295, "slope_pinned_2d_20_40": 0.015157, "slope_pockets_2d_20_40": -0.014966, "v_flat_pinned_2d_kms": 46.335, "v_flat_analytic_btfr_kms": 46.753},
+      {"name": "Milky Way-like", "m_baryon_msun": 5.0000e10, "slope_newton_20_40": -0.406576, "slope_nfw_20_40": -0.004851, "slope_pinned_2d_20_40": -0.004812, "slope_pockets_2d_20_40": 0.066039, "v_flat_pinned_2d_kms": 169.060, "v_flat_analytic_btfr_kms": 167.984},
+      {"name": "Giant Spiral (UGC-2885-like)", "m_baryon_msun": 3.5000e11, "slope_newton_20_40": -0.317785, "slope_nfw_20_40": 0.036382, "slope_pinned_2d_20_40": -0.013132, "slope_pockets_2d_20_40": 0.219429, "v_flat_pinned_2d_kms": 280.285, "v_flat_analytic_btfr_kms": 273.240}
+    ]
+  },
+  "lensing": {
+    "max_point_3d_rel_err": 3.469536e-5,
+    "single_sheet_ellipticity": 0.650000,
+    "ensemble_ellipticity": 3.374195e-16,
+    "points": [
+      {"b_kpc": 2.0, "point_3d_arcsec": 0.987060, "analytic_gr_arcsec": 0.987093, "rel_err": 3.284113e-5, "nfw_3d_arcsec": 0.387895, "pinned_2d_arcsec": 0.358671},
+      {"b_kpc": 5.0, "point_3d_arcsec": 0.394824, "analytic_gr_arcsec": 0.394837, "rel_err": 3.396870e-5, "nfw_3d_arcsec": 0.449774, "pinned_2d_arcsec": 0.403768},
+      {"b_kpc": 10.0, "point_3d_arcsec": 0.197412, "analytic_gr_arcsec": 0.197419, "rel_err": 3.434456e-5, "nfw_3d_arcsec": 0.473263, "pinned_2d_arcsec": 0.411962},
+      {"b_kpc": 20.0, "point_3d_arcsec": 0.098706, "analytic_gr_arcsec": 0.098709, "rel_err": 3.453249e-5, "nfw_3d_arcsec": 0.473004, "pinned_2d_arcsec": 0.411292},
+      {"b_kpc": 40.0, "point_3d_arcsec": 0.049353, "analytic_gr_arcsec": 0.049355, "rel_err": 3.462645e-5, "nfw_3d_arcsec": 0.434539, "pinned_2d_arcsec": 0.408938},
+      {"b_kpc": 80.0, "point_3d_arcsec": 0.024676, "analytic_gr_arcsec": 0.024677, "rel_err": 3.467343e-5, "nfw_3d_arcsec": 0.358967, "pinned_2d_arcsec": 0.407102},
+      {"b_kpc": 150.0, "point_3d_arcsec": 0.013161, "analytic_gr_arcsec": 0.013161, "rel_err": 3.469536e-5, "nfw_3d_arcsec": 0.276311, "pinned_2d_arcsec": 0.406073}
+    ]
+  },
+  "bullet_cluster": {
+    "n_particles": 320,
+    "seed": 196495911774,
+    "t_final_myr": 1440.0,
+    "peak_offset_regime_a_kpc": 754.484,
+    "peak_offset_time_myr": 1440.0,
+    "peak_offset_regime_b_kpc": 0.000,
+    "final_offset_regime_a_kpc": 754.484,
+    "energy_drift_no_drag": 3.193001e-4
+  },
+  "substrate_phase": {
+    "calibrated_only": true,
+    "p_max_nominal": 0.0490,
+    "opt_p_3d": 0.049000,
+    "opt_q_2d": 0.285300,
+    "opt_f_bulk": 0.665700,
+    "opt_dark_to_visible": 5.822449
+  },
+  "screening": [
+    {"environment": "Earth orbit", "radius": "1.0 AU", "g_newton_si": 5.930263e-3, "anomaly_screened": 0.000000e0, "anomaly_unscreened": 1.422505e-4, "screened_passes": true, "unscreened_passes": false},
+    {"environment": "Saturn orbit (Cassini)", "radius": "9.58 AU", "g_newton_si": 6.461642e-5, "anomaly_screened": 0.000000e0, "anomaly_unscreened": 1.362759e-3, "screened_passes": true, "unscreened_passes": false},
+    {"environment": "Outer Solar System", "radius": "100 AU", "g_newton_si": 5.930263e-7, "anomaly_screened": 0.000000e0, "anomaly_unscreened": 1.422505e-2, "screened_passes": true, "unscreened_passes": false},
+    {"environment": "MW outer disk", "radius": "30 kpc", "g_newton_si": 6.399791e-12, "anomaly_screened": 3.849425e0, "anomaly_unscreened": 4.330198e0, "screened_passes": false, "unscreened_passes": false}
+  ],
+  "scorecard": [
+    {"test": "Flat rotation curves (20-40 kpc)", "regime_a": "PASS (cored)", "regime_b": "PASS", "hybrid_ab": "PASS", "note": "MW outer slope: Newton -0.407, NFW -0.005, Pinned2D -0.005, Pockets2D 0.066"},
+    {"test": "Baryonic Tully-Fisher (slope ~0.25)", "regime_a": "FAIL (slope ~0.50)", "regime_b": "PASS", "hybrid_ab": "PARTIAL", "note": "BTFR slope: Pinned2D 0.258 (R2=0.9995), Pockets2D 0.510, NFW 0.279"},
+    {"test": "Weak-field lensing + isotropy", "regime_a": "PASS (ensemble)", "regime_b": "PASS (isotropic)", "hybrid_ab": "PASS", "note": "Point3D max err 0.003%; single sheet e=0.65, 32-orient ensemble e=3.37e-16"},
+    {"test": "Bullet Cluster offset (>100 kpc)", "regime_a": "PASS", "regime_b": "KILL (0 kpc)", "hybrid_ab": "PASS (via A)", "note": "Peak offset: Regime A 754.5 kpc @ 1440 Myr vs Regime B 0.0 kpc (no-drag E drift 0.032%)"},
+    {"test": "Cassini bound at Saturn (<2.3e-5)", "regime_a": "PASS (zero EM)", "regime_b": "PASS (screened)", "hybrid_ab": "PASS", "note": "Saturn delta-g/g: screened 0.00e0 (PASS), naive unscreened 1.36e-3 (KILL)"},
+    {"test": "CMB peaks & exact Omega_c h^2 ~0.12", "regime_a": "NOT DERIVED", "regime_b": "NOT DERIVED", "hybrid_ab": "NOT DERIVED", "note": "Simplex ratio ~5.36 is calibrated, not derived from first principles"}
+  ],
+  "oscillator_fold": {
+    "n_modes": 64,
+    "n_steps": 4000,
+    "tau_final": 80.0,
+    "beta_sim": 1.120,
+    "hamiltonian_drift": 1.872673e-4,
+    "off_to_crust_energy_ratio": 1.660473,
+    "q_st_drive_rms_crust": 1.719936e-2,
+    "q_st_drive_rms_off": 2.215426e-2,
+    "beta_star_k3": 1.105855,
+    "beta_star_k4": 1.087683,
+    "fold_clocks": [
+      {"cut_dim": 1, "aligned_fraction": 0.276000, "haar_bound": 0.270563, "entry_events": 9, "ticks_per_tau": 0.112500},
+      {"cut_dim": 2, "aligned_fraction": 0.064750, "haar_bound": 0.073205, "entry_events": 6, "ticks_per_tau": 0.075000},
+      {"cut_dim": 3, "aligned_fraction": 0.020750, "haar_bound": 0.019806, "entry_events": 2, "ticks_per_tau": 0.025000},
+      {"cut_dim": 4, "aligned_fraction": 0.008000, "haar_bound": 0.005359, "entry_events": 1, "ticks_per_tau": 0.012500}
+    ]
+  },
+  "horizon_hybrid": {
+    "a_h0_si": 1.042198e-10,
+    "a_h0_ratio_to_milgrom": 0.868498,
+    "mw_outer_slope_ah0": -0.008407,
+    "btfr_slope_ah0": 0.259014,
+    "btfr_r2_ah0": 0.999397,
+    "saturn_anomaly_ah0": 0.000000e0,
+    "hybrid_passes_all_four": true,
+    "redshift_table": [
+      {"z": 0.0, "h_over_h0": 1.000000, "a_horizon_si": 1.042198e-10, "v_flat_ratio_horizon": 1.000000, "delta_dex_vs_fixed_mond": 0.000000},
+      {"z": 0.5, "h_over_h0": 1.322167, "a_horizon_si": 1.377959e-10, "v_flat_ratio_horizon": 1.072313, "delta_dex_vs_fixed_mond": 0.030322},
+      {"z": 1.0, "h_over_h0": 1.790251, "a_horizon_si": 1.865796e-10, "v_flat_ratio_horizon": 1.156721, "delta_dex_vs_fixed_mond": 0.063229},
+      {"z": 1.5, "h_over_h0": 2.367884, "a_horizon_si": 2.467804e-10, "v_flat_ratio_horizon": 1.240481, "delta_dex_vs_fixed_mond": 0.093590},
+      {"z": 2.0, "h_over_h0": 3.031501, "a_horizon_si": 3.159424e-10, "v_flat_ratio_horizon": 1.319515, "delta_dex_vs_fixed_mond": 0.120414},
+      {"z": 2.5, "h_over_h0": 3.767045, "a_horizon_si": 3.926006e-10, "v_flat_ratio_horizon": 1.393157, "delta_dex_vs_fixed_mond": 0.144000},
+      {"z": 3.0, "h_over_h0": 4.565632, "a_horizon_si": 4.758293e-10, "v_flat_ratio_horizon": 1.461757, "delta_dex_vs_fixed_mond": 0.164875}
+    ]
+  },
+  "partial_alignment": {
+    "dim_bifurcation": 24,
+    "alpha_crit_d24": 0.266104,
+    "n_baryon_final": 305,
+    "n_grazing_final": 17,
+    "n_dark_final": 1678,
+    "dim_sweep": [
+      {"D": 12, "mean_alpha": 0.33385, "alpha_crit": 0.52219, "ratio_fixed_025": 0.5723, "dd_overlap": 0.12634, "dd_theory": 0.12500, "dd_lock_prob": 0.02970},
+      {"D": 20, "mean_alpha": 0.19794, "alpha_crit": 0.32542, "ratio_fixed_025": 2.3167, "dd_overlap": 0.06219, "dd_theory": 0.06250, "dd_lock_prob": 0.01700},
+      {"D": 24, "mean_alpha": 0.16627, "alpha_crit": 0.26610, "ratio_fixed_025": 4.2770, "dd_overlap": 0.05110, "dd_theory": 0.05000, "dd_lock_prob": 0.01840},
+      {"D": 32, "mean_alpha": 0.12651, "alpha_crit": 0.20721, "ratio_fixed_025": 9.5263, "dd_overlap": 0.03496, "dd_theory": 0.03571, "dd_lock_prob": 0.01290},
+      {"D": 48, "mean_alpha": 0.08339, "alpha_crit": 0.13367, "ratio_fixed_025": 85.9565, "dd_overlap": 0.02306, "dd_theory": 0.02273, "dd_lock_prob": 0.01290},
+      {"D": 64, "mean_alpha": 0.06312, "alpha_crit": 0.10221, "ratio_fixed_025": 999.0000, "dd_overlap": 0.01674, "dd_theory": 0.01667, "dd_lock_prob": 0.01270}
+    ]
+  },
+  "external_field_effect": {
+    "a_h0_si": 1.042198e-10,
+    "udgs": [
+      {"name": "NGC 1052-DF2", "g_int_si": 2.0364e-12, "g_ext_si": 4.3559e-12, "g_ext_over_ah": 0.0418, "sigma_newton": 7.588, "sigma_efe": 16.219, "sigma_hyb50": 18.772, "sigma_iso": 21.017, "sigma_obs": 8.50, "sigma_obs_err": 2.30, "has_obs": true, "status": "TENSION (>2 sigma)"},
+      {"name": "NGC 1052-DF4", "g_int_si": 2.8876e-12, "g_ext_si": 1.0240e-12, "g_ext_over_ah": 0.0098, "sigma_newton": 7.706, "sigma_efe": 18.375, "sigma_hyb50": 19.043, "sigma_iso": 19.689, "sigma_obs": 4.20, "sigma_obs_err": 4.40, "has_obs": true, "status": "TENSION (>2 sigma)"},
+      {"name": "Dragonfly 44", "g_int_si": 6.9869e-13, "g_ext_si": 4.3021e-12, "g_ext_over_ah": 0.0413, "sigma_newton": 6.427, "sigma_efe": 14.504, "sigma_hyb50": 19.182, "sigma_iso": 22.925, "sigma_obs": 33.00, "sigma_obs_err": 3.00, "has_obs": true, "status": "TENSION (>2 sigma)"},
+      {"name": "Isolated DF2-Twin", "g_int_si": 2.0364e-12, "g_ext_si": 0.0000e0, "g_ext_over_ah": 0.0000, "sigma_newton": 7.588, "sigma_efe": 21.017, "sigma_hyb50": 21.017, "sigma_iso": 21.017, "sigma_obs": 0.00, "sigma_obs_err": 0.00, "has_obs": false, "status": "Prediction (isolated)"}
+    ]
+  }
+}

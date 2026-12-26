@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="900" height="520" fill="#faf8f5"/>
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }</style>
+<text x="36" y="38" font-size="20" font-weight="700" fill="#1f2933">Entangled Anchor Tick Dilation vs. Reversible Compute Depth</text>
+<text x="36" y="59" font-size="12" fill="#52606d">f_anchor = f_sub / (N_rev + 1)  |  at N_rev=1024: f_anchor=0.00098, leverage=1477.3 ops/ln(2)</text>
+<text x="80" y="90" font-size="13" font-weight="600" fill="#1f2933">A. Anchor tick rate f_anchor(N_rev)</text>
+<rect x="80.0" y="104.0" width="368.0" height="310.0" fill="#ffffff" stroke="#e4e0d8"/>
+<line x1="80.0" y1="394.6" x2="448.0" y2="394.6" stroke="#e4e0d8"/>
+<text x="74.0" y="398.6" font-size="10" text-anchor="end" fill="#52606d">10^-3</text>
+<line x1="80.0" y1="297.8" x2="448.0" y2="297.8" stroke="#e4e0d8"/>
+<text x="74.0" y="301.8" font-size="10" text-anchor="end" fill="#52606d">10^-2</text>
+<line x1="80.0" y1="200.9" x2="448.0" y2="200.9" stroke="#e4e0d8"/>
+<text x="74.0" y="204.9" font-size="10" text-anchor="end" fill="#52606d">10^-1</text>
+<line x1="80.0" y1="104.0" x2="448.0" y2="104.0" stroke="#e4e0d8"/>
+<text x="74.0" y="108.0" font-size="10" text-anchor="end" fill="#52606d">10^0</text>
+<path d="M80.0,133.2 L116.8,150.2 L153.6,171.7 L190.4,196.4 L227.2,223.2 L264.0,251.1 L300.8,279.6 L337.6,308.5 L374.4,337.5 L411.2,366.5 L448.0,395.7" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+<circle cx="80.0" cy="133.2" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="116.8" cy="150.2" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="153.6" cy="171.7" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="190.4" cy="196.4" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="227.2" cy="223.2" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="264.0" cy="251.1" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="300.8" cy="279.6" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="337.6" cy="308.5" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="374.4" cy="337.5" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="411.2" cy="366.5" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="448.0" cy="395.7" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<text x="264.0" y="450.0" font-size="11" text-anchor="middle" fill="#52606d">Reversible depth N_rev</text>
+<text x="496" y="90" font-size="13" font-weight="600" fill="#1f2933">B. Reversible ops per Landauer commit</text>
+<rect x="496.0" y="104.0" width="368.0" height="310.0" fill="#ffffff" stroke="#e4e0d8"/>
+<line x1="496.0" y1="414.0" x2="864.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="490.0" y="418.0" font-size="10" text-anchor="end" fill="#52606d">10^0</text>
+<line x1="496.0" y1="320.1" x2="864.0" y2="320.1" stroke="#e4e0d8"/>
+<text x="490.0" y="324.1" font-size="10" text-anchor="end" fill="#52606d">10^1</text>
+<line x1="496.0" y1="226.1" x2="864.0" y2="226.1" stroke="#e4e0d8"/>
+<text x="490.0" y="230.1" font-size="10" text-anchor="end" fill="#52606d">10^2</text>
+<line x1="496.0" y1="132.2" x2="864.0" y2="132.2" stroke="#e4e0d8"/>
+<text x="490.0" y="136.2" font-size="10" text-anchor="end" fill="#52606d">10^3</text>
+<path d="M496.0,399.0 L532.8,370.8 L569.6,342.5 L606.4,314.2 L643.2,285.9 L680.0,257.7 L716.8,229.4 L753.6,201.1 L790.4,172.8 L827.2,144.5 L864.0,116.3" fill="none" stroke="#0f766e" stroke-width="2.6"/>
+<circle cx="496.0" cy="399.0" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="532.8" cy="370.8" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="569.6" cy="342.5" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="606.4" cy="314.2" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="643.2" cy="285.9" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="680.0" cy="257.7" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="716.8" cy="229.4" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="753.6" cy="201.1" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="790.4" cy="172.8" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="827.2" cy="144.5" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="864.0" cy="116.3" r="3.8" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<text x="680.0" y="450.0" font-size="11" text-anchor="middle" fill="#52606d">Reversible depth N_rev</text>
+<text x="36" y="486" font-size="11" fill="#52606d">Source: rust/meta-time-computer (meta_time_dilation.rs)  |  Matches ProgrammableMetaTime.lean theorem 5</text>
+</svg>

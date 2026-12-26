@@ -66,9 +66,8 @@ the emitters' increments.
   common window after crossing (`pencilBits_uniform`).
 * `LostBitsPerArea` (**NAMED HYPOTHESIS**): `bits = σ δA` on every null `k`, `σ` lost bits per
   unit area change. `area_law_of_density`: it gives the area law with `η = σ ln 2`;
-  `density_of_area_law`: the area law gives it with `σ = η / ln 2`. `einstein_of_lost_registrations`:
-  the lost-registration bits, the named flux identification, reversible emitters and the
-  density give `(2π / ħη) T = R + f G` for a unique `f` in `d ≥ 3`, with `η = σ ln 2`.
+  `density_of_area_law`: the area law gives it with `σ = η / ln 2`. With
+  `einstein_of_registration` it gives `(2π / ħη) T = R + f G` for a unique `f` in `d ≥ 3`.
 
 **THEOREMS (the history).**
 * `EmitterFamily.pencilCount_unending`: once an emitter whose clock reads past every bound is in
@@ -507,6 +506,16 @@ theorem area_law_fails_of_shrinking (H : HorizonGeometry d) {k : Fin d → ℝ}
 
 /-! ## The area law -/
 
+/-- **LEMMA**. A quantity quadratic along a ray that only takes values in a countable set is zero. -/
+theorem eq_zero_of_countable_ray {S : Set ℝ} (hS : S.Countable)
+    {c : ℝ} (h : ∀ t : ℝ, t ≠ 0 → t ^ 2 * c ∈ S) : c = 0 := by
+  by_contra hc
+  refine Cardinal.not_countable_real (Set.MapsTo.countable_of_injOn
+    (f := fun s : ℝ => Real.exp s ^ 2 * c) (fun s _ => h _ (Real.exp_pos s).ne')
+    (fun a _ b _ hab => Real.exp_injective ?_) hS)
+  exact (pow_left_inj₀ (Real.exp_pos a).le (Real.exp_pos b).le two_ne_zero).1
+    (mul_right_cancel₀ hc hab)
+
 /-- **THEOREM**. Rescaling a null generator by `t ≠ 0` gives a null generator and multiplies the
 first-order area change by `t²`. -/
 theorem deltaA_smul (H : HorizonGeometry d) {k : Fin d → ℝ} (hk : IsNull k) {t : ℝ}
@@ -596,15 +605,6 @@ theorem density_of_area_law (area : ∀ k, IsNull k → Real.log 2 * L.bits k = 
   have := (Real.log_pos one_lt_two).ne'
   rw [div_mul_eq_mul_div, eq_div_iff this, ← area k hk, mul_comm]
 
-/-- **THEOREM** (Einstein from lost registrations). In dimension `d ≥ 3`: the pencils' bits are
-the registrations their emitters lose, the flux is the heat of those registrations (named), the
-emitters are reversible at `T_U`, and the bits are `σ` per unit area change (named), with
-`η = σ ln 2`. Then `(2π / ħη) T = R + f G` for a unique `f`. -/
-theorem einstein_of_lost_registrations (hd : 3 ≤ d) (hR : L.Reversible) {σ : ℝ}
-    (hσ : L.LostBitsPerArea σ) (hη : H.η = σ * Real.log 2) :
-    ∃! f : ℝ, couplingConstant H.ħ H.η • H.T = H.R + f • minkowskiMatrix d :=
-  einstein_of_registration hd (L.toPencilRegistration hR (L.area_law_of_density hσ hη))
-
 end LostRegistrars
 
 /-! ## The pencil as a history -/
@@ -678,7 +678,6 @@ end Unification.RegistrationCore.HorizonPencil
 #print axioms Unification.RegistrationCore.HorizonPencil.LostRegistrars.uniform_crossings_vanish
 #print axioms Unification.RegistrationCore.HorizonPencil.LostRegistrars.area_law_of_density
 #print axioms Unification.RegistrationCore.HorizonPencil.LostRegistrars.density_of_area_law
-#print axioms Unification.RegistrationCore.HorizonPencil.LostRegistrars.einstein_of_lost_registrations
 #print axioms Unification.RegistrationCore.HorizonPencil.lostCount_nonneg
 #print axioms Unification.RegistrationCore.HorizonPencil.EmitterFamily.pencilCount_unending
 #print axioms Unification.RegistrationCore.HorizonPencil.LostRegistrars.pencilHeat_elapsed

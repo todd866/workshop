@@ -2,18 +2,10 @@ import Unification.RegistrationHeat.QuantumBound
 import Unification.RegistrationHeat.CutRecord
 
 /-!
-# Kraus instruments, and the multi-step bound of a quantum history
+# The multi-step bound of a quantum history
 
-Standard finite-dimensional formalism (density matrices, von Neumann entropy). The proof is the
-`X Xᴴ` argument of `vonNeumann_pinch_sub_le`, with Kraus operators in place of block projectors;
-no strong subadditivity of quantum entropy is used.
-
-**One instrument** (`KrausFamily`, `vonNeumann_kraus_sub_le`). For operators `K_b` with
-`Σ_b K_bᴴ K_b = 1`, the state `Σ_b K_b ρ K_bᴴ` (`krausDensity`) and the outcome law
-`p(b) = tr(K_b ρ K_bᴴ)` (`krausDist`): `S(Σ_b K_b ρ K_bᴴ) − S(ρ) ≤ H(p)`. Proof: `X` with
-columns `K_b U √λⱼ eⱼ` (`ρ = U Λ Uᴴ`) has `X Xᴴ = Σ_b K_b ρ K_bᴴ`; `Xᴴ X` has the same
-spectral entropy and diagonal `r(j, b) = ((K_b U √Λ)ᴴ (K_b U √Λ))_{jj}`, with marginals `λ`
-(completeness) and `p` (cyclicity of the trace); so `S = S(Xᴴ X) ≤ H(r) ≤ H(λ) + H(p)`.
+Standard finite-dimensional formalism (density matrices, von Neumann entropy). One instrument is
+bounded in `QuantumBound.lean` (`vonNeumann_kraus_sub_le`). Here many steps are one instrument.
 
 **A quantum history as one instrument** (`QuantumHistory.seqOp`, `seqKraus`). The outcomes
 `b₀ … b_{t−1}` of the first `t` steps have the operator `Π_{b_{t−1}} U_{t−1} ⋯ Π_{b₀} U₀`; these
@@ -41,170 +33,7 @@ open scoped ComplexOrder MatrixOrder
 
 noncomputable section
 
-section Kraus
-
-variable {ι β : Type*} [Fintype ι] [DecidableEq ι] [Fintype β] [DecidableEq β]
-
-/-- A family of Kraus operators: `Σ_b K_bᴴ K_b = 1`. -/
-structure KrausFamily (ι β : Type*) [Fintype ι] [DecidableEq ι] [Fintype β] where
-  /-- The operator of outcome `b`. -/
-  op : β → Matrix ι ι ℂ
-  complete : ∑ b, (op b)ᴴ * op b = 1
-
-variable (K : KrausFamily ι β) (ρ : DensityMatrix ι)
-
-/-- The matrix `K_b U √Λ`, `ρ = U Λ Uᴴ`. -/
-def krausFactor (b : β) : Matrix ι ι ℂ :=
-  K.op b * ρ.isHermitian.eigenvectorUnitary.val *
-    diagonal (fun j => ((Real.sqrt (ρ.isHermitian.eigenvalues j) : ℝ) : ℂ))
-
-/-- The matrix with columns `K_b U √Λ eⱼ`, indexed by `(j, b)`. -/
-def krausBranch : Matrix ι (ι × β) ℂ := fun i x => krausFactor K ρ x.2 i x.1
-
-theorem sqrtDiag_mul_conjTranspose :
-    diagonal (fun j => ((Real.sqrt (ρ.isHermitian.eigenvalues j) : ℝ) : ℂ)) *
-        (diagonal (fun j => ((Real.sqrt (ρ.isHermitian.eigenvalues j) : ℝ) : ℂ)))ᴴ =
-      diagonal (fun j => ((ρ.isHermitian.eigenvalues j : ℝ) : ℂ)) := by
-  rw [diagonal_conjTranspose, diagonal_mul_diagonal]
-  congr 1; ext j
-  exact sqrt_mul_star ρ j
-
-theorem spectral_mat :
-    ρ.mat = ρ.isHermitian.eigenvectorUnitary.val *
-      diagonal (fun j => ((ρ.isHermitian.eigenvalues j : ℝ) : ℂ)) *
-        (ρ.isHermitian.eigenvectorUnitary.val)ᴴ := by
-  have hspec : ρ.mat = ρ.isHermitian.eigenvectorUnitary.val *
-      diagonal (RCLike.ofReal ∘ ρ.isHermitian.eigenvalues) *
-        star ρ.isHermitian.eigenvectorUnitary.val := by
-    simpa [Unitary.conjStarAlgAut_apply] using ρ.isHermitian.spectral_theorem
-  conv_lhs => rw [hspec]
-  rw [star_eq_conjTranspose]
-  rfl
-
-omit [DecidableEq ι] in
-theorem factor_gram {K U D L : Matrix ι ι ℂ} (h : D * Dᴴ = L) :
-    K * U * D * (K * U * D)ᴴ = K * (U * L * Uᴴ) * Kᴴ := by
-  rw [conjTranspose_mul, conjTranspose_mul, ← h]
-  simp only [Matrix.mul_assoc]
-
-omit [DecidableEq β] in
-theorem krausFactor_mul_conjTranspose (b : β) :
-    krausFactor K ρ b * (krausFactor K ρ b)ᴴ = K.op b * ρ.mat * (K.op b)ᴴ := by
-  unfold krausFactor
-  conv_rhs => rw [spectral_mat ρ]
-  exact factor_gram (sqrtDiag_mul_conjTranspose ρ)
-
-omit [DecidableEq β] in
-theorem krausBranch_mul_conjTranspose :
-    krausBranch K ρ * (krausBranch K ρ)ᴴ = ∑ b, K.op b * ρ.mat * (K.op b)ᴴ := by
-  ext i k
-  rw [Matrix.sum_apply, Matrix.mul_apply, Fintype.sum_prod_type, Finset.sum_comm]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rw [← krausFactor_mul_conjTranspose, Matrix.mul_apply]
-  rfl
-
-/-- The state after the instrument: `Σ_b K_b ρ K_bᴴ`. -/
-def krausDensity : DensityMatrix ι where
-  mat := ∑ b, K.op b * ρ.mat * (K.op b)ᴴ
-  posSemidef := by
-    rw [← krausBranch_mul_conjTranspose]; exact posSemidef_self_mul_conjTranspose _
-  trace_eq_one := by
-    rw [Matrix.trace_sum]
-    have : ∀ b, (K.op b * ρ.mat * (K.op b)ᴴ).trace = ((K.op b)ᴴ * K.op b * ρ.mat).trace := by
-      intro b; rw [Matrix.trace_mul_comm, Matrix.mul_assoc]
-    simp_rw [this]
-    rw [← Matrix.trace_sum, ← Finset.sum_mul, K.complete, Matrix.one_mul, ρ.trace_eq_one]
-
-/-- The outcome distribution `p(b) = tr(K_b ρ K_bᴴ)`. -/
-def krausDist : ProbDist β where
-  prob b := ((K.op b * ρ.mat * (K.op b)ᴴ).trace).re
-  nonneg b := (Complex.nonneg_iff.1
-    (ρ.posSemidef.mul_mul_conjTranspose_same (K.op b)).trace_nonneg).1
-  sum_eq_one := by
-    rw [← Complex.re_sum, ← Matrix.trace_sum]
-    change ((krausDensity K ρ).mat.trace).re = 1
-    rw [(krausDensity K ρ).trace_eq_one, Complex.one_re]
-
-/-- `Xᴴ X` as a density matrix on (eigen-index, outcome). -/
-def krausGram : DensityMatrix (ι × β) where
-  mat := (krausBranch K ρ)ᴴ * krausBranch K ρ
-  posSemidef := posSemidef_conjTranspose_mul_self _
-  trace_eq_one := by
-    rw [Matrix.trace_mul_comm, krausBranch_mul_conjTranspose]
-    exact (krausDensity K ρ).trace_eq_one
-
-theorem krausGram_diag (j : ι) (b : β) :
-    (diagDist (krausGram K ρ)).prob (j, b) =
-      (((krausFactor K ρ b)ᴴ * krausFactor K ρ b) j j).re := by
-  simp only [diagDist, krausGram, Matrix.mul_apply, conjTranspose_apply, krausBranch]
-
-omit [DecidableEq β] in
-theorem sum_factor_gram (Kop : β → Matrix ι ι ℂ) (hK : ∑ b, (Kop b)ᴴ * Kop b = 1)
-    (U D : Matrix ι ι ℂ) (hU : Uᴴ * U = 1) :
-    ∑ b, (Kop b * U * D)ᴴ * (Kop b * U * D) = Dᴴ * D := by
-  have h : ∀ b, (Kop b * U * D)ᴴ * (Kop b * U * D) = (Dᴴ * Uᴴ) * ((Kop b)ᴴ * Kop b) * (U * D) := by
-    intro b; simp only [conjTranspose_mul, Matrix.mul_assoc]
-  rw [Finset.sum_congr rfl (fun b _ => h b), ← Finset.sum_mul, ← Finset.mul_sum, hK,
-    Matrix.mul_one]
-  simp only [Matrix.mul_assoc]
-  rw [← Matrix.mul_assoc Uᴴ, hU, Matrix.one_mul]
-
-theorem krausGram_fst (j : ι) :
-    (fstDist (diagDist (krausGram K ρ))).prob j = ρ.isHermitian.eigenvalues j := by
-  unfold fstDist
-  rw [pushDist_fst_prob]
-  simp_rw [krausGram_diag]
-  rw [← Complex.re_sum]
-  have hU : (ρ.isHermitian.eigenvectorUnitary.val)ᴴ * ρ.isHermitian.eigenvectorUnitary.val = 1 :=
-    ρ.isHermitian.eigenvectorUnitary.2.1
-  have hsum := sum_factor_gram K.op K.complete _
-    (diagonal (fun j => ((Real.sqrt (ρ.isHermitian.eigenvalues j) : ℝ) : ℂ))) hU
-  have e : ∑ b, ((krausFactor K ρ b)ᴴ * krausFactor K ρ b) j j =
-      (∑ b, (krausFactor K ρ b)ᴴ * krausFactor K ρ b) j j := by rw [Matrix.sum_apply]
-  rw [e]
-  unfold krausFactor
-  rw [hsum, diagonal_conjTranspose, diagonal_mul_diagonal, diagonal_apply_eq, Pi.star_apply,
-    mul_comm, sqrt_mul_star, Complex.ofReal_re]
-
-theorem krausGram_snd : sndDist (diagDist (krausGram K ρ)) = krausDist K ρ := by
-  ext b
-  unfold sndDist
-  rw [pushDist_snd_prob]
-  simp_rw [krausGram_diag]
-  rw [← Complex.re_sum]
-  change (((krausFactor K ρ b)ᴴ * krausFactor K ρ b).trace).re = _
-  rw [Matrix.trace_mul_comm, krausFactor_mul_conjTranspose]
-  rfl
-
-/-- **THEOREM** (an instrument produces at most its outcome's information). For any family of
-Kraus operators, `S(Σ_b K_b ρ K_bᴴ) − S(ρ) ≤ H(p)`, `p(b) = tr(K_b ρ K_bᴴ)`. -/
-theorem vonNeumann_kraus_sub_le :
-    vonNeumannEntropy (krausDensity K ρ) - vonNeumannEntropy ρ ≤
-      shannonEntropy (krausDist K ρ) := by
-  set G := krausGram K ρ
-  have h1 : vonNeumannEntropy (krausDensity K ρ) = vonNeumannEntropy G := by
-    rw [vonNeumannEntropy_eq_specEntropy, vonNeumannEntropy_eq_specEntropy,
-      specEntropy_congr _ (isHermitian_mul_conjTranspose_self (krausBranch K ρ))
-        (by rw [krausBranch_mul_conjTranspose]; rfl),
-      specEntropy_mul_conjTranspose]
-    rfl
-  have h2 : vonNeumannEntropy G ≤ shannonEntropy (diagDist G) := by
-    rw [← vonNeumann_pinch_id]; exact vonNeumann_pinch_ge _ _
-  have h3 := shannonEntropy_le_add_marginals (diagDist G)
-  have h4 : shannonEntropy (fstDist (diagDist G)) = vonNeumannEntropy ρ := by
-    unfold shannonEntropy vonNeumannEntropy
-    exact Finset.sum_congr rfl fun j _ => by rw [krausGram_fst]
-  rw [krausGram_snd] at h3
-  linarith
-
-end Kraus
-
-
 /-! ## The sequential instrument of a quantum history -/
-
-theorem densityMatrix_ext {ι : Type*} [Fintype ι] [DecidableEq ι] {ρ σ : DensityMatrix ι}
-    (h : ρ.mat = σ.mat) : ρ = σ := by
-  cases ρ; cases σ; subst h; rfl
 
 section Sequential
 
@@ -223,11 +52,6 @@ theorem sum_fin_succ_fun {M : Type*} [AddCommMonoid M] (t : ℕ) (f : (Fin (t + 
     ∑ b, f b = ∑ c : Fin t → β, ∑ x : β, f (Fin.snoc c x) := by
   rw [← (Fin.snocEquiv (fun _ => β)).sum_comp, Fintype.sum_prod_type, Finset.sum_comm]
   rfl
-
-theorem sum_blockProj_sq (blk : ι → β) :
-    ∑ x, (blockProj blk x)ᴴ * blockProj blk x = 1 := by
-  simp_rw [blockProj_conjTranspose, blockProj_mul_same]
-  exact sum_blockProj blk
 
 /-- **THEOREM**. The sequential operators are complete: `Σ_{b⃗} K_{b⃗}ᴴ K_{b⃗} = 1`. -/
 theorem QuantumHistory.seqOp_complete (t : ℕ) :
@@ -422,10 +246,8 @@ end
 end Unification.RegistrationCore
 
 #print axioms Unification.RegistrationCore.krausFactor_mul_conjTranspose
-#print axioms Unification.RegistrationCore.krausBranch_mul_conjTranspose
 #print axioms Unification.RegistrationCore.krausGram_fst
 #print axioms Unification.RegistrationCore.krausGram_snd
-#print axioms Unification.RegistrationCore.vonNeumann_kraus_sub_le
 #print axioms Unification.RegistrationCore.QuantumHistory.seqOp_complete
 #print axioms Unification.RegistrationCore.QuantumHistory.state_mat_eq_seq
 #print axioms Unification.RegistrationCore.QuantumHistory.entropy_le_seqDist

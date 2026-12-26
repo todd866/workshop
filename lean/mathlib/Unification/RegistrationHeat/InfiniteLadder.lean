@@ -625,31 +625,23 @@ theorem geom_first_law (σ : LadderState ℕ) (hS : σ.FiniteEntropy) (hE : σ.F
   ring
 
 omit hq hq1 in
+/-- The base `q = (s + 1)/(s + 2)` costs a mode of mean level `s ≥ 0` at most `log(2 + s) + 1`. -/
+theorem base_cost {s : ℝ} (hs : 0 ≤ s) : ∃ q : ℝ, 0 < q ∧ q < 1 ∧ -Real.log (1 - q) = Real.log (2 + s) ∧ -Real.log q * s ≤ 1 := by
+  have e : 1 - (s + 1) / (s + 2) = (2 + s)⁻¹ := by field_simp; ring
+  refine ⟨(s + 1) / (s + 2), by positivity, by rw [div_lt_one (by linarith)]; linarith, by rw [e, Real.log_inv, neg_neg], ?_⟩
+  have h := Real.log_le_sub_one_of_pos (show 0 < (s + 2) / (s + 1) by positivity)
+  rw [show (s + 2) / (s + 1) - 1 = 1 / (s + 1) by field_simp; ring] at h
+  rw [← Real.log_inv, inv_div]
+  refine (mul_le_mul_of_nonneg_right h hs).trans ?_
+  rw [div_mul_eq_mul_div, one_mul, div_le_one (by linarith)]; linarith
+
+omit hq hq1 in
 /-- **THEOREM** (one mode's entropy is at most logarithmic in its mean level). Every state of finite
 entropy and finite mean level `t` has `S(σ) ≤ log(2 + t) + 1`. -/
 theorem entropy_le_log (σ : LadderState ℕ) (hS : σ.FiniteEntropy) (hE : σ.FiniteEnergy quanta) :
     σ.entropy ≤ Real.log (2 + σ.energy quanta) + 1 := by
-  set t := σ.energy quanta
-  have ht : 0 ≤ t := energy_quanta_nonneg σ
-  set q' := (t + 1) / (t + 2)
-  have hq' : 0 < q' := by positivity
-  have hq'1 : q' < 1 := by rw [div_lt_one (by linarith)]; linarith
-  have h := entropy_le_geom hq' hq'1 σ hS hE
-  have h1 : -Real.log (1 - q') = Real.log (2 + t) := by
-    have : 1 - q' = (t + 2)⁻¹ := by
-      rw [show q' = (t + 1) / (t + 2) from rfl]; field_simp; ring
-    rw [this, Real.log_inv, neg_neg, add_comm]
-  have h2 : -Real.log q' ≤ 1 / (t + 1) := by
-    have : -Real.log q' = Real.log ((t + 2) / (t + 1)) := by
-      rw [← Real.log_inv, show q' = (t + 1) / (t + 2) from rfl, inv_div]
-    rw [this]
-    have := Real.log_le_sub_one_of_pos (show 0 < (t + 2) / (t + 1) by positivity)
-    have e : (t + 2) / (t + 1) - 1 = 1 / (t + 1) := by field_simp; ring
-    linarith
-  have h3 : -Real.log q' * t ≤ 1 := by
-    calc -Real.log q' * t ≤ 1 / (t + 1) * t := mul_le_mul_of_nonneg_right h2 ht
-      _ ≤ 1 := by rw [div_mul_eq_mul_div, one_mul, div_le_one (by linarith)]; linarith
-  linarith
+  obtain ⟨q', h0, h1, h2, h3⟩ := base_cost (energy_quanta_nonneg σ)
+  linarith [entropy_le_geom h0 h1 σ hS hE]
 
 /-- **THEOREM** (the remainder is almost all of the charge, every state). For every state of one
 mode with finite entropy and mean level `t`, with `Q = x (t − n̄)` the modular energy moved
@@ -1053,34 +1045,12 @@ number of modes the entropy is logarithmic in the energy. -/
 theorem entropy_le_log_modes (m : ℕ) (hm : 1 ≤ m) (σ : LadderState (Modes m))
     (hS : σ.FiniteEntropy) (hE : σ.FiniteEnergy (totalQ m)) :
     σ.entropy ≤ m * Real.log (2 + σ.energy (totalQ m) / m) + m := by
-  set t := σ.energy (totalQ m)
-  have ht : 0 ≤ t := energy_totalQ_nonneg m σ
   have hm0 : (0 : ℝ) < m := by exact_mod_cast hm
-  set s := t / m
-  have hs : 0 ≤ s := div_nonneg ht hm0.le
-  set q' := (s + 1) / (s + 2)
-  have hq' : 0 < q' := by positivity
-  have hq'1 : q' < 1 := by rw [div_lt_one (by linarith)]; linarith
-  have h := entropy_le_geomPow hq' hq'1 m σ hS hE
-  have h1 : -(m * Real.log (1 - q')) = m * Real.log (2 + s) := by
-    have : 1 - q' = (s + 2)⁻¹ := by
-      rw [show q' = (s + 1) / (s + 2) from rfl]; field_simp; ring
-    rw [this, Real.log_inv, add_comm s 2]; ring
-  have h2 : -Real.log q' ≤ 1 / (s + 1) := by
-    have : -Real.log q' = Real.log ((s + 2) / (s + 1)) := by
-      rw [← Real.log_inv, show q' = (s + 1) / (s + 2) from rfl, inv_div]
-    rw [this]
-    have := Real.log_le_sub_one_of_pos (show 0 < (s + 2) / (s + 1) by positivity)
-    have e : (s + 2) / (s + 1) - 1 = 1 / (s + 1) := by field_simp; ring
-    linarith
-  have h3 : -Real.log q' * t ≤ m := by
-    have ht' : t = m * s := by rw [show s = t / m from rfl]; field_simp
-    calc -Real.log q' * t ≤ 1 / (s + 1) * t := mul_le_mul_of_nonneg_right h2 ht
-      _ = m * (s / (s + 1)) := by rw [ht']; field_simp
-      _ ≤ m * 1 := by
-          refine mul_le_mul_of_nonneg_left ?_ hm0.le
-          rw [div_le_one (by linarith)]; linarith
-      _ = m := mul_one _
+  obtain ⟨q', h0, h1, h2, h3⟩ := base_cost (div_nonneg (energy_totalQ_nonneg m σ) hm0.le)
+  have h := entropy_le_geomPow h0 h1 m σ hS hE
+  have h4 := mul_le_mul_of_nonneg_left h3 hm0.le
+  rw [mul_left_comm, mul_div_cancel₀ _ hm0.ne', mul_one] at h4
+  rw [← mul_neg, h2] at h
   linarith
 
 /-! Independent copies: `σ^{⊗m}` against `ρ^{⊗m}`. -/
@@ -1233,38 +1203,7 @@ section Growth
 open Matrix
 open Unification.EntanglementEquilibrium
 open Unification.Jacobson (minkowskiMatrix basisVec minkowskiMatrix_isSymm)
-open CutEquilibrium (boostA boostB boostProbe tiltProbe z0 boostProbe_rest tiltProbe_rest
-  boostProbe_quad tiltProbe_quad boostA_pos)
-
-/-- **THEOREM**. If `|k² Q + R + T/k²| ≤ A + B k` for all `k ≥ 1`, then `Q = 0`. -/
-theorem quad_coef_zero_lin (Q R T A B : ℝ)
-    (h : ∀ k : ℝ, 1 ≤ k → |k ^ 2 * Q + R + T / k ^ 2| ≤ A + B * k) : Q = 0 := by
-  by_contra hQ
-  have hQp : 0 < |Q| := abs_pos.mpr hQ
-  set C := |A| + B + |R| + |T|
-  set k : ℝ := max 1 ((C + 1) / |Q|) with hk
-  have hk1 : 1 ≤ k := le_max_left _ _
-  have hkQ : C + 1 ≤ k * |Q| := by
-    have := le_max_right 1 ((C + 1) / |Q|)
-    rw [← hk, div_le_iff₀ hQp] at this
-    exact this
-  have hk2pos : 0 < k ^ 2 := by positivity
-  have hT : |T / k ^ 2| ≤ |T| := by
-    rw [abs_div, abs_of_pos hk2pos]
-    exact div_le_self (abs_nonneg _) (by nlinarith)
-  have hb := h k hk1
-  have htri : |k ^ 2 * Q| ≤ |k ^ 2 * Q + R + T / k ^ 2| + |R| + |T / k ^ 2| := by
-    have e : k ^ 2 * Q = (k ^ 2 * Q + R + T / k ^ 2) - R - T / k ^ 2 := by ring
-    calc |k ^ 2 * Q| = |(k ^ 2 * Q + R + T / k ^ 2) - R - T / k ^ 2| := by rw [← e]
-      _ ≤ |(k ^ 2 * Q + R + T / k ^ 2) - R| + |T / k ^ 2| := abs_sub _ _
-      _ ≤ |k ^ 2 * Q + R + T / k ^ 2| + |R| + |T / k ^ 2| := by
-          linarith [abs_sub (k ^ 2 * Q + R + T / k ^ 2) R]
-  have habs : |k ^ 2 * Q| = k * (k * |Q|) := by rw [abs_mul, abs_of_pos hk2pos]; ring
-  have hkk : k * (C + 1) ≤ k * (k * |Q|) := mul_le_mul_of_nonneg_left hkQ (by linarith)
-  have hA : A ≤ |A| * k := (le_abs_self A).trans (le_mul_of_one_le_right (abs_nonneg _) hk1)
-  have hR : |R| ≤ |R| * k := le_mul_of_one_le_right (abs_nonneg _) hk1
-  have hT' : |T| ≤ |T| * k := le_mul_of_one_le_right (abs_nonneg _) hk1
-  nlinarith
+open CutEquilibrium (boostA boostProbe tiltProbe z0 boostProbe_rest tiltProbe_rest)
 
 theorem boostA_le {k : ℝ} (hk : 1 ≤ k) : boostA k ≤ k := by
   unfold boostA
@@ -1288,96 +1227,24 @@ theorem symm_eq_smul_of_restFrame_linear {d : ℕ} (hd : 2 ≤ d) (M : Matrix (F
     (hM : M.IsSymm) (A B : ℝ) (hB : 0 ≤ B)
     (h : ∀ u, IsRestFrame u → |u ⬝ᵥ (M *ᵥ u)| ≤ A + B * u (z0 hd)) :
     M = (-M (z0 hd) (z0 hd)) • minkowskiMatrix d := by
-  set c := M (z0 hd) (z0 hd)
-  set P := M + c • minkowskiMatrix d with hP
-  have hPs : P.IsSymm := by
-    rw [hP, Matrix.IsSymm, Matrix.transpose_add, Matrix.transpose_smul, hM.eq,
-      (minkowskiMatrix_isSymm d).eq]
-  have hgzz : minkowskiMatrix d (z0 hd) (z0 hd) = -1 := by
-    simp [Unification.Jacobson.minkowskiMatrix]
-  have hPzz : P (z0 hd) (z0 hd) = 0 := by simp [hP, hgzz, c]
-  have hPq : ∀ u, IsRestFrame u → u ⬝ᵥ (P *ᵥ u) = u ⬝ᵥ (M *ᵥ u) - c := by
-    intro u hu
-    rw [hP, Matrix.add_mulVec, Matrix.smul_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul]
-    have hG : u ⬝ᵥ (minkowskiMatrix d *ᵥ u) = -1 := hu.1
-    rw [hG]; ring
-  -- along both probes, `|uᵀ P u| ≤ (A + |c|) + B k` for `k ≥ 1`
-  have hbound : ∀ u, IsRestFrame u → ∀ k : ℝ, 1 ≤ k → u (z0 hd) = boostA k →
-      |u ⬝ᵥ (P *ᵥ u)| ≤ (A + |c|) + B * k := by
-    intro u hu k hk ht
-    rw [hPq u hu]
-    have h1 := h u hu
-    rw [ht] at h1
-    have h2 : B * boostA k ≤ B * k := mul_le_mul_of_nonneg_left (boostA_le hk) hB
-    calc |u ⬝ᵥ (M *ᵥ u) - c| ≤ |u ⬝ᵥ (M *ᵥ u)| + |c| := abs_sub _ _
-      _ ≤ A + |c| + B * k := by linarith
-  have hdiag : ∀ i : Fin d, i.val ≠ 0 → P i i = 0 ∧ P (z0 hd) i = 0 := by
-    intro i hi
-    have hcoef : ∀ s : ℝ, s ^ 2 = 1 →
-        P (z0 hd) (z0 hd) / 4 + s * P (z0 hd) i / 2 + s ^ 2 * P i i / 4 = 0 := by
-      intro s hs
-      refine quad_coef_zero_lin _ (P (z0 hd) (z0 hd) / 2 - s ^ 2 * P i i / 2)
-        (P (z0 hd) (z0 hd) / 4 - s * P (z0 hd) i / 2 + s ^ 2 * P i i / 4) (A + |c|) B ?_
-      intro k hk
-      have hk0 : (0 : ℝ) < k := by linarith
-      rw [← boostProbe_quad hd hPs i s k hk0.ne']
-      exact hbound _ (boostProbe_rest hd i hi hs hk0) k hk (boostProbe_time hd i hi s k)
-    have h1 := hcoef 1 (by norm_num)
-    have h2 := hcoef (-1) (by norm_num)
-    rw [hPzz] at h1 h2
-    constructor <;> nlinarith
-  have hoff : ∀ i j : Fin d, i.val ≠ 0 → j.val ≠ 0 → i ≠ j → P i j = 0 := by
-    intro i j hi hj hij
-    obtain ⟨hii, hzi⟩ := hdiag i hi
-    obtain ⟨hjj, hzj⟩ := hdiag j hj
-    have h := quad_coef_zero_lin (6 / 25 * P i j) (-(12 / 25) * P i j) (6 / 25 * P i j) (A + |c|) B
-      (fun k hk => by
-        have hk0 : (0 : ℝ) < k := by linarith
-        rw [← tiltProbe_quad hd hPs i j k hk0.ne' hPzz hzi hzj hii hjj]
-        exact hbound _ (tiltProbe_rest hd i j hi hj hij hk0) k hk (tiltProbe_time hd i j hi hj k))
-    linarith
-  have hP0 : P = 0 := by
-    ext i j
-    simp only [Matrix.zero_apply]
-    by_cases hi : i.val = 0
-    · have hiz : i = z0 hd := Fin.ext hi
-      subst hiz
-      by_cases hj : j.val = 0
-      · have hjz : j = z0 hd := Fin.ext hj
-        subst hjz
-        exact hPzz
-      · exact (hdiag j hj).2
-    · by_cases hj : j.val = 0
-      · have hjz : j = z0 hd := Fin.ext hj
-        subst hjz
-        rw [show P i (z0 hd) = P (z0 hd) i from congrFun (congrFun hPs.eq (z0 hd)) i]
-        exact (hdiag i hi).2
-      · by_cases hij : i = j
-        · subst hij; exact (hdiag i hi).1
-        · exact hoff i j hi hj hij
-  have := eq_neg_of_add_eq_zero_left (hP ▸ hP0 : M + c • minkowskiMatrix d = 0)
-  rw [this, neg_smul]
+  have hk : ∀ k : ℝ, 1 ≤ k → A + B * boostA k ≤ A + B * k := fun k hk =>
+    add_le_add_right (mul_le_mul_of_nonneg_left (boostA_le hk) hB) A
+  refine CutEquilibrium.symm_eq_smul_of_probes_linear hd M hM A B (fun i hi s hs k h1 => ?_)
+    fun i j hi hj hij k h1 => ?_
+  · have := h _ (boostProbe_rest hd i hi hs (by linarith))
+    rw [boostProbe_time hd i hi] at this
+    exact this.trans (hk k h1)
+  · have := h _ (tiltProbe_rest hd i j hi hj hij (by linarith))
+    rw [tiltProbe_time hd i j hi hj] at this
+    exact this.trans (hk k h1)
 
 /-- **THEOREM**. In a rest frame `u⁰ ≥ 1`. -/
 theorem restFrame_time_ge_one {d : ℕ} (hd : 2 ≤ d) {u : Fin d → ℝ} (hu : IsRestFrame u) :
     1 ≤ u (z0 hd) := by
-  set z : Fin d := z0 hd
-  have ht : 0 < u z := by
-    have := hu.2; rwa [timeCoord, dite_eq_left (by omega : 0 < d)] at this
-  have hform := hu.1
-  unfold IsUnitTimelike Unification.Jacobson.minkowskiForm Unification.Jacobson.minkowskiMatrix
-    at hform
-  simp only [dotProduct, mulVec_diagonal] at hform
-  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ z)] at hform
-  have hz : (z.val = 0) := rfl
-  simp only [hz, ite_true] at hform
-  have hrest : ∀ j ∈ Finset.univ.erase z,
-      u j * ((if j.val = 0 then (-1 : ℝ) else 1) * u j) = u j ^ 2 := by
-    intro j hj
-    have : j.val ≠ 0 := fun h => (Finset.mem_erase.mp hj).1 (Fin.ext h)
-    simp [this]; ring
-  rw [Finset.sum_congr rfl hrest] at hform
-  have hs : 0 ≤ ∑ j ∈ Finset.univ.erase z, u j ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  obtain ⟨ht, h⟩ := UnboundedModes.restFrame_sq (by omega) hu
+  have : 0 ≤ ∑ j ∈ Finset.univ.erase (z0 hd), u j ^ 2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  change 0 < u (z0 hd) at ht
+  change u (z0 hd) ^ 2 = 1 + ∑ j ∈ Finset.univ.erase (z0 hd), u j ^ 2 at h
   nlinarith
 
 end Growth
@@ -1509,7 +1376,6 @@ end Unification.RegistrationCore.InfiniteLadder
 #print axioms Unification.RegistrationCore.InfiniteLadder.relEnt_pow
 #print axioms Unification.RegistrationCore.InfiniteLadder.target_remainder_le
 #print axioms Unification.RegistrationCore.InfiniteLadder.many_modes
-#print axioms Unification.RegistrationCore.InfiniteLadder.quad_coef_zero_lin
 #print axioms Unification.RegistrationCore.InfiniteLadder.boostA_le
 #print axioms Unification.RegistrationCore.InfiniteLadder.boostProbe_time
 #print axioms Unification.RegistrationCore.InfiniteLadder.tiltProbe_time

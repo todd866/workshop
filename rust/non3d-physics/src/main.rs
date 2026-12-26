@@ -1,0 +1,153 @@
+//! CLI runner for the `non3d-physics` simulation lab.
+
+use non3d_physics::{
+    anyon_2d, bell_non3d, neutrinos, page_curve, quantum_second_law, svg_plots, vacuum_horizon,
+};
+use std::env;
+use std::fmt::Write;
+use std::fs;
+use std::path::Path;
+
+fn build_json(
+    nu: &neutrinos::NeutrinoReport,
+    bell: &bell_non3d::BellReport,
+    vac: &vacuum_horizon::VacuumHorizonReport,
+    any: &anyon_2d::AnyonReport,
+    qsl: &quantum_second_law::QuantumSecondLawReport,
+    page: &page_curve::PageCurveReport,
+) -> String {
+    let mut s = String::with_capacity(12_288);
+    s.push_str("{\n  \"suite\": \"non3d-physics\",\n");
+    let _ = writeln!(s, "  \"neutrinos\": {{");
+    let _ = writeln!(s, "    \"unitarity_err\": {:.6e},", nu.unitarity_err);
+    let _ = writeln!(s, "    \"max_prob_sum_err\": {:.6e},", nu.max_prob_sum_err);
+    let _ = writeln!(s, "    \"p_ee_classical_shadow\": {:.6},", nu.p_ee_classical_shadow);
+    let _ = writeln!(s, "    \"purity_coherent_end\": {:.6},", nu.purity_coherent_end);
+    let _ = writeln!(s, "    \"entropy_coherent_end\": {:.6e},", nu.entropy_coherent_end);
+    let _ = writeln!(s, "    \"purity_partial_end\": {:.6},", nu.purity_partial_end);
+    let _ = writeln!(s, "    \"entropy_partial_end\": {:.6},", nu.entropy_partial_end);
+    let _ = writeln!(s, "    \"crust_coupling_suppression\": {:.6e}", nu.crust_coupling_suppression);
+    s.push_str("  },\n  \"bell_non3d\": {\n");
+    let _ = writeln!(s, "    \"lhv_assignments_checked\": {},", bell.lhv_assignments_checked);
+    let _ = writeln!(s, "    \"max_abs_lhv_chsh\": {:.6},", bell.max_abs_lhv_chsh);
+    let _ = writeln!(s, "    \"singlet_chsh_abs\": {:.6},", bell.singlet_chsh_abs);
+    let _ = writeln!(s, "    \"tsirelson_bound\": {:.6},", bell.tsirelson_bound);
+    let _ = writeln!(s, "    \"signaling_err\": {:.6e},", bell.signaling_err);
+    let _ = writeln!(s, "    \"mutual_info_ab_nats\": {:.6},", bell.mutual_info_ab);
+    let _ = writeln!(s, "    \"critical_visibility\": {:.6}", bell.critical_visibility);
+    s.push_str("  },\n  \"vacuum_horizon\": {\n");
+    let _ = writeln!(s, "    \"rh_over_lp\": {:.6e},", vac.rh_over_lp);
+    let _ = writeln!(s, "    \"n_modes_3d_log10\": {:.3},", vac.n_modes_3d_log10);
+    let _ = writeln!(s, "    \"n_modes_2d_log10\": {:.3},", vac.n_modes_2d_log10);
+    let _ = writeln!(s, "    \"log10_gap_3d\": {:.3},", vac.log10_gap_3d);
+    let _ = writeln!(s, "    \"log10_gap_2d_cap\": {:.3},", vac.log10_gap_2d_cap);
+    let _ = writeln!(s, "    \"ratio_2d_cap_to_obs\": {:.4}", vac.ratio_2d_cap_to_obs);
+    s.push_str("  },\n  \"anyon_2d\": {\n");
+    let _ = writeln!(s, "    \"unitarity_err_s1\": {:.6e},", any.unitarity_err_s1);
+    let _ = writeln!(s, "    \"unitarity_err_s2\": {:.6e},", any.unitarity_err_s2);
+    let _ = writeln!(s, "    \"yang_baxter_err\": {:.6e},", any.yang_baxter_err);
+    let _ = writeln!(s, "    \"sigma1_sq_minus_id\": {:.6},", any.sigma1_sq_minus_id);
+    let _ = writeln!(s, "    \"commutator_norm\": {:.6}", any.commutator_norm);
+    s.push_str("  },\n  \"quantum_second_law\": {\n");
+    let _ = writeln!(s, "    \"pop_p\": {:.4},", qsl.pop_p);
+    let _ = writeln!(s, "    \"c_max\": {:.6},", qsl.c_max);
+    let _ = writeln!(s, "    \"shannon_limit_nats\": {:.6},", qsl.shannon_limit);
+    let _ = writeln!(s, "    \"q_min_floor_nats\": {:.6},", qsl.q_min_floor);
+    let _ = writeln!(s, "    \"kappa\": {:.4},", qsl.kappa);
+    let _ = writeln!(s, "    \"unitarity_err\": {:.6e},", qsl.unitarity_err);
+    let _ = writeln!(s, "    \"sweep_count\": {},", qsl.sweep_count);
+    let _ = writeln!(s, "    \"max_reeb_wolf_err\": {:.6e},", qsl.max_reeb_wolf_err);
+    let _ = writeln!(s, "    \"min_clausius_lhs\": {:.6e}", qsl.min_clausius_lhs);
+    s.push_str("  },\n  \"page_curve\": {\n");
+    let _ = writeln!(s, "    \"n_qubits\": {},", page.n_qubits);
+    let _ = writeln!(s, "    \"n_samples\": {},", page.n_samples);
+    let _ = writeln!(s, "    \"seed\": \"0x{:X}\",", page.seed);
+    let _ = writeln!(s, "    \"peak_svn_nats\": {:.6},", page.peak_svn);
+    let _ = writeln!(s, "    \"max_err_vs_page_1993\": {:.6},", page.max_err_vs_page_1993);
+    let _ = writeln!(s, "    \"swap_sym_err\": {:.6e},", page.swap_sym_err);
+    let _ = writeln!(s, "    \"s_k8_mean_nats\": {:.6},", page.points[8].mean_svn);
+    let _ = writeln!(s, "    \"hawking_k8_nats\": {:.6},", page.points[8].hawking_thermal);
+    let _ = writeln!(s, "    \"rad_info_k8_nats\": {:.6}", page.points[8].rad_info);
+    s.push_str("  }\n}\n");
+    s
+}
+
+fn build_results_md(
+    nu: &neutrinos::NeutrinoReport,
+    bell: &bell_non3d::BellReport,
+    vac: &vacuum_horizon::VacuumHorizonReport,
+    any: &anyon_2d::AnyonReport,
+    qsl: &quantum_second_law::QuantumSecondLawReport,
+    page: &page_curve::PageCurveReport,
+) -> String {
+    let mut s = String::with_capacity(6_144);
+    s.push_str("# Non-3D Physics Lab — Results\n\n");
+    s.push_str("Generated by pure-`std` Rust crate `rust/non3d-physics`.\n");
+    s.push_str("Formal Lean 4 bridges: `Non3DPhysics.lean`, `QuantumSecondLaw.lean`, and `PageCurveFold.lean` in `lean/dimensional-unification/DimensionalUnification/Hangs/`.\n\n");
+
+    s.push_str("## Dimensional Census & Honest Warrant Table\n\n");
+    s.push_str("| Sector | Effective Dim | Why It Leaves 3D | Key Numerical Witness | Warrant Status |\n");
+    s.push_str("|---|---|---|---|---|\n");
+    let _ = writeln!(s, "| **Neutrinos** | `>3D` reversible flight | Propagates in mass basis; detected in incompatible flavor basis (`(m_nu/m_e)^2 ~ {:.2e}`) | Unitarity err `{:.2e}`, coherent `S = 0` vs partial decoherence `S = {:.3}` nats | THEOREM + WITNESS (angles/masses NOT DERIVED) |", nu.crust_coupling_suppression, nu.unitarity_err, nu.entropy_partial_end);
+    let _ = writeln!(s, "| **Bell/CHSH** | `>3D` undivided state | Joint state has `S = 0`, 3D local polytope capped at `|S| <= 2` | Max 16-state LHV `{:.1}` vs singlet `{:.6}`, signaling `{:.1e}`, `v_crit = {:.3}` | THEOREM + EXACT WITNESS |", bell.max_abs_lhv_chsh, bell.singlet_chsh_abs, bell.signaling_err, bell.critical_visibility);
+    let _ = writeln!(s, "| **Vacuum energy** | `2D` horizon area cap | Replaces 3D `(R_H/l_P)^3` modes (`10^{:.1}`) with 2D `pi(R_H/l_P)^2` (`10^{:.1}`) | Gap drops from `+{:.1}` orders to `+{:.2}` orders (`{:.2}x rho_obs`) | THEOREM + SCALE CHECK (exact `Omega_L`, `w0-wa` NOT DERIVED) |", vac.n_modes_3d_log10, vac.n_modes_2d_log10, vac.log10_gap_3d, vac.log10_gap_2d_cap, vac.ratio_2d_cap_to_obs);
+    let _ = writeln!(s, "| **Anyons** | `2D` topological plane | Braids cannot lift out into 3D, escaping `sigma^2 = I` boson/fermion collapse | Yang-Baxter err `{:.2e}`, `||sigma1^2 - I|| = {:.3}`, `||[s1,s2]|| = {:.3}` | THEOREM + EXACT WITNESS |", any.yang_baxter_err, any.sigma1_sq_minus_id, any.commutator_norm);
+    let _ = writeln!(s, "| **Quantum 2nd law** | `4D` joint `S x B` unitary | Unitary partial-SWAP hides coherence in correlations; dephasing lifts `S_vN` to Shannon | Reeb-Wolf max err `{:.2e}` (`n = {}`), min LHS `{:.2e}`, `Q_min = {:.3}` nats | THEOREM + EXACT WITNESS (`kappa` NOT DERIVED) |", qsl.max_reeb_wolf_err, qsl.sweep_count, qsl.min_clausius_lhs, qsl.q_min_floor);
+    let _ = writeln!(s, "| **Page curve fold** | `C^1024` pure-state cut | Finite horizon caps entanglement at `min(k, N-k) ln 2`; Hawking shadow breaks unitarity | Peak `S(5) = {:.3}` nats, max err vs Page 1993 `{:.4}`, `I_rad(8) = {:.3}` nats | THEOREM + EXACT WITNESS (islands NOT DERIVED) |", page.peak_svn, page.max_err_vs_page_1993, page.points[8].rad_info);
+    s.push_str("| **Dark matter** | `>3D` overflow + `2D` rim | See companion crate `rust/dark-substrate` (`CollapsedSubstrate2D`, `FoldEmergentDarkMatter`, `MisalignedMatter`) | `a_H(0) = 1.042e-10`, BTFR `0.259`, Bullet `754.5 kpc` | HYBRID TESTED (`beta_freeze`, CMB NOT DERIVED) |\n");
+
+    s.push_str("\n## Figures\n\n");
+    s.push_str("- `figures/fig1_neutrino_non3d.svg`\n");
+    s.push_str("- `figures/fig2_bell_chsh_non3d.svg`\n");
+    s.push_str("- `figures/fig3_vacuum_horizon_cap.svg`\n");
+    s.push_str("- `figures/fig4_anyon_2d_braiding.svg`\n");
+    s.push_str("- `figures/fig5_quantum_second_law.svg`\n");
+    s.push_str("- `figures/fig6_page_curve_fold.svg`\n");
+    s
+}
+
+fn main() -> std::io::Result<()> {
+    let args: Vec<String> = env::args().collect();
+    let mut out_dir: Option<String> = None;
+    let mut i = 1usize;
+    while i < args.len() {
+        if args[i] == "--out-dir" && i + 1 < args.len() {
+            out_dir = Some(args[i + 1].clone());
+            i += 2;
+        } else {
+            i += 1;
+        }
+    }
+
+    let nu = neutrinos::run();
+    let bell = bell_non3d::run();
+    let vac = vacuum_horizon::run();
+    let any = anyon_2d::run();
+    let qsl = quantum_second_law::run();
+    let page = page_curve::run();
+
+    println!("=== non3d-physics lab ===");
+    println!("Neutrinos: unitarity={:.2e}, S_coh={:.2e}, S_part={:.3}, (m_nu/m_e)^2={:.2e}", nu.unitarity_err, nu.entropy_coherent_end, nu.entropy_partial_end, nu.crust_coupling_suppression);
+    println!("Bell/CHSH: LHV_max={:.1} ({} states), singlet={:.6}, signaling={:.1e}, v_crit={:.3}", bell.max_abs_lhv_chsh, bell.lhv_assignments_checked, bell.singlet_chsh_abs, bell.signaling_err, bell.critical_visibility);
+    println!("Vacuum cap: 3D gap=+{:.1} dec vs 2D horizon cap=+{:.2} dec ({:.2}x rho_obs)", vac.log10_gap_3d, vac.log10_gap_2d_cap, vac.ratio_2d_cap_to_obs);
+    println!("Anyons (Fib): YB_err={:.2e}, ||s1^2-I||={:.3}, ||[s1,s2]||={:.3}", any.yang_baxter_err, any.sigma1_sq_minus_id, any.commutator_norm);
+    println!("Quantum 2nd law: unitarity={:.2e}, Reeb-Wolf max err={:.2e} ({} pts), min LHS={:.2e}, Q_min={:.3}", qsl.unitarity_err, qsl.max_reeb_wolf_err, qsl.sweep_count, qsl.min_clausius_lhs, qsl.q_min_floor);
+    println!("Page curve (N={}, {} Haar): S(5)={:.3}, max err vs Page 1993={:.4}, swap_err={:.2e}, I_rad(8)={:.3}", page.n_qubits, page.n_samples, page.peak_svn, page.max_err_vs_page_1993, page.swap_sym_err, page.points[8].rad_info);
+
+    if let Some(dir) = out_dir {
+        let base = Path::new(&dir);
+        let figs = base.join("figures");
+        fs::create_dir_all(&figs)?;
+        fs::write(base.join("results.json"), build_json(&nu, &bell, &vac, &any, &qsl, &page))?;
+        fs::write(base.join("RESULTS.md"), build_results_md(&nu, &bell, &vac, &any, &qsl, &page))?;
+        svg_plots::write_fig1_neutrinos(&figs.join("fig1_neutrino_non3d.svg"), &nu)?;
+        svg_plots::write_fig2_bell(&figs.join("fig2_bell_chsh_non3d.svg"), &bell)?;
+        svg_plots::write_fig3_vacuum(&figs.join("fig3_vacuum_horizon_cap.svg"), &vac)?;
+        svg_plots::write_fig4_anyons(&figs.join("fig4_anyon_2d_braiding.svg"), &any)?;
+        svg_plots::write_fig5_quantum_second_law(&figs.join("fig5_quantum_second_law.svg"), &qsl)?;
+        svg_plots::write_fig6_page_curve(&figs.join("fig6_page_curve_fold.svg"), &page)?;
+        println!("Wrote results.json, RESULTS.md, and 6 SVGs to {dir}");
+    }
+
+    Ok(())
+}

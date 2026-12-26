@@ -208,10 +208,10 @@ Route B assumes one direction for each of the job's three indices. (§7.1 derive
   through distinct phases iff `T ≤ L`, so `T = L` (`count_eq_extent`): one shared step with no
   clock. With the named hypothesis `SeparationsShared` (what a registration separates by its own
   count it registers and is registered by), every phase combination is written (`all_written`),
-  so `V = T^d` and `W = T^(d+1)` (`isotropy_cover`) and `w = md/(d+1)` (`exponent`). One
+  so `V = T^d` and `W = T^(d+1)` (`SyncRecord.cover`) and `w = md/(d+1)` (`exponent`). One
   direction per index slot of the job's `n^m` histories makes Route B's `w/(m − w)` the number
-  of directions (`routeB_of_sync`); at `m = 3`, `w = 9/4` and Route B returns `d = 3`
-  (`nine_fourths_of_sync`). The hypotheses hold together at every `n = s⁴` (`witness`). No
+  of directions (`SyncRecord.registrations`); at `m = 3`, `w = 9/4` and Route B returns `d = 3`.
+  The hypotheses hold together at every `n = s⁴` (`ThreeSlots.witness`). No
   light cone, metric or position is used.
 
 For macroscopic gravity, `symm_eq_smul_minkowski_of_null_vanish` proves the null-cone

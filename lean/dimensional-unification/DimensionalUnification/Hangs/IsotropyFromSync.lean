@@ -1,40 +1,30 @@
 import Mathlib
 
 /-!
-# Chapter 6b: Route B's `w = 9/4` from synchronisation
+# A synchronised record, and its `9/4`
 
-Distilled from `todd866/nine-fourths` (`Unification/IsotropyFromSync.lean`,
-`PhaseFromTicks.lean`, `MutualTicks.lean`; `docs/NINE_FOURTHS.md` §0). Nothing here has a
-position, a length, a metric, a light cone or a global clock: only phases, counts and which
-registrations are written.
+Distilled from `todd866/nine-fourths` (`docs/NINE_FOURTHS.md` §0). Nothing here has a position, a length, a metric, a light cone or
+a global clock: only phases, counts and which registrations are written.
 
-**Model.** A history of the job is an `m`-tuple of indices (`ZMod n` each, so `W = n^m`
-histories). The readout `φ` sends a history to a phase combination, one phase per slot; along
-slot `X` the phases are the orbit of one tick `ζ X`, a primitive `L X`-th root of unity (`L X`
-is the extent along `X`). A registration is a combination the readout writes; its own count is
-its class, the histories it merges.
+**Model.** The readout sends a history to a combination of phases, one along each of `d` directions. Along `X` the phases are the orbit
+of one tick `ζ X`, a primitive `L X`-th root of unity, and `L X` is the extent. A registration is a combination that is written; its own
+count is its class, the histories it merges. `SyncRecord` is such a record that is synchronised and shares its separations, for any
+histories and any number of directions.
 
-**Chain.**
-1. `count_eq_extent`: a count `T` separates every other phase along a direction by averaging
-   over its own ticks iff `L ∣ T`, and passes through distinct phases iff `T ≤ L`; both iff
-   `T = L`. So in a synchronised record every count equals every extent: one shared step, with
-   no clock.
-2. **NAMED HYPOTHESIS** `SeparationsShared` (premise 6 of nine-fourths `docs/ONTOLOGY.md`
-   applied to separation: what a registration separates by its own count, it registers and is
-   registered by). With count = extent it forces every combination to be written
-   (`all_written`), so `V = T^d` and `W = T^(d+1)` (`isotropy_cover`).
-3. `exponent`: `V = n^w`, `V = T^d`, `V T = n^m` give `w = m d/(d + 1)`.
-4. `routeB_of_sync`: with one direction per slot (`d = m`), `w = m²/(m + 1)` and Route B's
-   matching dimension `w/(m − w)` is the number of directions. `nine_fourths_of_sync`: at
-   `m = 3` (the three indices of the non-cancelling job), `w = 9/4` and
-   `S6.nine_fourths_matching_dim_eq_three` returns `d = 3`.
-5. `witness`: the hypotheses hold together at every scale `n = s⁴` (each index mod `s³`).
+1. `count_eq_extent`: a count `T` separates every other phase along a direction by averaging over its own ticks iff `L ∣ T`, and passes
+   through distinct phases iff `T ≤ L`; both iff `T = L`. So in a synchronised record every count equals every extent (`extent`): one
+   shared step, with no clock.
+2. **NAMED HYPOTHESIS** `SeparationsShared` (premise 6 of nine-fourths `docs/ONTOLOGY.md` applied to separation: what a registration
+   separates by its own count, it registers and is registered by). Then every combination is written (`all_written`), so `V = T^d` and
+   `W = T^(d+1)` (`cover`).
+3. `registrations`: for a job with `m` indices, so `n^m` histories, and one direction for each, `V = n^w` with `w = m²/(m + 1)`, and
+   `w/(m − w)` is the number of directions. At `m = 3` that is `9/4`.
+4. `ofEven`: such records exist. Any readout with equal extents `T` that merges `T` histories every time is one. `ThreeSlots.witness`
+   is an example at every scale `n = s⁴`.
 
-**What stays a hypothesis.** `SeparationsShared`; synchronisation (`Separates ∧ NoWinding` for
-every written registration); one direction per slot of a history. COMPARISON (not ported, needs
-the Kronecker density of the prime flow): nine-fourths `MutualTicks.not_locked` shows directions
-carried by distinct primes are never locked, so the record's directions are independent; that
-does not supply `SeparationsShared` (a visit is a registration only if written).
+**What stays a hypothesis.** `SeparationsShared`; synchronisation (`Separates ∧ NoWinding` for every written registration); one
+direction for each index. COMPARISON (not ported): nine-fourths `MutualTicks.not_locked` shows directions carried by distinct primes are
+never locked, so they are independent; that does not supply `SeparationsShared` (a visit is a registration only if written).
 -/
 
 namespace DimensionalUnification.S6b
@@ -124,39 +114,70 @@ theorem all_written {S : Set (Phase L)} {T : ℕ} (hT : ∀ X, L X = T) (hsh : S
   have hM : c - r ∈ M := hsum ▸ M.sum_mem fun X _ => M.nsmul_mem (step X) _
   simpa using hM r hr
 
-/-! ## 3. Isotropy and the cover, from the record's own counts -/
+/-- With equal extents, all the combinations together share their separations: a phase comes back after `T` steps. -/
+theorem shared_univ {d T : ℕ} [NeZero T] : SeparationsShared (Set.univ : Set (Phase fun _ : Fin d => T)) T := fun r _ X m _ hm => by
+  have : T • axis (fun _ : Fin d => T) X = 0 := by
+    ext1 Y; by_cases h : Y = X
+    · subst h; simp [axis]
+    · simp [axis, h]
+  refine ⟨⟨trivial, X, m, hm, rfl⟩, trivial, X, T - m, by omega, ?_⟩
+  rw [add_assoc, ← add_nsmul, Nat.add_sub_cancel' hm.le, this, add_zero]
 
-variable {H : Type*} [Fintype H]
+/-! ## 3. The record -/
 
-/-- **THEOREM** (isotropy). A readout whose written registrations, each counting its own class,
-are synchronised in `d ≥ 1` directions and share their separations has `V = T^d` registrations
-and `W = T^(d+1)` histories, `T` any registration's class. -/
-theorem isotropy_cover (hd : 0 < d) (φ : H → Phase L) {ζ : Fin d → ℂ}
-    (hζ : ∀ X, IsPrimitiveRoot (ζ X) (L X))
-    (hsync : ∀ c ∈ univ.image φ, ∀ X,
-      Separates (ζ X) (L X) (univ.filter (φ · = c)).card ∧
-        NoWinding (ζ X) (univ.filter (φ · = c)).card)
-    {r : Phase L} (hr : r ∈ univ.image φ)
-    (hsh : SeparationsShared (univ.image φ : Set (Phase L)) (univ.filter (φ · = r)).card) :
-    (univ.image φ).card = (univ.filter (φ · = r)).card ^ d ∧
-      Fintype.card H = (univ.filter (φ · = r)).card ^ (d + 1) := by
-  have hL : ∀ X, 0 < L X := fun X => Nat.pos_of_ne_zero (NeZero.ne (L X))
-  have hcls : ∀ c ∈ univ.image φ, 0 < (univ.filter (φ · = c)).card := fun c hc => by
-    obtain ⟨x, -, rfl⟩ := Finset.mem_image.1 hc
-    exact Finset.card_pos.2 ⟨x, by simp⟩
-  have one_step : ∀ c ∈ univ.image φ, ∀ X, (univ.filter (φ · = c)).card = L X :=
-    fun c hc X => (count_eq_extent (hζ X) (hL X) (hcls c hc)).1 (hsync c hc X)
-  have hu : univ.image φ = univ := Finset.eq_univ_of_forall fun c =>
-    Finset.mem_coe.1 (all_written (fun X => (one_step r hr X).symm) hsh hr c)
-  have hV : (univ.image φ).card = (univ.filter (φ · = r)).card ^ d := by
-    rw [hu, card_univ, Fintype.card_pi]
-    simp only [ZMod.card, ← one_step r hr, prod_const, card_univ, Fintype.card_fin]
+/-- **A synchronised record** of the histories `H`, with `d` directions. It writes every phase that its counts pass through. -/
+structure SyncRecord (H : Type*) [Fintype H] (d : ℕ) where
+  /-- The extent of each direction. -/
+  L : Fin d → ℕ
+  [L_ne : ∀ X, NeZero (L X)]
+  record : H → Phase L
+  ζ : Fin d → ℂ
+  root : ∀ X, IsPrimitiveRoot (ζ X) (L X)
+  /-- Along each direction, a registration's own count separates the phases and does not wind. -/
+  sync : ∀ a ∈ univ.image record, ∀ X,
+    Separates (ζ X) (L X) (univ.filter (record · = a)).card ∧ NoWinding (ζ X) (univ.filter (record · = a)).card
+  r : Phase L
+  written : r ∈ univ.image record
+  /-- Every phase that a registration's own count passes through is written. -/
+  shared : SeparationsShared (univ.image record : Set (Phase L)) (univ.filter (record · = r)).card
+
+attribute [instance] SyncRecord.L_ne
+
+namespace SyncRecord
+
+variable {H : Type*} [Fintype H] {d : ℕ} (R : SyncRecord H d)
+
+/-- How many registrations it holds. -/
+def V : ℕ := (univ.image R.record).card
+
+/-- The count of a registration: how many histories leave it. -/
+def T : ℕ := (univ.filter (R.record · = R.r)).card
+
+variable {R} in
+/-- **Every count is every extent.** -/
+theorem extent {c : Phase R.L} (hc : c ∈ univ.image R.record) (X : Fin d) : (univ.filter (R.record · = c)).card = R.L X := by
+  obtain ⟨x, -, hx⟩ := mem_image.1 hc
+  exact (count_eq_extent (R.root X) (NeZero.pos _) (card_pos.2 ⟨x, by simp [hx]⟩)).1 (R.sync c hc X)
+
+theorem positive : (0 : ℝ) < R.T ∧ ∀ X, (0 : ℝ) < R.L X := by
+  obtain ⟨x, -, hx⟩ := mem_image.1 R.written
+  exact ⟨Nat.cast_pos.2 (card_pos.2 ⟨x, by simp [hx]⟩), fun X => Nat.cast_pos.2 (NeZero.pos _)⟩
+
+/-- **THEOREM** (isotropy). It has `V = T^d` registrations, of `T^(d+1)` histories. -/
+theorem cover (hd : 0 < d) : R.V = R.T ^ d ∧ Fintype.card H = R.T ^ (d + 1) := by
+  have hu : univ.image R.record = univ := eq_univ_of_forall fun c =>
+    mem_coe.1 (all_written (fun X => (extent R.written X).symm) R.shared R.written c)
+  have hV : R.V = R.T ^ d := by
+    rw [V, hu, card_univ, Fintype.card_pi]
+    simp only [ZMod.card, ← extent R.written, prod_const, card_univ, Fintype.card_fin, T]
   refine ⟨hV, ?_⟩
-  rw [← card_univ, card_eq_sum_card_image φ univ, sum_congr rfl fun c hc =>
-    (one_step c hc ⟨0, hd⟩).trans (one_step r hr ⟨0, hd⟩).symm, sum_const, smul_eq_mul, hV,
-    pow_succ]
+  rw [← card_univ, card_eq_sum_card_image R.record univ, sum_congr rfl fun c hc =>
+    (extent hc ⟨0, hd⟩).trans (extent R.written ⟨0, hd⟩).symm, sum_const, smul_eq_mul, pow_succ, ← hV]
+  rfl
 
-/-! ## 4. The whole's exponent and Route B -/
+end SyncRecord
+
+/-! ## 4. The exponent -/
 
 /-- **THEOREM**. Cells `V = n^w`, `V = T^d`, `V T = n^m` with `n > 1`, `T > 0`:
 `w = m d/(d + 1)`. -/
@@ -174,27 +195,17 @@ theorem exponent {n V T m w : ℝ} {d : ℕ} (hn : 1 < n) (hT : 0 < T) (hV : V =
   field_simp
   linarith
 
-/-- **THEOREM** (Route B from synchronisation). The job's `n^m` histories (`m ≥ 1` index slots,
-`n > 1`), read out one phase per slot. Under synchronisation and `SeparationsShared`, the whole's
-exponent `w = log_n V` is `m²/(m + 1)` and Route B's matching dimension `w/(m − w)` is the number
-of directions `m`. -/
-theorem routeB_of_sync {m n : ℕ} [NeZero n] (hm : 0 < m) (hn : 1 < n) {L : Fin m → ℕ} [∀ X, NeZero (L X)]
-    (φ : (Fin m → ZMod n) → Phase L) {ζ : Fin m → ℂ} (hζ : ∀ X, IsPrimitiveRoot (ζ X) (L X))
-    (hsync : ∀ c ∈ univ.image φ, ∀ X,
-      Separates (ζ X) (L X) (univ.filter (φ · = c)).card ∧
-        NoWinding (ζ X) (univ.filter (φ · = c)).card)
-    {r : Phase L} (hr : r ∈ univ.image φ)
-    (hsh : SeparationsShared (univ.image φ : Set (Phase L)) (univ.filter (φ · = r)).card) :
-    Real.logb n (univ.image φ).card = m * m / (m + 1) ∧
-      (m : ℝ) = Real.logb n (univ.image φ).card / (m - Real.logb n (univ.image φ).card) := by
-  obtain ⟨hV, hW⟩ := isotropy_cover hm φ hζ hsync hr hsh
-  set T := (univ.filter (φ · = r)).card
-  have hT : 0 < T := Finset.card_pos.2 (by
-    obtain ⟨x, -, hx⟩ := Finset.mem_image.1 hr; exact ⟨x, by simp [hx]⟩)
+namespace SyncRecord
+
+/-- **THEOREM** (`9/4` from synchronisation). The histories of a job with `m` indices, and one direction for each. The record holds `n^w`
+registrations with `w = m²/(m + 1)`, and `w/(m − w)` is the number of directions. -/
+theorem registrations {m n : ℕ} [NeZero n] (R : SyncRecord (Fin m → ZMod n) m) (hm : 0 < m) (hn : 1 < n) :
+    Real.logb n R.V = m * m / (m + 1) ∧ (m : ℝ) = Real.logb n R.V / (m - Real.logb n R.V) := by
+  obtain ⟨hV, hW⟩ := R.cover hm
+  have hT := R.positive.1
   have hn1 : (1 : ℝ) < n := by exact_mod_cast hn
-  have hVpos : (0 : ℝ) < (univ.image φ).card := by rw [hV]; positivity
-  have hw := exponent (n := n) (T := T) (m := m) (d := m) hn1 (by exact_mod_cast hT)
-    (Real.rpow_logb (by linarith) hn1.ne' hVpos).symm (by exact_mod_cast hV) (by
+  have hw := exponent (n := n) (V := R.V) (T := R.T) (m := m) (d := m) hn1 hT
+    (Real.rpow_logb (by linarith) hn1.ne' (by rw [hV]; push_cast; positivity)).symm (by exact_mod_cast hV) (by
       rw [Real.rpow_natCast, hV]; norm_cast
       rw [← pow_succ, ← hW, Fintype.card_fun, ZMod.card, Fintype.card_fin])
   refine ⟨hw, ?_⟩
@@ -204,80 +215,28 @@ theorem routeB_of_sync {m n : ℕ} [NeZero n] (hm : 0 < m) (hn : 1 < n) {L : Fin
   field_simp
   ring
 
-/-- **THEOREM** (`9/4` from synchronisation). At the three indices of the non-cancelling job,
-the hypotheses give `w = 9/4`, and Route B (`S6.nine_fourths_matching_dim_eq_three`) returns
-`d = 3` directions from that `w`. -/
-theorem nine_fourths_of_sync {n : ℕ} [NeZero n] (hn : 1 < n) {L : Fin 3 → ℕ} [∀ X, NeZero (L X)]
-    (φ : (Fin 3 → ZMod n) → Phase L) {ζ : Fin 3 → ℂ} (hζ : ∀ X, IsPrimitiveRoot (ζ X) (L X))
-    (hsync : ∀ c ∈ univ.image φ, ∀ X,
-      Separates (ζ X) (L X) (univ.filter (φ · = c)).card ∧
-        NoWinding (ζ X) (univ.filter (φ · = c)).card)
-    {r : Phase L} (hr : r ∈ univ.image φ)
-    (hsh : SeparationsShared (univ.image φ : Set (Phase L)) (univ.filter (φ · = r)).card) :
-    Real.logb n (univ.image φ).card = 9 / 4 ∧
-      ∀ d : ℕ, (d : ℝ) = Real.logb n (univ.image φ).card / (3 - Real.logb n (univ.image φ).card)
-        ↔ d = 3 := by
-  have hw := (routeB_of_sync (by norm_num) hn φ hζ hsync hr hsh).1
-  norm_num at hw
-  refine ⟨hw, fun d => ?_⟩
-  rw [hw, show ((9 : ℝ) / 4) / (3 - 9 / 4) = 3 by norm_num]
-  exact_mod_cast Iff.rfl
+/-! ## 5. Such records exist -/
 
-/-! ## 5. The hypotheses are met at every scale -/
+variable {H : Type*} [Fintype H] {d : ℕ}
 
-/-- **THEOREM** (witness). For every `s ≥ 2`, the job's triples at `n = s⁴`, read out by each
-index modulo `s³` with tick `exp(2πi/s³)`: every registration is synchronised, separations are
-shared, so `nine_fourths_of_sync` applies. -/
-theorem witness {s : ℕ} [NeZero s] (hs : 2 ≤ s) :
-    let φ : (Fin 3 → ZMod (s ^ 4)) → Phase (fun _ : Fin 3 => s ^ 3) :=
-      fun x (X : Fin 3) => ZMod.castHom (pow_dvd_pow s (by norm_num : 3 ≤ 4)) _ (x X)
-    (∀ c ∈ univ.image φ,
-      Separates (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))) (s ^ 3)
-          (univ.filter (φ · = c)).card ∧
-        NoWinding (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ)))
-          (univ.filter (φ · = c)).card) ∧
-      SeparationsShared (univ.image φ : Set (Phase (fun _ : Fin 3 => s ^ 3))) (s ^ 3) ∧
-      Real.logb (s ^ 4 : ℕ) (univ.image φ).card = 9 / 4 := by
-  intro φ
-  have hdvd := pow_dvd_pow s (by norm_num : 3 ≤ 4)
-  have hu : univ.image φ = univ := Finset.eq_univ_of_forall fun c => Finset.mem_image.2
-    ⟨fun X => (ZMod.castHom_surjective hdvd (c X)).choose, mem_univ _,
-      funext fun X => (ZMod.castHom_surjective hdvd (c X)).choose_spec⟩
-  -- every class is the class of `0` moved, so all classes are equal: `s¹²/s⁹ = s³`
-  have hmove : ∀ c, (univ.filter (φ · = c)).card = (univ.filter (φ · = 0)).card := fun c => by
-    obtain ⟨x₀, -, rfl⟩ := Finset.mem_image.1 (hu ▸ mem_univ c : c ∈ univ.image φ)
-    refine Finset.card_nbij' (· - x₀) (· + x₀) ?_ ?_ ?_ ?_ <;> intro x hx <;>
-      simp_all [φ, funext_iff]
-  have hcls : ∀ c, (univ.filter (φ · = c)).card = s ^ 3 := fun c => by
-    have hH := card_eq_sum_card_image φ univ
-    rw [hu, sum_congr rfl fun c _ => hmove c, sum_const, card_univ, card_univ,
-      Fintype.card_pi, Fintype.card_pi] at hH
-    simp only [ZMod.card, prod_const, card_univ, Fintype.card_fin, smul_eq_mul] at hH
-    rw [hmove c]
-    refine Nat.eq_of_mul_eq_mul_left (by positivity : 0 < (s ^ 3) ^ 3) ?_
-    rw [← hH]; ring
-  have hζ : IsPrimitiveRoot (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))) (s ^ 3) :=
-    Complex.isPrimitiveRoot_exp _ (by positivity)
-  have hsync : ∀ c ∈ univ.image φ, ∀ X : Fin 3,
-      Separates (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))) (s ^ 3)
-          (univ.filter (φ · = c)).card ∧
-        NoWinding (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ)))
-          (univ.filter (φ · = c)).card := fun c _ _ => by
-    rw [hcls c]; exact (count_eq_extent hζ (by positivity) (by positivity)).2 rfl
-  have hsh : SeparationsShared (univ.image φ : Set (Phase (fun _ : Fin 3 => s ^ 3))) (s ^ 3) :=
-    fun r _ X m _ hm => by
-      simp only [Registers, hu, coe_univ, Set.mem_univ, true_and]
-      refine ⟨⟨X, m, hm, rfl⟩, X, s ^ 3 - m, by omega, ?_⟩
-      rw [add_assoc, ← add_nsmul, Nat.add_sub_cancel' hm.le]
-      have : (s ^ 3) • axis (fun _ : Fin 3 => s ^ 3) X = 0 := by
-        ext1 Y; by_cases h : Y = X
-        · subst h; simp only [Pi.smul_apply, axis, Pi.single_eq_same, nsmul_one,
-            ZMod.natCast_self, Pi.zero_apply]
-        · simp [axis, h]
-      rw [this, add_zero]
-  have hr : (0 : Phase (fun _ : Fin 3 => s ^ 3)) ∈ univ.image φ := hu ▸ mem_univ _
-  refine ⟨fun c hc => hsync c hc 0, hsh, ?_⟩
-  have := (nine_fourths_of_sync (n := s ^ 4) (by nlinarith [pow_le_pow_left₀ (by norm_num : 0 ≤ 2) hs 4]) φ (fun _ => hζ) hsync hr (by rw [hcls 0]; exact hsh)).1
-  exact_mod_cast this
+theorem even_onto {T : ℕ} [NeZero T] {φ : H → Phase fun _ : Fin d => T} (h : ∀ c, (univ.filter (φ · = c)).card = T) :
+    univ.image φ = univ := eq_univ_of_forall fun c => by
+  obtain ⟨x, hx⟩ := card_pos.1 (h c ▸ NeZero.pos T)
+  exact mem_image.2 ⟨x, mem_univ _, (mem_filter.1 hx).2⟩
+
+/-- **A readout with equal extents that merges as many histories every time.** It is synchronised, and shares its separations. -/
+noncomputable def ofEven {T : ℕ} [NeZero T] (φ : H → Phase fun _ : Fin d => T) (h : ∀ c, (univ.filter (φ · = c)).card = T) :
+    SyncRecord H d where
+  L := fun _ => T
+  record := φ
+  ζ := fun _ => Complex.exp (2 * Real.pi * Complex.I / T)
+  root := fun _ => Complex.isPrimitiveRoot_exp _ (NeZero.ne _)
+  sync := fun a _ _ => by
+    rw [h a]; exact (count_eq_extent (Complex.isPrimitiveRoot_exp _ (NeZero.ne _)) (NeZero.pos T) (NeZero.pos T)).2 rfl
+  r := 0
+  written := even_onto h ▸ mem_univ _
+  shared := by rw [h 0, even_onto h, coe_univ]; exact shared_univ
+
+end SyncRecord
 
 end DimensionalUnification.S6b

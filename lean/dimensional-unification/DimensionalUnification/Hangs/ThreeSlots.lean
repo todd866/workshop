@@ -3,8 +3,8 @@ import DimensionalUnification.Hangs.IsotropyFromSync
 /-!
 # Three index slots, from a registration between two holders
 
-`S6b.nine_fourths_of_sync` reads histories `Fin 3 → ZMod n`: the `3` is built into its types. Here
-it is counted. Two counts are kept apart:
+`S6b.SyncRecord.registrations` is about a job with `m` indices. At `m = 3` it gives `9/4`. Here the `3`
+is counted. Two counts are kept apart:
 
 * **legs**: the parties of one registration. `Registration` names them: two holders (`some h`,
   `Fintype.card H = 2`) and the one record (`none`), so `2 + 1` legs. This is a NAMED HYPOTHESIS,
@@ -23,7 +23,7 @@ and the record reading each holder (`each_holder`) gives the two holder-record p
 histories `Fin m → ZMod n`, before any readout: they are joined when they merge the same histories
 (`φ x = φ y ↔ J.record x = J.record y`), with no map from one record to the other assumed.
 `nine_fourths_of_registration` then gives `w = 9/4` and forces the resolutions: the two carried
-slots in full, the summed slot at `n^{1/4}`. So `S6b.witness` (every slot modulo `s³` of `s⁴`) is not
+slots in full, the summed slot at `n^{1/4}`. So a record that reads every slot modulo `s³` of `s⁴` is not
 the record of any registration; `witness` is (`n = s⁴`, slots read modulo `s`, `s⁴`, `s⁴`).
 
 **Not derived, and trivial where said.** Once the legs are `2 + 1` and a slot is a pair of legs, the
@@ -36,15 +36,13 @@ namespace DimensionalUnification.ThreeSlots
 
 open Finset DimensionalUnification.S6b
 
-/-- **NAMED HYPOTHESIS** (one registration). Legs `Option H`: `none` is the record, `some h` the
-holder `h`; `reads i` is the set of legs that carry slot `i`; histories are `ι → ZMod n`; the record
-reads slot `i` modulo `res i`. -/
-structure Registration (H ι : Type*) [Fintype H] (n : ℕ) where
+/-- **NAMED HYPOTHESIS** (one registration, with any number of holders). Legs `Option H`: `none` is the
+record, `some h` the holder `h`; `reads i` is the set of legs that carry slot `i`; histories are
+`ι → ZMod n`; the record reads slot `i` modulo `res i`. -/
+structure Exchange (H ι : Type*) (n : ℕ) where
   reads : ι → Finset (Option H)
   res : ι → ℕ
   res_dvd : ∀ i, res i ∣ n
-  /-- A registration is between two holders. -/
-  two_holders : Fintype.card H = 2
   /-- Legs to slots: a slot is passed between exactly two legs. -/
   pair : ∀ i, (reads i).card = 2
   /-- Legs to slots: slots carried by the same legs are one slot. -/
@@ -57,18 +55,22 @@ structure Registration (H ι : Type*) [Fintype H] (n : ℕ) where
   merges : ∃ x y : ι → ZMod n, x ≠ y ∧
     ∀ i, ZMod.castHom (res_dvd i) (ZMod (res i)) (x i) = ZMod.castHom (res_dvd i) _ (y i)
 
-variable {H ι : Type*} [Fintype H] {n : ℕ}
+/-- **NAMED HYPOTHESIS**. A registration is between two holders. -/
+structure Registration (H ι : Type*) [Fintype H] (n : ℕ) extends Exchange H ι n where
+  two_holders : Fintype.card H = 2
+
+variable {H ι : Type*} {n : ℕ}
 
 /-- The record leg: each slot modulo its resolution. -/
-def Registration.record (J : Registration H ι n) (x : ι → ZMod n) : (i : ι) → ZMod (J.res i) :=
+def Exchange.record (J : Exchange H ι n) (x : ι → ZMod n) : (i : ι) → ZMod (J.res i) :=
   fun i => ZMod.castHom (J.res_dvd i) _ (x i)
 
-instance Registration.neZero_res [NeZero n] (J : Registration H ι n) (i : ι) : NeZero (J.res i) :=
+instance Exchange.neZero_res [NeZero n] (J : Exchange H ι n) (i : ι) : NeZero (J.res i) :=
   ⟨fun h => NeZero.ne n (Nat.eq_zero_of_zero_dvd (h ▸ J.res_dvd i))⟩
 
 /-- **THEOREM** (lower bound's source). A merging record reads some slot below full resolution,
 so leaves a slot it is not a leg of. -/
-theorem Registration.summed_slot (J : Registration H ι n) : ∃ i, none ∉ J.reads i := by
+theorem Exchange.summed_slot (J : Exchange H ι n) : ∃ i, none ∉ J.reads i := by
   obtain ⟨x, y, hxy, h⟩ := J.merges
   by_contra hall
   simp only [not_exists, not_not] at hall
@@ -81,6 +83,8 @@ theorem Registration.summed_slot (J : Registration H ι n) : ∃ i, none ∉ J.r
   rw [hr] at hrn
   subst hrn
   simp [Subsingleton.elim (ZMod.castHom hd (ZMod n)) (RingHom.id _)]
+
+variable [Fintype H]
 
 /-- The three slots: one summed, one per holder with the record, all distinct. -/
 theorem Registration.slots [DecidableEq H] (J : Registration H ι n) :
@@ -116,38 +120,28 @@ theorem Registration.card_eq_three [DecidableEq H] [Fintype ι] (J : Registratio
           rw [card_insert_of_notMem (by simp [hk0, hk1]), card_pair h01]
       _ ≤ Fintype.card ι := card_le_univ _
 
-/-- **THEOREM** (one object, `9/4`, resolutions). `φ` and the record leg read the job's histories
-and merge the same ones. Under `S6b`'s synchronisation and `SeparationsShared` for `φ`: three
-slots, `w = 9/4`, Route B's dimension is the slot count, and the record reads two slots in full and
-the summed slot at `n^{1/4}`. -/
+/-- **THEOREM** (one object, `9/4`, resolutions). `R` and the record leg read the job's histories
+and merge the same ones. Then, for a synchronised `R` with one direction for each slot: three slots,
+`w = 9/4`, and the record reads two slots in full and the summed slot at `n^{1/4}`. -/
 theorem nine_fourths_of_registration [DecidableEq H] {m : ℕ} [NeZero n]
-    (J : Registration H (Fin m) n) (hn : 1 < n)
-    {L : Fin m → ℕ} [∀ X, NeZero (L X)] (φ : (Fin m → ZMod n) → Phase L)
-    (hφ : ∀ x y, φ x = φ y ↔ J.record x = J.record y) {ζ : Fin m → ℂ}
-    (hζ : ∀ X, IsPrimitiveRoot (ζ X) (L X))
-    (hsync : ∀ c ∈ univ.image φ, ∀ X,
-      Separates (ζ X) (L X) (univ.filter (φ · = c)).card ∧
-        NoWinding (ζ X) (univ.filter (φ · = c)).card)
-    {r : Phase L} (hr : r ∈ univ.image φ)
-    (hsh : SeparationsShared (univ.image φ : Set (Phase L)) (univ.filter (φ · = r)).card) :
-    m = 3 ∧ Real.logb n (univ.image φ).card = 9 / 4 ∧
-      (m : ℝ) = Real.logb n (univ.image φ).card / (m - Real.logb n (univ.image φ).card) ∧
-      ∃ k, J.res k ^ 4 = n ∧ ∀ i ≠ k, J.res i = n := by
+    (J : Registration H (Fin m) n) (hn : 1 < n) (R : SyncRecord (Fin m → ZMod n) m)
+    (same : ∀ x y, R.record x = R.record y ↔ J.record x = J.record y) :
+    m = 3 ∧ Real.logb n R.V = 9 / 4 ∧ ∃ k, J.res k ^ 4 = n ∧ ∀ i ≠ k, J.res i = n := by
   have h3 : m = 3 := by simpa using J.card_eq_three
-  obtain ⟨hw, hd⟩ := routeB_of_sync (by omega) hn φ hζ hsync hr hsh
-  obtain ⟨hV, hW⟩ := isotropy_cover (by omega) φ hζ hsync hr hsh
+  have hw := (R.registrations (by omega) hn).1
+  obtain ⟨hV, hW⟩ := R.cover (by omega)
   subst h3
-  refine ⟨rfl, by rw [hw]; norm_num, hd, ?_⟩
-  -- `φ` is the record up to relabelling its values, so it writes `∏ res` registrations
+  refine ⟨rfl, by rw [hw]; norm_num, ?_⟩
+  -- `R` is the record up to relabelling its values, so it writes `∏ res` registrations
   have hsurj : Function.Surjective J.record := fun c =>
     ⟨fun i => (ZMod.castHom_surjective (J.res_dvd i) (c i)).choose,
       funext fun i => (ZMod.castHom_surjective (J.res_dvd i) (c i)).choose_spec⟩
-  have hg : φ = (φ ∘ Function.surjInv hsurj) ∘ J.record := funext fun x =>
-    (hφ _ _).2 (Function.surjInv_eq hsurj _).symm
-  have hginj : Function.Injective (φ ∘ Function.surjInv hsurj) := fun a b hab => by
-    simpa [Function.surjInv_eq hsurj] using (hφ _ _).1 hab
-  have hVr : (univ.image φ).card = ∏ i, J.res i := by
-    rw [hg, ← image_image, card_image_of_injective _ hginj, image_univ_of_surjective hsurj,
+  have hg : R.record = (R.record ∘ Function.surjInv hsurj) ∘ J.record := funext fun x =>
+    (same _ _).2 (Function.surjInv_eq hsurj _).symm
+  have hginj : Function.Injective (R.record ∘ Function.surjInv hsurj) := fun a b hab => by
+    simpa [Function.surjInv_eq hsurj] using (same _ _).1 hab
+  have hVr : R.V = ∏ i, J.res i := by
+    rw [SyncRecord.V, hg, ← image_image, card_image_of_injective _ hginj, image_univ_of_surjective hsurj,
       card_univ, Fintype.card_pi]
     simp only [ZMod.card]
   obtain ⟨k, i₀, i₁, hk, b₀, b₁, h01, hk0, hk1⟩ := J.slots
@@ -167,19 +161,11 @@ theorem nine_fourths_of_registration [DecidableEq H] {m : ℕ} [NeZero n]
     _ = n * n ^ 8 := by ring
 
 /-- **THEOREM** (witness). At `n = s⁴`, `s ≥ 2`: a registration whose record reads the holders'
-slot modulo `s` and the two holder-record slots in full, and a readout `φ` merging the same
-histories, with every hypothesis of `nine_fourths_of_registration` met (tick `exp(2πi/s³)`). -/
+slot modulo `s` and the two holder-record slots in full, and a synchronised record that merges the
+same histories. -/
 theorem witness {s : ℕ} [NeZero s] (hs : 2 ≤ s) :
-    ∃ (J : Registration Bool (Fin 3) (s ^ 4))
-      (φ : (Fin 3 → ZMod (s ^ 4)) → Phase (fun _ : Fin 3 => s ^ 3)),
-      J.res = ![s, s ^ 4, s ^ 4] ∧ (∀ x y, φ x = φ y ↔ J.record x = J.record y) ∧
-      (∀ c ∈ univ.image φ, ∀ _X : Fin 3,
-        Separates (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))) (s ^ 3)
-            (univ.filter (φ · = c)).card ∧
-          NoWinding (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ)))
-            (univ.filter (φ · = c)).card) ∧
-      ∃ r ∈ univ.image φ, SeparationsShared (univ.image φ : Set (Phase (fun _ : Fin 3 => s ^ 3)))
-        (univ.filter (φ · = r)).card := by
+    ∃ (J : Registration Bool (Fin 3) (s ^ 4)) (R : SyncRecord (Fin 3 → ZMod (s ^ 4)) 3),
+      J.res = ![s, s ^ 4, s ^ 4] ∧ ∀ x y, R.record x = R.record y ↔ J.record x = J.record y := by
   have hlt : s < s ^ 4 := by
     calc s = s ^ 1 := (pow_one s).symm
       _ < s ^ 4 := Nat.pow_lt_pow_right (by omega) (by norm_num)
@@ -201,14 +187,13 @@ theorem witness {s : ℕ} [NeZero s] (hs : 2 ≤ s) :
          · subst hi; rw [Pi.single_eq_same, map_natCast]; exact (ZMod.natCast_self s).symm
          · rw [Pi.single_eq_of_ne hi, map_zero]⟩ },
       rfl⟩
-  -- relabel the record's values as phases: both have `s⁹`
+  -- permuteModes the record's values as phases: both have `s⁹`
   have hcard : Fintype.card ((i : Fin 3) → ZMod (J.res i)) =
       Fintype.card (Phase (fun _ : Fin 3 => s ^ 3)) := by
     simp only [Fintype.card_pi, ZMod.card, prod_const, card_univ, Fintype.card_fin, hJ,
       Fin.prod_univ_three]
     simp; ring
   let e := Fintype.equivOfCardEq hcard
-  refine ⟨J, e ∘ J.record, hJ, fun x y => e.injective.eq_iff, ?_⟩
   have hsurj : Function.Surjective (e ∘ J.record) := e.surjective.comp fun c =>
     ⟨fun i => (ZMod.castHom_surjective (J.res_dvd i) (c i)).choose,
       funext fun i => (ZMod.castHom_surjective (J.res_dvd i) (c i)).choose_spec⟩
@@ -218,7 +203,7 @@ theorem witness {s : ℕ} [NeZero s] (hs : 2 ≤ s) :
       (univ.filter ((e ∘ J.record) · = (e ∘ J.record) 0)).card := fun c => by
     obtain ⟨x₀, rfl⟩ := hsurj c
     refine card_nbij' (· - x₀) (· + x₀) ?_ ?_ ?_ ?_ <;> intro x hx <;>
-      simp_all [Registration.record, funext_iff, e.injective.eq_iff, -ZMod.castHom_apply, map_sub,
+      simp_all [Exchange.record, funext_iff, e.injective.eq_iff, -ZMod.castHom_apply, map_sub,
         map_add]
   have hcls : ∀ c, (univ.filter ((e ∘ J.record) · = c)).card = s ^ 3 := fun c => by
     have hH := card_eq_sum_card_image (e ∘ J.record) univ
@@ -228,23 +213,11 @@ theorem witness {s : ℕ} [NeZero s] (hs : 2 ≤ s) :
     rw [hmove c]
     refine Nat.eq_of_mul_eq_mul_left (by positivity : 0 < (s ^ 3) ^ 3) ?_
     rw [← hH]; ring
-  have hζ : IsPrimitiveRoot (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))) (s ^ 3) :=
-    Complex.isPrimitiveRoot_exp _ (by positivity)
-  refine ⟨fun c _ _ => by
-    rw [hcls c]; exact (count_eq_extent hζ (by positivity) (by positivity)).2 rfl,
-    _, mem_image_of_mem _ (mem_univ 0), ?_⟩
-  -- `S6b.witness` shares separations on the same set: every combination
-  have hw : univ.image (fun (x : Fin 3 → ZMod (s ^ 4)) (X : Fin 3) =>
-      ZMod.castHom (pow_dvd_pow s (by norm_num : 3 ≤ 4)) (ZMod (s ^ 3)) (x X)) = univ :=
-    image_univ_of_surjective fun c =>
-      ⟨fun X => (ZMod.castHom_surjective (pow_dvd_pow s (by norm_num : 3 ≤ 4)) (c X)).choose,
-        funext fun X => (ZMod.castHom_surjective _ (c X)).choose_spec⟩
-  rw [hcls, hu, ← hw]
-  exact (S6b.witness hs).2.1
+  exact ⟨J, .ofEven (e ∘ J.record) hcls, hJ, fun x y => e.injective.eq_iff⟩
 
 end DimensionalUnification.ThreeSlots
 
-#print axioms DimensionalUnification.ThreeSlots.Registration.summed_slot
+#print axioms DimensionalUnification.ThreeSlots.Exchange.summed_slot
 #print axioms DimensionalUnification.ThreeSlots.Registration.card_eq_three
 #print axioms DimensionalUnification.ThreeSlots.nine_fourths_of_registration
 #print axioms DimensionalUnification.ThreeSlots.witness

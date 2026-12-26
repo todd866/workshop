@@ -6,38 +6,30 @@ import Mathlib
 Distilled from `todd866/nine-fourths` (`Unification/TimeInfiniteD.lean`, `Folds.lean`,
 `NestedTorus.lean`, `MutualTicks.lean`). Mathlib only.
 
-**The object.** The whole is one history on the torus of all the prime modes: at label `t` mode
-`p` stands at phase `t · log p` on its own circle (`flow`). The label `t` is the whole's history,
-not a clock: only its order is used, and nothing here has a position, a metric or a light cone.
-A finite record reads finitely many of its modes (`reading`). The registration side (`Hangs/`)
-takes its combinations from this object, not from assumptions about records.
+**The object.** The whole is one flow on the torus of all the prime modes: at `t` mode `p` stands at phase `t · log p` on its own circle (`flow`).
+The parameter `t` orders the evolution and is not a clock: only its order is used, and nothing here has a position, a metric or a light cone. A
+finite record reads finitely many of its modes (`reading`). The registration side (`Hangs/`) takes its combinations from this object, not from
+assumptions about records.
 
 **What the whole does.**
-* `log_independent`: the `log p` are independent over `ℚ` (unique factorisation). So no nonzero
-  integer combination of the modes has zero frequency (`frequency_ne_zero`).
-* `flow_eq_zero_iff`, `flow_injective` (premise 5): every mode is in phase at exactly one label,
-  the fold `t = 0`; the history never repeats a state. It is reversible (`flow_neg`): the label
-  runs both ways and the state at `-t` is the mirror of the state at `t`.
-* `dense_flow_tail` (Kronecker for the infinite torus): after any label the history comes
-  arbitrarily close to every state of the whole. Proof (Weyl): finite-support characters of the
-  torus span a dense subalgebra (Stone–Weierstrass); the time average of a nonconstant character
-  along the flow tends to `0` because its frequency is not `0` (independence); so time averages of
-  every continuous reading tend, uniformly in the start, to the Haar average
-  (`flow_uniform_haar`); a bump at a state the tail misses would have average `0` and positive
-  Haar integral.
-* `dense_reading`: so every finite reading, by distinct primes, is dense after every label.
-* `visits_after`, `passes`, `axis_passes`: a record whose direction `X` reads the window
-  (`1/L X` of a turn) that mode `p X` is in sees every combination of windows after every label,
-  passes from any combination to any other, and in particular to its neighbour one tick along any
-  one direction. One label `t` for the whole; no slot has its own label.
+* `log_independent`: the `log p` are independent over `ℚ` (unique factorisation). So no nonzero integer combination of the modes has zero frequency
+  (`frequency_ne_zero`).
+* `flow_eq_zero_iff`, `flow_injective` (premise 5): every mode is in phase at exactly one value of `t`, the fold `t = 0`; the evolution never
+  repeats a state. It is reversible (`flow_neg`): `t` runs both ways and the state at `-t` is the mirror of the state at `t`.
+* `dense_flow_tail` (Kronecker for the infinite torus): after any `t` the evolution comes arbitrarily close to every state of the whole. Proof
+  (Weyl): finite-support characters of the torus span a dense subalgebra (Stone–Weierstrass); the average over `t` of a nonconstant character along
+  the flow tends to `0` because its frequency is not `0` (independence); so averages over `t` of every continuous reading tend, uniformly in the
+  start, to the Haar average (`flow_uniform_haar`); a bump at a state the tail misses would have average `0` and positive Haar integral.
+* `dense_reading`: so every finite reading, by distinct primes, is dense at arbitrarily large `t`.
+* `visits_after`, `passes`, `axis_passes`: a record whose direction `X` reads the window (`1/L X` of a turn) that mode `p X` is in sees every
+  combination of windows at arbitrarily large `t`, passes from any combination to any other, and in particular to its neighbour one tick along any
+  one direction. One parameter `t` for the whole; no slot has its own.
 * `not_locked`: distinct primes are never locked; `same_prime_locked`: one prime read twice is.
-* `realised_closure`: the steps the history makes between windows generate every combination.
-* `finite_fold_recurs`: every finite reading comes back to the fold after every label, though
-  the whole is folded once.
+* `realised_closure`: the steps the evolution makes between windows generate every combination.
+* `finite_fold_recurs`: every finite reading comes back to the fold at arbitrarily large `t`, though the whole is folded once.
 
-**What is NOT derived.** A visit is not a registration. That the whole passes through a window
-says nothing about a record writing it. What turns a visit into a registration is alignment with
-enough energy (premise 20); that step is open and is named where it is used
+**What is NOT derived.** A visit is not a registration. That the whole passes through a window says nothing about a record writing it. What turns a
+visit into a registration is alignment with enough energy (premise 20); that step is open and is named where it is used
 (`BeatTicks.VisitRegisters`).
 
 Numerals: `2π` (one turn of a mode), `2`, `3` (two primes, for the fold), `2 ≤ L` (two windows).
@@ -60,7 +52,7 @@ abbrev State := Nat.Primes → ModePhase
 
 instance : Fact (0 < 2 * Real.pi) := ⟨Real.two_pi_pos⟩
 
-/-- **The whole's history.** At label `t`, mode `p` stands at phase `t · log p`. -/
+/-- **The whole's own evolution.** At `t`, mode `p` stands at phase `t · log p`. -/
 def flow (t : ℝ) : State := fun p => ↑(t * Real.log (p.val : ℝ))
 
 theorem continuous_flow : Continuous flow :=
@@ -74,7 +66,7 @@ theorem flow_zero : flow 0 = 0 := by
   ext p
   simp [flow]
 
-/-- The history is reversible: the state at `-t` is the mirror of the state at `t`. -/
+/-- The evolution is reversible: the state at `-t` is the mirror of the state at `t`. -/
 theorem flow_neg (t : ℝ) : flow (-t) = -flow t := by
   ext p
   simp [flow, neg_mul]
@@ -144,7 +136,7 @@ theorem frequency_ne_zero {k : Nat.Primes →₀ ℤ} (hk : k ≠ 0) : frequency
 private def two : Nat.Primes := ⟨2, Nat.prime_two⟩
 private def three : Nat.Primes := ⟨3, Nat.prime_three⟩
 
-/-- **THEOREM** (the fold happens once). Every mode is in phase at label `t` iff `t = 0`. -/
+/-- **THEOREM** (the fold happens once). Every mode is in phase at `t` iff `t = 0`. -/
 theorem flow_eq_zero_iff (t : ℝ) : flow t = 0 ↔ t = 0 := by
   classical
   refine ⟨fun h => ?_, fun h => h ▸ flow_zero⟩
@@ -174,7 +166,7 @@ theorem flow_eq_zero_iff (t : ℝ) : flow t = 0 ↔ t = 0 := by
   have : t * Real.log 2 = 0 := by rw [← ha, ha0]; simp
   exact (mul_eq_zero.1 this).resolve_right hlog.ne'
 
-/-- **THEOREM** (the history never repeats). Distinct labels give distinct states of the whole. -/
+/-- **THEOREM** (the evolution never repeats). Distinct values of `t` give distinct states of the whole. -/
 theorem flow_injective : Function.Injective flow := by
   intro a b h
   have : flow (a - b) = 0 := by rw [flow_sub, h, sub_self]
@@ -182,7 +174,7 @@ theorem flow_injective : Function.Injective flow := by
 
 /-! ## 4. Density of the history (Kronecker, by Weyl's averages) -/
 
-/-- The mean of a reading `f` over the labels from `0` to `T`. -/
+/-- The mean of a reading `f` over `t` from `0` to `T`. -/
 def timeAvg (f : ℝ → ℂ) (T : ℝ) : ℂ := T⁻¹ • ∫ t in (0:ℝ)..T, f t
 
 private theorem timeAvg_const {T : ℝ} (hT : 0 < T) (c : ℂ) : timeAvg (fun _ => c) T = c := by
@@ -382,8 +374,8 @@ private theorem integral_dist_le (f g : C(State, ℂ)) :
     (ae_of_all _ fun y => by rw [← dist_eq_norm]; exact ContinuousMap.dist_apply_le_dist _)
   simpa only [probReal_univ, mul_one] using h
 
-/-- **THEOREM** (Weyl). Time averages of every continuous reading of the whole along its history
-tend to the Haar average, uniformly in the starting state. -/
+/-- **THEOREM** (Weyl). Averages over `t` of every continuous reading of the whole along its evolution tend to the Haar average, uniformly in the
+starting state. -/
 theorem flow_uniform_haar (f : C(State, ℂ)) :
     TendstoUniformly (fun T x => timeAvg (fun t => f (x + flow t)) T)
       (fun _ => ∫ y, f y ∂haar) atTop := by
@@ -409,8 +401,7 @@ theorem flow_uniform_haar (f : C(State, ℂ)) :
         ((avg_dist_le g f hT x).trans_lt ((dist_comm g f).trans_lt hfg))
     _ = ε := by ring
 
-/-- **THEOREM** (Kronecker for the whole). After any label the history is dense in the states of
-the whole. -/
+/-- **THEOREM** (Kronecker for the whole). After any `t` the evolution is dense in the states of the whole. -/
 theorem dense_flow_tail (a : ℝ) : Dense (flow '' Ici a) := by
   intro y
   by_contra hy
@@ -442,10 +433,10 @@ theorem dense_flow_tail (a : ℝ) : Dense (flow '' Ici a) := by
 /-- Window combinations of a finite reading: along direction `X`, one of `L X` windows. -/
 abbrev Phase {d : ℕ} (L : Fin d → ℕ) := (X : Fin d) → ZMod (L X)
 
-/-- What a record reading the modes `p X` (one per direction) sees of the whole at label `t`. -/
+/-- What a record reading the modes `p X` (one per direction) sees of the whole at `t`. -/
 def reading {d : ℕ} (p : Fin d → Nat.Primes) (t : ℝ) : Fin d → ModePhase := fun X => flow t (p X)
 
-/-- **THEOREM**. For distinct primes, every finite reading is dense after every label. -/
+/-- **THEOREM**. For distinct primes, every finite reading is dense at arbitrarily large `t`. -/
 theorem dense_reading {d : ℕ} {p : Fin d → Nat.Primes} (hp : Function.Injective p) (a : ℝ) :
     Dense (reading p '' Ici a) := by
   let proj : State → (Fin d → ModePhase) := fun θ X => θ (p X)
@@ -455,9 +446,8 @@ theorem dense_reading {d : ℕ} {p : Fin d → Nat.Primes} (hp : Function.Inject
   have := hs.denseRange.dense_image hc (dense_flow_tail a)
   rwa [image_image] at this
 
-/-- **THEOREM** (every finite reading comes back to the fold). To any tolerance `U` about the fold,
-a finite reading by distinct primes is folded again after every label, though the whole is folded
-only at `t = 0` (`flow_eq_zero_iff`). -/
+/-- **THEOREM** (every finite reading comes back to the fold). To any tolerance `U` about the fold, a finite reading by distinct primes is folded
+again at arbitrarily large `t`, though the whole is folded only at `t = 0` (`flow_eq_zero_iff`). -/
 theorem finite_fold_recurs {d : ℕ} {p : Fin d → Nat.Primes} (hp : Function.Injective p)
     {U : Set (Fin d → ModePhase)} (hU : U ∈ 𝓝 0) (a : ℝ) : ∃ t, a ≤ t ∧ reading p t ∈ U := by
   obtain ⟨_, ⟨t, ht, rfl⟩, hw⟩ := (dense_reading hp a).exists_mem_open isOpen_interior
@@ -473,8 +463,7 @@ def arc (L : ℕ) (k : ZMod L) : Set ModePhase :=
 def window {d : ℕ} (L : Fin d → ℕ) (c : Phase L) : Set (Fin d → ModePhase) :=
   univ.pi fun X => arc (L X) (c X)
 
-/-- At label `t` the whole is in the window of the combination `c`. One label for the whole
-reading. -/
+/-- At `t` the whole is in the window of the combination `c`. One `t` for the whole reading. -/
 def Visits {d : ℕ} {L : Fin d → ℕ} (p : Fin d → Nat.Primes) (c : Phase L) (t : ℝ) : Prop :=
   reading p t ∈ window L c
 
@@ -487,8 +476,8 @@ theorem arc_nonempty {L : ℕ} [NeZero L] (k : ZMod L) : (arc L k).Nonempty := b
   apply div_lt_div_of_pos_right _ hL
   nlinarith [Real.pi_pos]
 
-/-- **THEOREM** (visits). Any finite family of distinct primes, a resolution per mode, any window
-combination: the whole's history visits it after any label. -/
+/-- **THEOREM** (visits). Any finite family of distinct primes, a resolution per mode, any window combination: the whole's own evolution visits it
+after any `t`. -/
 theorem visits_after {d : ℕ} (p : Fin d → Nat.Primes) (hp : Function.Injective p)
     (L : Fin d → ℕ) [∀ X, NeZero (L X)] (c : Phase L) (a : ℝ) :
     ∃ t > a, reading p t ∈ window L c := by
@@ -499,23 +488,22 @@ theorem visits_after {d : ℕ} (p : Fin d → Nat.Primes) (hp : Function.Injecti
 
 variable {d : ℕ} {L : Fin d → ℕ} [∀ X, NeZero (L X)]
 
-/-- **THEOREM** (passes). For distinct primes, after every label the history passes from any
-combination of windows to any other. -/
+/-- **THEOREM** (passes). For distinct primes, at arbitrarily large `t` the evolution passes from any combination of windows to any other. -/
 theorem passes {p : Fin d → Nat.Primes} (hp : Function.Injective p) (c c' : Phase L) (a : ℝ) :
     ∃ t > a, Visits p c t ∧ ∃ t' > t, Visits p c' t' := by
   obtain ⟨t, ht, hv⟩ := visits_after p hp L c a
   obtain ⟨t', ht', hv'⟩ := visits_after p hp L c' t
   exact ⟨t, ht, hv, t', ht', hv'⟩
 
-/-- **THEOREM** (the whole makes the axis ticks). For distinct primes, after every label the
-history passes from every combination to its neighbour one tick along `X` alone. -/
+/-- **THEOREM** (the whole makes the axis ticks). For distinct primes, at arbitrarily large `t` the evolution passes from every combination to its
+neighbour one tick along `X` alone. -/
 theorem axis_passes {p : Fin d → Nat.Primes} (hp : Function.Injective p) (c : Phase L)
     (X : Fin d) (a : ℝ) :
     ∃ t > a, Visits p c t ∧ ∃ t' > t, Visits p (c + Pi.single X 1) t' :=
   passes hp c _ a
 
-/-- **THEOREM** (distinct primes are not locked). For distinct primes, `X ≠ Y` and `L Y ≥ 2`,
-the window along `Y` is not a function of the window along `X` on the whole's history. -/
+/-- **THEOREM** (distinct primes are not locked). For distinct primes, `X ≠ Y` and `L Y ≥ 2`, the window along `Y` is not a function of the window
+along `X` on the whole's own evolution. -/
 theorem not_locked {p : Fin d → Nat.Primes} (hp : Function.Injective p) {X Y : Fin d}
     (hXY : X ≠ Y) (hL : 2 ≤ L Y) :
     ¬ ∃ g : ZMod (L X) → ZMod (L Y), ∀ (c : Phase L) t, Visits p c t → c Y = g (c X) := by
@@ -559,8 +547,7 @@ theorem arc_inj {L : ℕ} [NeZero L] {k k' : ZMod L} {θ : ModePhase}
   exact ZMod.val_injective L this
 
 omit [∀ X, NeZero (L X)] in
-/-- **THEOREM** (one prime, locked). Two directions of equal extent read from the same mode are in
-the same window at every label. -/
+/-- **THEOREM** (one prime, locked). Two directions of equal extent read from the same mode are in the same window at every `t`. -/
 theorem same_prime_locked {N : ℕ} [NeZero N] {p : Fin d → Nat.Primes} {X Y : Fin d}
     (hXY : p X = p Y) {c : Phase (fun _ : Fin d => N)} {t : ℝ} (h : Visits p c t) :
     c X = c Y := by
@@ -569,7 +556,7 @@ theorem same_prime_locked {N : ℕ} [NeZero N] {p : Fin d → Nat.Primes} {X Y :
   simp only [reading, hXY] at hX
   exact arc_inj hX hY
 
-/-- The steps the whole's history makes between windows after every label. -/
+/-- The steps the whole's own evolution makes between windows at arbitrarily large `t`. -/
 def realisedSteps (p : Fin d → Nat.Primes) (L : Fin d → ℕ) : Set (Phase L) :=
   {v | ∀ c a, ∃ t > a, Visits p c t ∧ ∃ t' > t, Visits p (c + v) t'}
 

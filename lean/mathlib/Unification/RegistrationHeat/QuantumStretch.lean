@@ -982,13 +982,13 @@ variable {R₀ β : Type} [Fintype R₀] [DecidableEq R₀] [Fintype β] [Decida
   (bath : ThermalBath) (μ₀ : ProbDist R₀) (ν : ProbDist β) (b₀ : β)
 
 /-- The update of the appending record, as a cut's update. -/
-def appendU : ℕ → (R₀ × β) → β → R₀ × β := fun k m b => appendAbsorb k (m, b)
+def appendU : ℕ → (R₀ × β) → β → R₀ × β := fun k m b => mergeAbsorb id k (m, b)
 
 /-- **THEOREM**. The joint law of (memory, outcome) of the appending history registered by the
 appending update, from `μ₀ × (blank slot)`, is the appending record's joint law at every step. -/
 theorem appendQHist_recJoint (k : ℕ) :
     (appendQHist ν b₀).recJoint (μ₀.prod (ProbDist.pointMass b₀)) appendU k =
-      appendJoint μ₀ ν b₀ k := by
+      mergeJoint id μ₀ ν b₀ b₀ k := by
   induction k with
   | zero =>
     change pushDist (fun z : (R₀ × β) × (Fin 1 → β) => (z.1, z.2 (Fin.last 0))) _ = _
@@ -1008,12 +1008,12 @@ theorem appendQHist_recJoint (k : ℕ) :
       exact blockDist_const b₀ _
     rw [joint_eq_prod_pointMass J b₀ hsnd, QuantumHistory.fstDist_recJoint,
       QuantumHistory.recLaw_succ, ih]
-    change _ = (μ₀.prod ν).prod (ProbDist.pointMass b₀)
+    change _ = (μ₀.prod (pushDist id ν)).prod (ProbDist.pointMass b₀)
     congr 1
-    have h := (appendHistory ⟨1, 1, one_pos, one_pos⟩ μ₀ ν b₀).rec_succ k
-    change fstDist (appendJoint μ₀ ν b₀ (k + 1)) = pushDist (appendAbsorb k) (appendJoint μ₀ ν b₀ k)
+    have h := (mergeHistory ⟨1, 1, one_pos, one_pos⟩ id μ₀ ν b₀ b₀).rec_succ k
+    change fstDist (mergeJoint id μ₀ ν b₀ b₀ (k + 1)) = pushDist (mergeAbsorb id k) (mergeJoint id μ₀ ν b₀ b₀ k)
       at h
-    change pushDist (appendAbsorb k) (appendJoint μ₀ ν b₀ k) = _
+    change pushDist (mergeAbsorb id k) (mergeJoint id μ₀ ν b₀ b₀ k) = _
     rw [← h]
     exact fstDist_prod _ _
 
@@ -1023,11 +1023,11 @@ def appendQuantum : QuantumCutRecord bath β β (R₀ × β) where
   init := μ₀.prod (ProbDist.pointMass b₀)
   u := appendU
   slot := b₀
-  proc := (appendHistory bath μ₀ ν b₀).proc
+  proc := (mergeHistory bath id μ₀ ν b₀ b₀).proc
   initial_eq k := by
-    rw [appendQHist_recJoint]; exact (appendHistory bath μ₀ ν b₀).initial_eq k
+    rw [appendQHist_recJoint]; exact (mergeHistory bath id μ₀ ν b₀ b₀).initial_eq k
   final_eq k := by
-    rw [(appendHistory bath μ₀ ν b₀).final_eq k, ← QuantumHistory.fstDist_recJoint,
+    rw [(mergeHistory bath id μ₀ ν b₀ b₀).final_eq k, ← QuantumHistory.fstDist_recJoint,
       appendQHist_recJoint]
     rfl
 
@@ -1040,7 +1040,7 @@ theorem corrRecordHistory_ext {R : Type*} [Fintype R] [DecidableEq R]
 
 /-- **THEOREM**. The appending record history is the record of `appendQuantum`. -/
 theorem appendQuantum_toHistory :
-    (appendQuantum bath μ₀ ν b₀).toHistory = appendHistory bath μ₀ ν b₀ :=
+    (appendQuantum bath μ₀ ν b₀).toHistory = mergeHistory bath id μ₀ ν b₀ b₀ :=
   corrRecordHistory_ext bath (funext fun k => appendQHist_recJoint μ₀ ν b₀ k) rfl rfl rfl
 
 end AppendQuantum

@@ -1,6 +1,6 @@
 [workspace]
-members = [".", "neuroimaging", "games", "state-formation", "highd-games", "zeta-horizon", "motor-check"]
-default-members = [".", "neuroimaging", "games", "state-formation", "highd-games", "zeta-horizon", "motor-check"]
+members = [".", "neuroimaging", "games", "state-formation", "highd-games", "zeta-horizon", "motor-check", "dark-substrate", "non3d-physics", "fold-search", "dm-landscape", "ninefourths-seam", "field-cut-area", "prime-holder-rigidity", "meta-time-computer", "goldilocks-cascade", "cosmo-ingress"]
+default-members = [".", "neuroimaging", "games", "state-formation", "highd-games", "zeta-horizon", "motor-check", "dark-substrate", "non3d-physics", "fold-search", "dm-landscape", "ninefourths-seam", "field-cut-area", "prime-holder-rigidity", "meta-time-computer", "goldilocks-cascade", "cosmo-ingress"]
 
 [package]
 name = "turbulence_ninefourths_sim"

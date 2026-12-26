@@ -4,7 +4,7 @@ import Unification.RegistrationHeat.Saturation
 # An example for the horizon theorems
 
 `balance_iff_einstein`, `einstein_iff_deficit_eq_merged` and
-`einstein_of_horizonSaturated_mergeFree` rest on many named hypotheses. This file shows that they
+`einstein_of_saturated_mergeFree` rest on many named hypotheses. This file shows that they
 can all hold together on one horizon field, with nonzero bits on every null generator. It is a
 consistency check. The emitters' windows and the record's labels are chosen to meet the hypotheses,
 and nothing here derives them.
@@ -17,10 +17,10 @@ and nothing here derives them.
   `T = ρ e₀e₀` and `R = α T`. On one point the divergence and the differential are zero, so
   conservation and the Bianchi identity say nothing.
 * `WitnessData.lost`, `WitnessData.crossSection`, `WitnessData.cut`: one emitter per pencil, a
-  cross-section, and a record that appends the crossing label and merges nothing. The bits are
+  cross-section, and a record that writes the crossing label itself and merges nothing. The bits are
   `σ δA(k)`.
-* `WitnessData.capstone_hypotheses`, `capstone_inhabited`: every hypothesis holds, and Einstein's
-  equation follows from the theorem.
+  `merging_inhabited` in `MergingHorizon.lean` puts these together: every hypothesis holds, and
+  Einstein's equation follows.
 * `constantCurvature_deltaA_zero`, `constantCurvature_bits_zero`: with `R` a multiple of the metric
   `δA = 0`, so under the balance no pencil loses a bit.
 * `covariant_whole_crossings_vanish`: a whole number of emitters whose lost counts scale as `|t|`
@@ -28,6 +28,158 @@ and nothing here derives them.
 
 The same check over whole regions, with the area change read from light rays, is in commit `57e271a3`.
 -/
+
+namespace Unification.RegistrationCore
+
+open Landauer Finset
+
+noncomputable section
+
+/-! ## 0. A record that writes the class of what arrives -/
+
+section MergeAppend
+
+variable {R₀ H κ : Type} [Fintype R₀] [DecidableEq R₀] [Fintype H] [DecidableEq H]
+  [Fintype κ] [DecidableEq κ]
+
+/-- The joint law of (record, label) at each step of the merging record: at step `0` the record
+holds `μ₀` with an empty cell `c₀` and a history with law `ν` arrives; from step `1` on the record
+holds `μ₀ × f₊ν` and the arriving label is the blank `h₀`. -/
+def mergeJoint (f : H → κ) (μ₀ : ProbDist R₀) (ν : ProbDist H) (c₀ : κ) (h₀ : H) :
+    ℕ → ProbDist ((R₀ × κ) × H)
+  | 0 => (μ₀.prod (ProbDist.pointMass c₀)).prod ν
+  | _ + 1 => (μ₀.prod (pushDist f ν)).prod (ProbDist.pointMass h₀)
+
+/-- The update of the merging record: at step `0` the cell `f x` of the arriving history `x` is
+written (the registration; it merges the fibre of `f x`); from step `1` on the record is kept. -/
+def mergeAbsorb (f : H → κ) : ℕ → (R₀ × κ) × H → R₀ × κ
+  | 0 => fun x => (x.1.1, f x.2)
+  | _ + 1 => Prod.fst
+
+omit [DecidableEq H] in
+/-- **THEOREM**. Writing the cell of the arriving history gives the record `μ₀ × f₊ν`. -/
+theorem push_merge (f : H → κ) (μ₀ : ProbDist R₀) (ν : ProbDist H) (c₀ : κ) :
+    pushDist (fun x : (R₀ × κ) × H => (x.1.1, f x.2))
+        ((μ₀.prod (ProbDist.pointMass c₀)).prod ν) = μ₀.prod (pushDist f ν) := by
+  ext ⟨r, c⟩
+  simp only [pushDist_prob, ProbDist.prod, ProbDist.pointMass, Finset.sum_filter,
+    Fintype.sum_prod_type, Prod.mk.injEq, ite_and]
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_eq_single r (fun b _ hb => by simp [hb]) (by simp)]
+  rw [Finset.sum_eq_single c₀ (fun b _ hb => by simp [hb]) (by simp)]
+  refine Finset.sum_congr rfl fun y _ => ?_
+  by_cases hy : f y = c <;> simp [hy]
+
+/-- The record history of the merging record. -/
+def mergeHistory (bath : ThermalBath) (f : H → κ) (μ₀ : ProbDist R₀) (ν : ProbDist H) (c₀ : κ)
+    (h₀ : H) : CorrRecordHistory bath (R₀ × κ) H where
+  joint := mergeJoint f μ₀ ν c₀ h₀
+  absorb := mergeAbsorb f
+  slot := h₀
+  proc k := tightProcess bath (mergeJoint f μ₀ ν c₀ h₀ k)
+    ((fstDist (mergeJoint f μ₀ ν c₀ h₀ (k + 1))).prod (ProbDist.pointMass h₀))
+  initial_eq _ := rfl
+  final_eq _ := rfl
+  rec_succ k := by
+    cases k with
+    | zero =>
+      change fstDist ((μ₀.prod (pushDist f ν)).prod (ProbDist.pointMass h₀)) =
+        pushDist (fun x : (R₀ × κ) × H => (x.1.1, f x.2))
+          ((μ₀.prod (ProbDist.pointMass c₀)).prod ν)
+      rw [fstDist_prod, push_merge]
+    | succ k =>
+      change fstDist ((μ₀.prod (pushDist f ν)).prod (ProbDist.pointMass h₀)) =
+        fstDist ((μ₀.prod (pushDist f ν)).prod (ProbDist.pointMass h₀))
+      rfl
+
+theorem mergeHistory_record_zero (bath : ThermalBath) (f : H → κ) (μ₀ : ProbDist R₀)
+    (ν : ProbDist H) (c₀ : κ) (h₀ : H) :
+    (mergeHistory bath f μ₀ ν c₀ h₀).record 0 = μ₀.prod (ProbDist.pointMass c₀) :=
+  fstDist_prod _ _
+
+theorem mergeHistory_record_succ (bath : ThermalBath) (f : H → κ) (μ₀ : ProbDist R₀)
+    (ν : ProbDist H) (c₀ : κ) (h₀ : H) (k : ℕ) :
+    (mergeHistory bath f μ₀ ν c₀ h₀).record (k + 1) = μ₀.prod (pushDist f ν) :=
+  fstDist_prod _ _
+
+/-- **The merging record**, with capacity `cap₀` before the registration and `cap₁` after;
+`entropy_le` is proved from `H(μ₀) ≤ cap₀` and `H(μ₀) + H(f₊ν) ≤ cap₁`. -/
+def mergeRecord (bath : ThermalBath) (f : H → κ) (μ₀ : ProbDist R₀) (ν : ProbDist H) (c₀ : κ)
+    (h₀ : H) (cap₀ cap₁ : ℝ) (hc₀ : shannonEntropy μ₀ ≤ cap₀)
+    (hc₁ : shannonEntropy μ₀ + shannonEntropy (pushDist f ν) ≤ cap₁) :
+    HorizonRecord bath (R₀ × κ) H where
+  toCorrRecordHistory := mergeHistory bath f μ₀ ν c₀ h₀
+  cap k := if k = 0 then cap₀ else cap₁
+  entropy_le k := by
+    cases k with
+    | zero =>
+      change shannonEntropy ((mergeHistory bath f μ₀ ν c₀ h₀).record 0) ≤ _
+      rw [mergeHistory_record_zero, shannonEntropy_prod, shannonEntropy_pointMass, add_zero]
+      simpa using hc₀
+    | succ k =>
+      change shannonEntropy ((mergeHistory bath f μ₀ ν c₀ h₀).record (k + 1)) ≤ _
+      rw [mergeHistory_record_succ, shannonEntropy_prod]
+      simpa using hc₁
+
+section Facts
+
+variable (bath : ThermalBath) (f : H → κ) (μ₀ : ProbDist R₀) (ν : ProbDist H) (c₀ : κ) (h₀ : H)
+  (cap₀ cap₁ : ℝ) (hc₀ : shannonEntropy μ₀ ≤ cap₀)
+  (hc₁ : shannonEntropy μ₀ + shannonEntropy (pushDist f ν) ≤ cap₁)
+
+theorem mergeRecord_cap_zero : (mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).cap 0 = cap₀ :=
+  rfl
+
+theorem mergeRecord_cap_one : (mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).cap 1 = cap₁ :=
+  rfl
+
+theorem mergeRecord_entropy_zero :
+    shannonEntropy ((mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).record 0) =
+      shannonEntropy μ₀ := by
+  change shannonEntropy ((mergeHistory bath f μ₀ ν c₀ h₀).record 0) = _
+  rw [mergeHistory_record_zero, shannonEntropy_prod, shannonEntropy_pointMass, add_zero]
+
+theorem mergeRecord_entropy_one :
+    shannonEntropy ((mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).record 1) =
+      shannonEntropy μ₀ + shannonEntropy (pushDist f ν) := by
+  change shannonEntropy ((mergeHistory bath f μ₀ ν c₀ h₀).record (0 + 1)) = _
+  rw [mergeHistory_record_succ, shannonEntropy_prod]
+
+/-- **THEOREM**. The merging record absorbs `H(ν)` over `[0, 1)`: the whole history's
+information, since the arriving history is independent of the record. -/
+theorem mergeRecord_condInfo :
+    (mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).condInfo 0 1 = shannonEntropy ν := by
+  simp only [CorrRecordHistory.condInfo, Nat.Ico_zero_eq_range, Finset.range_one,
+    Finset.sum_singleton]
+  exact condEntropy_prod _ _
+
+/-- **THEOREM** (what one registration merges). Over `[0, 1)` the merging record merges exactly
+`H(ν) − H(f₊ν)`: the information about the history that its cell does not hold. -/
+theorem mergeRecord_mergedInfo :
+    (mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).mergedInfo 0 1 =
+      shannonEntropy ν - shannonEntropy (pushDist f ν) := by
+  simp only [HorizonRecord.mergedInfo, Nat.Ico_zero_eq_range, Finset.range_one,
+    Finset.sum_singleton, HorizonRecord.merged]
+  rw [mergeRecord_entropy_one]
+  change shannonEntropy ((μ₀.prod (ProbDist.pointMass c₀)).prod ν) - _ = _
+  rw [shannonEntropy_prod, shannonEntropy_prod, shannonEntropy_pointMass]
+  ring
+
+/-- **THEOREM**. The merging record merges nothing exactly when `H(f₊ν) = H(ν)`, that is, when
+`f` is injective on the histories of positive weight. -/
+theorem mergeRecord_mergeFree_iff :
+    (mergeRecord bath f μ₀ ν c₀ h₀ cap₀ cap₁ hc₀ hc₁).MergeFree 0 1 ↔
+      Set.InjOn f {x | 0 < ν.prob x} := by
+  rw [HorizonRecord.mergeFree_iff, mergeRecord_mergedInfo, sub_eq_zero, eq_comm,
+    shannonEntropy_push_eq_iff_injOn]
+
+end Facts
+
+end MergeAppend
+
+end
+
+end Unification.RegistrationCore
 
 namespace Unification.RegistrationCore.HorizonPencil
 
@@ -276,9 +428,7 @@ def field (d : ℕ) [NeZero d] : SpacetimeHorizonField Unit d where
 /-- **THEOREM** (Einstein's equation holds in the witness, directly). With `Λ = ½ tr_G R`,
 `R − ½ (tr R) G + Λ G = (2π / ħ σ ln 2) T`. -/
 theorem einstein_direct [NeZero d] :
-    ∃ Λ : ℝ, ∀ x : Unit,
-      (W.field d).R x - ((1 / 2 : ℝ) * minkowskiTrace ((W.field d).R x)) • minkowskiMatrix d +
-        Λ • minkowskiMatrix d = couplingConstant (W.field d).ħ (W.σ * Real.log 2) • (W.field d).T x :=
+    (W.field d).FieldEquation W.σ :=
   ⟨(1 / 2 : ℝ) * minkowskiTrace (W.ricci (d := d)), fun _ => by
     show W.ricci - ((1 / 2 : ℝ) * minkowskiTrace (W.ricci (d := d))) • minkowskiMatrix d +
       ((1 / 2 : ℝ) * minkowskiTrace (W.ricci (d := d))) • minkowskiMatrix d = W.α • dustT W.ρ
@@ -362,119 +512,7 @@ theorem balance [NeZero d] : RegistrationBalance (W.lost d) (W.crossSection d) :
 
 end WitnessData
 
-/-! ## 5. The horizon record: append the label, merge nothing -/
-
-section Append
-
-variable {R₀ β : Type} [Fintype R₀] [DecidableEq R₀] [Fintype β] [DecidableEq β]
-
-/-- The joint law of (record, label) at each step: at step `0` the record holds `μ₀` with an
-empty label slot `b₀` and the label `ν` arrives; from step `1` on the record holds `μ₀ × ν` and
-the arriving label is the blank `b₀`. -/
-def appendJoint (μ₀ : ProbDist R₀) (ν : ProbDist β) (b₀ : β) : ℕ → ProbDist ((R₀ × β) × β)
-  | 0 => (μ₀.prod (ProbDist.pointMass b₀)).prod ν
-  | _ + 1 => (μ₀.prod ν).prod (ProbDist.pointMass b₀)
-
-/-- The update: at step `0` the label is written into the slot; from step `1` on the record is
-kept. -/
-def appendAbsorb : ℕ → (R₀ × β) × β → R₀ × β
-  | 0 => fun x => (x.1.1, x.2)
-  | _ + 1 => Prod.fst
-
-/-- **THEOREM**. Writing the label into the empty slot gives the record `μ₀ × ν`. -/
-theorem push_append (μ₀ : ProbDist R₀) (ν : ProbDist β) (b₀ : β) :
-    pushDist (fun x : (R₀ × β) × β => (x.1.1, x.2)) ((μ₀.prod (ProbDist.pointMass b₀)).prod ν) =
-      μ₀.prod ν := by
-  ext ⟨r, b⟩
-  simp only [pushDist_prob, ProbDist.prod, ProbDist.pointMass, Finset.sum_filter,
-    Fintype.sum_prod_type, Prod.mk.injEq, ite_and]
-  simp
-
-/-- The record history that appends one label to a record. -/
-def appendHistory (bath : ThermalBath) (μ₀ : ProbDist R₀) (ν : ProbDist β) (b₀ : β) :
-    CorrRecordHistory bath (R₀ × β) β where
-  joint := appendJoint μ₀ ν b₀
-  absorb := appendAbsorb
-  slot := b₀
-  proc k := tightProcess bath (appendJoint μ₀ ν b₀ k)
-    ((fstDist (appendJoint μ₀ ν b₀ (k + 1))).prod (ProbDist.pointMass b₀))
-  initial_eq _ := rfl
-  final_eq _ := rfl
-  rec_succ k := by
-    cases k with
-    | zero =>
-      change fstDist ((μ₀.prod ν).prod (ProbDist.pointMass b₀)) =
-        pushDist (fun x : (R₀ × β) × β => (x.1.1, x.2)) ((μ₀.prod (ProbDist.pointMass b₀)).prod ν)
-      rw [fstDist_prod, push_append]
-    | succ k =>
-      change fstDist ((μ₀.prod ν).prod (ProbDist.pointMass b₀)) =
-        fstDist ((μ₀.prod ν).prod (ProbDist.pointMass b₀))
-      rfl
-
-theorem appendHistory_record_zero (bath : ThermalBath) (μ₀ : ProbDist R₀) (ν : ProbDist β)
-    (b₀ : β) : (appendHistory bath μ₀ ν b₀).record 0 = μ₀.prod (ProbDist.pointMass b₀) :=
-  fstDist_prod _ _
-
-theorem appendHistory_record_succ (bath : ThermalBath) (μ₀ : ProbDist R₀) (ν : ProbDist β)
-    (b₀ : β) (k : ℕ) : (appendHistory bath μ₀ ν b₀).record (k + 1) = μ₀.prod ν :=
-  fstDist_prod _ _
-
-/-- The appending record with capacity `cap₀` at step `0` and `cap₁` from step `1` on. The bound
-`entropy_le` is proved from `H(μ₀) ≤ cap₀` and `H(μ₀) + H(ν) ≤ cap₁`. -/
-def appendRecord (bath : ThermalBath) (μ₀ : ProbDist R₀) (ν : ProbDist β) (b₀ : β) (cap₀ cap₁ : ℝ)
-    (h₀ : shannonEntropy μ₀ ≤ cap₀) (h₁ : shannonEntropy μ₀ + shannonEntropy ν ≤ cap₁) :
-    HorizonRecord bath (R₀ × β) β where
-  toCorrRecordHistory := appendHistory bath μ₀ ν b₀
-  cap k := if k = 0 then cap₀ else cap₁
-  entropy_le k := by
-    cases k with
-    | zero =>
-      change shannonEntropy ((appendHistory bath μ₀ ν b₀).record 0) ≤ _
-      rw [appendHistory_record_zero, shannonEntropy_prod, shannonEntropy_pointMass, add_zero]
-      simpa using h₀
-    | succ k =>
-      change shannonEntropy ((appendHistory bath μ₀ ν b₀).record (k + 1)) ≤ _
-      rw [appendHistory_record_succ, shannonEntropy_prod]
-      simpa using h₁
-
-variable (bath : ThermalBath) (μ₀ : ProbDist R₀) (ν : ProbDist β) (b₀ : β) (cap₀ cap₁ : ℝ)
-  (h₀ : shannonEntropy μ₀ ≤ cap₀) (h₁ : shannonEntropy μ₀ + shannonEntropy ν ≤ cap₁)
-
-theorem appendRecord_cap_zero : (appendRecord bath μ₀ ν b₀ cap₀ cap₁ h₀ h₁).cap 0 = cap₀ := rfl
-
-theorem appendRecord_cap_one : (appendRecord bath μ₀ ν b₀ cap₀ cap₁ h₀ h₁).cap 1 = cap₁ := rfl
-
-/-- **THEOREM**. The information the appending record absorbs over `[0, 1)` is `H(ν)`. -/
-theorem appendRecord_condInfo :
-    (appendRecord bath μ₀ ν b₀ cap₀ cap₁ h₀ h₁).condInfo 0 1 = shannonEntropy ν := by
-  simp only [CorrRecordHistory.condInfo, Nat.Ico_zero_eq_range, Finset.range_one,
-    Finset.sum_singleton]
-  exact condEntropy_prod _ _
-
-/-- **THEOREM**. The appending record merges nothing over `[0, 1)`. -/
-theorem appendRecord_mergeFree : (appendRecord bath μ₀ ν b₀ cap₀ cap₁ h₀ h₁).MergeFree 0 1 := by
-  intro k hk
-  have : k = 0 := by simpa using hk
-  subst this
-  change shannonEntropy ((μ₀.prod (ProbDist.pointMass b₀)).prod ν) -
-    shannonEntropy ((appendHistory bath μ₀ ν b₀).record 1) = 0
-  rw [appendHistory_record_succ, shannonEntropy_prod, shannonEntropy_prod, shannonEntropy_prod,
-    shannonEntropy_pointMass]
-  ring
-
-/-- **THEOREM**. The appending record is saturated at step `0` when `H(μ₀) = cap₀`. -/
-theorem appendRecord_saturated_zero (h : shannonEntropy μ₀ = cap₀) :
-    (appendRecord bath μ₀ ν b₀ cap₀ cap₁ h₀ h₁).Saturated 0 := by
-  change shannonEntropy ((appendHistory bath μ₀ ν b₀).record 0) = cap₀
-  rw [appendHistory_record_zero, shannonEntropy_prod, shannonEntropy_pointMass, add_zero, h]
-
-/-- **THEOREM**. The appending record is saturated at step `1` when `H(μ₀) + H(ν) = cap₁`. -/
-theorem appendRecord_saturated_one (h : shannonEntropy μ₀ + shannonEntropy ν = cap₁) :
-    (appendRecord bath μ₀ ν b₀ cap₀ cap₁ h₀ h₁).Saturated 1 := by
-  change shannonEntropy ((appendHistory bath μ₀ ν b₀).record (0 + 1)) = cap₁
-  rw [appendHistory_record_succ, shannonEntropy_prod, h]
-
-end Append
+/-! ## 5. The horizon record: write the label itself, merge nothing -/
 
 /-- The number of states of a distribution with entropy `h` (`exists_probDist_entropy`), less one. -/
 def entN {h : ℝ} (hh : 0 ≤ h) : ℕ := (exists_probDist_entropy hh).choose
@@ -490,8 +528,16 @@ namespace WitnessData
 
 variable (W : WitnessData)
 
-theorem h₀_nonneg : 0 ≤ Real.log 2 * (W.σ * W.A₀) :=
-  mul_nonneg (Real.log_pos one_lt_two).le (mul_nonneg W.σ_pos.le W.A₀_nonneg)
+theorem h₀At_nonneg {s : ℝ} (hs : 0 < s) : 0 ≤ Real.log 2 * (s * W.A₀) :=
+  mul_nonneg (Real.log_pos one_lt_two).le (mul_nonneg hs.le W.A₀_nonneg)
+abbrev μ₀At {s : ℝ} (hs : 0 < s) : ProbDist (Fin (entN (W.h₀At_nonneg hs) + 1)) := entDist _
+abbrev cap₀At (s : ℝ) : ℝ := Real.log 2 * (s * W.A₀)
+abbrev cap₁At [NeZero d] (s : ℝ) (k : Fin d → ℝ) : ℝ :=
+  Real.log 2 * (s * (W.A₀ + (W.horizon d).deltaA k))
+theorem μ₀At_entropy {s : ℝ} (hs : 0 < s) : shannonEntropy (W.μ₀At hs) = W.cap₀At s :=
+  entDist_entropy _
+
+theorem h₀_nonneg : 0 ≤ Real.log 2 * (W.σ * W.A₀) := W.h₀At_nonneg W.σ_pos
 
 theorem h₁_nonneg [NeZero d] (k : Fin d → ℝ) : 0 ≤ Real.log 2 * (W.σ * (W.horizon d).deltaA k) :=
   mul_nonneg (Real.log_pos one_lt_two).le (mul_nonneg W.σ_pos.le (W.horizon_deltaA_nonneg k))
@@ -500,114 +546,90 @@ theorem h₁_nonneg [NeZero d] (k : Fin d → ℝ) : 0 ≤ Real.log 2 * (W.σ * 
 def bath : ThermalBath := ⟨1, W.TU, one_pos, W.TU_pos⟩
 
 /-- The record's content at step `0`: entropy `ln 2 σ A₀`. -/
-def μ₀ : ProbDist (Fin (entN W.h₀_nonneg + 1)) := entDist W.h₀_nonneg
+abbrev μ₀ : ProbDist (Fin (entN W.h₀_nonneg + 1)) := W.μ₀At W.σ_pos
 
 /-- The label of the pencil of `k`: entropy `ln 2 σ δA(k)`. -/
-def ν [NeZero d] (k : Fin d → ℝ) : ProbDist (Fin (entN (W.h₁_nonneg (d := d) k) + 1)) :=
-  entDist (W.h₁_nonneg k)
+def ν [NeZero d] (k : Fin d → ℝ) : ProbDist (Fin (entN (W.h₁_nonneg (d := d) k) + 1)) := entDist _
 
 /-- The capacity at step `0`, `ln 2 σ A₀`. -/
-def cap₀ : ℝ := Real.log 2 * (W.σ * W.A₀)
+abbrev cap₀ : ℝ := W.cap₀At W.σ
 
 /-- The capacity from step `1` on, `ln 2 σ (A₀ + δA(k))`. -/
-def cap₁ [NeZero d] (k : Fin d → ℝ) : ℝ := Real.log 2 * (W.σ * (W.A₀ + (W.horizon d).deltaA k))
+abbrev cap₁ [NeZero d] (k : Fin d → ℝ) : ℝ := W.cap₁At W.σ k
 
-theorem μ₀_entropy : shannonEntropy W.μ₀ = W.cap₀ := entDist_entropy _
+theorem μ₀_entropy : shannonEntropy W.μ₀ = W.cap₀ := W.μ₀At_entropy W.σ_pos
 
 theorem ν_entropy [NeZero d] (k : Fin d → ℝ) :
     shannonEntropy (W.ν k) = Real.log 2 * (W.σ * (W.horizon d).deltaA k) := entDist_entropy _
 
 theorem sum_entropy [NeZero d] (k : Fin d → ℝ) :
     shannonEntropy W.μ₀ + shannonEntropy (W.ν k) = W.cap₁ k := by
-  rw [μ₀_entropy, ν_entropy, cap₀, cap₁]; ring
+  rw [μ₀_entropy, ν_entropy]; ring
 
-/-- The record of the pencil of `k`: at step `0` it holds `ln 2 σ A₀` nats; the crossing label
-carries `ln 2 σ δA(k)` nats and is appended. Capacity `ln 2 σ ×` area at each end. -/
-def pencilRecord [NeZero d] (k : Fin d → ℝ) : PencilRecord where
-  R := Fin (entN W.h₀_nonneg + 1) × Fin (entN (W.h₁_nonneg (d := d) k) + 1)
-  β := Fin (entN (W.h₁_nonneg (d := d) k) + 1)
-  bath := W.bath
-  hist := appendRecord W.bath W.μ₀ (W.ν k) 0 W.cap₀ (W.cap₁ k) W.μ₀_entropy.le
-    (W.sum_entropy k).le
-  p := 0
-  q := 1
-  hpq := zero_le_one
+theorem push_entropy [NeZero d] (k : Fin d → ℝ) :
+    shannonEntropy W.μ₀ + shannonEntropy (pushDist id (W.ν k)) = W.cap₁ k := by
+  rw [show pushDist id (W.ν k) = W.ν k from pushDist_id' _, W.sum_entropy]
+
+section
+variable [NeZero d] (C : CrossSection (W.horizon d)) (hA₀ : ∀ k, C.area k (C.start k) = W.A₀)
+  {β κ : (Fin d → ℝ) → Type} [∀ k, Fintype (β k)] [∀ k, DecidableEq (β k)]
+  [∀ k, Fintype (κ k)] [∀ k, DecidableEq (κ k)] (f : ∀ k, β k → κ k) (ν : ∀ k, ProbDist (β k))
+  (c₀ : ∀ k, κ k) (h₀ : ∀ k, β k)
+  (hν : ∀ k, shannonEntropy (ν k) = Real.log 2 * (W.σ * (W.horizon d).deltaA k))
+  (hc₁ : ∀ k, shannonEntropy (W.μ₀At C.σ_pos) + shannonEntropy (pushDist (f k) (ν k)) ≤
+    W.cap₁At C.σ k)
+
+/-- A horizon cut of `W` for any cross-section `C` starting at area `A₀`. -/
+def cutAt : HorizonCut (W.lost d) C where
+  pencil k := ⟨Fin (entN (W.h₀At_nonneg C.σ_pos) + 1) × κ k, β k, W.bath,
+    mergeRecord W.bath (f k) (W.μ₀At C.σ_pos) (ν k) (c₀ k) (h₀ k) (W.cap₀At C.σ)
+      (W.cap₁At C.σ k) (W.μ₀At_entropy C.σ_pos).le (hc₁ k), 0, 1, zero_le_one⟩
+  capacity_start k _ := by
+    change W.cap₀At C.σ = Real.log 2 * C.held k (C.start k); rw [C.density, hA₀]
+  capacity_stop k hk := by
+    change W.cap₁At C.σ k = Real.log 2 * C.held k (C.stop k)
+    rw [C.density, show C.area k (C.stop k) = W.A₀ + (W.horizon d).deltaA k by
+      linarith [C.area_change k hk, hA₀ k]]
+  labels_are_lost k _ := by rw [lost_bits]; dsimp; rw [mergeRecord_condInfo, hν]
+
+theorem cutAt_saturatedStart (k : Fin d → ℝ) :
+    (W.cutAt C hA₀ f ν c₀ h₀ hν hc₁).SaturatedStart k := by
+  dsimp [HorizonCut.SaturatedStart, HorizonRecord.Saturated, cutAt]
+  rw [mergeRecord_entropy_zero, W.μ₀At_entropy]; rfl
+
+theorem cutAt_deficitStop (k : Fin d → ℝ) :
+    (W.cutAt C hA₀ f ν c₀ h₀ hν hc₁).deficitStop k =
+      W.cap₁At C.σ k - (W.cap₀At C.σ + shannonEntropy (pushDist (f k) (ν k))) := by
+  dsimp [HorizonCut.deficitStop, HorizonRecord.deficit, cutAt]
+  rw [mergeRecord_entropy_one, W.μ₀At_entropy]; rfl
+end
 
 /-- **The witness's horizon cut.** The one-bit-per-registrar capacities and the lost-label
 identification are proved. -/
-def cut [NeZero d] : HorizonCut (W.lost d) (W.crossSection d) where
-  pencil k := W.pencilRecord k
-  capacity_start k _ := by
-    change W.cap₀ = Real.log 2 * (W.σ * (W.A₀ + 0 * (W.horizon d).deltaA k))
-    unfold cap₀; ring
-  capacity_stop k _ := by
-    change W.cap₁ k = Real.log 2 * (W.σ * (W.A₀ + 1 * (W.horizon d).deltaA k))
-    unfold cap₁; ring
-  labels_are_lost k _ := by
-    rw [lost_bits]
-    exact (appendRecord_condInfo W.bath W.μ₀ (W.ν k) 0 W.cap₀ (W.cap₁ k) W.μ₀_entropy.le
-      (W.sum_entropy k).le).trans (W.ν_entropy k)
+def cut [NeZero d] : HorizonCut (W.lost d) (W.crossSection d) :=
+  W.cutAt (W.crossSection d) (fun _ => by simp [crossSection]) (fun _ => id) (W.ν (d := d))
+    (fun _ => 0) (fun _ => 0) W.ν_entropy fun k => (W.push_entropy k).le
+
+/-- The record of the pencil of `k`: at step `0` it holds `ln 2 σ A₀` nats; the crossing label
+carries `ln 2 σ δA(k)` nats and is appended. Capacity `ln 2 σ ×` area at each end. -/
+def pencilRecord [NeZero d] (k : Fin d → ℝ) : PencilRecord := (W.cut (d := d)).pencil k
 
 /-- **THEOREM**. The witness's horizon record is saturated at both ends of every null pencil. -/
 theorem cut_saturated [NeZero d] : (W.cut (d := d)).HorizonSaturated := fun k _ =>
-  ⟨appendRecord_saturated_zero W.bath W.μ₀ (W.ν k) 0 W.cap₀ (W.cap₁ k) W.μ₀_entropy.le
-      (W.sum_entropy k).le W.μ₀_entropy,
-    appendRecord_saturated_one W.bath W.μ₀ (W.ν k) 0 W.cap₀ (W.cap₁ k) W.μ₀_entropy.le
-      (W.sum_entropy k).le (W.sum_entropy k)⟩
+  ⟨W.cutAt_saturatedStart _ _ _ _ _ _ _ _ k, (HorizonRecord.saturated_iff _ _).2 <|
+    (W.cutAt_deficitStop _ _ _ _ _ _ _ _ k).trans <| by
+      change W.cap₁ k - (W.cap₀ + _) = 0; rw [← W.μ₀_entropy, W.push_entropy, sub_self]⟩
 
 /-- **THEOREM**. The witness's horizon record merges nothing on any null pencil. -/
 theorem cut_mergeFree [NeZero d] : (W.cut (d := d)).HorizonMergeFree := fun k _ =>
-  appendRecord_mergeFree W.bath W.μ₀ (W.ν k) 0 W.cap₀ (W.cap₁ k) W.μ₀_entropy.le
-    (W.sum_entropy k).le
-
-/-- **THEOREM** (every hypothesis of the capstones holds in the witness). For every choice of the
-witness data and every `d ≥ 3`: one `σ > 0`, reversible emitters at `T_U` with the flux
-identification (`LostRegistrars`), the cross-section's density and area change (`CrossSection`),
-the horizon cut's capacities and lost labels (`HorizonCut`), `HorizonSaturated`,
-`HorizonMergeFree`, the balance, positive bits on every null generator, and Einstein's equation
-as the conclusion of `einstein_of_horizonSaturated_mergeFree`. -/
-theorem capstone_hypotheses (hd : 3 ≤ d) [NeZero d] :
-    (∀ _ : Unit, (W.crossSection d).σ = W.σ) ∧ (∀ _ : Unit, (W.lost d).Reversible) ∧
-      (∀ _ : Unit, (W.cut (d := d)).HorizonSaturated) ∧
-      (∀ _ : Unit, (W.cut (d := d)).HorizonMergeFree) ∧
-      (∀ _ : Unit, RegistrationBalance (W.lost d) (W.crossSection d)) ∧
-      (∀ _ : Unit, ∀ k, IsNull k → 0 < (W.lost d).bits k) ∧
-      ∃ Λ : ℝ, ∀ x : Unit,
-        (W.field d).R x - ((1 / 2 : ℝ) * minkowskiTrace ((W.field d).R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant (W.field d).ħ (W.σ * Real.log 2) • (W.field d).T x :=
-  ⟨fun _ => rfl, fun _ => W.lost_reversible, fun _ => W.cut_saturated, fun _ => W.cut_mergeFree,
-    fun _ => W.balance, fun _ _ hk => W.lost_bits_pos hk,
-    einstein_of_horizonSaturated_mergeFree hd (W.field d) (fun _ => W.lost d)
-      (fun _ => W.crossSection d) W.σ_pos (fun _ => rfl) (fun _ => W.lost_reversible)
-      (fun _ => W.cut) (fun _ => W.cut_saturated) (fun _ => W.cut_mergeFree)⟩
+  (mergeRecord_mergeFree_iff W.bath id W.μ₀ (W.ν k) 0 0 W.cap₀ (W.cap₁ k) W.μ₀_entropy.le
+    (W.push_entropy k).le).2 Function.injective_id.injOn
 
 end WitnessData
 
 /-- The witness data with every constant `1`. -/
 def unitData : WitnessData :=
   ⟨1, 1, 1, 1, 1, 1, one_pos, one_pos, one_pos, one_pos, one_pos, zero_le_one⟩
-
-/-- **THEOREM** (`capstone_inhabited`: the capstones' hypotheses hold together). In every dimension
-`d ≥ 3` there are a horizon field `F` on a connected region, matter counts `L`, cross-sections `C`
-with one density `σ > 0` and horizon cuts `Hc` at every point, such that: the emitters are
-reversible at `T_U` with `k_B = 1` and the flux identification; the density, area change,
-capacities and lost-label identification hold; every horizon record is saturated
-(`HorizonSaturated`) and merge-free (`HorizonMergeFree`); the balance holds; every null pencil loses
-a positive number of bits; and Einstein's equation holds with coupling `2π / (ħ σ ln 2)`. -/
-theorem capstone_inhabited {d : ℕ} (hd : 3 ≤ d) :
-    ∃ (F : SpacetimeHorizonField Unit d) (L : ∀ x, LostRegistrars (F.horizon x) Unit)
-      (C : ∀ x, CrossSection (F.horizon x)) (Hc : ∀ x, HorizonCut (L x) (C x)) (σ : ℝ),
-      0 < σ ∧ (∀ x, (C x).σ = σ) ∧ (∀ x, (L x).Reversible) ∧
-      (∀ x, (Hc x).HorizonSaturated) ∧ (∀ x, (Hc x).HorizonMergeFree) ∧
-      (∀ x, RegistrationBalance (L x) (C x)) ∧
-      (∀ x k, IsNull k → 0 < (L x).bits k) ∧
-      ∃ Λ : ℝ, ∀ x : Unit,
-        F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-          Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x := by
-  have : NeZero d := ⟨by omega⟩
-  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := unitData.capstone_hypotheses hd
-  exact ⟨unitData.field d, fun _ => unitData.lost d, fun _ => unitData.crossSection d,
-    fun _ => unitData.cut, unitData.σ, unitData.σ_pos, h1, h2, h3, h4, h5, h6, h7⟩
 
 /-! ## Where whole emitters fail: covariance -/
 
@@ -684,15 +706,6 @@ end Unification.RegistrationCore.HorizonPencil
 #print axioms Unification.RegistrationCore.HorizonPencil.WitnessData.lost_bits
 #print axioms Unification.RegistrationCore.HorizonPencil.WitnessData.lost_bits_pos
 #print axioms Unification.RegistrationCore.HorizonPencil.WitnessData.balance
-#print axioms Unification.RegistrationCore.HorizonPencil.push_append
-#print axioms Unification.RegistrationCore.HorizonPencil.appendHistory_record_zero
-#print axioms Unification.RegistrationCore.HorizonPencil.appendHistory_record_succ
-#print axioms Unification.RegistrationCore.HorizonPencil.appendRecord_cap_zero
-#print axioms Unification.RegistrationCore.HorizonPencil.appendRecord_cap_one
-#print axioms Unification.RegistrationCore.HorizonPencil.appendRecord_condInfo
-#print axioms Unification.RegistrationCore.HorizonPencil.appendRecord_mergeFree
-#print axioms Unification.RegistrationCore.HorizonPencil.appendRecord_saturated_zero
-#print axioms Unification.RegistrationCore.HorizonPencil.appendRecord_saturated_one
 #print axioms Unification.RegistrationCore.HorizonPencil.entDist_entropy
 #print axioms Unification.RegistrationCore.HorizonPencil.WitnessData.h₀_nonneg
 #print axioms Unification.RegistrationCore.HorizonPencil.WitnessData.h₁_nonneg
@@ -701,7 +714,5 @@ end Unification.RegistrationCore.HorizonPencil
 #print axioms Unification.RegistrationCore.HorizonPencil.WitnessData.sum_entropy
 #print axioms Unification.RegistrationCore.HorizonPencil.WitnessData.cut_saturated
 #print axioms Unification.RegistrationCore.HorizonPencil.WitnessData.cut_mergeFree
-#print axioms Unification.RegistrationCore.HorizonPencil.WitnessData.capstone_hypotheses
-#print axioms Unification.RegistrationCore.HorizonPencil.capstone_inhabited
 #print axioms Unification.RegistrationCore.HorizonPencil.covariant_whole_crossings_vanish
 #print axioms Unification.RegistrationCore.HorizonPencil.WitnessData.lost_bits_smul

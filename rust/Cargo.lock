@@ -3,7 +3,31 @@
 version = 4
 
 [[package]]
+name = "cosmo-ingress"
+version = "0.1.0"
+
+[[package]]
+name = "dark-substrate"
+version = "0.1.0"
+
+[[package]]
+name = "dm-landscape"
+version = "0.1.0"
+
+[[package]]
+name = "field-cut-area"
+version = "0.1.0"
+
+[[package]]
+name = "fold-search"
+version = "0.1.0"
+
+[[package]]
 name = "games"
+version = "0.1.0"
+
+[[package]]
+name = "goldilocks-cascade"
 version = "0.1.0"
 
 [[package]]
@@ -27,6 +51,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
+name = "meta-time-computer"
+version = "0.1.0"
+
+[[package]]
 name = "motor-check"
 version = "0.1.0"
 dependencies = [
@@ -36,6 +64,18 @@ dependencies = [
 
 [[package]]
 name = "neuroimaging"
+version = "0.1.0"
+
+[[package]]
+name = "ninefourths-seam"
+version = "0.1.0"
+
+[[package]]
+name = "non3d-physics"
+version = "0.1.0"
+
+[[package]]
+name = "prime-holder-rigidity"
 version = "0.1.0"
 
 [[package]]

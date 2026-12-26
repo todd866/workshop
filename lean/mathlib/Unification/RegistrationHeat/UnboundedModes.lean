@@ -259,12 +259,11 @@ theorem capacity_cut {β : ℝ} (hβ : 0 ≤ β) :
 
 /-! ### What a rest frame asks -/
 
-/-- **THEOREM**. Every component of a rest frame is at most its time component. -/
-theorem restFrame_coord_le {d : ℕ} (hd : 0 < d) {u : Fin d → ℝ} (hu : IsRestFrame u) (i : Fin d) :
-    |u i| ≤ u ⟨0, hd⟩ := by
+/-- **THEOREM**. In a rest frame `(u⁰)² = 1 + Σ (uʲ)²`, and `u⁰ > 0`. -/
+theorem restFrame_sq {d : ℕ} (hd : 0 < d) {u : Fin d → ℝ} (hu : IsRestFrame u) :
+    0 < u ⟨0, hd⟩ ∧ u ⟨0, hd⟩ ^ 2 = 1 + ∑ j ∈ Finset.univ.erase ⟨0, hd⟩, u j ^ 2 := by
   set z : Fin d := ⟨0, hd⟩
-  have ht : 0 < u z := by
-    have := hu.2; rwa [timeCoord, dite_eq_left hd] at this
+  refine ⟨by have := hu.2; rwa [timeCoord, dite_eq_left hd] at this, ?_⟩
   have hform := hu.1
   unfold IsUnitTimelike Unification.Jacobson.minkowskiForm Unification.Jacobson.minkowskiMatrix
     at hform
@@ -278,6 +277,13 @@ theorem restFrame_coord_le {d : ℕ} (hd : 0 < d) {u : Fin d → ℝ} (hu : IsRe
     have : j.val ≠ 0 := fun h => (Finset.mem_erase.mp hj).1 (Fin.ext h)
     simp [this]; ring
   rw [Finset.sum_congr rfl hrest] at hform
+  linarith
+
+/-- **THEOREM**. Every component of a rest frame is at most its time component. -/
+theorem restFrame_coord_le {d : ℕ} (hd : 0 < d) {u : Fin d → ℝ} (hu : IsRestFrame u) (i : Fin d) :
+    |u i| ≤ u ⟨0, hd⟩ := by
+  set z : Fin d := ⟨0, hd⟩
+  obtain ⟨ht, h⟩ := restFrame_sq hd hu
   by_cases hi : i = z
   · rw [hi, abs_of_pos ht]
   · have hle : u i ^ 2 ≤ ∑ j ∈ Finset.univ.erase z, u j ^ 2 :=

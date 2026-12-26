@@ -19,7 +19,7 @@ gravity equation:
    For whole exponent `w = 9/4` and cubic non-cancelling record work `m = 3`, a spatial dimension
    `d` satisfies `d = w / (m - w)` **if and only if `d = 3`**, yielding record time exponent
    `3 / (d + 1) = 3 / 4` (`nine_fourths_matching_dim_eq_three`). The input `w = 9/4` is derived
-   in `IsotropyFromSync` (`nine_fourths_of_sync`) from synchronisation of the record's own
+   in `IsotropyFromSync` (`SyncRecord.registrations`) from synchronisation of the record's own
    counts, given the named hypothesis `SeparationsShared`; no space, metric or clock enters.
 3. **Thermodynamic gravity (Jacobson 1995, null-cone characterization):**
    Over a connected spacetime region of dimension `D ≥ 3` (specifically `D = 4 = 3 + 1`) equipped

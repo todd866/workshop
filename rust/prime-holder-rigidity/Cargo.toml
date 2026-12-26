@@ -1,0 +1,12 @@
+[package]
+name = "prime-holder-rigidity"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Pure-std verification of Parseval prime-mixture dephasing, competitive holder purification, and prime vs composite record-axis rank"
+license = "MIT"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -95,6 +95,31 @@ noncomputable def fstDist {α β : Type*} [Fintype α] [Fintype β] [DecidableEq
 noncomputable def sndDist {α β : Type*} [Fintype α] [Fintype β] [DecidableEq β]
     (J : ProbDist (α × β)) : ProbDist β := pushDist Prod.snd J
 
+/-- **LEMMA** (Gibbs at one point). `p ln (a b / p) ≤ a b − p` when `p ≤ a, b`, with equality
+only at `p = a b`. -/
+theorem gibbs_term {p a b : ℝ} (hp : 0 ≤ p) (ha : p ≤ a) (hb : p ≤ b) :
+    Real.negMulLog p - (-(p * Real.log a) + -(p * Real.log b)) ≤ a * b - p ∧
+      (Real.negMulLog p - (-(p * Real.log a) + -(p * Real.log b)) = a * b - p → p = a * b) := by
+  rcases hp.eq_or_lt with rfl | hpos
+  · simp only [Real.negMulLog_zero, zero_mul, neg_zero, add_zero, sub_zero]
+    exact ⟨mul_nonneg ha hb, id⟩
+  have hap := hpos.trans_le ha
+  have hbp := hpos.trans_le hb
+  have hr : 0 < a * b / p := by positivity
+  have hlog : Real.log (a * b / p) = Real.log a + Real.log b - Real.log p := by
+    rw [Real.log_div (by positivity) hpos.ne', Real.log_mul hap.ne' hbp.ne']
+  have h3 : p * (a * b / p - 1) = a * b - p := by field_simp
+  rw [Real.negMulLog]
+  refine ⟨?_, fun h => ?_⟩
+  · have := mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos hr) hpos.le
+    rw [hlog] at this
+    nlinarith
+  · by_contra hne
+    have hr1 : a * b / p ≠ 1 := fun h1 => hne ((div_eq_one_iff_eq hpos.ne').1 h1).symm
+    have := mul_lt_mul_of_pos_left (Real.log_lt_sub_one_of_pos hr hr1) hpos
+    rw [hlog] at this
+    nlinarith
+
 /-- **THEOREM** (subadditivity). `H(J) ≤ H(J₁) + H(J₂)`. -/
 theorem shannonEntropy_le_add_marginals {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α]
     [DecidableEq β] (J : ProbDist (α × β)) :
@@ -105,30 +130,9 @@ theorem shannonEntropy_le_add_marginals {α β : Type*} [Fintype α] [Fintype β
     shannonEntropy_push_eq Prod.fst J
   have hQ : shannonEntropy Q = ∑ x, -(J.prob x * Real.log (Q.prob x.2)) :=
     shannonEntropy_push_eq Prod.snd J
-  -- Gibbs: termwise `J ln (P Q / J) ≤ P Q − J`.
-  have hterm : ∀ x : α × β,
-      Real.negMulLog (J.prob x) - (-(J.prob x * Real.log (P.prob x.1)) +
-        -(J.prob x * Real.log (Q.prob x.2))) ≤ P.prob x.1 * Q.prob x.2 - J.prob x := by
-    intro x
-    have hPx : J.prob x ≤ P.prob x.1 := le_pushDist_prob Prod.fst J x
-    have hQx : J.prob x ≤ Q.prob x.2 := le_pushDist_prob Prod.snd J x
-    rcases (J.nonneg x).eq_or_lt with h0 | hpos
-    · rw [← h0]
-      simp only [Real.negMulLog_zero, zero_mul, neg_zero, add_zero, sub_zero]
-      exact mul_nonneg (P.nonneg _) (Q.nonneg _)
-    · have hPp : 0 < P.prob x.1 := hpos.trans_le hPx
-      have hQp : 0 < Q.prob x.2 := hpos.trans_le hQx
-      have hr : 0 < P.prob x.1 * Q.prob x.2 / J.prob x := by positivity
-      have hlog := Real.log_le_sub_one_of_pos hr
-      rw [Real.log_div (by positivity) hpos.ne', Real.log_mul hPp.ne' hQp.ne'] at hlog
-      have h2 : J.prob x * (Real.log (P.prob x.1) + Real.log (Q.prob x.2) - Real.log (J.prob x))
-          ≤ J.prob x * (P.prob x.1 * Q.prob x.2 / J.prob x - 1) :=
-        mul_le_mul_of_nonneg_left hlog hpos.le
-      have h3 : J.prob x * (P.prob x.1 * Q.prob x.2 / J.prob x - 1) =
-          P.prob x.1 * Q.prob x.2 - J.prob x := by field_simp
-      rw [Real.negMulLog]
-      nlinarith
-  have hsum := Finset.sum_le_sum fun x (_ : x ∈ (univ : Finset (α × β))) => hterm x
+  have hsum := Finset.sum_le_sum fun x (_ : x ∈ (univ : Finset (α × β))) =>
+    (gibbs_term (a := P.prob x.1) (b := Q.prob x.2) (J.nonneg x) (le_pushDist_prob Prod.fst J x)
+      (le_pushDist_prob Prod.snd J x)).1
   rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← hP, ← hQ] at hsum
   have hPQ : ∑ x : α × β, P.prob x.1 * Q.prob x.2 = 1 := by
     rw [Fintype.sum_prod_type]

@@ -823,11 +823,6 @@ variable {Omega L : Type*} [Fintype L] [DecidableEq L]
 def buffer (obs : Omega → L) : FiniteCut Omega L (L × L) := ⟨obs, fun m o => (m.2, o)⟩
 
 omit [DecidableEq L] in
-theorem buffer_keepsLatest (obs : Omega → L) : KeepsLatest (buffer obs) := by
-  intro m m' o o' h
-  exact (Prod.mk.inj h).2
-
-omit [DecidableEq L] in
 theorem buffer_record_two (W : ForwardWhole Omega) (obs : Omega → L) (m₀ : L × L) (k : ℕ)
     (w : Omega) : recordAtF W (buffer obs) m₀ (k + 2) w = (obs (W.T^[k] w), obs (W.T^[k + 1] w)) :=
   rfl

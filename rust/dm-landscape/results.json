@@ -1,0 +1,181 @@
+{
+  "suite": "dm-landscape",
+  "transient_dim": {
+    "d_eff_exact6_max_t": 1.9903,
+    "d_eff_601_short": 1.9364,
+    "d_eff_601_mid": 2.2107,
+    "d_eff_601_long": 2.9068,
+    "sync_laws": [
+      {"name": "Unforced drift", "d_early": 2.2302, "d_late": 3.0019, "res_det": 0.03436, "selects_primes": "NO (keeps detuning, fills 3D)"},
+      {"name": "Linear Kuramoto pull", "d_early": 2.1642, "d_late": 2.9934, "res_det": 0.02477, "selects_primes": "NO (locks to arbitrary target)"},
+      {"name": "Harmonic-sum lock (settled)", "d_early": 2.2269, "d_late": 2.0042, "res_det": 0.00000, "selects_primes": "YES (requires harmonic log-additivity)"},
+      {"name": "Harmonic lock + mergers", "d_early": 2.2354, "d_late": 2.9905, "res_det": 0.02216, "selects_primes": "PARTIAL (kicks inflate D_eff > 2)"}
+    ]
+  },
+  "scaling_tournament": {
+    "n_galaxies": 32, "n_pass_both": 3,
+    "mechanisms": [
+      {"name": "Prime-mode saturation (D=2.08)", "alpha_dm": 0.5192, "d_rad": 1.9800, "z_alpha": 0.06, "z_rad": 1.00, "verdict": "PASS"},
+      {"name": "Gauss 2D boundary (1-1/2)", "alpha_dm": 0.5000, "d_rad": 1.9500, "z_alpha": 1.67, "z_rad": 0.00, "verdict": "PASS"},
+      {"name": "Soft-core 2D Poisson", "alpha_dm": 0.5000, "d_rad": 1.9916, "z_alpha": 1.67, "z_rad": 1.39, "verdict": "PASS"},
+      {"name": "Closed S2 membrane shell", "alpha_dm": 0.5000, "d_rad": 2.0233, "z_alpha": 1.67, "z_rad": 2.44, "verdict": "TENSION"},
+      {"name": "Emergent Horizon a_H(0)", "alpha_dm": 0.4329, "d_rad": 2.1129, "z_alpha": 7.26, "z_rad": 5.43, "verdict": "FAIL"},
+      {"name": "NFW CDM abundance-matched", "alpha_dm": 0.6100, "d_rad": 1.7400, "z_alpha": 7.50, "z_rad": 7.00, "verdict": "FAIL"},
+      {"name": "Gauss 3D boundary (1-1/3)", "alpha_dm": 0.6667, "d_rad": 3.0000, "z_alpha": 12.22, "z_rad": 35.00, "verdict": "FAIL"},
+      {"name": "High-D linear bulk (5.39x)", "alpha_dm": 1.0000, "d_rad": 2.0500, "z_alpha": 40.00, "z_rad": 3.33, "verdict": "FAIL"}
+    ]
+  },
+  "bullet_architectures": {
+    "n_particles": 400, "n_pass_bullet": 3, "n_pass_joint": 2,
+    "architectures": [
+      {"name": "Pure Regime B (baryon-pinned)", "offset_kpc": 0.00, "lens_to_gas": 2.100, "alpha_dm": 0.500, "bullet": "FAIL", "joint": "FAIL"},
+      {"name": "Pure Regime A (2D pockets 5.39x)", "offset_kpc": 389.17, "lens_to_gas": 6.390, "alpha_dm": 1.000, "bullet": "PASS", "joint": "FAIL"},
+      {"name": "Detached S2 horizon shells", "offset_kpc": 358.04, "lens_to_gas": 5.850, "alpha_dm": 0.520, "bullet": "PASS", "joint": "PASS"},
+      {"name": "Hysteresis-lag wake (tau=600 Myr)", "offset_kpc": 617.57, "lens_to_gas": 2.950, "alpha_dm": 0.510, "bullet": "FAIL", "joint": "FAIL"},
+      {"name": "Hybrid A+B (f_bulk=0.60)", "offset_kpc": 233.50, "lens_to_gas": 4.674, "alpha_dm": 0.800, "bullet": "PARTIAL", "joint": "FAIL"},
+      {"name": "Two-component Fold + Sterile Bulk", "offset_kpc": 342.47, "lens_to_gas": 6.120, "alpha_dm": 0.540, "bullet": "PASS", "joint": "PASS"}
+    ]
+  },
+  "patch_alignment": {
+    "n_patches": 128, "critical_gamma_over_j": 1.000, "critical_t_over_j": 0.150,
+    "mechanisms": [
+      {"name": "Unchecked Maier-Saupe (control)", "mean_s2": 0.9280, "ellipticity": 0.6032, "verdict": "FAIL (collapsed)"},
+      {"name": "Differential precession (Gamma=8)", "mean_s2": 0.0801, "ellipticity": 0.0520, "verdict": "PASS (round)"},
+      {"name": "Prime-pair frustrated glass", "mean_s2": 0.2644, "ellipticity": 0.1719, "verdict": "PARTIAL"},
+      {"name": "Closed S2 horizon shells", "mean_s2": 0.0000, "ellipticity": 0.0000, "verdict": "PASS (round)"},
+      {"name": "Merger thermal bath (T/J=1.1)", "mean_s2": 0.0730, "ellipticity": 0.0475, "verdict": "PASS (round)"}
+    ]
+  },
+  "sparc_real_test": {
+    "source": "REAL SPARC (Lelli+ 2016)", "n_vflat": 135,
+    "all_d_btfr": 1.8087, "all_d_btfr_err": 0.0658, "all_beta": 0.2764, "all_alpha_dm": 0.8856,
+    "morph_delta_d": -0.0644, "morph_z": -0.184, "morph_verdict": "NULL (|z| <= 2)",
+    "quality_delta_d": -0.2132, "quality_z": -1.643, "quality_verdict": "NULL (|z| <= 2)",
+    "models": [
+      {"name": "Horizon-Fold a_H(0) (fixed)", "n_params": 0, "params": "a_H = 1.042e-10 m/s^2", "rms_dex": 0.0841, "bias_dex": 0.0039},
+      {"name": "Detached S2 Shell (1-param)", "n_params": 1, "params": "a_shell = 1.077e-10 m/s^2", "rms_dex": 0.0840, "bias_dex": 0.0008},
+      {"name": "Fold + Sterile Bulk (2-param)", "n_params": 2, "params": "a = 7.98e-11, f_bulk = 0.50", "rms_dex": 0.0828, "bias_dex": 0.0019},
+      {"name": "Pure Linear 3D Bulk (control)", "n_params": 1, "params": "f_DM = 3.50", "rms_dex": 0.1077, "bias_dex": 0.0059}
+    ]
+  },
+  "shell_lensing_2d": {
+    "maps": [
+      {"name": "Pure Regime B (baryon-pinned)", "offset_kpc": 20.00, "aperture_lens_to_gas": 2.004, "ellipticity": 0.0627},
+      {"name": "Detached S2 Horizon Shells", "offset_kpc": 240.00, "aperture_lens_to_gas": 6.545, "ellipticity": 0.0305},
+      {"name": "Two-component Fold + Bulk", "offset_kpc": 240.00, "aperture_lens_to_gas": 6.356, "ellipticity": 0.0341}
+    ]
+  },
+  "patch_halo_3d": {
+    "n_patches": 512, "control_s2_global": 1.0000,
+    "sweep": [
+      {"j0": 0.20, "s2_inner": 0.0770, "s2_mid": 0.0560, "s2_outer": 0.0353, "s2_global": 0.0322},
+      {"j0": 0.60, "s2_inner": 0.1014, "s2_mid": 0.0712, "s2_outer": 0.1621, "s2_global": 0.0904},
+      {"j0": 1.20, "s2_inner": 0.1378, "s2_mid": 0.3159, "s2_outer": 0.6705, "s2_global": 0.4264},
+      {"j0": 2.50, "s2_inner": 0.4173, "s2_mid": 0.9236, "s2_outer": 0.9856, "s2_global": 0.8548}
+    ]
+  },
+  "sparc_rar_full": {
+    "source": "REAL SPARC MassModels (Lelli+ 2016)", "n_points": 3082, "n_high_g": 723, "n_low_g": 1530,
+    "best_g_dag_si": 1.085062e-10, "best_f_bulk": 0.0500,
+    "rms_settled_t5": 0.1323, "n_settled_pts": 1520, "rms_irreg_t8": 0.2168, "n_irreg_pts": 601,
+    "models": [
+      {"name": "Horizon-Fold a_H(0) (0-param)", "n_params": 0, "params": "a_H = 1.042e-10", "rms_dex": 0.1586, "rms_high_g": 0.1452, "rms_low_g": 0.1722, "bias_dex": 0.0067},
+      {"name": "RAR / S2 Shell (1-param)", "n_params": 1, "params": "g_dag = 1.085e-10", "rms_dex": 0.1585, "rms_high_g": 0.1450, "rms_low_g": 0.1724, "bias_dex": 0.0005},
+      {"name": "Fold + Sterile Bulk (2-param)", "n_params": 2, "params": "a = 1.01e-10, f_bulk = 0.05", "rms_dex": 0.1584, "rms_high_g": 0.1455, "rms_low_g": 0.1721, "bias_dex": 0.0022},
+      {"name": "Pure Linear 3D Bulk (control)", "n_params": 1, "params": "f_DM = 1.75", "rms_dex": 0.2918, "rms_high_g": 0.3745, "rms_low_g": 0.2942, "bias_dex": -0.0025}
+    ]
+  },
+  "patch_merger_2048": {
+    "n_patches": 2048, "tau_half_inner_steps": 10, "tau_half_outer_steps": 80,
+    "sweep": [
+      {"j0": 0.20, "s2_inner": 0.0282, "s2_mid": 0.0229, "s2_outer": 0.0340, "s2_global": 0.0119},
+      {"j0": 0.50, "s2_inner": 0.0337, "s2_mid": 0.0841, "s2_outer": 0.0603, "s2_global": 0.0543},
+      {"j0": 0.80, "s2_inner": 0.0462, "s2_mid": 0.0939, "s2_outer": 0.1620, "s2_global": 0.1069},
+      {"j0": 1.20, "s2_inner": 0.1411, "s2_mid": 0.3001, "s2_outer": 0.4850, "s2_global": 0.3500},
+      {"j0": 1.80, "s2_inner": 0.3341, "s2_mid": 0.7840, "s2_outer": 0.9703, "s2_global": 0.7774},
+      {"j0": 2.50, "s2_inner": 0.4012, "s2_mid": 0.9317, "s2_outer": 0.9865, "s2_global": 0.8501}
+    ]
+  },
+  "sparc_cv_ml": {
+    "source": "SPARC Lelli+ 2016 (real)", "n_catalog_hubble": 178, "n_galaxies": 170, "n_points": 3082, "n_with_hubble": 3082,
+    "loocv_rms_ah0": 0.158600, "loocv_rms_1p": 0.158514, "loocv_rms_2p": 0.158535,
+    "paired_delta_mean": 0.000036, "paired_ci_low": -0.000010, "paired_ci_high": 0.000082, "ci_crosses_zero": true,
+    "ml_sweep": [
+      {"upsilon_disk": 0.30, "upsilon_bul": 0.42, "best_f_bulk": 0.9500, "rms_ah0": 0.208307, "loocv_rms_1p": 0.180855, "loocv_rms_2p": 0.173219},
+      {"upsilon_disk": 0.50, "upsilon_bul": 0.70, "best_f_bulk": 0.1000, "rms_ah0": 0.158600, "loocv_rms_1p": 0.158514, "loocv_rms_2p": 0.158535},
+      {"upsilon_disk": 0.70, "upsilon_bul": 0.98, "best_f_bulk": 0.0000, "rms_ah0": 0.174008, "loocv_rms_1p": 0.165141, "loocv_rms_2p": 0.165141}
+    ]
+  },
+  "btfr_lelli2019": {
+    "source": "BTFR Lelli+ 2019 (real)", "n_total": 153,
+    "velocity_defs": [
+      {"label": "Vf", "n": 123, "beta_fwd": 3.4863, "beta_inv": 3.7541, "beta_orth": 3.7388, "beta_err": 0.0928, "d_eff": 2.1503, "d_err": 0.0606, "rms_orth": 0.2337, "rms_ah0": 0.3087},
+      {"label": "Vmax", "n": 153, "beta_fwd": 3.2224, "beta_inv": 3.4668, "beta_orth": 3.4438, "beta_err": 0.0768, "d_eff": 2.3853, "d_err": 0.0734, "rms_orth": 0.2594, "rms_ah0": 0.4014},
+      {"label": "V2eff", "n": 142, "beta_fwd": 2.9037, "beta_inv": 3.1335, "beta_orth": 2.9550, "beta_err": 0.1163, "d_eff": 3.0942, "d_err": 0.2531, "rms_orth": 0.2484, "rms_ah0": 0.4181},
+      {"label": "V2exp", "n": 148, "beta_fwd": 2.7914, "beta_inv": 3.0827, "beta_orth": 2.8662, "beta_err": 0.1271, "d_eff": 3.3088, "d_err": 0.3511, "rms_orth": 0.2885, "rms_ah0": 0.4829},
+      {"label": "Wp20/2", "n": 148, "beta_fwd": 3.5714, "beta_inv": 3.8022, "beta_orth": 3.6150, "beta_err": 0.0859, "d_eff": 2.2384, "d_err": 0.0669, "rms_orth": 0.2292, "rms_ah0": 0.5150},
+      {"label": "Wm50/2", "n": 125, "beta_fwd": 3.2863, "beta_inv": 3.5887, "beta_orth": 3.5537, "beta_err": 0.0962, "d_eff": 2.2872, "d_err": 0.0793, "rms_orth": 0.2674, "rms_ah0": 0.4415},
+      {"label": "Wm50c/2", "n": 105, "beta_fwd": 3.2302, "beta_inv": 3.4942, "beta_orth": 3.4200, "beta_err": 0.0892, "d_eff": 2.4085, "d_err": 0.0864, "rms_orth": 0.2445, "rms_ah0": 0.4148}
+    ]
+  },
+  "sparc_sb_mdar": {
+    "source": "SPARC_Lelli2016c+MassModels", "n_galaxies": 170, "n_hsb_gal": 85, "n_lsb_gal": 85, "n_points": 3082,
+    "median_sb_eff": 82.58, "rms_ah0_dex": 0.15860, "rms_mcgaugh_a0_dex": 0.15945,
+    "hsb_mean_resid": 0.00146, "lsb_mean_resid": -0.03555, "delta_hsb_minus_lsb": 0.03701, "welch_z": 1.444, "boot_ci_low": -0.01362, "boot_ci_high": 0.08703, "ci_crosses_zero": true,
+    "bins": [
+      {"label": "<0.1", "n_pts": 1118, "n_hsb": 360, "n_lsb": 758, "s_rar": 0.5330, "s_mdar": -0.4670},
+      {"label": "0.1-0.3", "n_pts": 623, "n_hsb": 479, "n_lsb": 144, "s_rar": 0.6215, "s_mdar": -0.3785},
+      {"label": "0.3-1.0", "n_pts": 618, "n_hsb": 613, "n_lsb": 5, "s_rar": 0.6698, "s_mdar": -0.3302},
+      {"label": "1.0-3.0", "n_pts": 387, "n_hsb": 387, "n_lsb": 0, "s_rar": 0.7870, "s_mdar": -0.2130},
+      {"label": "3.0-10", "n_pts": 249, "n_hsb": 249, "n_lsb": 0, "s_rar": 0.8358, "s_mdar": -0.1642},
+      {"label": ">10", "n_pts": 87, "n_hsb": 87, "n_lsb": 0, "s_rar": 1.1823, "s_mdar": 0.1823}
+    ]
+  },
+  "sparc_galaxy_radial": {
+    "source": "SPARC_Lelli2016c+MassModels", "n_qualifying": 130, "frac_delta_d_pos": 0.8231, "mean_delta_log_d": 0.15519, "delta_d_ci_low": 0.12119, "delta_d_ci_high": 0.18565,
+    "mean_tilt_ah0": -0.00850, "tilt_z": -0.776, "tilt_ci_low": -0.03004, "tilt_ci_high": 0.01457, "tilt_crosses_zero": true,
+    "n_bridge": 32, "mean_s_outer": 0.6413, "mean_s_inner": 0.6943, "mean_delta_s": 0.0530, "frac_inner_steeper": 0.7188
+  },
+  "sparc_matched_sb": {
+    "source": "SPARC_Lelli2016c+MassModels", "median_sb_eff": 82.58,
+    "windows": [
+      {"label": "g_bar/a_H(0) < 0.30", "n_hsb_pts": 839, "n_lsb_pts": 902, "n_hsb_gal": 75, "n_lsb_gal": 85, "mean_log_gbar_hsb": -10.9567, "mean_log_gbar_lsb": -11.2328, "delta": 0.05171, "welch_z": 2.043, "ci_low": 0.00086, "ci_high": 0.09803, "crosses_zero": false, "rms_hsb": 0.12846, "rms_lsb": 0.19740, "scatter_ratio": 0.6507, "s_rar_hsb": 0.5054, "s_rar_lsb": 0.5849},
+      {"label": "0.03 <= g_bar/a_H(0) <= 0.30", "n_hsb_pts": 787, "n_lsb_pts": 766, "n_hsb_gal": 75, "n_lsb_gal": 84, "mean_log_gbar_hsb": -10.9112, "mean_log_gbar_lsb": -11.1577, "delta": 0.05647, "welch_z": 2.203, "ci_low": 0.00811, "ci_high": 0.11187, "crosses_zero": false, "rms_hsb": 0.12630, "rms_lsb": 0.19669, "scatter_ratio": 0.6421, "s_rar_hsb": 0.5159, "s_rar_lsb": 0.6544}
+    ]
+  },
+  "sparc_matched_controls": {
+    "source": "SPARC_Lelli2016c+MassModels", "median_sb_eff": 82.58, "raw_w2_delta": 0.06805, "raw_w2_gbar_shift": 0.2465,
+    "fine_bin_w2": {"label": "Fine-bin W2 (0.05 dex)", "n_hsb_pts": 787, "n_lsb_pts": 766, "n_hsb_gal": 75, "n_lsb_gal": 84, "delta": 0.07175, "se": 0.02890, "z": 2.483, "ci_low": 0.01978, "ci_high": 0.13209, "crosses_zero": false, "gbar_shift": 0.0013, "verdict": "SURVIVES"},
+    "clean_q1_inc45": {"label": "Q==1 & Inc>=45 deg", "n_hsb_pts": 487, "n_lsb_pts": 354, "n_hsb_gal": 47, "n_lsb_gal": 32, "delta": 0.04544, "se": 0.03493, "z": 1.301, "ci_low": -0.01806, "ci_high": 0.10970, "crosses_zero": true, "gbar_shift": 0.0001, "verdict": "WEAKENS"},
+    "direct_dist_fd2": {"label": "Direct dist (f_D>=2)", "n_hsb_pts": 344, "n_lsb_pts": 354, "n_hsb_gal": 33, "n_lsb_gal": 34, "delta": 0.13957, "se": 0.03950, "z": 3.533, "ci_low": 0.05870, "ci_high": 0.21735, "crosses_zero": false, "gbar_shift": 0.0005, "verdict": "SURVIVES"},
+    "hubble_dist_fd1": {"label": "Hubble-flow (f_D==1)", "n_hsb_pts": 443, "n_lsb_pts": 412, "n_hsb_gal": 42, "n_lsb_gal": 50, "delta": 0.00372, "se": 0.03484, "z": 0.107, "ci_low": -0.06656, "ci_high": 0.07426, "crosses_zero": true, "gbar_shift": 0.0020, "verdict": "VANISHES"},
+    "ols": {"n_gal": 159, "r2": 0.1238, "beta_hsb": 0.05431, "se_hsb": 0.03678, "z_hsb": 1.477, "ci_low": -0.03932, "ci_high": 0.14363, "crosses_zero": true},
+    "ml_sweep": [
+      {"label": "Upsilon_disk = 0.30", "n_hsb_pts": 1000, "n_lsb_pts": 700, "n_hsb_gal": 77, "n_lsb_gal": 80, "delta": 0.09096, "se": 0.03027, "z": 3.005, "ci_low": 0.02967, "ci_high": 0.14506, "crosses_zero": false, "gbar_shift": 0.0005, "verdict": "SURVIVES"},
+      {"label": "Upsilon_disk = 0.50", "n_hsb_pts": 787, "n_lsb_pts": 766, "n_hsb_gal": 75, "n_lsb_gal": 84, "delta": 0.07175, "se": 0.02977, "z": 2.411, "ci_low": 0.01535, "ci_high": 0.13494, "crosses_zero": false, "gbar_shift": 0.0013, "verdict": "SURVIVES"},
+      {"label": "Upsilon_disk = 0.70", "n_hsb_pts": 670, "n_lsb_pts": 797, "n_hsb_gal": 70, "n_lsb_gal": 84, "delta": 0.07046, "se": 0.02763, "z": 2.550, "ci_low": 0.01609, "ci_high": 0.12655, "crosses_zero": false, "gbar_shift": 0.0012, "verdict": "SURVIVES"}
+    ]
+  },
+  "bullet_reckoning": {
+    "z": 0.296, "e_z": 1.16320, "a_hz_si": 1.2121e-10, "a_mond_si": 1.2000e-10, "core_ratio_min": 2.862, "core_ratio_max": 9.158, "acs_mond_ratio": 3.189, "passes_all_4_1sigma": false,
+    "apertures": [
+      {"name": "Main (S cD)", "is_full_field": false, "r_eff_kpc": 176.8, "m_b_1e13": 1.537, "m_obs_1e13": 16.30, "e_m_obs": 0.90, "g_bar_si": 6.858e-11, "m_pred_ahz": 2.908, "ratio_ahz": 5.605, "sigma_ahz": 14.88, "m_pred_mond": 2.898, "ratio_mond": 5.624, "m_pred_lag": 5.198, "ratio_lag": 3.136, "m_pred_proj2": 5.816, "ratio_proj2": 2.802},
+      {"name": "Main (gas peak)", "is_full_field": false, "r_eff_kpc": 176.8, "m_b_1e13": 2.070, "m_obs_1e13": 10.80, "e_m_obs": 0.60, "g_bar_si": 9.232e-11, "m_pred_ahz": 3.555, "ratio_ahz": 3.038, "sigma_ahz": 12.07, "m_pred_mond": 3.544, "ratio_mond": 3.047, "m_pred_lag": 3.555, "ratio_lag": 3.038, "m_pred_proj2": 7.110, "ratio_proj2": 1.519},
+      {"name": "Sub (BCG)", "is_full_field": false, "r_eff_kpc": 80.0, "m_b_1e13": 0.219, "m_obs_1e13": 4.30, "e_m_obs": 0.20, "g_bar_si": 4.762e-11, "m_pred_ahz": 0.470, "ratio_ahz": 9.158, "sigma_ahz": 19.15, "m_pred_mond": 0.468, "ratio_mond": 9.191, "m_pred_lag": 0.971, "ratio_lag": 4.426, "m_pred_proj2": 0.939, "ratio_proj2": 4.579},
+      {"name": "Sub (gas peak)", "is_full_field": false, "r_eff_kpc": 80.0, "m_b_1e13": 0.429, "m_obs_1e13": 2.10, "e_m_obs": 0.20, "g_bar_si": 9.337e-11, "m_pred_ahz": 0.734, "ratio_ahz": 2.862, "sigma_ahz": 6.83, "m_pred_mond": 0.731, "ratio_mond": 2.871, "m_pred_lag": 0.734, "ratio_lag": 2.862, "m_pred_proj2": 1.467, "ratio_proj2": 1.431},
+      {"name": "ACS field (total)", "is_full_field": true, "r_eff_kpc": 586.1, "m_b_1e13": 14.300, "m_obs_1e13": 91.00, "e_m_obs": 10.00, "g_bar_si": 5.803e-11, "m_pred_ahz": 28.634, "ratio_ahz": 3.178, "sigma_ahz": 6.24, "m_pred_mond": 28.535, "ratio_mond": 3.189, "m_pred_lag": 28.634, "ratio_lag": 3.178, "m_pred_proj2": 57.268, "ratio_proj2": 1.589}
+    ]
+  },
+  "highz_btfr": {
+    "source": "Ubler+ 2017 KMOS3D published summary (arXiv:1703.04321, NOT per-galaxy raw data)", "is_published_summary": true, "verdict": "MIXED / INCONCLUSIVE (negative sign matches a_H(z), non-monotonic magnitude does not track H(z))",
+    "zero_points": [
+      {"z": 0.9, "n": 65, "obs_btfr": -0.440, "err_quoted": 0.040, "err_comb": 0.048, "obs_stfr": -0.440, "pred_ahz": -0.2203, "pred_ah0": 0.0000, "sigma_ahz_q": -5.49, "sigma_ah0_q": -11.00, "sigma_ahz_c": -4.54, "sigma_ah0_c": -9.09},
+      {"z": 2.3, "n": 46, "obs_btfr": -0.270, "err_quoted": 0.050, "err_comb": 0.063, "obs_stfr": -0.420, "pred_ahz": -0.5300, "pred_ah0": 0.0000, "sigma_ahz_q": 5.20, "sigma_ah0_q": -5.40, "sigma_ahz_c": 4.13, "sigma_ah0_c": -4.29}
+    ],
+    "median_disks": [
+      {"z": 0.9, "n": 65, "log_mbar": 10.62, "r_e_kpc": 4.8, "r_eval_kpc": 6.29, "g_bar_si": 1.249e-10, "v_obs": 239.0, "v_ahz": 205.8, "v_ah0": 190.9},
+      {"z": 1.5, "n": 24, "log_mbar": 10.97, "r_e_kpc": 4.9, "r_eval_kpc": 6.42, "g_bar_si": 2.683e-10, "v_obs": 263.0, "v_ahz": 285.8, "v_ah0": 258.0},
+      {"z": 2.3, "n": 46, "log_mbar": 10.89, "r_e_kpc": 4.0, "r_eval_kpc": 5.24, "g_bar_si": 3.349e-10, "v_obs": 260.0, "v_ahz": 295.1, "v_ah0": 255.0}
+    ]
+  }
+}

@@ -1046,5 +1046,77 @@
   The idea of a high-dimensional wavepulse that expands and collapses is now a <strong>standalone, machine-checked Lean 4 repository</strong>. It goes from a quantum record to Einstein’s equation, says what six kinds of architecture can and cannot do, and lists every premise it still needs.
 </div>
 
+<!-- ==================== REAL-DATA SCOREBOARD (DEC 2026) ==================== -->
+<div class="pb"></div>
+<div class="eyebrow">Section 6 · Real-Data Check (Updated December 2026)</div>
+<h2>What Has Held Up, and What Hasn’t</h2>
+
+<p>Math proofs tell you what follows from your starting assumptions. They never tell you whether nature plays along. In Passes 11–40 we put the framework’s plainest galaxy and cluster claims up against published astronomical data — with zero tuned parameters — and wrote down every win, tie, and failure.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width:22%;">Test &amp; Dataset</th>
+      <th style="width:14%;">Verdict</th>
+      <th style="width:36%;">Headline Numbers</th>
+      <th style="width:28%;">Plain-English Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Local galaxy rotation</strong><br><span style="color:#6b7280;font-size:7.6pt;">SPARC (170 galaxies, 3,082 points)</span></td>
+      <td><span class="badge-ok">HELD UP ✓</span></td>
+      <td><code>a_H(0) = 1.042e-10 m/s²</code> (0 free params) hits <strong>0.1586 dex</strong> RMS; the standard MOND value <code>a_0 = 1.20e-10</code> gives <strong>0.1595 dex</strong>; a one-parameter fit gives <strong>0.1585 dex</strong>.</td>
+      <td>One cosmic acceleration number matches the average rotation of nearby disk galaxies as tightly as the standard MOND constant or a fitted one.</td>
+    </tr>
+    <tr>
+      <td><strong>Bright vs. faint galaxies</strong><br><span style="color:#6b7280;font-size:7.6pt;">Pass 34 &amp; Pass 37 controls</span></td>
+      <td><span class="badge-warn">REAL TENSION</span></td>
+      <td>Matched <code>0.05-dex</code> bins: <strong>+0.072 dex</strong> (<code>z = +2.48</code>). Direct distances: <strong>+0.140 dex</strong> (<code>z = +3.53</code>). Hubble-flow only: vanishes (<code>+0.004</code>). With <code>Q==1</code> in regression: weakens to <code>+0.054</code> (<code>z = +1.48</code>).</td>
+      <td>Even at the exact same pull, bright and faint galaxies differ slightly — and data quality matters (<code>Q==1</code> adds <code>+0.094</code>, <code>z = +3.52</code>). One curve does not swallow all of SPARC cleanly.</td>
+    </tr>
+    <tr>
+      <td><strong>The Bullet Cluster</strong><br><span style="color:#6b7280;font-size:7.6pt;">Bradač+ 2006 &amp; Clowe+ 2006 (<code>z = 0.296</code>)</span></td>
+      <td><span class="badge-no">NOT SOLVED ✗</span></td>
+      <td>Crude aperture ratios: <strong>2.86×–9.16×</strong> short (<code>+6.8σ</code> to <code>+19.2σ</code>). ACS field: 3.18× (MOND: 3.19×). Lag memory fixes position only; 2× projection leaves galaxy peaks 2.8×–4.6× short.</td>
+      <td>At <code>z ≈ 0.3</code>, <code>a_H(z) = 1.21e-10</code> is basically MOND’s <code>a_0 = 1.20e-10</code>. So on clusters this framework inherits MOND’s famous ~2× shortfall (Angus+ 2007).</td>
+    </tr>
+    <tr>
+      <td><strong>High-redshift galaxies</strong><br><span style="color:#6b7280;font-size:7.6pt;">Übler+ 2017 KMOS³ᴰ summary (<code>z ≈ 0.9, 2.3</code>)</span></td>
+      <td><span class="badge-warn">MIXED</span></td>
+      <td>Zero-point <code>Δb_bTFR</code>: <strong>−0.44 ± 0.04</strong> (<code>z≈0.9</code>) and <strong>−0.27 ± 0.05</strong> (<code>z≈2.3</code>) vs. predicted <code>−0.220</code> and <code>−0.530</code> (fixed <code>a_H(0)</code> predicts 0).</td>
+      <td>Sign is negative as <code>a_H(z)</code> predicts (unlike fixed <code>a_0</code>), but the size jumps the wrong way between <code>z=0.9</code> and <code>2.3</code>. Inner disks are too star/gas-heavy to settle the 1.32× claim.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="two-col" style="margin-top:8pt;">
+  <div class="callout green">
+    <div class="callout-title">Actually Proved in Lean 4</div>
+    <ul style="margin-bottom:0;font-size:7.9pt;line-height:1.35;">
+      <li>Finite lossless worlds always repeat; a forward arrow needs infinitely many states.</li>
+      <li>Incompatible low-D records need a higher-D bridge to avoid mandatory erasure heat (<code>(m − k) k_B T ln 2</code>), with a unique finite optimum at <code>k = m</code>.</li>
+      <li><code>n</code> hysteresis latches force at least <code>2^n</code> internal states; arbitrary-depth reversible gates keep zero entropy drift until a boundary bit is erased.</li>
+      <li>Living upkeep gives linear cost, exponential state gain (<code>2^Δk</code>), and a hard power-budget cap.</li>
+      <li><strong>Scale:</strong> 1,707 Lean files, 46,007 theorems across <code>workshop</code>; 30 bridge files / 150 headline theorems and 119 passing Rust tests (0 warnings) in Passes 3–40.</li>
+    </ul>
+  </div>
+  <div class="callout red">
+    <div class="callout-title">Still Assumed (Not Proved)</div>
+    <ul style="margin-bottom:0;font-size:7.9pt;line-height:1.35;">
+      <li>Why nature’s microscopic law is prime-rooted oscillators, and why physical records match the <code>9/4</code> matrix-product shape.</li>
+      <li>How to get real continuum 4D quantum fields (without a lattice cutoff) and full Einstein gravity out of one single dynamical law.</li>
+      <li>Why the Bullet Cluster has ~2× more lensing mass than baryons + <code>a_H(z)</code> supply (and why the missing mass stays on the galaxies instead of the shocked gas).</li>
+      <li>Why the high-<code>z</code> rotation shift isn’t clean yet — we still need outer, flat-part rotation curves at <code>z ≈ 1.5–2.5</code>.</li>
+      <li>Why bright vs. faint galaxies still split by +0.07 to +0.14 dex in the cleanest SPARC subsets.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout blue" style="margin-top:8pt;padding:6pt 9pt;">
+  <div class="callout-title">Where the Live Evidence Lives</div>
+  <strong><code>todd866/workshop-private</code></strong> (mirrored cleanly to public <strong><code>todd866/workshop</code></strong>) holds the full library, all 10 Rust discovery labs, <code>docs/BULLET_CLUSTER.md</code>, and the complete honest Pass 3–40 ledger in <code>docs/ANOMALIES_AND_PREDICTIONS.md</code>. The small 3-file finished core stays at <strong><code>todd866/dimensional-unification</code></strong>.
+</div>
+
 </body>
 </html>

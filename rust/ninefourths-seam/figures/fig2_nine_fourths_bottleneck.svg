@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="900" height="520" fill="#faf8f5"/>
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }</style>
+<text x="36" y="38" font-size="20" font-weight="700" fill="#1f2933">The 9/4 Record Capacity Bottleneck and Area-Deficit Binding</text>
+<text x="36" y="59" font-size="12" fill="#52606d">Exact ordering n^2 &lt; n^(9/4) &lt; n^3 for n in [2, 4096]  |  max |entDeficit - deltaArea| = 0.00e0  |  hold shift = 0.0</text>
+<text x="72" y="90" font-size="13" font-weight="600">A. Capacity scaling (log-log)</text>
+<rect x="72.0" y="104.0" width="390.0" height="310.0" fill="#ffffff" stroke="#e4e0d8"/>
+<line x1="72.0" y1="414.0" x2="462.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="66.0" y="418.0" font-size="10" text-anchor="end" fill="#52606d">10^0</text>
+<line x1="72.0" y1="358.6" x2="462.0" y2="358.6" stroke="#e4e0d8"/>
+<text x="66.0" y="362.6" font-size="10" text-anchor="end" fill="#52606d">10^2</text>
+<line x1="72.0" y1="303.3" x2="462.0" y2="303.3" stroke="#e4e0d8"/>
+<text x="66.0" y="307.3" font-size="10" text-anchor="end" fill="#52606d">10^4</text>
+<line x1="72.0" y1="247.9" x2="462.0" y2="247.9" stroke="#e4e0d8"/>
+<text x="66.0" y="251.9" font-size="10" text-anchor="end" fill="#52606d">10^6</text>
+<line x1="72.0" y1="192.6" x2="462.0" y2="192.6" stroke="#e4e0d8"/>
+<text x="66.0" y="196.6" font-size="10" text-anchor="end" fill="#52606d">10^8</text>
+<line x1="72.0" y1="137.2" x2="462.0" y2="137.2" stroke="#e4e0d8"/>
+<text x="66.0" y="141.2" font-size="10" text-anchor="end" fill="#52606d">10^10</text>
+<line x1="72.0" y1="104.0" x2="72.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="72.0" y="430.0" font-size="10" text-anchor="middle" fill="#52606d">2</text>
+<line x1="178.4" y1="104.0" x2="178.4" y2="414.0" stroke="#e4e0d8"/>
+<text x="178.4" y="430.0" font-size="10" text-anchor="middle" fill="#52606d">16</text>
+<line x1="284.7" y1="104.0" x2="284.7" y2="414.0" stroke="#e4e0d8"/>
+<text x="284.7" y="430.0" font-size="10" text-anchor="middle" fill="#52606d">128</text>
+<line x1="391.1" y1="104.0" x2="391.1" y2="414.0" stroke="#e4e0d8"/>
+<text x="391.1" y="430.0" font-size="10" text-anchor="middle" fill="#52606d">1024</text>
+<line x1="462.0" y1="104.0" x2="462.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="462.0" y="430.0" font-size="10" text-anchor="middle" fill="#52606d">4096</text>
+<path d="M72.0,389.0 L107.5,364.0 L142.9,339.0 L178.4,314.0 L213.8,289.0 L249.3,264.0 L284.7,239.0 L320.2,214.0 L355.6,189.0 L391.1,164.0 L426.5,139.0 L462.0,114.0" fill="none" stroke="#b91c1c" stroke-width="2.4"/>
+<path d="M72.0,395.3 L107.5,376.5 L142.9,357.8 L178.4,339.0 L213.8,320.3 L249.3,301.5 L284.7,282.8 L320.2,264.0 L355.6,245.3 L391.1,226.5 L426.5,207.8 L462.0,189.0" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>
+<path d="M72.0,397.3 L107.5,380.7 L142.9,364.0 L178.4,347.3 L213.8,330.7 L249.3,314.0 L284.7,297.4 L320.2,280.7 L355.6,264.0 L391.1,247.4 L426.5,230.7 L462.0,214.0" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="5,4"/>
+<rect x="84.0" y="118.0" width="184" height="68" rx="4" fill="#faf8f5" fill-opacity="0.94" stroke="#e4e0d8"/>
+<line x1="94.0" y1="135.0" x2="112.0" y2="135.0" stroke="#b91c1c" stroke-width="2.4"/>
+<text x="118.0" y="139.0" font-size="11" fill="#1f2933">n^3 (bulk volume)</text>
+<line x1="94.0" y1="154.0" x2="112.0" y2="154.0" stroke="#1d4ed8" stroke-width="2.6"/>
+<text x="118.0" y="158.0" font-size="11" fill="#1f2933">n^(9/4) (record cap)</text>
+<line x1="94.0" y1="173.0" x2="112.0" y2="173.0" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5,4"/>
+<text x="118.0" y="177.0" font-size="11" fill="#1f2933">n^2 (area bound)</text>
+<text x="267.0" y="450.0" font-size="11" text-anchor="middle" fill="#52606d">System scale n</text>
+<text x="516" y="90" font-size="13" font-weight="600">B. Shell entanglement deficit (r=4)</text>
+<rect x="516.0" y="104.0" width="342.0" height="310.0" fill="#ffffff" stroke="#e4e0d8"/>
+<line x1="516.0" y1="414.0" x2="858.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="510.0" y="418.0" font-size="10" text-anchor="end" fill="#52606d">0</text>
+<line x1="516.0" y1="336.5" x2="858.0" y2="336.5" stroke="#e4e0d8"/>
+<text x="510.0" y="340.5" font-size="10" text-anchor="end" fill="#52606d">586</text>
+<line x1="516.0" y1="259.0" x2="858.0" y2="259.0" stroke="#e4e0d8"/>
+<text x="510.0" y="263.0" font-size="10" text-anchor="end" fill="#52606d">1171</text>
+<line x1="516.0" y1="181.5" x2="858.0" y2="181.5" stroke="#e4e0d8"/>
+<text x="510.0" y="185.5" font-size="10" text-anchor="end" fill="#52606d">1757</text>
+<line x1="516.0" y1="104.0" x2="858.0" y2="104.0" stroke="#e4e0d8"/>
+<text x="510.0" y="108.0" font-size="10" text-anchor="end" fill="#52606d">2342</text>
+<line x1="516.0" y1="104.0" x2="516.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="516.0" y="430.0" font-size="10" text-anchor="middle" fill="#52606d">0</text>
+<line x1="601.5" y1="104.0" x2="601.5" y2="414.0" stroke="#e4e0d8"/>
+<text x="601.5" y="430.0" font-size="10" text-anchor="middle" fill="#52606d">3</text>
+<line x1="687.0" y1="104.0" x2="687.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="687.0" y="430.0" font-size="10" text-anchor="middle" fill="#52606d">6</text>
+<line x1="772.5" y1="104.0" x2="772.5" y2="414.0" stroke="#e4e0d8"/>
+<text x="772.5" y="430.0" font-size="10" text-anchor="middle" fill="#52606d">9</text>
+<line x1="858.0" y1="104.0" x2="858.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="858.0" y="430.0" font-size="10" text-anchor="middle" fill="#52606d">12</text>
+<path d="M516.0,414.0 L544.5,390.5 L573.0,367.0 L601.5,343.5 L630.0,320.1 L658.5,296.6 L687.0,273.1 L715.5,249.6 L744.0,226.1 L772.5,202.6 L801.0,179.2 L829.5,155.7 L858.0,132.2" fill="none" stroke="#b91c1c" stroke-width="2.4"/>
+<path d="M516.0,414.0 L544.5,405.7 L573.0,397.4 L601.5,389.1 L630.0,380.8 L658.5,372.5 L687.0,364.2 L715.5,355.9 L744.0,347.6 L772.5,339.3 L801.0,331.0 L829.5,322.7 L858.0,314.4" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+<path d="M516.0,414.0 L544.5,408.1 L573.0,402.3 L601.5,396.4 L630.0,390.5 L658.5,384.6 L687.0,378.8 L715.5,372.9 L744.0,367.0 L772.5,361.2 L801.0,355.3 L829.5,349.4 L858.0,343.5" fill="none" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5,4"/>
+<rect x="528.0" y="118.0" width="188" height="68" rx="4" fill="#faf8f5" fill-opacity="0.92" stroke="#e4e0d8"/>
+<line x1="538.0" y1="135.0" x2="556.0" y2="135.0" stroke="#b91c1c" stroke-width="2.4"/>
+<text x="562.0" y="139.0" font-size="11">3D shell (r^3 * kappa * k)</text>
+<line x1="538.0" y1="154.0" x2="556.0" y2="154.0" stroke="#1d4ed8" stroke-width="2.4"/>
+<text x="562.0" y="158.0" font-size="11">9/4 shell (r^2.25 * kappa * k)</text>
+<line x1="538.0" y1="173.0" x2="556.0" y2="173.0" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="4,3"/>
+<text x="562.0" y="177.0" font-size="11">2D shell (r^2 * kappa * k)</text>
+<text x="687.0" y="450.0" font-size="11" text-anchor="middle" fill="#52606d">Irreversible anchor ticks k</text>
+<text x="36" y="486" font-size="11" fill="#52606d">Source: rust/ninefourths-seam (entanglement_deficit.rs)  |  Matches AnchorMetricGravitySeam.lean theorems 1, 2, and 5</text>
+</svg>

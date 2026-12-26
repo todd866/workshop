@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Georgia, 'Times New Roman', serif">
+<rect x="0" y="0" width="900" height="520" fill="#faf8f5"/>
+<text x="36" y="34" font-size="18" font-weight="bold" fill="#1f2933">Fig. 6 — Cosmic-Horizon Pinning Scale a_H(z) = c H(z)/(2 pi) &amp; Redshift Test</text>
+<text x="36" y="54" font-size="12" fill="#52606d">Parameter-free a_H(0) vs Milgrom a_0, and falsifiable high-z BTFR velocity evolution separating Horizon-Fold from fixed-a_0 MOND</text>
+<rect x="64.0" y="92.0" width="368.0" height="344.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="64.0" y="83.0" font-size="12.5" font-weight="bold" fill="#1f2933">A. MW curve: parameter-free a_H(0) vs a_0</text>
+<line x1="64" y1="367.2" x2="432" y2="367.2" stroke="#e4e7eb"/>
+<text x="58" y="370.2" font-size="10" text-anchor="end" fill="#52606d">50</text>
+<line x1="64" y1="298.4" x2="432" y2="298.4" stroke="#e4e7eb"/>
+<text x="58" y="301.4" font-size="10" text-anchor="end" fill="#52606d">100</text>
+<line x1="64" y1="229.6" x2="432" y2="229.6" stroke="#e4e7eb"/>
+<text x="58" y="232.6" font-size="10" text-anchor="end" fill="#52606d">150</text>
+<line x1="64" y1="160.8" x2="432" y2="160.8" stroke="#e4e7eb"/>
+<text x="58" y="163.8" font-size="10" text-anchor="end" fill="#52606d">200</text>
+<line x1="64" y1="92.0" x2="432" y2="92.0" stroke="#e4e7eb"/>
+<text x="58" y="95.0" font-size="10" text-anchor="end" fill="#52606d">250</text>
+<text x="64.0" y="451" font-size="10" text-anchor="middle" fill="#52606d">0</text>
+<text x="137.6" y="451" font-size="10" text-anchor="middle" fill="#52606d">10</text>
+<text x="211.2" y="451" font-size="10" text-anchor="middle" fill="#52606d">20</text>
+<text x="284.8" y="451" font-size="10" text-anchor="middle" fill="#52606d">30</text>
+<text x="358.4" y="451" font-size="10" text-anchor="middle" fill="#52606d">40</text>
+<text x="432.0" y="451" font-size="10" text-anchor="middle" fill="#52606d">50</text>
+<polyline fill="none" stroke="#7b8794" stroke-width="1.8" stroke-dasharray="5,4" points="67.7,307.1 68.1,301.6 68.7,296.2 69.2,290.9 69.9,285.7 70.6,280.7 71.5,275.9 72.4,271.3 73.5,267.2 74.7,263.4 76.0,260.1 77.5,257.3 79.2,255.0 81.1,253.3 83.2,252.2 85.6,251.8 88.3,252.0 91.4,252.9 94.8,254.3 98.7,256.4 103.0,259.0 107.9,262.2 113.4,265.8 119.6,269.8 126.6,274.3 134.5,279.0 143.3,283.9 153.2,289.1 164.4,294.4 177.0,299.8 191.1,305.2 207.1,310.6 225.0,316.0 245.2,321.4 267.9,326.6 293.5,331.8 322.2,336.8 354.6,341.6 391.0,346.3 432.0,350.9"/>
+<polyline fill="none" stroke="#c05621" stroke-width="2.2" stroke-dasharray="3,2" points="67.7,299.1 68.1,293.0 68.7,286.8 69.2,280.6 69.9,274.4 70.6,268.3 71.5,262.3 72.4,256.5 73.5,250.8 74.7,245.4 76.0,240.2 77.5,235.3 79.2,230.8 81.1,226.6 83.2,222.8 85.6,219.4 88.3,216.3 91.4,213.6 94.8,211.3 98.7,209.3 103.0,207.6 107.9,206.3 113.4,205.2 119.6,204.3 126.6,203.6 134.5,203.1 143.3,202.7 153.2,202.5 164.4,202.4 177.0,202.3 191.1,202.3 207.1,202.4 225.0,202.4 245.2,202.6 267.9,202.7 293.5,202.8 322.2,203.0 354.6,203.1 391.0,203.2 432.0,203.4"/>
+<polyline fill="none" stroke="#2b6cb0" stroke-width="2.5" points="67.7,300.4 68.1,294.3 68.7,288.2 69.2,282.2 69.9,276.1 70.6,270.1 71.5,264.3 72.4,258.6 73.5,253.0 74.7,247.8 76.0,242.8 77.5,238.1 79.2,233.8 81.1,229.8 83.2,226.2 85.6,223.0 88.3,220.1 91.4,217.7 94.8,215.6 98.7,213.8 103.0,212.4 107.9,211.3 113.4,210.4 119.6,209.7 126.6,209.2 134.5,208.9 143.3,208.7 153.2,208.7 164.4,208.7 177.0,208.8 191.1,208.9 207.1,209.1 225.0,209.3 245.2,209.6 267.9,209.8 293.5,210.0 322.2,210.2 354.6,210.5 391.0,210.7 432.0,210.9"/>
+<text x="76" y="394" font-size="10" fill="#2b6cb0">Solid blue: a_H(0) = 1.04e-10 m/s^2 (0 free params)</text>
+<text x="76" y="410" font-size="10" fill="#c05621">Dashed orange: Milgrom a_0 = 1.20e-10 m/s^2</text>
+<text x="76" y="426" font-size="10" fill="#7b8794">Dashed grey: Newtonian baryons</text>
+<text x="248" y="468" font-size="11" text-anchor="middle" fill="#1f2933">Radius r (kpc)</text>
+<text x="20" y="264" font-size="11" text-anchor="middle" fill="#1f2933" transform="rotate(-90 20 264)">v_circ (km/s)</text>
+<rect x="496.0" y="92.0" width="368.0" height="344.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="496.0" y="83.0" font-size="12.5" font-weight="bold" fill="#1f2933">B. Falsifiable high-z BTFR shift</text>
+<line x1="496" y1="390.1" x2="864" y2="390.1" stroke="#e4e7eb"/>
+<text x="490" y="393.1" font-size="10" text-anchor="end" fill="#52606d">1.0</text>
+<line x1="496" y1="344.3" x2="864" y2="344.3" stroke="#e4e7eb"/>
+<text x="490" y="347.3" font-size="10" text-anchor="end" fill="#52606d">1.1</text>
+<line x1="496" y1="298.4" x2="864" y2="298.4" stroke="#e4e7eb"/>
+<text x="490" y="301.4" font-size="10" text-anchor="end" fill="#52606d">1.2</text>
+<line x1="496" y1="252.5" x2="864" y2="252.5" stroke="#e4e7eb"/>
+<text x="490" y="255.5" font-size="10" text-anchor="end" fill="#52606d">1.3</text>
+<line x1="496" y1="206.7" x2="864" y2="206.7" stroke="#e4e7eb"/>
+<text x="490" y="209.7" font-size="10" text-anchor="end" fill="#52606d">1.4</text>
+<line x1="496" y1="160.8" x2="864" y2="160.8" stroke="#e4e7eb"/>
+<text x="490" y="163.8" font-size="10" text-anchor="end" fill="#52606d">1.5</text>
+<line x1="496" y1="114.9" x2="864" y2="114.9" stroke="#e4e7eb"/>
+<text x="490" y="117.9" font-size="10" text-anchor="end" fill="#52606d">1.6</text>
+<text x="496.0" y="451" font-size="10" text-anchor="middle" fill="#52606d">0.0</text>
+<text x="557.3" y="451" font-size="10" text-anchor="middle" fill="#52606d">0.5</text>
+<text x="618.7" y="451" font-size="10" text-anchor="middle" fill="#52606d">1.0</text>
+<text x="680.0" y="451" font-size="10" text-anchor="middle" fill="#52606d">1.5</text>
+<text x="741.3" y="451" font-size="10" text-anchor="middle" fill="#52606d">2.0</text>
+<text x="802.7" y="451" font-size="10" text-anchor="middle" fill="#52606d">2.5</text>
+<text x="864.0" y="451" font-size="10" text-anchor="middle" fill="#52606d">3.0</text>
+<polyline fill="none" stroke="#9b2c2c" stroke-width="2.0" stroke-dasharray="6,4" points="496.0,390.1 557.3,390.1 618.7,390.1 680.0,390.1 741.3,390.1 802.7,390.1 864.0,390.1"/>
+<polyline fill="none" stroke="#2f855a" stroke-width="2.5" points="496.0,390.1 557.3,357.0 618.7,318.3 680.0,279.8 741.3,243.6 802.7,209.8 864.0,178.3"/>
+<circle cx="496.0" cy="390.1" r="4.0" fill="#2f855a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="557.3" cy="357.0" r="4.0" fill="#2f855a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="618.7" cy="318.3" r="4.0" fill="#2f855a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="680.0" cy="279.8" r="4.0" fill="#2f855a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="741.3" cy="243.6" r="4.0" fill="#2f855a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="802.7" cy="209.8" r="4.0" fill="#2f855a" stroke="#fff" stroke-width="1.2"/>
+<circle cx="864.0" cy="178.3" r="4.0" fill="#2f855a" stroke="#fff" stroke-width="1.2"/>
+<text x="510" y="114" font-size="10" fill="#2f855a">Horizon-Fold: v_flat(z) ~ H(z)^(1/4)</text>
+<text x="510" y="130" font-size="10" fill="#9b2c2c">Fixed-a_0 MOND baseline: 1.00 (no shift)</text>
+<text x="680" y="468" font-size="11" text-anchor="middle" fill="#1f2933">Redshift z</text>
+<text x="454" y="264" font-size="11" text-anchor="middle" fill="#1f2933" transform="rotate(-90 454 264)">v_flat(z) / v_flat(0)</text>
+<text x="36" y="502" font-size="10.5" fill="#52606d">Hybrid A+B with a_H(0): BTFR slope 0.259 (R^2=0.9994), Bullet 754.5 kpc, Saturn anomaly 0.00e0 (PASS).</text>
+</svg>

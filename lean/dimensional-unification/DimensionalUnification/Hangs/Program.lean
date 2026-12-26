@@ -4,26 +4,26 @@ import DimensionalUnification.Hangs.WholeRecord
 /-!
 # Loops inside loops: one way for a view, and undone in the whole
 
-**One loop.** Two prime modes keep apart exactly when the rates of their levels add (`apart_iff`). Along the whole's own history the level `n`
-turns at `log n`. Those rates add over primes, so the prime parts never act on each other. On one closed loop the wave `n` turns at the
-rate `n`, and `p q` is not `p + q`. So one loop, seen through its prime parts, acts on itself.
+**One loop.** Two prime modes stay in a product state exactly when the frequencies of their levels add (`isProduct_iff`). Along the whole's own
+evolution the phase of the level `n` runs at `log n`. Those rates add over primes, so the prime parts never act on each other. On one closed loop
+the wave `n` turns at the rate `n`, and `p q` is not `p + q`. So one loop, seen through its prime parts, acts on itself.
 
-* `free_is_apart`: along the history, two prime modes that start apart stay apart.
-* `loop_apart_iff`: on one loop they are apart only when `(p - 1)(q - 1) t` is a whole number of turns. `loop_records`: half way to that,
-  the two states of one mode go with states of the other that do not overlap at all.
+* `free_isProduct`: along the evolution, two prime modes that start in a product state stay in one.
+* `loop_isProduct_iff`: on one loop they are in a product state only when `(p - 1)(q - 1) t` is a multiple of `2π`. `loop_records`: half way to
+  that, the two states of one mode go with orthogonal states of the other: maximal entanglement.
 * `loop_closes`: after a full turn it is all undone. So one loop makes records and takes them back. It has no direction.
 
 **Loops inside loops.** Now let one loop go round `N` times while another goes round once. A state here is a phase for every loop, each
 fitting with the others (`Nested`). To **wind** it is to turn every loop on to `N` times its phase.
 
 * `wind`: for all the loops together this can be undone (`wind` is one-to-one and onto).
-* `view_cannot_unwind`: **for a view of any one loop it cannot**, however deep that loop lies. Two states that the view tells apart are
-  one to it afterwards.
+* `view_cannot_unwind`: **for a view of any one loop it cannot**, however deep that loop lies. Two states that the view distinguishes are one to it
+  afterwards.
 * `remembers`: nothing is lost. After `k` windings the loop at the depth `N ^ k` stands where the first loop stood at the start.
-* `forgets`: for the first loop itself what was there fades. Any harmonic of it, wound often enough, has nothing in common with any given one.
-* `loop_stays_open`: **wind, move on by any label, and wind back. The loop does not close.** Moving on by `s` has become moving on by `s / N`.
-* `any_readings`: any list of readings can be had. For each there is a state that gives them, one at each winding, and the rule is always
-  the same. They are written in the state from the start.
+* `forgets`: for the first loop itself what was there fades. Any harmonic of it, wound often enough, is orthogonal to any given one.
+* `loop_stays_open`: **wind, move on by any `t`, and wind back. The loop does not close.** Moving on by `s` has become moving on by `s / N`.
+* `any_readings`: any list of readings can be had. For each there is a state that gives them, one at each winding, and the rule is always the same.
+  They are written in the state from the start.
 
 So the direction is not a law of the whole. It is what a change that can be undone looks like from one loop: the way back goes through loops
 that the view does not hold. Backwards the same is true, so the two directions differ only for a view.
@@ -36,7 +36,7 @@ that the loops are nested, and that they wind. A loop fits inside another only a
 happens at all, is put in.
 
 **Not shown.** That the two halves are one motion: the records come from the turning of one loop, and the direction from winding. That
-`Nested` is the whole of the prime modes. The two have the same labels, since winding takes the wave `n` to `N n` (`wind_wave`), as adding the
+`Nested` is the whole of the prime modes. The two have the same indices, since winding takes the wave `n` to `N n` (`wind_wave`), as adding the
 quanta of `N` does to a level (`Levels.level_mul`), but no map between them is given. That a reading changes what happens next, which a
 program needs as well. And no energy is spoken of: a winding that adds quanta does not keep the energy `log n`.
 -/
@@ -54,11 +54,11 @@ noncomputable section
 /-- Two prime modes, each at rest or with one quantum, all four levels alike. The level `n` has turned by `f n`. -/
 def pair (p q : ℕ) (f : ℕ → ℝ) (a b : Fin 2) : ℂ := Complex.exp (f (p ^ a.val * q ^ b.val) * Complex.I) / 2
 
-/-- The two are apart: neither says anything of the other. -/
-def Apart (v : Fin 2 → Fin 2 → ℂ) : Prop := ∃ x y : Fin 2 → ℂ, ∀ a b, v a b = x a * y b
+/-- The state of the two is a product: neither says anything of the other. -/
+def IsProduct (v : Fin 2 → Fin 2 → ℂ) : Prop := ∃ x y : Fin 2 → ℂ, ∀ a b, v a b = x a * y b
 
-theorem apart_iff {p q : ℕ} {f : ℕ → ℝ} :
-    Apart (pair p q f) ↔ Complex.exp (((f 1 + f (p * q) - f p - f q : ℝ) : ℂ) * Complex.I) = 1 := by
+theorem isProduct_iff {p q : ℕ} {f : ℕ → ℝ} :
+    IsProduct (pair p q f) ↔ Complex.exp (((f 1 + f (p * q) - f p - f q : ℝ) : ℂ) * Complex.I) = 1 := by
   have e : ∀ x y : ℝ, Complex.exp (x * Complex.I) / 2 * (Complex.exp (y * Complex.I) / 2) = Complex.exp ((x + y : ℝ) * Complex.I) / 4 :=
     fun x y => by
       push_cast
@@ -88,18 +88,18 @@ theorem apart_iff {p q : ℕ} {f : ℕ → ℝ} :
     · simp only [pair, Fin.isValue, Fin.val_zero, pow_zero, pow_one, one_mul, mul_one, e]
       rw [add_comm (f (p * q)), h]
 
-/-- **THEOREM.** Along the whole's own history the two stay apart. -/
-theorem free_is_apart {p q : ℕ} (hp : p ≠ 0) (hq : q ≠ 0) (t : ℝ) : Apart (pair p q fun n => t * Real.log n) := by
-  rw [apart_iff]
+/-- **THEOREM.** Under the whole's own evolution a product state stays one. -/
+theorem free_isProduct {p q : ℕ} (hp : p ≠ 0) (hq : q ≠ 0) (t : ℝ) : IsProduct (pair p q fun n => t * Real.log n) := by
+  rw [isProduct_iff]
   have : t * Real.log (1 : ℕ) + t * Real.log ((p * q : ℕ)) - t * Real.log p - t * Real.log q = 0 := by
     rw [Nat.cast_mul, Real.log_mul (Nat.cast_ne_zero.mpr hp) (Nat.cast_ne_zero.mpr hq), Nat.cast_one, Real.log_one]
     ring
   rw [this, Complex.ofReal_zero, zero_mul, Complex.exp_zero]
 
-/-- **THEOREM** (one loop acts on itself). On one loop they are apart only at whole turns of `(p - 1)(q - 1) t`. -/
-theorem loop_apart_iff {p q : ℕ} {t : ℝ} :
-    Apart (pair p q fun n => t * n) ↔ ∃ k : ℤ, ((p : ℝ) - 1) * (q - 1) * t = k * (2 * Real.pi) := by
-  rw [apart_iff, Complex.exp_eq_one_iff]
+/-- **THEOREM** (one loop acts on itself). On one loop they are in a product state only at whole turns of `(p - 1)(q - 1) t`. -/
+theorem loop_isProduct_iff {p q : ℕ} {t : ℝ} :
+    IsProduct (pair p q fun n => t * n) ↔ ∃ k : ℤ, ((p : ℝ) - 1) * (q - 1) * t = k * (2 * Real.pi) := by
+  rw [isProduct_iff, Complex.exp_eq_one_iff]
   refine exists_congr fun k => ?_
   have e : t * ((1 : ℕ) : ℝ) + t * ((p * q : ℕ) : ℝ) - t * p - t * q = ((p : ℝ) - 1) * (q - 1) * t := by
     push_cast
@@ -107,7 +107,7 @@ theorem loop_apart_iff {p q : ℕ} {t : ℝ} :
   rw [e, ← mul_assoc, mul_left_inj' Complex.I_ne_zero]
   exact_mod_cast Iff.rfl
 
-/-- **THEOREM** (a full record). Half way there, the two states of one mode go with states of the other that do not overlap at all. -/
+/-- **THEOREM** (a full record). Half way there, the two states of one mode go with orthogonal states of the other: maximal entanglement. -/
 theorem loop_records {p q : ℕ} {t : ℝ} (h : ((p : ℝ) - 1) * (q - 1) * t = Real.pi) :
     ∑ b, pair p q (fun n => t * n) 1 b * conj (pair p q (fun n => t * n) 0 b) = 0 := by
   have e : ∀ x y : ℝ, Complex.exp (x * Complex.I) / 2 * conj (Complex.exp (y * Complex.I) / 2) =
@@ -124,7 +124,7 @@ theorem loop_records {p q : ℕ} {t : ℝ} (h : ((p : ℝ) - 1) * (q - 1) * t = 
   rw [h2, Complex.ofReal_add, add_mul, Complex.exp_add, Complex.exp_pi_mul_I]
   ring
 
-/-- **THEOREM** (and it closes). After a full turn every level is where it was. -/
+/-- **THEOREM** (and it closes). After a full turn every level is where it was: a revival. -/
 theorem loop_closes (p q : ℕ) (t : ℝ) : pair p q (fun n => (t + 2 * Real.pi) * n) = pair p q fun n => t * n := by
   funext a b
   rw [pair, pair]
@@ -138,7 +138,7 @@ theorem loop_closes (p q : ℕ) (t : ℝ) : pair p q (fun n => (t + 2 * Real.pi)
 /-- **A state of nested loops**: a phase for each loop. The loop `n` goes round once while the loop `m n` goes a part `1 / m` of the way. -/
 abbrev Nested : Type := {x : ℕ+ → ModePhase // ∀ m n : ℕ+, (m : ℕ) • x (m * n) = x n}
 
-/-- The states that lie along one line of labels. -/
+/-- The states that lie along one line of values of `t`. -/
 def line (t : ℝ) : Nested := ⟨fun n => ((t / (n : ℕ) : ℝ) : ModePhase), fun m n => by
   rw [← AddCircle.coe_nsmul, nsmul_eq_mul]
   congr 1
@@ -174,7 +174,7 @@ theorem wind_iterate (N : ℕ+) (k : ℕ) (x : Nested) (n : ℕ+) : ((wind N)^[k
     rw [iterate_succ_apply, ih, pow_succ, mul_smul]
     rfl
 
-/-- No clock is shared: winding takes the label `t` to `N t`. -/
+/-- No clock is shared: winding takes `t` to `N t`. -/
 theorem wind_line (N : ℕ+) (t : ℝ) : wind N (line t) = line (N * t) :=
   Subtype.ext (funext fun n => by
     change (N : ℕ) • ((t / (n : ℕ) : ℝ) : ModePhase) = _
@@ -188,10 +188,10 @@ theorem wind_wave (N n d : ℕ+) (x : Nested) : fourier (n : ℕ) ((wind N x).1 
   change fourier ((n : ℕ) : ℤ) ((N : ℕ) • x.1 d) = _
   rw [fourier_apply, fourier_apply, ← natCast_zsmul, smul_smul, e]
 
-/-- To move on by the label `s`. -/
+/-- To move on by `s`. -/
 def onward (s : ℝ) (x : Nested) : Nested := ⟨fun n => (line s).1 n + x.1 n, fun m n => by rw [smul_add, (line s).2, x.2]⟩
 
-/-- Different labels take a state to different states. -/
+/-- Different values of `t` take a state to different states. -/
 theorem onward_injective (x : Nested) : Injective fun s => onward s x := fun a b h => by
   obtain ⟨n, hn⟩ := exists_nat_gt |a - b|
   have hn0 : (0 : ℝ) < n := (abs_nonneg _).trans_lt hn
@@ -256,7 +256,7 @@ theorem remembers (N : ℕ+) (k : ℕ) (x : Nested) : ((wind N)^[k] x).1 (N ^ k)
   rw [mul_one, PNat.pow_coe] at h
   rw [wind_iterate, h]
 
-/-- **THEOREM** (a view forgets). Any harmonic of the first loop, wound often enough, has nothing in common with any given one. -/
+/-- **THEOREM** (a view forgets). Any harmonic of the first loop, wound often enough, is orthogonal to any given one. -/
 theorem forgets {N : ℕ} (hN : 2 ≤ N) {a : ℤ} (ha : a ≠ 0) (b : ℤ) {k : ℕ} (hk : b.natAbs < k) :
     ∫ φ : ModePhase, fourier a (N ^ k • φ) * fourier b φ ∂AddCircle.haarAddCircle = 0 := by
   have hne : a * (N : ℤ) ^ k + b ≠ 0 := fun h => by
@@ -310,7 +310,7 @@ end
 
 end DimensionalUnification.Program
 
-#print axioms DimensionalUnification.Program.loop_apart_iff
+#print axioms DimensionalUnification.Program.loop_isProduct_iff
 #print axioms DimensionalUnification.Program.loop_records
 #print axioms DimensionalUnification.Program.view_cannot_unwind
 #print axioms DimensionalUnification.Program.forgets

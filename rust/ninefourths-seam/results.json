@@ -1,0 +1,35 @@
+{
+"anchor_graph": {
+"n_sites": 1000,
+"n_cluster_sites": 32,
+"n_quiet_sites": 968,
+"cluster_ticks": 12,
+"total_delta_area": 1064.674069,
+"periodic_iters": 120,
+"periodic_max_residual": 9.965806e-12,
+"periodic_flux_sum": 6.998846e-13,
+"differential_link_flux": 33.271065,
+"dirichlet_iters": 80,
+"dirichlet_max_residual": 1.350031e-13,
+"fit_a": 82.962846,
+"fit_c": -13.021998,
+"fit_r2": 0.999584,
+"core_phi_max": 49.007592,
+"core_delta_tau_rel": -0.100000,
+"crust_delta_tau_rel": -0.001317,
+"radial_bins": [{"r_mid":0.8660,"phi_mean":49.007592,"phi_fit":82.775245,"count":8,"delta_tau_rel":-0.100000},{"r_mid":1.6583,"phi_mean":37.917237,"phi_fit":37.006480,"count":24,"delta_tau_rel":-0.077370},{"r_mid":2.1794,"phi_mean":24.903592,"phi_fit":25.043966,"count":24,"delta_tau_rel":-0.050816},{"r_mid":2.8141,"phi_mean":16.772619,"phi_fit":16.459609,"count":80,"delta_tau_rel":-0.034225},{"r_mid":3.2787,"phi_mean":12.170005,"phi_fit":12.281432,"count":24,"delta_tau_rel":-0.024833},{"r_mid":3.7326,"phi_mean":9.211597,"phi_fit":9.204383,"count":120,"delta_tau_rel":-0.018796},{"r_mid":4.2589,"phi_mean":6.478108,"phi_fit":6.457916,"count":80,"delta_tau_rel":-0.013219},{"r_mid":4.7662,"phi_mean":4.248017,"phi_fit":4.384383,"count":192,"delta_tau_rel":-0.008668},{"r_mid":5.2480,"phi_mean":2.834266,"phi_fit":2.786515,"count":120,"delta_tau_rel":-0.005783},{"r_mid":5.7506,"phi_mean":1.928068,"phi_fit":1.404910,"count":144,"delta_tau_rel":-0.003934},{"r_mid":6.2563,"phi_mean":1.215268,"phi_fit":0.238776,"count":80,"delta_tau_rel":-0.002480},{"r_mid":6.9061,"phi_mean":0.645410,"phi_fit":-1.008958,"count":104,"delta_tau_rel":-0.001317}]
+},
+"entanglement_deficit": {
+"kappa": 2.772588722240,
+"all_strictly_ordered": true,
+"max_binding_error": 0.000000e0,
+"hold_area_shift": 0.000000,
+"capacity_curve": [{"n":2,"area_n2":4.0000,"record_n94":4.7568,"vol_n3":8.0000,"ratio_record_to_area":1.189207,"ratio_vol_to_record":1.681793,"strictly_ordered":true},{"n":4,"area_n2":16.0000,"record_n94":22.6274,"vol_n3":64.0000,"ratio_record_to_area":1.414214,"ratio_vol_to_record":2.828427,"strictly_ordered":true},{"n":8,"area_n2":64.0000,"record_n94":107.6347,"vol_n3":512.0000,"ratio_record_to_area":1.681793,"ratio_vol_to_record":4.756828,"strictly_ordered":true},{"n":16,"area_n2":256.0000,"record_n94":512.0000,"vol_n3":4096.0000,"ratio_record_to_area":2.000000,"ratio_vol_to_record":8.000000,"strictly_ordered":true},{"n":32,"area_n2":1024.0000,"record_n94":2435.4962,"vol_n3":32768.0000,"ratio_record_to_area":2.378414,"ratio_vol_to_record":13.454343,"strictly_ordered":true},{"n":64,"area_n2":4096.0000,"record_n94":11585.2375,"vol_n3":262144.0000,"ratio_record_to_area":2.828427,"ratio_vol_to_record":22.627417,"strictly_ordered":true},{"n":128,"area_n2":16384.0000,"record_n94":55108.9875,"vol_n3":2097152.0000,"ratio_record_to_area":3.363586,"ratio_vol_to_record":38.054628,"strictly_ordered":true},{"n":256,"area_n2":65536.0000,"record_n94":262144.0000,"vol_n3":16777216.0000,"ratio_record_to_area":4.000000,"ratio_vol_to_record":64.000000,"strictly_ordered":true},{"n":512,"area_n2":262144.0000,"record_n94":1246974.0398,"vol_n3":134217728.0000,"ratio_record_to_area":4.756828,"ratio_vol_to_record":107.634741,"strictly_ordered":true},{"n":1024,"area_n2":1048576.0000,"record_n94":5931641.6015,"vol_n3":1073741824.0000,"ratio_record_to_area":5.656854,"ratio_vol_to_record":181.019336,"strictly_ordered":true},{"n":2048,"area_n2":4194304.0000,"record_n94":28215801.5847,"vol_n3":8589934592.0000,"ratio_record_to_area":6.727171,"ratio_vol_to_record":304.437021,"strictly_ordered":true},{"n":4096,"area_n2":16777216.0000,"record_n94":134217728.0000,"vol_n3":68719476736.0000,"ratio_record_to_area":8.000000,"ratio_vol_to_record":512.000000,"strictly_ordered":true}]
+},
+"k41_record_bridge": {
+"nine_fourths_hits": [[3,3]],
+"grid": [{"m":2,"d":2,"turb_exp":1.333333,"rec_exp":1.333333,"diff":0.000000,"is_nine_fourths":false},{"m":2,"d":3,"turb_exp":2.000000,"rec_exp":1.500000,"diff":0.500000,"is_nine_fourths":false},{"m":2,"d":4,"turb_exp":2.666667,"rec_exp":1.600000,"diff":1.066667,"is_nine_fourths":false},{"m":3,"d":2,"turb_exp":1.500000,"rec_exp":2.000000,"diff":0.500000,"is_nine_fourths":false},{"m":3,"d":3,"turb_exp":2.250000,"rec_exp":2.250000,"diff":0.000000,"is_nine_fourths":true},{"m":3,"d":4,"turb_exp":3.000000,"rec_exp":2.400000,"diff":0.600000,"is_nine_fourths":false},{"m":4,"d":2,"turb_exp":1.600000,"rec_exp":2.666667,"diff":1.066667,"is_nine_fourths":false},{"m":4,"d":3,"turb_exp":2.400000,"rec_exp":3.000000,"diff":0.600000,"is_nine_fourths":false},{"m":4,"d":4,"turb_exp":3.200000,"rec_exp":3.200000,"diff":0.000000,"is_nine_fourths":false}],
+"mismatch_series": [{"label":"alpha = 1/2 (diffusive)","alpha":0.500000,"max_mismatch_dex":6.000000},{"label":"alpha = 2/3 (2D sheet)","alpha":0.666667,"max_mismatch_dex":2.000000},{"label":"alpha = 3/4 (K41 / 9/4)","alpha":0.750000,"max_mismatch_dex":0.000000},{"label":"alpha = 1.0 (linear bulk)","alpha":1.000000,"max_mismatch_dex":6.000000}]
+},
+"dim_green_universality": [{"dim":2,"side":24,"n_sites":576,"r2_log":0.999924,"r2_inv_r":0.943507,"r2_inv_r2":0.807387,"preferred":"ln(r)","amp_inv_max_diff":2.137179e-14},{"dim":3,"side":14,"n_sites":2744,"r2_log":0.974457,"r2_inv_r":0.999561,"r2_inv_r2":0.981576,"preferred":"1/r","amp_inv_max_diff":2.826905e-14},{"dim":4,"side":10,"n_sites":10000,"r2_log":0.960527,"r2_inv_r":0.988419,"r2_inv_r2":0.999228,"preferred":"1/r^2","amp_inv_max_diff":4.440892e-16}]
+}

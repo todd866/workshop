@@ -68,7 +68,7 @@ theorem one_count {n T d m : ℕ} (hn : 1 < n) (hw : (T ^ d) ^ 4 = n ^ 9)
   interval_cases m <;> omega
 
 /-- **NAMED HYPOTHESIS** (the legs-to-slots bridge of `ThreeSlots`, any number of holders). Legs
-`Option H` (`none` the record); `summed` is `Registration.summed_slot`'s conclusion. -/
+`Option H` (`none` the record); `summed` is `Exchange.summed_slot`'s conclusion. -/
 structure Legs (H ι : Type*) where
   reads : ι → Finset (Option H)
   pair : ∀ i, (reads i).card = 2
@@ -105,45 +105,28 @@ theorem holders_eq_two {H ι : Type*} [Fintype H] [DecidableEq H] [Fintype ι] (
   have : Fintype.card H ≤ 2 := by omega
   interval_cases h : Fintype.card H <;> simp_all [Nat.choose]
 
-/-- **THEOREM** (the shape). `S6b`'s synchronised record of `ι`-slot histories in `d` directions at
-pace `log_n V = 9/4`, with legs as in `Legs`: two holders, three slots, three directions. -/
+/-- **THEOREM** (the shape). A synchronised record of `ι`-slot histories in `d` directions at pace
+`log_n V = 9/4`, with legs as in `Legs`: two holders, three slots, three directions. -/
 theorem shape {H ι : Type*} [Fintype H] [DecidableEq H] [Fintype ι] [DecidableEq ι] (J : Legs H ι)
-    {n d : ℕ} [NeZero n] (hn : 1 < n) (hd : 0 < d) {L : Fin d → ℕ} [∀ X, NeZero (L X)]
-    (φ : (ι → ZMod n) → Phase L) {ζ : Fin d → ℂ} (hζ : ∀ X, IsPrimitiveRoot (ζ X) (L X))
-    (hsync : ∀ c ∈ univ.image φ, ∀ X,
-      Separates (ζ X) (L X) (univ.filter (φ · = c)).card ∧
-        NoWinding (ζ X) (univ.filter (φ · = c)).card)
-    {r : Phase L} (hr : r ∈ univ.image φ)
-    (hsh : SeparationsShared (univ.image φ : Set (Phase L)) (univ.filter (φ · = r)).card)
-    (hw : Real.logb n (univ.image φ).card = 9 / 4) :
-    Fintype.card H = 2 ∧ Fintype.card ι = 3 ∧ d = 3 := by
-  obtain ⟨hV, hW⟩ := isotropy_cover hd φ hζ hsync hr hsh
+    {n d : ℕ} [NeZero n] (hn : 1 < n) (hd : 0 < d) (R : SyncRecord (ι → ZMod n) d)
+    (hw : Real.logb n R.V = 9 / 4) : Fintype.card H = 2 ∧ Fintype.card ι = 3 ∧ d = 3 := by
+  obtain ⟨hV, hW⟩ := R.cover hd
   rw [Fintype.card_fun, ZMod.card] at hW
   have hn1 : (1 : ℝ) < n := by exact_mod_cast hn
-  have hV0 : (0 : ℝ) < (univ.image φ).card := Nat.cast_pos.2 (card_pos.2 ⟨r, hr⟩)
-  have h94 : ((univ.image φ).card ^ 4 : ℝ) = (n : ℝ) ^ 9 := by
+  have hV0 : (0 : ℝ) < R.V := Nat.cast_pos.2 (card_pos.2 ⟨_, R.written⟩)
+  have h94 : (R.V ^ 4 : ℝ) = (n : ℝ) ^ 9 := by
     rw [← Real.rpow_logb (by linarith) hn1.ne' hV0, hw, ← Real.rpow_natCast, ← Real.rpow_mul
       (by linarith)]; norm_num
   obtain ⟨h3, hd3⟩ := one_count hn (by rw [← hV]; exact_mod_cast h94) (by rw [← pow_succ, ← hW])
   exact ⟨holders_eq_two J h3, h3, hd3⟩
 
-/-- **THEOREM** (witness). Every hypothesis of `shape` holds at `n = s⁴`, `s ≥ 2`: the legs of
-`ThreeSlots.witness` and the readout of `S6b.witness` (each slot modulo `s³`). -/
-theorem witness {s : ℕ} [NeZero s] (hs : 2 ≤ s) : ∃ (_ : Legs Bool (Fin 3))
-    (φ : (Fin 3 → ZMod (s ^ 4)) → Phase (fun _ : Fin 3 => s ^ 3)), (∀ c ∈ univ.image φ, ∀ _X : Fin 3,
-      Separates (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ))) (s ^ 3)
-          (univ.filter (φ · = c)).card ∧
-        NoWinding (Complex.exp (2 * Real.pi * Complex.I / (s ^ 3 : ℕ)))
-          (univ.filter (φ · = c)).card) ∧
-    (∃ r ∈ univ.image φ, SeparationsShared (univ.image φ : Set (Phase (fun _ : Fin 3 => s ^ 3)))
-      (univ.filter (φ · = r)).card) ∧
-    Real.logb (s ^ 4 : ℕ) (univ.image φ).card = 9 / 4 := by
-  obtain ⟨J, φ, -, hφ, hsync, r, hr, hsh⟩ := ThreeSlots.witness hs
-  have hn : 1 < s ^ 4 := Nat.one_lt_pow (by norm_num) (by omega)
-  have hw := (ThreeSlots.nine_fourths_of_registration J hn φ hφ
-    (fun _ => Complex.isPrimitiveRoot_exp _ (by positivity)) hsync hr hsh).2.1
-  exact ⟨⟨![{some false, some true}, {some false, none}, {some true, none}], by decide, by decide,
-    by decide, ⟨0, by decide⟩⟩, φ, hsync, ⟨r, hr, hsh⟩, hw⟩
+/-- **THEOREM** (witness). Every hypothesis of `shape` holds at `n = s⁴`, `s ≥ 2`: the legs and the
+record of `ThreeSlots.witness`. -/
+theorem witness {s : ℕ} [NeZero s] (hs : 2 ≤ s) :
+    ∃ (_ : Legs Bool (Fin 3)) (R : SyncRecord (Fin 3 → ZMod (s ^ 4)) 3), Real.logb (s ^ 4 : ℕ) R.V = 9 / 4 := by
+  obtain ⟨J, R, -, same⟩ := ThreeSlots.witness hs
+  exact ⟨⟨J.reads, J.pair, J.bundled, J.each_holder, J.summed_slot⟩, R,
+    (ThreeSlots.nine_fourths_of_registration J (Nat.one_lt_pow (by norm_num) (by omega)) R same).2.1⟩
 
 end DimensionalUnification.EfficientRecord
 

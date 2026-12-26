@@ -5,9 +5,9 @@ import DimensionalUnification.Hangs.OneRule
 /-!
 # Gravity without entropy: the phase that crosses, read from the curvature
 
-A horizon's temperature is `ħκ/2π`, and the energy that crosses is measured by the boost, so it carries the factor `κ` too. Their
-ratio, which the books call an entropy, is an energy times a time over `ħ`: the **phase** that the crossing energy turns through in
-one full turn of the boost, `2π/κ` of the boost's own time.
+A horizon's temperature is `ħκ/2π`, and the energy that crosses is measured by the boost, so it carries the factor `κ` too. Their ratio, which
+thermodynamics calls an entropy, is an energy times a time over `ħ`: the **phase** that the crossing energy turns through in one full turn of the
+boost, `2π/κ` of the boost's own time.
 
   `δQ / T = δQ · (2π/κ) / ħ`
 
@@ -63,7 +63,7 @@ theorem phaseAcross_indep (K' : Scales d) (hħ : K'.ħ = K.ħ) (hc : K'.c = K.c)
 
 theorem bath_kT (p : Vec d) : (S.bath K p).kT = K.ħ * K.κ p / (2 * Real.pi) := rfl
 
-/-- **The books' entropy is the phase.** Energy over temperature, at every crossing. -/
+/-- **The thermodynamic entropy is the phase.** Energy over temperature, at every crossing. -/
 theorem entropy_is_phase (p k : Vec d) : S.heatAcross K p k / (S.bath K p).kT = S.phaseAcross K p k := by
   have hκ := (K.κ_pos p).ne'
   have hħ := K.ħ_pos.ne'

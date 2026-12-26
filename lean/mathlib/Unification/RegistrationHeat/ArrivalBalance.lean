@@ -21,8 +21,7 @@ is restated here in whole numbers and not derived.
   gained are within one of the arrivals on every null generator. `balance_iff_bounded_mismatch`:
   more generally, when the arrivals and the whole number gained differ by a bounded number along
   every null ray.
-* `einstein_iff_bounded_mismatch`, `einstein_of_links`: Einstein's equation over a region, on these
-  terms.
+* `einstein_of_links`: Einstein's equation over a region, on these terms.
 * `spare_cells`, `dropped_arrivals`: one pencil where the balance fails, with cells to spare or with
   arrivals dropped.
 -/
@@ -322,33 +321,6 @@ theorem LostRegistrars.arrivals_sub_lt (L : LostRegistrars H ι) (k : Fin d → 
     |L.bits k - L.arrivals k| < 1 :=
   wholeTicks_sub_lt _ (L.start_le k)
 
-/-- The same for a weighted count: the whole ticks of the weighted pencil count. -/
-def WeightedLostRegistrars.arrivals (L : WeightedLostRegistrars H ι) (k : Fin d → ℝ) : ℕ :=
-  wholeTicks (L.family k).pencilCount (L.start k) (L.stop k)
-
-theorem WeightedLostRegistrars.arrivals_sub_lt (L : WeightedLostRegistrars H ι) (k : Fin d → ℝ) :
-    |L.bits k - L.arrivals k| < 1 :=
-  wholeTicks_sub_lt _ (L.start_le k)
-
-/-- **THEOREM** (the weighted count is quadratic along null rays). As
-`LostRegistrars.bits_smul`, from the weighted heat law. -/
-theorem WeightedLostRegistrars.bits_smul (L : WeightedLostRegistrars H ι) (hR : L.Reversible)
-    {k : Fin d → ℝ} (hk : IsNull k) {t : ℝ} (ht : t ≠ 0) :
-    L.bits (t • k) = t ^ 2 * L.bits k := by
-  have htk := (deltaA_smul H hk ht).1
-  have h1 := L.heat_law hR (t • k) htk
-  have h2 := L.heat_law hR k hk
-  rw [H.heat_flux _ htk] at h1
-  rw [H.heat_flux _ hk] at h2
-  have scale : (t • k) ⬝ᵥ (H.T *ᵥ (t • k)) = t ^ 2 * (k ⬝ᵥ (H.T *ᵥ k)) := by
-    rw [Matrix.mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul]; ring
-  rw [scale] at h1
-  have hT := horizon_TU_pos H
-  have hl := Real.log_pos one_lt_two
-  have : H.TU * Real.log 2 * L.bits (t • k) = H.TU * Real.log 2 * (t ^ 2 * L.bits k) := by
-    nlinarith
-  exact mul_left_cancel₀ (mul_pos hT hl).ne' this
-
 /-! ### The record of fair ticks -/
 
 /-- The fair tick: a two-way label of one bit (`bool_entropy_eq_log_two_iff`). -/
@@ -509,27 +481,10 @@ theorem quadratic_bounded_vanish (f : (Fin d → ℝ) → ℝ)
 null cone vanishes there. -/
 theorem quadratic_int_vanish (H : HorizonGeometry d) (f : (Fin d → ℝ) → ℝ)
     (hf : ∀ k, IsNull k → ∀ t : ℝ, t ≠ 0 → f (t • k) = t ^ 2 * f k)
-    (hint : ∀ k, IsNull k → ∃ n : ℤ, f k = n) : ∀ k, IsNull k → f k = 0 := by
-  intro k hk
-  by_contra h
-  have hpos : 0 < |f k| := abs_pos.2 h
-  have hs : 0 < 1 / (2 * |f k|) := by positivity
-  set t : ℝ := Real.sqrt (1 / (2 * |f k|))
-  have ht0 : t ≠ 0 := (Real.sqrt_pos.2 hs).ne'
-  have ht2 : t ^ 2 = 1 / (2 * |f k|) := Real.sq_sqrt hs.le
-  obtain ⟨n, hn⟩ := hint (t • k) (deltaA_smul H hk ht0).1
-  rw [hf k hk t ht0, ht2] at hn
-  have hsign : f k / |f k| = 1 ∨ f k / |f k| = -1 := by
-    rcases lt_or_gt_of_ne h with hneg | hp
-    · right; rw [abs_of_neg hneg, div_neg, div_self hneg.ne]
-    · left; rw [abs_of_pos hp, div_self hp.ne']
-  have h2n : (2 * n : ℝ) = f k / |f k| := by
-    rw [← hn]; field_simp
-  rcases hsign with h1 | h1
-  · have : (2 * n : ℤ) = 1 := by exact_mod_cast h2n.trans h1
-    omega
-  · have : (2 * n : ℤ) = -1 := by exact_mod_cast h2n.trans h1
-    omega
+    (hint : ∀ k, IsNull k → ∃ n : ℤ, f k = n) : ∀ k, IsNull k → f k = 0 :=
+  fun k hk => eq_zero_of_countable_ray (Set.countable_range fun n : ℤ => (n : ℝ)) fun t ht => by
+    obtain ⟨n, hn⟩ := hint (t • k) (deltaA_smul H hk ht).1
+    exact ⟨n, hn.symm.trans (hf k hk t ht)⟩
 
 /-- **THEOREM**. The cross-section's gain is quadratic along null rays. -/
 theorem CrossSection.gained_smul (C : CrossSection H) {k : Fin d → ℝ} (hk : IsNull k) {t : ℝ}
@@ -755,19 +710,6 @@ theorem cells_iff_balance (L : LostRegistrars H ι) (hR : L.Reversible) (C : Cro
   ⟨fun hc => (balance_iff_bounded_mismatch L hR C L.arrivals hc).2 fun _ _ => ⟨0, fun _ _ => by simp⟩,
     fun hB k hk => by rw [← hB k hk]; exact L.arrivals_sub_lt k⟩
 
-/-- **THEOREM** (Einstein's equation exactly when the mismatch is bounded). -/
-theorem einstein_iff_bounded_mismatch {M : Type*} (hd : 3 ≤ d) (F : SpacetimeHorizonField M d)
-    (L : ∀ x, LostRegistrars (F.horizon x) ι) (C : ∀ x, CrossSection (F.horizon x)) {σ : ℝ}
-    (hσ : 0 < σ) (hCσ : ∀ x, (C x).σ = σ) (hR : ∀ x, (L x).Reversible)
-    (c : M → (Fin d → ℝ) → ℕ) (hc : ∀ x k, IsNull k → |(C x).gained k - c x k| < 1) :
-    (∃ Λ : ℝ, ∀ x : M,
-      F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-        Λ • minkowskiMatrix d = couplingConstant F.ħ (σ * Real.log 2) • F.T x) ↔
-      ∀ x k, IsNull k → ∃ B : ℝ, ∀ t : ℝ, t ≠ 0 →
-        |((L x).arrivals (t • k) : ℝ) - c x (t • k)| ≤ B :=
-  (balance_iff_einstein hd F L C hσ hCσ hR).symm.trans
-    (forall_congr' fun x => balance_iff_bounded_mismatch (L x) (hR x) (C x) (c x) (hc x))
-
 /-- **THEOREM** (Einstein's equation from whole links of area `a`). If at every point and on every
 null generator the area change is `a` per arrival to within one link, the equation holds with
 `σ = 1/a`. -/
@@ -775,9 +717,7 @@ theorem einstein_of_links {M : Type*} (hd : 3 ≤ d) (F : SpacetimeHorizonField 
     (L : ∀ x, LostRegistrars (F.horizon x) ι) (C : ∀ x, CrossSection (F.horizon x)) {a : ℝ}
     (ha : 0 < a) (hCσ : ∀ x, (C x).σ = 1 / a) (hR : ∀ x, (L x).Reversible)
     (h : ∀ x k, IsNull k → |(F.horizon x).deltaA k - a * (L x).arrivals k| < a) :
-    ∃ Λ : ℝ, ∀ x : M,
-      F.R x - ((1 / 2 : ℝ) * minkowskiTrace (F.R x)) • minkowskiMatrix d +
-        Λ • minkowskiMatrix d = couplingConstant F.ħ (1 / a * Real.log 2) • F.T x :=
+    F.FieldEquation (1 / a) :=
   (balance_iff_einstein hd F L C (by positivity) hCσ hR).1 fun x =>
     (cells_iff_balance (L x) (hR x) (C x)).1 fun k hk => by
       rw [(C x).gained_eq hk, hCσ x]
@@ -829,8 +769,6 @@ end Unification.RegistrationCore.HorizonPencil
 #print axioms Unification.RegistrationCore.wholeTicks_eq_iff
 #print axioms Unification.RegistrationCore.wholeTicks_add
 #print axioms Unification.RegistrationCore.HorizonPencil.LostRegistrars.arrivals_sub_lt
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedLostRegistrars.arrivals_sub_lt
-#print axioms Unification.RegistrationCore.HorizonPencil.WeightedLostRegistrars.bits_smul
 #print axioms Unification.RegistrationCore.HorizonPencil.fairTick_entropy
 #print axioms Unification.RegistrationCore.HorizonPencil.tick_entropy_eq
 #print axioms Unification.RegistrationCore.HorizonPencil.tick_condInfo

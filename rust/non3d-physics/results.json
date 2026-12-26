@@ -1,0 +1,59 @@
+{
+  "suite": "non3d-physics",
+  "neutrinos": {
+    "unitarity_err": 2.606014e-16,
+    "max_prob_sum_err": 3.330669e-16,
+    "p_ee_classical_shadow": 0.552767,
+    "purity_coherent_end": 1.000000,
+    "entropy_coherent_end": 1.665335e-16,
+    "purity_partial_end": 0.553101,
+    "entropy_partial_end": 0.705506,
+    "crust_coupling_suppression": 9.574145e-15
+  },
+  "bell_non3d": {
+    "lhv_assignments_checked": 16,
+    "max_abs_lhv_chsh": 2.000000,
+    "singlet_chsh_abs": 2.828427,
+    "tsirelson_bound": 2.828427,
+    "signaling_err": 0.000000e0,
+    "mutual_info_ab_nats": 1.386294,
+    "critical_visibility": 0.707107
+  },
+  "vacuum_horizon": {
+    "rh_over_lp": 8.491833e60,
+    "n_modes_3d_log10": 182.787,
+    "n_modes_2d_log10": 122.355,
+    "log10_gap_3d": 122.945,
+    "log10_gap_2d_cap": 0.164,
+    "ratio_2d_cap_to_obs": 1.4599
+  },
+  "anyon_2d": {
+    "unitarity_err_s1": 0.000000e0,
+    "unitarity_err_s2": 4.791355e-16,
+    "yang_baxter_err": 2.543841e-16,
+    "sigma1_sq_minus_id": 2.236068,
+    "commutator_norm": 1.798907
+  },
+  "quantum_second_law": {
+    "pop_p": 0.6500,
+    "c_max": 0.476970,
+    "shannon_limit_nats": 0.647447,
+    "q_min_floor_nats": 0.528137,
+    "kappa": 0.3500,
+    "unitarity_err": 0.000000e0,
+    "sweep_count": 25,
+    "max_reeb_wolf_err": 5.551115e-16,
+    "min_clausius_lhs": 3.199552e-6
+  },
+  "page_curve": {
+    "n_qubits": 10,
+    "n_samples": 12,
+    "seed": "0xBA6EC01D2026",
+    "peak_svn_nats": 2.958144,
+    "max_err_vs_page_1993": 0.008162,
+    "swap_sym_err": 1.110223e-15,
+    "s_k8_mean_nats": 1.378341,
+    "hawking_k8_nats": 5.545177,
+    "rad_info_k8_nats": 4.166837
+  }
+}

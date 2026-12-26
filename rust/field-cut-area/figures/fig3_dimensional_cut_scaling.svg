@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="900" height="520" fill="#faf8f5"/>
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }</style>
+<text x="36" y="38" font-size="20" font-weight="700" fill="#1f2933">Dimensional Cut Scaling: 1D Log Law vs. 3D Area Law</text>
+<text x="36" y="59" font-size="12" fill="#52606d">1D open chain (N=48, c_eff=0.901, R^2=0.99923) vs. 3D radial sphere (R^2=0.99894)</text>
+<text x="72" y="90" font-size="13" font-weight="600" fill="#1f2933">A. 1D critical chain: S(L) vs. ln(chord)</text>
+<rect x="72.0" y="104.0" width="390.0" height="310.0" fill="#ffffff" stroke="#e4e0d8"/>
+<line x1="72.0" y1="414.0" x2="462.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="66.0" y="418.0" font-size="10" text-anchor="end" fill="#52606d">0.16</text>
+<line x1="72.0" y1="336.5" x2="462.0" y2="336.5" stroke="#e4e0d8"/>
+<text x="66.0" y="340.5" font-size="10" text-anchor="end" fill="#52606d">0.28</text>
+<line x1="72.0" y1="259.0" x2="462.0" y2="259.0" stroke="#e4e0d8"/>
+<text x="66.0" y="263.0" font-size="10" text-anchor="end" fill="#52606d">0.40</text>
+<line x1="72.0" y1="181.5" x2="462.0" y2="181.5" stroke="#e4e0d8"/>
+<text x="66.0" y="185.5" font-size="10" text-anchor="end" fill="#52606d">0.52</text>
+<line x1="72.0" y1="104.0" x2="462.0" y2="104.0" stroke="#e4e0d8"/>
+<text x="66.0" y="108.0" font-size="10" text-anchor="end" fill="#52606d">0.64</text>
+<path d="M97.4,365.2 L213.4,298.6 L279.7,260.5 L325.0,234.5 L358.4,215.3 L383.7,200.7 L403.2,189.5 L418.1,181.0 L429.0,174.7 L436.6,170.4" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="5,4"/>
+<circle cx="97.4" cy="362.1" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="213.4" cy="300.6" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="279.7" cy="262.8" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="325.0" cy="236.1" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="358.4" cy="216.2" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="383.7" cy="201.0" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="403.2" cy="189.2" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="418.1" cy="180.1" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="429.0" cy="173.4" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<circle cx="436.6" cy="168.8" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1"/>
+<rect x="84.0" y="118.0" width="186" height="46" rx="4" fill="#faf8f5" fill-opacity="0.94" stroke="#e4e0d8"/>
+<text x="94.0" y="136.0" font-size="10.5" fill="#1f2933">Slope = c_eff/6 = 0.1501</text>
+<text x="94.0" y="153.0" font-size="10.5" fill="#1f2933">c_eff = 0.901 (CFT c=1)</text>
+<text x="267.0" y="450.0" font-size="11" text-anchor="middle" fill="#52606d">ln((2N/pi) sin(pi L / N))</text>
+<text x="516" y="90" font-size="13" font-weight="600" fill="#1f2933">B. 3D sphere: S(R) / R^2 plateau</text>
+<rect x="516.0" y="104.0" width="342.0" height="310.0" fill="#ffffff" stroke="#e4e0d8"/>
+<line x1="516.0" y1="414.0" x2="858.0" y2="414.0" stroke="#e4e0d8"/>
+<text x="510.0" y="418.0" font-size="10" text-anchor="end" fill="#52606d">0.00</text>
+<line x1="516.0" y1="336.5" x2="858.0" y2="336.5" stroke="#e4e0d8"/>
+<text x="510.0" y="340.5" font-size="10" text-anchor="end" fill="#52606d">0.14</text>
+<line x1="516.0" y1="259.0" x2="858.0" y2="259.0" stroke="#e4e0d8"/>
+<text x="510.0" y="263.0" font-size="10" text-anchor="end" fill="#52606d">0.28</text>
+<line x1="516.0" y1="181.5" x2="858.0" y2="181.5" stroke="#e4e0d8"/>
+<text x="510.0" y="185.5" font-size="10" text-anchor="end" fill="#52606d">0.42</text>
+<line x1="516.0" y1="104.0" x2="858.0" y2="104.0" stroke="#e4e0d8"/>
+<text x="510.0" y="108.0" font-size="10" text-anchor="end" fill="#52606d">0.56</text>
+<line x1="516.0" y1="256.9" x2="858.0" y2="256.9" stroke="#b45309" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="528.0" y="271.9" font-size="10" fill="#b45309">area coeff c=0.284</text>
+<path d="M537.4,166.0 L580.1,211.2 L622.9,226.8 L665.6,235.5 L708.4,241.7 L751.1,246.8 L793.9,251.2 L836.6,255.4" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>
+<circle cx="537.4" cy="166.0" r="4.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="580.1" cy="211.2" r="4.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="622.9" cy="226.8" r="4.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="665.6" cy="235.5" r="4.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="708.4" cy="241.7" r="4.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="751.1" cy="246.8" r="4.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="793.9" cy="251.2" r="4.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="836.6" cy="255.4" r="4.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<text x="687.0" y="450.0" font-size="11" text-anchor="middle" fill="#52606d">Cut radius R (shells)</text>
+<text x="36" y="486" font-size="11" fill="#52606d">Source: rust/field-cut-area (dim_cut_scaling.rs, srednicki_sphere.rs)  |  Boundary dimension d-1 controls entanglement cap</text>
+</svg>

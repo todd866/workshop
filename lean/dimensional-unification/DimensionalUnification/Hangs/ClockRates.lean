@@ -31,17 +31,17 @@ theorem reads_disp (t x t' x' : ℝ) : reads (m := 1) (disp t x) (disp t' x') = 
 
 /-! ## 1. The elevator -/
 
-/-- The place of the clock at height `ρ`, held by the acceleration `1/ρ`, when the shared label is `η`. -/
+/-- The place of the clock at height `ρ`, held by the acceleration `1/ρ`, when the shared rapidity is `η`. -/
 def held (ρ η : ℝ) : Fin 2 → ℝ := disp (ρ * Real.sinh η) (ρ * Real.cosh η)
 
-/-- **Two held clocks agree on "now".** The displacement between them at one label is simultaneous for the clock at any height
-(its direction of motion is `(cosh η, sinh η)`). -/
+/-- **Two held clocks agree on "now".** The displacement between them at one value of `t` is simultaneous for the clock at any height (its direction
+of motion is `(cosh η, sinh η)`). -/
 theorem elevator_now (ρ ρ' η : ℝ) :
     reads (m := 1) (disp (Real.cosh η) (Real.sinh η)) (held ρ' η - held ρ η) = 0 := by
   simp [reads, held]
   ring
 
-/-- **They count at different rates.** Between the same two labels the count is proportional to the height `ρ`. With `g = 1/ρ`,
+/-- **They count at different rates.** Between the same two rapidities the count is proportional to the height `ρ`. With `g = 1/ρ`,
 a clock higher by `h` counts more by the factor `1 + g h`. -/
 theorem elevator_rate {ρ h : ℝ} (hρ : 0 < ρ) (hh : 0 ≤ ρ + h) (a b : ℝ) :
     elapsed (m := 1) (held (ρ + h) b - held (ρ + h) a) =
@@ -94,7 +94,7 @@ theorem disk_now_does_not_close {N : ℕ} {s : ℝ} (hs : s ≠ 0) (t l : Fin N 
 /-! ## 3. The photon box -/
 
 /-- **The photon box**, in units with `c = 1`. The box hangs at height `ρ`, where `g = 1/ρ`, and is weighed while its clock counts
-`T`, between the labels `a` and `b`. Two things are asked:
+`T`, between the rapidities `a` and `b`. Two things are asked:
 
 * `scale`: the scale is a quantum system as well, so its height and momentum obey `ħ ≤ Δq Δp`;
 * `weigh`: to resolve the energy `ΔE`, the impulse of its weight over the weighing must stand out from `Δp`.
