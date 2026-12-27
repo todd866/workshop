@@ -957,3 +957,147 @@ pub fn render_fig7_exact_phi4(res: &ExactPhi4Result) -> String {
     ));
     s
 }
+
+/// Fig 8: Pass 43 — Multi-site periodic `lambda phi^4` chains (N=4, N=6): S1 sandwich & I(0:d).
+pub fn render_fig8_multisite_phi4(res: &crate::multisite_phi4_ed::MultiSitePhi4Result) -> String {
+    let mut s = svg_header(
+        "Multi-Site Non-Gaussian lambda phi^4 Chains (N = 4, 6; Exact Lanczos)",
+        &format!(
+            "Periodic omega={:.1}, g={:.1}, dim=625 (N=4) & 15,625 (N=6, d=5)  |  max residual={:.1e}",
+            res.omega, res.coupling_g, res.max_residual
+        ),
+    );
+    let (lx0, py0, lw, ph) = (68.0, 102.0, 366.0, 314.0);
+    let (rx0, rw) = (500.0, 366.0);
+    let sx = |lam: f64| lx0 + (lam / 8.0) * lw;
+    let sx_r = |lam: f64| rx0 + (lam / 8.0) * rw;
+
+    // Panel A: N=6 single-site S_hf vs S_exact vs S_gauss (+ kappa_4 inset note)
+    let y_min_a = 0.045_f64;
+    let y_max_a = 0.112_f64;
+    let sy_a = |v: f64| py0 + ph - ((v.clamp(y_min_a, y_max_a) - y_min_a) / (y_max_a - y_min_a)) * ph;
+    s.push_str(&format!(
+        "<text x=\"{:.1}\" y=\"86\" font-size=\"12\" font-weight=\"700\" fill=\"{}\">A. N=6 single-site entropy: HF vs Exact vs Gauss</text>\n\
+         <rect x=\"{:.1}\" y=\"{:.1}\" width=\"{:.1}\" height=\"{:.1}\" fill=\"#ffffff\" stroke=\"{}\"/>\n",
+        lx0, INK, lx0, py0, lw, ph, GRID
+    ));
+    for i in 0..=4 {
+        let f = (i as f64) / 4.0;
+        let gy = py0 + ph - f * ph;
+        let val = y_min_a + f * (y_max_a - y_min_a);
+        s.push_str(&format!(
+            "<line x1=\"{:.1}\" y1=\"{:.1}\" x2=\"{:.1}\" y2=\"{:.1}\" stroke=\"{}\"/>\n\
+             <text x=\"{:.1}\" y=\"{:.1}\" font-size=\"9.5\" text-anchor=\"end\" fill=\"{}\">{:.3}</text>\n",
+            lx0, gy, lx0 + lw, gy, GRID, lx0 - 6.0, gy + 3.5, MUTED, val
+        ));
+    }
+    for lv in [0.0, 2.0, 4.0, 6.0, 8.0] {
+        let gx = sx(lv);
+        s.push_str(&format!(
+            "<line x1=\"{:.1}\" y1=\"{:.1}\" x2=\"{:.1}\" y2=\"{:.1}\" stroke=\"{}\"/>\n\
+             <text x=\"{:.1}\" y=\"{:.1}\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"{}\">{:.0}</text>\n",
+            gx, py0, gx, py0 + ph, GRID, gx, py0 + ph + 16.0, MUTED, lv
+        ));
+    }
+    let mk_a = |f: fn(&crate::multisite_phi4_ed::MultiSiteRow) -> f64| {
+        res.rows_n6.iter().enumerate().map(|(i, r)| format!("{}{:.1},{:.1}", if i == 0 { "M" } else { "L" }, sx(r.lambda), sy_a(f(r)))).collect::<Vec<_>>().join(" ")
+    };
+    s.push_str(&format!(
+        "<path d=\"{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"2.2\" stroke-dasharray=\"5,3\"/>\n\
+         <path d=\"{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"2.6\"/>\n\
+         <path d=\"{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"2.1\" stroke-dasharray=\"3,3\"/>\n",
+        mk_a(|r| r.s1_gauss), CRIMSON,
+        mk_a(|r| r.s1_exact), ACCENT,
+        mk_a(|r| r.s1_hf), WARM
+    ));
+    for r in &res.rows_n6 {
+        let gx = sx(r.lambda);
+        s.push_str(&format!(
+            "<circle cx=\"{:.1}\" cy=\"{:.1}\" r=\"3.3\" fill=\"{}\"/>\n\
+             <circle cx=\"{:.1}\" cy=\"{:.1}\" r=\"3.5\" fill=\"{}\"/>\n\
+             <circle cx=\"{:.1}\" cy=\"{:.1}\" r=\"3.0\" fill=\"{}\"/>\n",
+            gx, sy_a(r.s1_gauss), CRIMSON, gx, sy_a(r.s1_exact), ACCENT, gx, sy_a(r.s1_hf), WARM
+        ));
+    }
+    let k8 = res.rows_n6.last().map(|r| r.excess_kurtosis).unwrap_or(0.0);
+    s.push_str(&format!(
+        "<rect x=\"{:.1}\" y=\"{:.1}\" width=\"212\" height=\"42\" rx=\"3\" fill=\"#ffffff\" fill-opacity=\"0.92\" stroke=\"{}\"/>\n\
+         <text x=\"{:.1}\" y=\"{:.1}\" font-size=\"8.8\" fill=\"{}\">Red=S_gauss  Blue=S_exact  Org=S_HF</text>\n\
+         <text x=\"{:.1}\" y=\"{:.1}\" font-size=\"8.4\" fill=\"{}\">kurtosis kappa_4(lambda=8) = {:.4}</text>\n",
+        lx0 + 140.0, py0 + 12.0, GRID,
+        lx0 + 148.0, py0 + 28.0, INK,
+        lx0 + 148.0, py0 + 44.0, MUTED, k8
+    ));
+
+    // Panel B: Spatial decay of separated non-Gaussian mutual info I(0:d) on N=6
+    let y_max_b = res.rows_n6.iter().map(|r| r.mi_d1_gauss.max(r.mi_d1_exact)).fold(0.05_f64, f64::max) * 1.25;
+    let sy_b = |v: f64| py0 + ph - (v / y_max_b) * ph;
+    s.push_str(&format!(
+        "<text x=\"{:.1}\" y=\"86\" font-size=\"12\" font-weight=\"700\" fill=\"{}\">B. N=6 separated mutual info I_exact(0:d)</text>\n\
+         <rect x=\"{:.1}\" y=\"{:.1}\" width=\"{:.1}\" height=\"{:.1}\" fill=\"#ffffff\" stroke=\"{}\"/>\n",
+        rx0, INK, rx0, py0, rw, ph, GRID
+    ));
+    for i in 0..=4 {
+        let f = (i as f64) / 4.0;
+        let gy = py0 + ph - f * ph;
+        s.push_str(&format!(
+            "<line x1=\"{:.1}\" y1=\"{:.1}\" x2=\"{:.1}\" y2=\"{:.1}\" stroke=\"{}\"/>\n\
+             <text x=\"{:.1}\" y=\"{:.1}\" font-size=\"9.5\" text-anchor=\"end\" fill=\"{}\">{:.3}</text>\n",
+            rx0, gy, rx0 + rw, gy, GRID, rx0 - 6.0, gy + 3.5, MUTED, f * y_max_b
+        ));
+    }
+    for lv in [0.0, 2.0, 4.0, 6.0, 8.0] {
+        let gx = sx_r(lv);
+        s.push_str(&format!(
+            "<line x1=\"{:.1}\" y1=\"{:.1}\" x2=\"{:.1}\" y2=\"{:.1}\" stroke=\"{}\"/>\n\
+             <text x=\"{:.1}\" y=\"{:.1}\" font-size=\"9.5\" text-anchor=\"middle\" fill=\"{}\">{:.0}</text>\n",
+            gx, py0, gx, py0 + ph, GRID, gx, py0 + ph + 16.0, MUTED, lv
+        ));
+    }
+    let mk_b = |f: fn(&crate::multisite_phi4_ed::MultiSiteRow) -> f64| {
+        res.rows_n6.iter().enumerate().map(|(i, r)| format!("{}{:.1},{:.1}", if i == 0 { "M" } else { "L" }, sx_r(r.lambda), sy_b(f(r)))).collect::<Vec<_>>().join(" ")
+    };
+    s.push_str(&format!(
+        "<path d=\"{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"2.6\"/>\n\
+         <path d=\"{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"2.0\" stroke-dasharray=\"5,3\"/>\n\
+         <path d=\"{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"2.4\"/>\n\
+         <path d=\"{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"2.1\"/>\n",
+        mk_b(|r| r.mi_d1_exact), ACCENT,
+        mk_b(|r| r.mi_d1_gauss), CRIMSON,
+        mk_b(|r| r.mi_d2_exact), TEAL,
+        mk_b(|r| r.mi_d3_exact.unwrap_or(0.0)), WARM
+    ));
+    for r in &res.rows_n6 {
+        let gx = sx_r(r.lambda);
+        s.push_str(&format!(
+            "<circle cx=\"{:.1}\" cy=\"{:.1}\" r=\"3.4\" fill=\"{}\"/>\n\
+             <circle cx=\"{:.1}\" cy=\"{:.1}\" r=\"3.2\" fill=\"{}\"/>\n\
+             <circle cx=\"{:.1}\" cy=\"{:.1}\" r=\"3.0\" fill=\"{}\"/>\n",
+            gx, sy_b(r.mi_d1_exact), ACCENT,
+            gx, sy_b(r.mi_d2_exact), TEAL,
+            gx, sy_b(r.mi_d3_exact.unwrap_or(0.0)), WARM
+        ));
+    }
+    s.push_str(&format!(
+        "<rect x=\"{:.1}\" y=\"{:.1}\" width=\"202\" height=\"42\" rx=\"3\" fill=\"#ffffff\" fill-opacity=\"0.92\" stroke=\"{}\"/>\n\
+         <text x=\"{:.1}\" y=\"{:.1}\" font-size=\"8.8\" fill=\"{}\">Blue=d=1  Teal=d=2  Org=d=3</text>\n\
+         <text x=\"{:.1}\" y=\"{:.1}\" font-size=\"8.4\" fill=\"{}\">Dashed red = I_gauss(0:1) proxy</text>\n",
+        rx0 + 150.0, py0 + 12.0, GRID,
+        rx0 + 158.0, py0 + 28.0, INK,
+        rx0 + 158.0, py0 + 44.0, CRIMSON
+    ));
+
+    s.push_str(&format!(
+        "<text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"{}\">Quartic coupling lambda</text>\n\
+         <text x=\"{:.1}\" y=\"{:.1}\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"{}\">Quartic coupling lambda</text>\n\
+         <text x=\"24\" y=\"{:.1}\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"{}\" transform=\"rotate(-90,24,{:.1})\">Single-site entropy S_1 (nats)</text>\n\
+         <text x=\"452\" y=\"{:.1}\" font-size=\"10.5\" text-anchor=\"middle\" fill=\"{}\" transform=\"rotate(-90,452,{:.1})\">Mutual information I(0:d) (nats)</text>\n\
+         <text x=\"36\" y=\"486\" font-size=\"11\" fill=\"{}\">Source: rust/field-cut-area (multisite_phi4_ed.rs)  |  Matches MultiSiteAnharmonicCut.lean theorems 1-5</text>\n</svg>\n",
+        lx0 + lw * 0.5, py0 + ph + 36.0, MUTED,
+        rx0 + rw * 0.5, py0 + ph + 36.0, MUTED,
+        py0 + ph * 0.5, MUTED, py0 + ph * 0.5,
+        py0 + ph * 0.5, MUTED, py0 + ph * 0.5,
+        MUTED
+    ));
+    s
+}

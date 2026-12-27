@@ -109,3 +109,4 @@ import DimensionalUnification.Hangs.MicrocanonicalBostConnes
 import DimensionalUnification.Hangs.ExactAnharmonicCut
 import DimensionalUnification.Hangs.MatchedAccelerationSplit
 import DimensionalUnification.Hangs.HysteresisProgramDepth
+import DimensionalUnification.Hangs.MultiSiteAnharmonicCut

@@ -5,6 +5,7 @@ pub mod continuum_3d_mutual;
 pub mod dim_cut_scaling;
 pub mod exact_phi4_ed;
 pub mod modular_vacuum;
+pub mod multisite_phi4_ed;
 pub mod srednicki_sphere;
 pub mod svg_plots;
 pub mod uv_continuum_limit;

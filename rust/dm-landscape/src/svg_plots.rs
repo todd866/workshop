@@ -3,11 +3,13 @@
 use crate::bullet_architectures::BulletArchitecturesReport;
 use crate::bullet_reckoning::BulletReckoningReport;
 use crate::highz_btfr::HighzBtfrReport;
+use crate::highz_per_galaxy::{a_h_of_z, v_btfr_floor_kms, HighzPerGalaxyReport};
 use crate::patch_alignment::PatchAlignmentReport;
 use crate::patch_halo_3d::PatchHalo3DReport;
 use crate::patch_merger_2048::PatchMerger2048Report;
 use crate::scaling_tournament::ScalingTournamentReport;
 use crate::shell_lensing_2d::{ShellLensing2DReport, NX, NY, X_MAX, X_MIN, Y_MAX, Y_MIN};
+use crate::sparc_efe_udg::SparcEfeUdgReport;
 use crate::sparc_galaxy_radial::GalaxyRadialReport;
 use crate::sparc_matched_controls::SparcControlsReport;
 use crate::sparc_matched_sb::MatchedSbReport;
@@ -1363,6 +1365,212 @@ pub fn write_fig17_highz_btfr(path: &Path, rep: &HighzBtfrReport) -> std::io::Re
     svg_footer(
         &mut s,
         "Published summary comparison (NOT per-galaxy raw data). Inner radii &amp; pressure support limit separation of a_H(z) vs a_H(0). See RESULTS.md §17.",
+    );
+    fs::write(path, s)
+}
+
+/// Fig 18: Pass 41 — Real SPARC EFE by Chae+2020 `e_env` quartiles + 5 real UDGs/dSphs.
+pub fn write_fig18_sparc_efe_udg(path: &Path, rep: &SparcEfeUdgReport) -> std::io::Result<()> {
+    let mut s = svg_header(
+        "External Field Effect: Real SPARC (Chae+2020, 153 Galaxies) &amp; 5 UDGs/dSphs",
+        &format!(
+            "SPARC EFE: {}  |  chi2 (5 primary): Newt={:.1}, Iso={:.1}, EFE={:.1}",
+            rep.sparc_efe_verdict, rep.chi2_newt, rep.chi2_iso, rep.chi2_efe
+        ),
+    );
+
+    // Panel A: SPARC low-g RAR residual by Chae+2020 e_env quartile
+    let (lx, ly, lw, lh) = (66.0, 102.0, 366.0, 318.0);
+    panel_box(&mut s, lx, ly, lw, lh, "A. SPARC low-g RAR residual vs e_env quartile");
+    let (y_lo, y_hi) = (-0.16_f64, 0.16_f64);
+    for &yv in &[-0.15, -0.10, -0.05, 0.0, 0.05, 0.10, 0.15] {
+        let gy = map_lin(yv, y_lo, y_hi, ly + lh, ly);
+        let stroke = if yv.abs() < 1.0e-9 { "#9aa5b1" } else { GRID };
+        let dash = if yv.abs() < 1.0e-9 { r#" stroke-dasharray="4,3""# } else { "" };
+        let _ = writeln!(s, r##"<line x1="{lx:.1}" y1="{gy:.1}" x2="{x2:.1}" y2="{gy:.1}" stroke="{stroke}"{dash}/>"##, x2 = lx + lw);
+        let _ = writeln!(s, r##"<text x="{tx:.1}" y="{ty:.1}" font-size="8.8" text-anchor="end" fill="{MUTED}">{yv:+.2}</text>"##, tx = lx - 6.0, ty = gy + 3.2);
+    }
+    let colors = [C_BLUE, C_RED];
+    for (wi, w) in rep.env_windows.iter().enumerate() {
+        let col = colors[wi.min(1)];
+        let dx = if wi == 0 { -10.0 } else { 10.0 };
+        let mut pts_str = String::new();
+        for (qi, q) in w.quartiles.iter().enumerate() {
+            let cx = lx + 48.0 + (qi as f64) * 90.0 + dx;
+            let cy = map_lin(q.mean_resid_dex.clamp(y_lo, y_hi), y_lo, y_hi, ly + lh, ly);
+            let y1 = map_lin((q.mean_resid_dex - q.se_dex).clamp(y_lo, y_hi), y_lo, y_hi, ly + lh, ly);
+            let y2 = map_lin((q.mean_resid_dex + q.se_dex).clamp(y_lo, y_hi), y_lo, y_hi, ly + lh, ly);
+            let _ = write!(pts_str, "{cx:.1},{cy:.1} ");
+            let _ = writeln!(s, r##"<line x1="{cx:.1}" y1="{y1:.1}" x2="{cx:.1}" y2="{y2:.1}" stroke="{col}" stroke-width="2.0"/>"##);
+            let _ = writeln!(s, r##"<circle cx="{cx:.1}" cy="{cy:.1}" r="4.5" fill="{col}" stroke="#ffffff" stroke-width="1.0"/>"##);
+            if wi == 0 {
+                let xbase = lx + 48.0 + (qi as f64) * 90.0;
+                let _ = writeln!(s, r##"<text x="{xbase:.1}" y="{ty:.1}" font-size="8.4" text-anchor="middle" fill="{INK}">Q{qnum}</text>"##, qnum = qi + 1, ty = ly + lh + 14.0);
+                let _ = writeln!(s, r##"<text x="{xbase:.1}" y="{ty:.1}" font-size="7.6" text-anchor="middle" fill="{MUTED}">e={em:.3}</text>"##, em = q.e_mean, ty = ly + lh + 25.0);
+            }
+        }
+        let _ = writeln!(s, r##"<polyline points="{pts_str}" fill="none" stroke="{col}" stroke-width="1.8" stroke-opacity="0.75"/>"##);
+    }
+    let _ = writeln!(s, r##"<rect x="{x:.1}" y="{y:.1}" width="188" height="44" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#cbd2d9" stroke-width="0.8"/>"##, x = lx + 10.0, y = ly + 10.0);
+    let _ = writeln!(s, r##"<circle cx="{x:.1}" cy="{y:.1}" r="3.8" fill="{C_BLUE}"/><text x="{tx:.1}" y="{ty:.1}" font-size="8.4" fill="{INK}">g_bar &lt; 0.30 a_H(0)</text>"##, x = lx + 20.0, y = ly + 24.0, tx = lx + 29.0, ty = ly + 27.0);
+    let _ = writeln!(s, r##"<circle cx="{x:.1}" cy="{y:.1}" r="3.8" fill="{C_RED}"/><text x="{tx:.1}" y="{ty:.1}" font-size="8.4" fill="{INK}">g_bar &lt; 0.10 a_H(0) (deep)</text>"##, x = lx + 20.0, y = ly + 40.0, tx = lx + 29.0, ty = ly + 43.0);
+    let _ = writeln!(s, r##"<text x="{cx:.1}" y="{ty:.1}" font-size="9.8" text-anchor="middle" fill="{MUTED}">Chae+2020 e_env quartile (Q1 isolated -> Q4 strong)</text>"##, cx = lx + lw * 0.5, ty = ly + lh + 40.0);
+    let _ = writeln!(s, r##"<text x="19" y="{cy:.1}" font-size="10.0" text-anchor="middle" fill="{MUTED}" transform="rotate(-90,19,{cy:.1})">Mean log10(g_obs / g_pred(a_H0))</text>"##, cy = ly + lh * 0.5);
+
+    // Panel B: 5 Real UDGs & dSphs (plus DF2 close-host alt) sigma comparison
+    let (rx, ry, rw, rh) = (496.0, 102.0, 376.0, 318.0);
+    panel_box(&mut s, rx, ry, rw, rh, "B. UDGs &amp; dSphs: sigma_obs vs Newt / Iso / EFE");
+    let (sy_lo, sy_hi) = (0.0_f64, 42.0_f64);
+    for sv in [0.0, 10.0, 20.0, 30.0, 40.0] {
+        let gy = map_lin(sv, sy_lo, sy_hi, ry + rh, ry);
+        let _ = writeln!(s, r##"<line x1="{rx:.1}" y1="{gy:.1}" x2="{x2:.1}" y2="{gy:.1}" stroke="{GRID}"/>"##, x2 = rx + rw);
+        let _ = writeln!(s, r##"<text x="{tx:.1}" y="{ty:.1}" font-size="8.8" text-anchor="end" fill="{MUTED}">{sv:.0}</text>"##, tx = rx - 6.0, ty = gy + 3.2);
+    }
+    let short_labels = ["DF2(80)", "DF2(22M)", "DF4", "DF44", "CraII", "AntII"];
+    let step = rw / (rep.udg_rows.len().max(1) as f64);
+    for (i, u) in rep.udg_rows.iter().enumerate() {
+        let cx = rx + step * (i as f64 + 0.5);
+        // Obs bar
+        let yo = map_lin(u.sigma_obs.clamp(sy_lo, sy_hi), sy_lo, sy_hi, ry + rh, ry);
+        let y1 = map_lin((u.sigma_obs - u.e_sigma_sym).clamp(sy_lo, sy_hi), sy_lo, sy_hi, ry + rh, ry);
+        let y2 = map_lin((u.sigma_obs + u.e_sigma_sym).clamp(sy_lo, sy_hi), sy_lo, sy_hi, ry + rh, ry);
+        let _ = writeln!(s, r##"<line x1="{x:.1}" y1="{y1:.1}" x2="{x:.1}" y2="{y2:.1}" stroke="{INK}" stroke-width="2.2"/>"##, x = cx - 15.0);
+        let _ = writeln!(s, r##"<circle cx="{x:.1}" cy="{yo:.1}" r="4.2" fill="{INK}"/>"##, x = cx - 15.0);
+        // Newtonian
+        let yn = map_lin(u.sigma_newt.clamp(sy_lo, sy_hi), sy_lo, sy_hi, ry + rh, ry);
+        let _ = writeln!(s, r##"<rect x="{x:.1}" y="{y:.1}" width="6" height="6" fill="{C_GREY}"/>"##, x = cx - 6.0, y = yn - 3.0);
+        // Isolated a_H(0)
+        let yi = map_lin(u.sigma_iso.clamp(sy_lo, sy_hi), sy_lo, sy_hi, ry + rh, ry);
+        let _ = writeln!(s, r##"<polygon points="{x:.1},{yt:.1} {xl:.1},{yb:.1} {xr:.1},{yb:.1}" fill="{C_RED}"/>"##, x = cx + 6.0, xl = cx + 2.0, xr = cx + 10.0, yt = yi - 4.5, yb = yi + 3.5);
+        // EFE a_H(0)
+        let ye = map_lin(u.sigma_efe.clamp(sy_lo, sy_hi), sy_lo, sy_hi, ry + rh, ry);
+        let _ = writeln!(s, r##"<circle cx="{x:.1}" cy="{ye:.1}" r="4.2" fill="{C_BLUE}" stroke="#ffffff" stroke-width="0.9"/>"##, x = cx + 16.0);
+        let lbl = short_labels.get(i).copied().unwrap_or(u.name);
+        let _ = writeln!(s, r##"<text x="{cx:.1}" y="{ty:.1}" font-size="8.0" text-anchor="middle" fill="{INK}">{lbl}</text>"##, ty = ry + rh + 14.0);
+        let _ = writeln!(s, r##"<text x="{cx:.1}" y="{ty:.1}" font-size="7.2" text-anchor="middle" fill="{MUTED}">e={e:.2}</text>"##, e = u.e_ext_ah0, ty = ry + rh + 25.0);
+    }
+    let _ = writeln!(s, r##"<rect x="{x:.1}" y="{y:.1}" width="212" height="22" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#cbd2d9" stroke-width="0.8"/>"##, x = rx + 8.0, y = ry + 8.0);
+    let _ = writeln!(s, r##"<text x="{tx:.1}" y="{ty:.1}" font-size="8.0" fill="{INK}">Blk=obs  Grey=Newt  Red=Iso  Blue=EFE</text>"##, tx = rx + 16.0, ty = ry + 22.0);
+    let _ = writeln!(s, r##"<text x="466" y="{cy:.1}" font-size="10.0" text-anchor="middle" fill="{MUTED}" transform="rotate(-90,466,{cy:.1})">LOS velocity dispersion (km/s)</text>"##, cy = ry + rh * 0.5);
+
+    svg_footer(
+        &mut s,
+        "Chae+2020 (arXiv:2009.11525) Eq. 5 AQUAL EFE + Table 2; UDGs from Danieli+19, van Dokkum+19, Shen+21, Caldwell+17, Torrealba+19. See RESULTS.md §18.",
+    );
+    fs::write(path, s)
+}
+
+/// Fig 19: Pass 42 — Per-galaxy high-z BTFR (n=25, z=0.81-4.77) vs a_H(z), a_H(0), a_Lambda.
+pub fn write_fig19_highz_per_galaxy(path: &Path, rep: &HighzPerGalaxyReport) -> std::io::Result<()> {
+    let mut s = svg_header(
+        "Per-Galaxy High-Redshift BTFR Test (z = 0.81–4.77, n = 25 Individual Disks)",
+        &format!(
+            "z~0.9 med={:.2}x (gas={:.2}x) vs pred {:.2}x  |  z~4.5 med={:.2}x vs pred {:.2}x",
+            rep.med_ratio_z09_star, rep.med_ratio_z09_gas, rep.pred_ratio_z09, rep.med_ratio_z45, rep.pred_ratio_z45
+        ),
+    );
+
+    // Panel A: log10(M_bar) vs log10(V_flat)
+    let (lx, ly, lw, lh) = (66.0, 102.0, 366.0, 318.0);
+    panel_box(&mut s, lx, ly, lw, lh, "A. Individual disks vs BTFR floor lines");
+    let (x_lo, x_hi) = (9.4_f64, 11.3_f64);
+    let (y_lo, y_hi) = (1.85_f64, 2.75_f64);
+    for xv in [9.5, 10.0, 10.5, 11.0] {
+        let gx = map_lin(xv, x_lo, x_hi, lx, lx + lw);
+        let _ = writeln!(s, r##"<line x1="{gx:.1}" y1="{ly:.1}" x2="{gx:.1}" y2="{y2:.1}" stroke="{GRID}"/>"##, y2 = ly + lh);
+        let _ = writeln!(s, r##"<text x="{gx:.1}" y="{ty:.1}" font-size="8.6" text-anchor="middle" fill="{MUTED}">{xv:.1}</text>"##, ty = ly + lh + 15.0);
+    }
+    for yv in [1.9, 2.1, 2.3, 2.5, 2.7] {
+        let gy = map_lin(yv, y_lo, y_hi, ly + lh, ly);
+        let _ = writeln!(s, r##"<line x1="{lx:.1}" y1="{gy:.1}" x2="{x2:.1}" y2="{gy:.1}" stroke="{GRID}"/>"##, x2 = lx + lw);
+        let _ = writeln!(s, r##"<text x="{tx:.1}" y="{ty:.1}" font-size="8.6" text-anchor="end" fill="{MUTED}">{yv:.1}</text>"##, tx = lx - 6.0, ty = gy + 3.2);
+    }
+    // Draw theoretical BTFR floor lines
+    let line_specs = [
+        (rep.a_lambda, C_GREY, "3,3", "a_Lambda"),
+        (rep.a_h0, "#486581", "6,3", "a_H(0)"),
+        (a_h_of_z(0.9), C_ORANGE, "", "a_H(0.9)"),
+        (a_h_of_z(4.5), C_BLUE, "", "a_H(4.5)"),
+    ];
+    for &(acc, col, dash, _lbl) in &line_specs {
+        let v1 = v_btfr_floor_kms(10.0_f64.powf(x_lo), acc).log10();
+        let v2 = v_btfr_floor_kms(10.0_f64.powf(x_hi), acc).log10();
+        let py1 = map_lin(v1.clamp(y_lo, y_hi), y_lo, y_hi, ly + lh, ly);
+        let py2 = map_lin(v2.clamp(y_lo, y_hi), y_lo, y_hi, ly + lh, ly);
+        let da = if dash.is_empty() { String::new() } else { format!(r#" stroke-dasharray="{dash}""#) };
+        let _ = writeln!(s, r##"<line x1="{lx:.1}" y1="{py1:.1}" x2="{x2:.1}" y2="{py2:.1}" stroke="{col}" stroke-width="2.0"{da}/>"##, x2 = lx + lw);
+    }
+    // Plot points
+    for p in &rep.plot_pts {
+        let px = map_lin(p.log_mbar.clamp(x_lo, x_hi), x_lo, x_hi, lx, lx + lw);
+        let lv = p.v_flat.log10();
+        let py = map_lin(lv.clamp(y_lo, y_hi), y_lo, y_hi, ly + lh, ly);
+        let col = if p.is_alma { C_RED } else { C_GREEN };
+        let rad = if p.is_alma { 4.8 } else { 3.7 };
+        let _ = writeln!(s, r##"<circle cx="{px:.1}" cy="{py:.1}" r="{rad:.1}" fill="{col}" fill-opacity="0.88" stroke="#ffffff" stroke-width="0.9"/>"##);
+    }
+    let _ = writeln!(s, r##"<rect x="{x:.1}" y="{y:.1}" width="178" height="62" rx="3" fill="#ffffff" fill-opacity="0.93" stroke="#cbd2d9" stroke-width="0.8"/>"##, x = lx + 10.0, y = ly + 10.0);
+    let _ = writeln!(s, r##"<circle cx="{x:.1}" cy="{y:.1}" r="3.5" fill="{C_GREEN}"/><text x="{tx:.1}" y="{ty:.1}" font-size="8.2" fill="{INK}">EdT+16 z~0.9 (M*+0.55M* gas)</text>"##, x = lx + 20.0, y = ly + 23.0, tx = lx + 28.0, ty = ly + 26.0);
+    let _ = writeln!(s, r##"<circle cx="{x:.1}" cy="{y:.1}" r="4.0" fill="{C_RED}"/><text x="{tx:.1}" y="{ty:.1}" font-size="8.2" fill="{INK}">ALMA z~4.5 (direct M_bar)</text>"##, x = lx + 20.0, y = ly + 38.0, tx = lx + 28.0, ty = ly + 41.0);
+    let _ = writeln!(s, r##"<text x="{tx:.1}" y="{ty:.1}" font-size="7.8" fill="{MUTED}">Lines: a_L, a_H(0), a_H(0.9), a_H(4.5)</text>"##, tx = lx + 16.0, ty = ly + 57.0);
+    let _ = writeln!(s, r##"<text x="{cx:.1}" y="{ty:.1}" font-size="9.8" text-anchor="middle" fill="{MUTED}">log10(M_bar / M_sun)</text>"##, cx = lx + lw * 0.5, ty = ly + lh + 34.0);
+    let _ = writeln!(s, r##"<text x="19" y="{cy:.1}" font-size="10.0" text-anchor="middle" fill="{MUTED}" transform="rotate(-90,19,{cy:.1})">log10(V_flat / km/s)</text>"##, cy = ly + lh * 0.5);
+
+    // Panel B: V_obs / V_floor(a_H0) vs 1 + z
+    let (rx, ry, rw, rh) = (496.0, 102.0, 376.0, 318.0);
+    panel_box(&mut s, rx, ry, rw, rh, "B. Velocity boost V / V_BTFR(z=0) vs redshift");
+    let (zx_lo, zx_hi) = (0.9_f64, 6.1_f64);
+    let (ry_lo, ry_hi) = (0.65_f64, 2.50_f64);
+    for xv in [1.0, 2.0, 3.0, 4.0, 5.0, 6.0] {
+        let gx = map_lin(xv, zx_lo, zx_hi, rx, rx + rw);
+        let _ = writeln!(s, r##"<line x1="{gx:.1}" y1="{ry:.1}" x2="{gx:.1}" y2="{y2:.1}" stroke="{GRID}"/>"##, y2 = ry + rh);
+        let _ = writeln!(s, r##"<text x="{gx:.1}" y="{ty:.1}" font-size="8.6" text-anchor="middle" fill="{MUTED}">{xv:.0}</text>"##, ty = ry + rh + 15.0);
+    }
+    for yv in [0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2, 2.4] {
+        let gy = map_lin(yv, ry_lo, ry_hi, ry + rh, ry);
+        let _ = writeln!(s, r##"<line x1="{rx:.1}" y1="{gy:.1}" x2="{x2:.1}" y2="{gy:.1}" stroke="{GRID}"/>"##, x2 = rx + rw);
+        let _ = writeln!(s, r##"<text x="{tx:.1}" y="{ty:.1}" font-size="8.6" text-anchor="end" fill="{MUTED}">{yv:.1}</text>"##, tx = rx - 6.0, ty = gy + 3.2);
+    }
+    // Fixed a_H(0) = 1.0 and fixed a_Lambda
+    let y_one = map_lin(1.0, ry_lo, ry_hi, ry + rh, ry);
+    let _ = writeln!(s, r##"<line x1="{rx:.1}" y1="{y_one:.1}" x2="{x2:.1}" y2="{y_one:.1}" stroke="#486581" stroke-width="2.0" stroke-dasharray="6,3"/>"##, x2 = rx + rw);
+    let y_lam = map_lin((rep.a_lambda / rep.a_h0).powf(0.25), ry_lo, ry_hi, ry + rh, ry);
+    let _ = writeln!(s, r##"<line x1="{rx:.1}" y1="{y_lam:.1}" x2="{x2:.1}" y2="{y_lam:.1}" stroke="{C_GREY}" stroke-width="1.8" stroke-dasharray="3,3"/>"##, x2 = rx + rw);
+    // Evolving a_H(z) curve
+    let mut curve = String::new();
+    for k in 0..=50usize {
+        let opz = 1.0 + (k as f64) * 5.0 / 50.0;
+        let ratio = (a_h_of_z(opz - 1.0) / rep.a_h0).powf(0.25);
+        let px = map_lin(opz.clamp(zx_lo, zx_hi), zx_lo, zx_hi, rx, rx + rw);
+        let py = map_lin(ratio.clamp(ry_lo, ry_hi), ry_lo, ry_hi, ry + rh, ry);
+        let _ = write!(curve, "{px:.1},{py:.1} ");
+    }
+    let _ = writeln!(s, r##"<polyline points="{curve}" fill="none" stroke="{C_BLUE}" stroke-width="2.5"/>"##);
+    // Individual galaxies
+    for p in &rep.plot_pts {
+        let vf0 = v_btfr_floor_kms(10.0_f64.powf(p.log_mbar), rep.a_h0);
+        let ratio = p.v_flat / vf0;
+        let px = map_lin((1.0 + p.z).clamp(zx_lo, zx_hi), zx_lo, zx_hi, rx, rx + rw);
+        let py = map_lin(ratio.clamp(ry_lo, ry_hi), ry_lo, ry_hi, ry + rh, ry);
+        let col = if p.is_alma { C_RED } else { C_GREEN };
+        let rad = if p.is_alma { 4.2 } else { 3.0 };
+        let _ = writeln!(s, r##"<circle cx="{px:.1}" cy="{py:.1}" r="{rad:.1}" fill="{col}" fill-opacity="0.72"/>"##);
+    }
+    // Medians (z=0 SPARC anchor, z=0.9 gas, z=4.5 ALMA)
+    let meds = [(1.0, 1.0, INK), (1.90, rep.med_ratio_z09_gas, C_GREEN), (5.48, rep.med_ratio_z45, C_RED)];
+    for &(opz, mr, col) in &meds {
+        let px = map_lin(opz, zx_lo, zx_hi, rx, rx + rw);
+        let py = map_lin(mr.clamp(ry_lo, ry_hi), ry_lo, ry_hi, ry + rh, ry);
+        let _ = writeln!(s, r##"<rect x="{x:.1}" y="{y:.1}" width="8" height="8" fill="{col}" stroke="#ffffff" stroke-width="1.2" transform="rotate(45,{px:.1},{py:.1})"/>"##, x = px - 4.0, y = py - 4.0);
+    }
+    let _ = writeln!(s, r##"<text x="{tx:.1}" y="{ty:.1}" font-size="8.4" fill="{C_BLUE}">(H(z)/H_0)^(1/4)</text>"##, tx = rx + 146.0, ty = ry + 156.0);
+    let _ = writeln!(s, r##"<text x="{tx:.1}" y="{ty:.1}" font-size="8.0" fill="#486581">fixed a_H(0) = 1.00 (dots: a_Lambda = 0.95)</text>"##, tx = rx + 146.0, ty = y_one + 22.0);
+    let _ = writeln!(s, r##"<text x="{cx:.1}" y="{ty:.1}" font-size="9.8" text-anchor="middle" fill="{MUTED}">1 + z (SPARC z=0, EdT+16 z~0.9, ALMA z~4.5)</text>"##, cx = rx + rw * 0.5, ty = ry + rh + 34.0);
+    let _ = writeln!(s, r##"<text x="466" y="{cy:.1}" font-size="10.0" text-anchor="middle" fill="{MUTED}" transform="rotate(-90,466,{cy:.1})">V_flat / V_BTFR(a_H0)</text>"##, cy = ry + rh * 0.5);
+
+    svg_footer(
+        &mut s,
+        "Sources: Di Teodoro+16 (arXiv:1602.04942), Rizzo+20/21 (2009.01251, 2102.05671), Lelli+21 (2102.05957). Diamonds = sample medians. See RESULTS.md §19.",
     );
     fs::write(path, s)
 }

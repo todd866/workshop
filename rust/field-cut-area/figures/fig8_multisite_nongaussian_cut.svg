@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+<rect width="900" height="520" fill="#faf8f5"/>
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }</style>
+<text x="36" y="38" font-size="20" font-weight="700" fill="#1f2933">Multi-Site Non-Gaussian lambda phi^4 Chains (N = 4, 6; Exact Lanczos)</text>
+<text x="36" y="59" font-size="12" fill="#52606d">Periodic omega=1.0, g=1.0, dim=625 (N=4) &amp; 15,625 (N=6, d=5)  |  max residual=3.2e-13</text>
+<text x="68.0" y="86" font-size="12" font-weight="700" fill="#1f2933">A. N=6 single-site entropy: HF vs Exact vs Gauss</text>
+<rect x="68.0" y="102.0" width="366.0" height="314.0" fill="#ffffff" stroke="#e4e0d8"/>
+<line x1="68.0" y1="416.0" x2="434.0" y2="416.0" stroke="#e4e0d8"/>
+<text x="62.0" y="419.5" font-size="9.5" text-anchor="end" fill="#52606d">0.045</text>
+<line x1="68.0" y1="337.5" x2="434.0" y2="337.5" stroke="#e4e0d8"/>
+<text x="62.0" y="341.0" font-size="9.5" text-anchor="end" fill="#52606d">0.062</text>
+<line x1="68.0" y1="259.0" x2="434.0" y2="259.0" stroke="#e4e0d8"/>
+<text x="62.0" y="262.5" font-size="9.5" text-anchor="end" fill="#52606d">0.079</text>
+<line x1="68.0" y1="180.5" x2="434.0" y2="180.5" stroke="#e4e0d8"/>
+<text x="62.0" y="184.0" font-size="9.5" text-anchor="end" fill="#52606d">0.095</text>
+<line x1="68.0" y1="102.0" x2="434.0" y2="102.0" stroke="#e4e0d8"/>
+<text x="62.0" y="105.5" font-size="9.5" text-anchor="end" fill="#52606d">0.112</text>
+<line x1="68.0" y1="102.0" x2="68.0" y2="416.0" stroke="#e4e0d8"/>
+<text x="68.0" y="432.0" font-size="9.5" text-anchor="middle" fill="#52606d">0</text>
+<line x1="159.5" y1="102.0" x2="159.5" y2="416.0" stroke="#e4e0d8"/>
+<text x="159.5" y="432.0" font-size="9.5" text-anchor="middle" fill="#52606d">2</text>
+<line x1="251.0" y1="102.0" x2="251.0" y2="416.0" stroke="#e4e0d8"/>
+<text x="251.0" y="432.0" font-size="9.5" text-anchor="middle" fill="#52606d">4</text>
+<line x1="342.5" y1="102.0" x2="342.5" y2="416.0" stroke="#e4e0d8"/>
+<text x="342.5" y="432.0" font-size="9.5" text-anchor="middle" fill="#52606d">6</text>
+<line x1="434.0" y1="102.0" x2="434.0" y2="416.0" stroke="#e4e0d8"/>
+<text x="434.0" y="432.0" font-size="9.5" text-anchor="middle" fill="#52606d">8</text>
+<path d="M68.0,174.8 L90.9,200.7 L113.8,222.8 L159.5,258.7 L251.0,309.5 L434.0,369.7" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-dasharray="5,3"/>
+<path d="M68.0,174.8 L90.9,200.9 L113.8,223.3 L159.5,260.5 L251.0,314.8 L434.0,382.4" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+<path d="M68.0,174.7 L90.9,201.0 L113.8,223.8 L159.5,261.7 L251.0,317.2 L434.0,386.5" fill="none" stroke="#b45309" stroke-width="2.1" stroke-dasharray="3,3"/>
+<circle cx="68.0" cy="174.8" r="3.3" fill="#b91c1c"/>
+<circle cx="68.0" cy="174.8" r="3.5" fill="#1d4ed8"/>
+<circle cx="68.0" cy="174.7" r="3.0" fill="#b45309"/>
+<circle cx="90.9" cy="200.7" r="3.3" fill="#b91c1c"/>
+<circle cx="90.9" cy="200.9" r="3.5" fill="#1d4ed8"/>
+<circle cx="90.9" cy="201.0" r="3.0" fill="#b45309"/>
+<circle cx="113.8" cy="222.8" r="3.3" fill="#b91c1c"/>
+<circle cx="113.8" cy="223.3" r="3.5" fill="#1d4ed8"/>
+<circle cx="113.8" cy="223.8" r="3.0" fill="#b45309"/>
+<circle cx="159.5" cy="258.7" r="3.3" fill="#b91c1c"/>
+<circle cx="159.5" cy="260.5" r="3.5" fill="#1d4ed8"/>
+<circle cx="159.5" cy="261.7" r="3.0" fill="#b45309"/>
+<circle cx="251.0" cy="309.5" r="3.3" fill="#b91c1c"/>
+<circle cx="251.0" cy="314.8" r="3.5" fill="#1d4ed8"/>
+<circle cx="251.0" cy="317.2" r="3.0" fill="#b45309"/>
+<circle cx="434.0" cy="369.7" r="3.3" fill="#b91c1c"/>
+<circle cx="434.0" cy="382.4" r="3.5" fill="#1d4ed8"/>
+<circle cx="434.0" cy="386.5" r="3.0" fill="#b45309"/>
+<rect x="208.0" y="114.0" width="212" height="42" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#e4e0d8"/>
+<text x="216.0" y="130.0" font-size="8.8" fill="#1f2933">Red=S_gauss  Blue=S_exact  Org=S_HF</text>
+<text x="216.0" y="146.0" font-size="8.4" fill="#52606d">kurtosis kappa_4(lambda=8) = -0.0361</text>
+<text x="500.0" y="86" font-size="12" font-weight="700" fill="#1f2933">B. N=6 separated mutual info I_exact(0:d)</text>
+<rect x="500.0" y="102.0" width="366.0" height="314.0" fill="#ffffff" stroke="#e4e0d8"/>
+<line x1="500.0" y1="416.0" x2="866.0" y2="416.0" stroke="#e4e0d8"/>
+<text x="494.0" y="419.5" font-size="9.5" text-anchor="end" fill="#52606d">0.000</text>
+<line x1="500.0" y1="337.5" x2="866.0" y2="337.5" stroke="#e4e0d8"/>
+<text x="494.0" y="341.0" font-size="9.5" text-anchor="end" fill="#52606d">0.025</text>
+<line x1="500.0" y1="259.0" x2="866.0" y2="259.0" stroke="#e4e0d8"/>
+<text x="494.0" y="262.5" font-size="9.5" text-anchor="end" fill="#52606d">0.051</text>
+<line x1="500.0" y1="180.5" x2="866.0" y2="180.5" stroke="#e4e0d8"/>
+<text x="494.0" y="184.0" font-size="9.5" text-anchor="end" fill="#52606d">0.076</text>
+<line x1="500.0" y1="102.0" x2="866.0" y2="102.0" stroke="#e4e0d8"/>
+<text x="494.0" y="105.5" font-size="9.5" text-anchor="end" fill="#52606d">0.101</text>
+<line x1="500.0" y1="102.0" x2="500.0" y2="416.0" stroke="#e4e0d8"/>
+<text x="500.0" y="432.0" font-size="9.5" text-anchor="middle" fill="#52606d">0</text>
+<line x1="591.5" y1="102.0" x2="591.5" y2="416.0" stroke="#e4e0d8"/>
+<text x="591.5" y="432.0" font-size="9.5" text-anchor="middle" fill="#52606d">2</text>
+<line x1="683.0" y1="102.0" x2="683.0" y2="416.0" stroke="#e4e0d8"/>
+<text x="683.0" y="432.0" font-size="9.5" text-anchor="middle" fill="#52606d">4</text>
+<line x1="774.5" y1="102.0" x2="774.5" y2="416.0" stroke="#e4e0d8"/>
+<text x="774.5" y="432.0" font-size="9.5" text-anchor="middle" fill="#52606d">6</text>
+<line x1="866.0" y1="102.0" x2="866.0" y2="416.0" stroke="#e4e0d8"/>
+<text x="866.0" y="432.0" font-size="9.5" text-anchor="middle" fill="#52606d">8</text>
+<path d="M500.0,164.8 L522.9,178.4 L545.8,190.3 L591.5,209.9 L683.0,239.0 L866.0,275.8" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+<path d="M500.0,164.8 L522.9,178.5 L545.8,190.4 L591.5,210.4 L683.0,240.3 L866.0,278.6" fill="none" stroke="#b91c1c" stroke-width="2.0" stroke-dasharray="5,3"/>
+<path d="M500.0,383.0 L522.9,386.3 L545.8,389.0 L591.5,393.3 L683.0,398.7 L866.0,404.4" fill="none" stroke="#0f766e" stroke-width="2.4"/>
+<path d="M500.0,403.7 L522.9,405.5 L545.8,406.9 L591.5,408.9 L683.0,411.3 L866.0,413.5" fill="none" stroke="#b45309" stroke-width="2.1"/>
+<circle cx="500.0" cy="164.8" r="3.4" fill="#1d4ed8"/>
+<circle cx="500.0" cy="383.0" r="3.2" fill="#0f766e"/>
+<circle cx="500.0" cy="403.7" r="3.0" fill="#b45309"/>
+<circle cx="522.9" cy="178.4" r="3.4" fill="#1d4ed8"/>
+<circle cx="522.9" cy="386.3" r="3.2" fill="#0f766e"/>
+<circle cx="522.9" cy="405.5" r="3.0" fill="#b45309"/>
+<circle cx="545.8" cy="190.3" r="3.4" fill="#1d4ed8"/>
+<circle cx="545.8" cy="389.0" r="3.2" fill="#0f766e"/>
+<circle cx="545.8" cy="406.9" r="3.0" fill="#b45309"/>
+<circle cx="591.5" cy="209.9" r="3.4" fill="#1d4ed8"/>
+<circle cx="591.5" cy="393.3" r="3.2" fill="#0f766e"/>
+<circle cx="591.5" cy="408.9" r="3.0" fill="#b45309"/>
+<circle cx="683.0" cy="239.0" r="3.4" fill="#1d4ed8"/>
+<circle cx="683.0" cy="398.7" r="3.2" fill="#0f766e"/>
+<circle cx="683.0" cy="411.3" r="3.0" fill="#b45309"/>
+<circle cx="866.0" cy="275.8" r="3.4" fill="#1d4ed8"/>
+<circle cx="866.0" cy="404.4" r="3.2" fill="#0f766e"/>
+<circle cx="866.0" cy="413.5" r="3.0" fill="#b45309"/>
+<rect x="650.0" y="114.0" width="202" height="42" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#e4e0d8"/>
+<text x="658.0" y="130.0" font-size="8.8" fill="#1f2933">Blue=d=1  Teal=d=2  Org=d=3</text>
+<text x="658.0" y="146.0" font-size="8.4" fill="#b91c1c">Dashed red = I_gauss(0:1) proxy</text>
+<text x="251.0" y="452.0" font-size="10.5" text-anchor="middle" fill="#52606d">Quartic coupling lambda</text>
+<text x="683.0" y="452.0" font-size="10.5" text-anchor="middle" fill="#52606d">Quartic coupling lambda</text>
+<text x="24" y="259.0" font-size="10.5" text-anchor="middle" fill="#52606d" transform="rotate(-90,24,259.0)">Single-site entropy S_1 (nats)</text>
+<text x="452" y="259.0" font-size="10.5" text-anchor="middle" fill="#52606d" transform="rotate(-90,452,259.0)">Mutual information I(0:d) (nats)</text>
+<text x="36" y="486" font-size="11" fill="#52606d">Source: rust/field-cut-area (multisite_phi4_ed.rs)  |  Matches MultiSiteAnharmonicCut.lean theorems 1-5</text>
+</svg>

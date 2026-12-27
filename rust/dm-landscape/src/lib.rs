@@ -9,6 +9,7 @@
 pub mod bullet_architectures;
 pub mod bullet_reckoning;
 pub mod highz_btfr;
+pub mod highz_per_galaxy;
 pub mod patch_alignment;
 pub mod patch_halo_3d;
 pub mod patch_merger_2048;
@@ -16,6 +17,7 @@ pub mod scaling_tournament;
 pub mod shell_lensing_2d;
 pub mod sparc_btfr_lelli2019;
 pub mod sparc_cv_ml;
+pub mod sparc_efe_udg;
 pub mod sparc_galaxy_radial;
 pub mod sparc_matched_controls;
 pub mod sparc_matched_sb;

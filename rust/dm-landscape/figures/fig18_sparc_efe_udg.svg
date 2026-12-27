@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="Georgia, 'Times New Roman', serif">
+<rect x="0" y="0" width="900" height="520" fill="#faf8f5"/>
+<text x="36" y="34" font-size="18" font-weight="bold" fill="#1f2933">External Field Effect: Real SPARC (Chae+2020, 153 Galaxies) &amp; 5 UDGs/dSphs</text>
+<text x="36" y="54" font-size="12" fill="#52606d">SPARC EFE: NEGATIVE TREND (CI crosses zero)  |  chi2 (5 primary): Newt=162.9, Iso=72.8, EFE=155.7</text>
+<rect x="66.0" y="102.0" width="366.0" height="318.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="66.0" y="93.0" font-size="12.5" font-weight="bold" fill="#1f2933">A. SPARC low-g RAR residual vs e_env quartile</text>
+<line x1="66.0" y1="410.1" x2="432.0" y2="410.1" stroke="#e4e7eb"/>
+<text x="60.0" y="413.3" font-size="8.8" text-anchor="end" fill="#52606d">-0.15</text>
+<line x1="66.0" y1="360.4" x2="432.0" y2="360.4" stroke="#e4e7eb"/>
+<text x="60.0" y="363.6" font-size="8.8" text-anchor="end" fill="#52606d">-0.10</text>
+<line x1="66.0" y1="310.7" x2="432.0" y2="310.7" stroke="#e4e7eb"/>
+<text x="60.0" y="313.9" font-size="8.8" text-anchor="end" fill="#52606d">-0.05</text>
+<line x1="66.0" y1="261.0" x2="432.0" y2="261.0" stroke="#9aa5b1" stroke-dasharray="4,3"/>
+<text x="60.0" y="264.2" font-size="8.8" text-anchor="end" fill="#52606d">+0.00</text>
+<line x1="66.0" y1="211.3" x2="432.0" y2="211.3" stroke="#e4e7eb"/>
+<text x="60.0" y="214.5" font-size="8.8" text-anchor="end" fill="#52606d">+0.05</text>
+<line x1="66.0" y1="161.6" x2="432.0" y2="161.6" stroke="#e4e7eb"/>
+<text x="60.0" y="164.8" font-size="8.8" text-anchor="end" fill="#52606d">+0.10</text>
+<line x1="66.0" y1="111.9" x2="432.0" y2="111.9" stroke="#e4e7eb"/>
+<text x="60.0" y="115.1" font-size="8.8" text-anchor="end" fill="#52606d">+0.15</text>
+<line x1="104.0" y1="270.2" x2="104.0" y2="237.2" stroke="#2b6cb0" stroke-width="2.0"/>
+<circle cx="104.0" cy="253.7" r="4.5" fill="#2b6cb0" stroke="#ffffff" stroke-width="1.0"/>
+<text x="114.0" y="434.0" font-size="8.4" text-anchor="middle" fill="#1f2933">Q1</text>
+<text x="114.0" y="445.0" font-size="7.6" text-anchor="middle" fill="#52606d">e=0.021</text>
+<line x1="194.0" y1="305.4" x2="194.0" y2="255.3" stroke="#2b6cb0" stroke-width="2.0"/>
+<circle cx="194.0" cy="280.4" r="4.5" fill="#2b6cb0" stroke="#ffffff" stroke-width="1.0"/>
+<text x="204.0" y="434.0" font-size="8.4" text-anchor="middle" fill="#1f2933">Q2</text>
+<text x="204.0" y="445.0" font-size="7.6" text-anchor="middle" fill="#52606d">e=0.031</text>
+<line x1="284.0" y1="232.5" x2="284.0" y2="187.2" stroke="#2b6cb0" stroke-width="2.0"/>
+<circle cx="284.0" cy="209.9" r="4.5" fill="#2b6cb0" stroke="#ffffff" stroke-width="1.0"/>
+<text x="294.0" y="434.0" font-size="8.4" text-anchor="middle" fill="#1f2933">Q3</text>
+<text x="294.0" y="445.0" font-size="7.6" text-anchor="middle" fill="#52606d">e=0.036</text>
+<line x1="374.0" y1="313.4" x2="374.0" y2="259.9" stroke="#2b6cb0" stroke-width="2.0"/>
+<circle cx="374.0" cy="286.6" r="4.5" fill="#2b6cb0" stroke="#ffffff" stroke-width="1.0"/>
+<text x="384.0" y="434.0" font-size="8.4" text-anchor="middle" fill="#1f2933">Q4</text>
+<text x="384.0" y="445.0" font-size="7.6" text-anchor="middle" fill="#52606d">e=0.044</text>
+<polyline points="104.0,253.7 194.0,280.4 284.0,209.9 374.0,286.6 " fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-opacity="0.75"/>
+<line x1="124.0" y1="264.3" x2="124.0" y2="224.6" stroke="#9b2c2c" stroke-width="2.0"/>
+<circle cx="124.0" cy="244.4" r="4.5" fill="#9b2c2c" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="214.0" y1="320.8" x2="214.0" y2="264.6" stroke="#9b2c2c" stroke-width="2.0"/>
+<circle cx="214.0" cy="292.7" r="4.5" fill="#9b2c2c" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="304.0" y1="232.3" x2="304.0" y2="174.4" stroke="#9b2c2c" stroke-width="2.0"/>
+<circle cx="304.0" cy="203.4" r="4.5" fill="#9b2c2c" stroke="#ffffff" stroke-width="1.0"/>
+<line x1="394.0" y1="350.6" x2="394.0" y2="273.0" stroke="#9b2c2c" stroke-width="2.0"/>
+<circle cx="394.0" cy="311.8" r="4.5" fill="#9b2c2c" stroke="#ffffff" stroke-width="1.0"/>
+<polyline points="124.0,244.4 214.0,292.7 304.0,203.4 394.0,311.8 " fill="none" stroke="#9b2c2c" stroke-width="1.8" stroke-opacity="0.75"/>
+<rect x="76.0" y="112.0" width="188" height="44" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#cbd2d9" stroke-width="0.8"/>
+<circle cx="86.0" cy="126.0" r="3.8" fill="#2b6cb0"/><text x="95.0" y="129.0" font-size="8.4" fill="#1f2933">g_bar &lt; 0.30 a_H(0)</text>
+<circle cx="86.0" cy="142.0" r="3.8" fill="#9b2c2c"/><text x="95.0" y="145.0" font-size="8.4" fill="#1f2933">g_bar &lt; 0.10 a_H(0) (deep)</text>
+<text x="249.0" y="460.0" font-size="9.8" text-anchor="middle" fill="#52606d">Chae+2020 e_env quartile (Q1 isolated -> Q4 strong)</text>
+<text x="19" y="261.0" font-size="10.0" text-anchor="middle" fill="#52606d" transform="rotate(-90,19,261.0)">Mean log10(g_obs / g_pred(a_H0))</text>
+<rect x="496.0" y="102.0" width="376.0" height="318.0" fill="#ffffff" stroke="#cbd2d9" stroke-width="1"/>
+<text x="496.0" y="93.0" font-size="12.5" font-weight="bold" fill="#1f2933">B. UDGs &amp; dSphs: sigma_obs vs Newt / Iso / EFE</text>
+<line x1="496.0" y1="420.0" x2="872.0" y2="420.0" stroke="#e4e7eb"/>
+<text x="490.0" y="423.2" font-size="8.8" text-anchor="end" fill="#52606d">0</text>
+<line x1="496.0" y1="344.3" x2="872.0" y2="344.3" stroke="#e4e7eb"/>
+<text x="490.0" y="347.5" font-size="8.8" text-anchor="end" fill="#52606d">10</text>
+<line x1="496.0" y1="268.6" x2="872.0" y2="268.6" stroke="#e4e7eb"/>
+<text x="490.0" y="271.8" font-size="8.8" text-anchor="end" fill="#52606d">20</text>
+<line x1="496.0" y1="192.9" x2="872.0" y2="192.9" stroke="#e4e7eb"/>
+<text x="490.0" y="196.1" font-size="8.8" text-anchor="end" fill="#52606d">30</text>
+<line x1="496.0" y1="117.1" x2="872.0" y2="117.1" stroke="#e4e7eb"/>
+<text x="490.0" y="120.3" font-size="8.8" text-anchor="end" fill="#52606d">40</text>
+<line x1="512.3" y1="376.1" x2="512.3" y2="335.2" stroke="#1f2933" stroke-width="2.2"/>
+<circle cx="512.3" cy="355.6" r="4.2" fill="#1f2933"/>
+<rect x="521.3" y="361.8" width="6" height="6" fill="#7b8794"/>
+<polygon points="533.3,260.4 529.3,268.4 537.3,268.4" fill="#9b2c2c"/>
+<circle cx="543.3" cy="317.6" r="4.2" fill="#2b6cb0" stroke="#ffffff" stroke-width="0.9"/>
+<text x="527.3" y="434.0" font-size="8.0" text-anchor="middle" fill="#1f2933">DF2(80)</text>
+<text x="527.3" y="445.0" font-size="7.2" text-anchor="middle" fill="#52606d">e=0.16</text>
+<line x1="575.0" y1="376.1" x2="575.0" y2="335.2" stroke="#1f2933" stroke-width="2.2"/>
+<circle cx="575.0" cy="355.6" r="4.2" fill="#1f2933"/>
+<rect x="584.0" y="359.0" width="6" height="6" fill="#7b8794"/>
+<polygon points="596.0,252.5 592.0,260.5 600.0,260.5" fill="#9b2c2c"/>
+<circle cx="606.0" cy="260.3" r="4.2" fill="#2b6cb0" stroke="#ffffff" stroke-width="0.9"/>
+<text x="590.0" y="434.0" font-size="8.0" text-anchor="middle" fill="#1f2933">DF2(22M)</text>
+<text x="590.0" y="445.0" font-size="7.2" text-anchor="middle" fill="#52606d">e=0.01</text>
+<line x1="637.7" y1="413.2" x2="637.7" y2="363.2" stroke="#1f2933" stroke-width="2.2"/>
+<circle cx="637.7" cy="388.2" r="4.2" fill="#1f2933"/>
+<rect x="646.7" y="361.6" width="6" height="6" fill="#7b8794"/>
+<polygon points="658.7,270.4 654.7,278.4 662.7,278.4" fill="#9b2c2c"/>
+<circle cx="668.7" cy="301.3" r="4.2" fill="#2b6cb0" stroke="#ffffff" stroke-width="0.9"/>
+<text x="652.7" y="434.0" font-size="8.0" text-anchor="middle" fill="#1f2933">DF4</text>
+<text x="652.7" y="445.0" font-size="7.2" text-anchor="middle" fill="#52606d">e=0.07</text>
+<line x1="700.3" y1="192.9" x2="700.3" y2="147.4" stroke="#1f2933" stroke-width="2.2"/>
+<circle cx="700.3" cy="170.1" r="4.2" fill="#1f2933"/>
+<rect x="709.3" y="368.3" width="6" height="6" fill="#7b8794"/>
+<polygon points="721.3,246.0 717.3,254.0 725.3,254.0" fill="#9b2c2c"/>
+<circle cx="731.3" cy="351.4" r="4.2" fill="#2b6cb0" stroke="#ffffff" stroke-width="0.9"/>
+<text x="715.3" y="434.0" font-size="8.0" text-anchor="middle" fill="#1f2933">DF44</text>
+<text x="715.3" y="445.0" font-size="7.2" text-anchor="middle" fill="#52606d">e=0.41</text>
+<line x1="763.0" y1="401.8" x2="763.0" y2="397.3" stroke="#1f2933" stroke-width="2.2"/>
+<circle cx="763.0" cy="399.6" r="4.2" fill="#1f2933"/>
+<rect x="772.0" y="414.1" width="6" height="6" fill="#7b8794"/>
+<polygon points="784.0,385.9 780.0,393.9 788.0,393.9" fill="#9b2c2c"/>
+<circle cx="794.0" cy="413.6" r="4.2" fill="#2b6cb0" stroke="#ffffff" stroke-width="0.9"/>
+<text x="778.0" y="434.0" font-size="8.0" text-anchor="middle" fill="#1f2933">CraII</text>
+<text x="778.0" y="445.0" font-size="7.2" text-anchor="middle" fill="#52606d">e=0.13</text>
+<line x1="825.7" y1="384.9" x2="825.7" y2="368.6" stroke="#1f2933" stroke-width="2.2"/>
+<circle cx="825.7" cy="376.8" r="4.2" fill="#1f2933"/>
+<rect x="834.7" y="414.0" width="6" height="6" fill="#7b8794"/>
+<polygon points="846.7,376.8 842.7,384.8 850.7,384.8" fill="#9b2c2c"/>
+<circle cx="856.7" cy="413.1" r="4.2" fill="#2b6cb0" stroke="#ffffff" stroke-width="0.9"/>
+<text x="840.7" y="434.0" font-size="8.0" text-anchor="middle" fill="#1f2933">AntII</text>
+<text x="840.7" y="445.0" font-size="7.2" text-anchor="middle" fill="#52606d">e=0.11</text>
+<rect x="504.0" y="110.0" width="212" height="22" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="512.0" y="124.0" font-size="8.0" fill="#1f2933">Blk=obs  Grey=Newt  Red=Iso  Blue=EFE</text>
+<text x="466" y="261.0" font-size="10.0" text-anchor="middle" fill="#52606d" transform="rotate(-90,466,261.0)">LOS velocity dispersion (km/s)</text>
+<text x="36" y="502" font-size="10.5" fill="#52606d">Chae+2020 (arXiv:2009.11525) Eq. 5 AQUAL EFE + Table 2; UDGs from Danieli+19, van Dokkum+19, Shen+21, Caldwell+17, Torrealba+19. See RESULTS.md §18.</text>
+</svg>

@@ -1,10 +1,10 @@
 //! Parallel CLI runner for the `dm-landscape` multi-architecture discovery engine.
 
 use dm_landscape::{
-    bullet_architectures, bullet_reckoning, highz_btfr, json_escape, patch_alignment, patch_halo_3d,
-    patch_merger_2048, scaling_tournament, shell_lensing_2d, sparc_btfr_lelli2019, sparc_cv_ml,
-    sparc_galaxy_radial, sparc_matched_controls, sparc_matched_sb, sparc_rar_full, sparc_real_test,
-    sparc_sb_profile, svg_plots, transient_dim,
+    bullet_architectures, bullet_reckoning, highz_btfr, highz_per_galaxy, json_escape,
+    patch_alignment, patch_halo_3d, patch_merger_2048, scaling_tournament, shell_lensing_2d,
+    sparc_btfr_lelli2019, sparc_cv_ml, sparc_efe_udg, sparc_galaxy_radial, sparc_matched_controls,
+    sparc_matched_sb, sparc_rar_full, sparc_real_test, sparc_sb_profile, svg_plots, transient_dim,
 };
 use std::env;
 use std::fmt::Write;
@@ -31,6 +31,8 @@ fn build_json(
     ctrl: &sparc_matched_controls::SparcControlsReport,
     br: &bullet_reckoning::BulletReckoningReport,
     hz: &highz_btfr::HighzBtfrReport,
+    efe: &sparc_efe_udg::SparcEfeUdgReport,
+    hzp: &highz_per_galaxy::HighzPerGalaxyReport,
 ) -> String {
     let mut s = String::with_capacity(32_768);
     s.push_str("{\n  \"suite\": \"dm-landscape\",\n");
@@ -195,6 +197,39 @@ fn build_json(
         let comma = if i + 1 == hz.median_disks.len() { "" } else { "," };
         let _ = writeln!(s, "      {{\"z\": {:.1}, \"n\": {}, \"log_mbar\": {:.2}, \"r_e_kpc\": {:.1}, \"r_eval_kpc\": {:.2}, \"g_bar_si\": {:.3e}, \"v_obs\": {:.1}, \"v_ahz\": {:.1}, \"v_ah0\": {:.1}}}{comma}", m.z, m.n_gal, m.log_mbar, m.r_e_kpc, m.r_eval_kpc, m.g_bar_si, m.v_obs_kms, m.v_ahz_kms, m.v_ah0_kms);
     }
+    s.push_str("    ]\n  },\n  \"sparc_efe_udg\": {\n");
+    let _ = writeln!(s, "    \"source\": \"{}\", \"n_chae_matched\": {}, \"n_chae_total\": {}, \"sparc_efe_verdict\": \"{}\", \"udg_verdict\": \"{}\",", json_escape(&efe.source_label), efe.n_chae_matched, efe.n_chae_total, json_escape(efe.sparc_efe_verdict), json_escape(efe.udg_verdict));
+    s.push_str("    \"env_windows\": [\n");
+    for (i, w) in efe.env_windows.iter().enumerate() {
+        let comma = if i + 1 == efe.env_windows.len() { "" } else { "," };
+        let _ = writeln!(s, "      {{\"label\": \"{}\", \"n_gal\": {}, \"n_pts\": {}, \"delta_hi_minus_lo\": {:.5}, \"se\": {:.5}, \"z\": {:.2}, \"ci_low\": {:.5}, \"ci_high\": {:.5}, \"crosses_zero\": {}, \"efe_sign_match\": {}}}{comma}", json_escape(&w.label), w.n_gal, w.n_pts, w.delta_hi_minus_lo, w.se_delta, w.z_score, w.ci_low, w.ci_high, w.crosses_zero, w.efe_sign_match);
+    }
+    s.push_str("    ],\n    \"fd_strata\": [\n");
+    for (i, f) in efe.fd_strata.iter().enumerate() {
+        let comma = if i + 1 == efe.fd_strata.len() { "" } else { "," };
+        let _ = writeln!(s, "      {{\"label\": \"{}\", \"n_hsb_gal\": {}, \"n_lsb_gal\": {}, \"mean_e_env\": {:.4}, \"delta\": {:.5}, \"se\": {:.5}, \"z\": {:.2}, \"ci_low\": {:.5}, \"ci_high\": {:.5}, \"crosses_zero\": {}}}{comma}", json_escape(&f.label), f.n_hsb_gal, f.n_lsb_gal, f.mean_e_env, f.delta_dex, f.se_dex, f.z_score, f.ci_low, f.ci_high, f.crosses_zero);
+    }
+    s.push_str("    ],\n    \"ext_ols\": {\n");
+    let _ = writeln!(s, "      \"n_gal\": {}, \"r2\": {:.4}, \"is_hsb\": {:.5}, \"is_hsb_z\": {:.2}, \"q1\": {:.5}, \"q1_z\": {:.2}, \"fd1\": {:.5}, \"fd1_z\": {:.2}, \"fd4_uma\": {:.5}, \"fd4_uma_z\": {:.2}, \"log_eenv\": {:.5}, \"log_eenv_z\": {:.2}", efe.ext_ols.n_gal, efe.ext_ols.r2, efe.ext_ols.beta[1], efe.ext_ols.z[1], efe.ext_ols.beta[4], efe.ext_ols.z[4], efe.ext_ols.beta[5], efe.ext_ols.z[5], efe.ext_ols.beta[6], efe.ext_ols.z[6], efe.ext_ols.beta[7], efe.ext_ols.z[7]);
+    s.push_str("    },\n    \"udgs\": [\n");
+    for (i, u) in efe.udg_rows.iter().enumerate() {
+        let comma = if i + 1 == efe.udg_rows.len() { "" } else { "," };
+        let _ = writeln!(s, "      {{\"name\": \"{}\", \"ref\": \"{}\", \"is_primary\": {}, \"sigma_obs\": {:.2}, \"e_sigma\": {:.2}, \"e_ext\": {:.3}, \"s_newt\": {:.2}, \"s_iso\": {:.2}, \"s_efe\": {:.2}, \"z_newt\": {:.2}, \"z_iso\": {:.2}, \"z_efe\": {:.2}}}{comma}", json_escape(u.name), u.ref_id, u.is_primary, u.sigma_obs, u.e_sigma_sym, u.e_ext_ah0, u.sigma_newt, u.sigma_iso, u.sigma_efe, u.z_newt, u.z_iso, u.z_efe);
+    }
+    let _ = writeln!(s, "    ],\n    \"chi2_newt\": {:.2}, \"chi2_iso\": {:.2}, \"chi2_efe\": {:.2}, \"n_primary_udg\": {}", efe.chi2_newt, efe.chi2_iso, efe.chi2_efe, efe.n_primary_udg);
+    s.push_str("  },\n  \"highz_per_galaxy\": {\n");
+    let _ = writeln!(s, "    \"n_edt\": {}, \"n_alma\": {}, \"a_h0\": {:.4e}, \"a_lambda\": {:.4e}, \"verdict\": \"{}\",", hzp.n_edt, hzp.n_alma, hzp.a_h0, hzp.a_lambda, json_escape(hzp.verdict));
+    let _ = writeln!(s, "    \"med_ratio_z09_star\": {:.4}, \"med_ratio_z09_gas\": {:.4}, \"med_ratio_z45\": {:.4}, \"pred_ratio_z09\": {:.4}, \"pred_ratio_z45\": {:.4},", hzp.med_ratio_z09_star, hzp.med_ratio_z09_gas, hzp.med_ratio_z45, hzp.pred_ratio_z09, hzp.pred_ratio_z45);
+    s.push_str("    \"floor_stats\": [\n");
+    for (i, st) in hzp.floor_stats.iter().enumerate() {
+        let comma = if i + 1 == hzp.floor_stats.len() { "" } else { "," };
+        let _ = writeln!(s, "      {{\"sample\": \"{}\", \"model\": \"{}\", \"n\": {}, \"mean_dlog_v\": {:.4}, \"rms_dlog_v\": {:.4}, \"chi2_dof\": {:.2}, \"viol_1sig\": {}, \"viol_2sig\": {}}}{comma}", json_escape(st.sample_label), json_escape(st.model_name), st.n_gal, st.mean_dlog_v, st.rms_dlog_v, st.chi2_dof, st.n_viol_1sig, st.n_viol_2sig);
+    }
+    s.push_str("    ],\n    \"alma_disks\": [\n");
+    for (i, d) in hzp.alma_rows.iter().enumerate() {
+        let comma = if i + 1 == hzp.alma_rows.len() { "" } else { "," };
+        let _ = writeln!(s, "      {{\"name\": \"{}\", \"z\": {:.2}, \"log_mbar\": {:.2}, \"r_bar_kpc\": {:.2}, \"v_obs\": {:.1}, \"vf_ahz\": {:.1}, \"vf_ah0\": {:.1}, \"vf_alam\": {:.1}, \"g_over_ahz_22\": {:.2}, \"v_newt_22\": {:.1}, \"v_rar_ahz_22\": {:.1}, \"v_rar_ah0_22\": {:.1}, \"viol_ahz_sigma\": {:.2}, \"baryon_dom\": {}}}{comma}", d.name, d.z, d.log_mbar, d.r_bar_kpc, d.v_obs, d.v_floor_ahz, d.v_floor_ah0, d.v_floor_alam, d.g_bar_over_ahz_22, d.v_newt_22, d.v_rar_ahz_22, d.v_rar_ah0_22, d.viol_ahz_sigma, d.baryon_dominated);
+    }
     s.push_str("    ]\n  }\n}\n");
     s
 }
@@ -218,6 +253,8 @@ fn build_results_md(
     ctrl: &sparc_matched_controls::SparcControlsReport,
     br: &bullet_reckoning::BulletReckoningReport,
     hz: &highz_btfr::HighzBtfrReport,
+    efe: &sparc_efe_udg::SparcEfeUdgReport,
+    hzp: &highz_per_galaxy::HighzPerGalaxyReport,
 ) -> String {
     let mut s = String::with_capacity(16_384);
     s.push_str("# `dm-landscape` — Multi-Architecture Discovery Results\n\n");
@@ -428,6 +465,61 @@ fn build_results_md(
     s.push_str("- `figures/fig15_sparc_sb_controls.svg`\n");
     s.push_str("- `figures/fig16_bullet_reckoning.svg`\n");
     s.push_str("- `figures/fig17_highz_btfr.svg`\n");
+    s.push_str("\n## 18. Real SPARC External Field Effect (Chae+ 2020), `f_D` Decomposition & 5 UDGs/dSphs (Pass 41)\n\n");
+    let _ = writeln!(s, "- Source: **{}** (`{}/{}` exact SPARC name matches; Chae+ 2020 Eq. 5 analytic AQUAL EFE).", efe.source_label, efe.n_chae_matched, efe.n_chae_total);
+    let _ = writeln!(s, "- SPARC EFE verdict: **{}**", efe.sparc_efe_verdict);
+    let _ = writeln!(s, "- UDG/dSph verdict: **{}** (`chi2` over {} primary systems: Newt **`{:.1}`**, Isolated `a_H(0)` **`{:.1}`**, EFE `a_H(0)` **`{:.1}`**)\n", efe.udg_verdict, efe.n_primary_udg, efe.chi2_newt, efe.chi2_iso, efe.chi2_efe);
+    if !efe.env_windows.is_empty() {
+        s.push_str("| Window | `n_gal` (`n_pts`) | `Δ(Q4−Q1)` (dex) | `z` | 95% CI | EFE sign? |\n|---|---:|---:|---:|---|---|\n");
+        for w in &efe.env_windows {
+            let _ = writeln!(s, "| {} | {} ({}) | `{:+.5}` | `{:+.2}` | `[{:+.5}, {:+.5}]` | `{}` |", w.label, w.n_gal, w.n_pts, w.delta_hi_minus_lo, w.z_score, w.ci_low, w.ci_high, w.efe_sign_match);
+        }
+        s.push('\n');
+        for w in &efe.env_windows {
+            let _ = writeln!(s, "**{} quartiles:**", w.label);
+            s.push_str("| Quartile | `e_env` range (mean) | `n_gal` (`n_pts`) | mean resid (dex) | SE | RMS |\n|---|---|---:|---:|---:|---:|\n");
+            for q in &w.quartiles {
+                let _ = writeln!(s, "| {} | `{:.3}–{:.3}` (`{:.3}`) | {} ({}) | `{:+.5}` | `{:.5}` | `{:.4}` |", q.label, q.e_min, q.e_max, q.e_mean, q.n_gal, q.n_pts, q.mean_resid_dex, q.se_dex, q.rms_dex);
+            }
+            s.push('\n');
+        }
+    }
+    if !efe.fd_strata.is_empty() {
+        s.push_str("### Pass 37 `f_D` Decomposition inside W2 (`0.03–0.30 a_H(0)`)\n\n");
+        s.push_str("| Stratum | HSB/LSB gal (pts) | mean `e_env` | `Δ(HSB−LSB)` (dex) | `z` | 95% CI | crosses 0? |\n|---|---|---:|---:|---:|---|---|\n");
+        for f in &efe.fd_strata {
+            let _ = writeln!(s, "| {} | {}/{} ({}/{}) | `{:.4}` | `{:+.5}` | `{:+.2}` | `[{:+.5}, {:+.5}]` | `{}` |", f.label, f.n_hsb_gal, f.n_lsb_gal, f.n_hsb_pts, f.n_lsb_pts, f.mean_e_env, f.delta_dex, f.z_score, f.ci_low, f.ci_high, f.crosses_zero);
+        }
+        let _ = writeln!(s, "\n### Extended Per-Galaxy OLS (`n = {}`, `R² = {:.4}`)\n", efe.ext_ols.n_gal, efe.ext_ols.r2);
+        s.push_str("| Predictor | `β` | SE | `z` |\n|---|---:|---:|---:|\n");
+        for i in 0..8 {
+            let _ = writeln!(s, "| `{}` | `{:+.5}` | `{:.5}` | `{:+.2}` |", efe.ext_ols.names[i], efe.ext_ols.beta[i], efe.ext_ols.se[i], efe.ext_ols.z[i]);
+        }
+        s.push('\n');
+    }
+    s.push_str("### 5 Real UDGs & Diffuse Dwarfs (Prediction 3, Wolf 2010 Estimator)\n\n");
+    s.push_str("| System (ref) | `e_ext` | `σ_obs` (km/s) | Newt (`z`) | Isolated `a_H(0)` (`z`) | EFE `a_H(0)` (`z`) | M/L `[0.5–1.5×]` |\n|---|---:|---:|---:|---:|---:|---|\n");
+    for u in &efe.udg_rows {
+        let tag = if u.is_primary { "" } else { " *(alt host)*" };
+        let _ = writeln!(s, "| {}{} (`{}`) | `{:.3}` | `{:.2} ± {:.2}` | `{:.2}` (`{:+.1}σ`) | `{:.2}` (`{:+.1}σ`) | `{:.2}` (`{:+.1}σ`) | `{:.2}–{:.2}` |", u.name, tag, u.ref_id, u.e_ext_ah0, u.sigma_obs, u.e_sigma_sym, u.sigma_newt, u.z_newt, u.sigma_iso, u.z_iso, u.sigma_efe, u.z_efe, u.sigma_efe_ml_lo, u.sigma_efe_ml_hi);
+    }
+    s.push_str("\n- `figures/fig18_sparc_efe_udg.svg`\n");
+    s.push_str("\n## 19. Per-Galaxy High-Redshift Rotation Curves (`z = 0.81–4.77`, `n = 25`, Pass 42)\n\n");
+    let _ = writeln!(s, "- Primary sources: Di Teodoro+ 2016 (`arXiv:1602.04942`, `n = {}` at `z ~ 0.9`), Rizzo+ 2020/2021 (`arXiv:2009.01251`, `2102.05671`, `n = 6`), Lelli+ 2021 (`arXiv:2102.05957`, `ALESS 073.1`).", hzp.n_edt);
+    let _ = writeln!(s, "- Accelerations (Planck 2018): `a_H(0) = {:.3e}`, `a_Lambda = {:.3e}`, predicted `V/V(z=0)` at `z=0.9`: **`{:.3}×`** vs obs med `{:.3}×` (`M*`) / `{:.3}×` (`+0.55 M*` gas); at `z=4.5`: **`{:.3}×`** vs obs med `{:.3}×`.", hzp.a_h0, hzp.a_lambda, hzp.pred_ratio_z09, hzp.med_ratio_z09_star, hzp.med_ratio_z09_gas, hzp.pred_ratio_z45, hzp.med_ratio_z45);
+    let _ = writeln!(s, "- Verdict: **{}**\n", hzp.verdict);
+    s.push_str("### Asymptotic BTFR Floor Test (`V_floor = (G M_bar a)^{1/4}`)\n\n");
+    s.push_str("| Sample | Model | `n` | mean `Δ log10 V` | RMS (dex) | `χ²/dof` | `>1σ` below | `>2σ` below |\n|---|---|---:|---:|---:|---:|---:|---:|\n");
+    for st in &hzp.floor_stats {
+        let _ = writeln!(s, "| {} | `{}` | {} | `{:+.4}` | `{:.4}` | `{:.2}` | {} | {} |", st.sample_label, st.model_name, st.n_gal, st.mean_dlog_v, st.rms_dlog_v, st.chi2_dof, st.n_viol_1sig, st.n_viol_2sig);
+    }
+    s.push_str("\n### Finite-Radius Compact-Disk RAR Test (`z = 4.23–4.77`, `R = 2.2 R_bar`)\n\n");
+    s.push_str("| Galaxy | `z` | `log M_bar` | `R_bar` | `V_obs` | `V_fl(aHz)` | `V_fl(aH0)` | `V_fl(aL)` | `g/a_H(z)` | `V_Newt` | `V_RAR(aHz)` | `V_RAR(aH0)` | `z_fl` | Regime |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|\n");
+    for d in &hzp.alma_rows {
+        let reg = if d.baryon_dominated { "baryon-dom" } else { "low-g test" };
+        let _ = writeln!(s, "| {} | `{:.2}` | `{:.2}` | `{:.2}` | `{:.0}±{:.0}` | `{:.0}` | `{:.0}` | `{:.0}` | `{:.2}` | `{:.0}` | `{:.0}` | `{:.0}` | `{:+.1}σ` | {} |", d.name, d.z, d.log_mbar, d.r_bar_kpc, d.v_obs, d.e_v_sym, d.v_floor_ahz, d.v_floor_ah0, d.v_floor_alam, d.g_bar_over_ahz_22, d.v_newt_22, d.v_rar_ahz_22, d.v_rar_ah0_22, d.viol_ahz_sigma, reg);
+    }
+    s.push_str("\n- `figures/fig19_highz_per_galaxy.svg`\n");
     s
 }
 
@@ -438,6 +530,7 @@ fn main() -> std::io::Result<()> {
     let mut mass_models: Option<PathBuf> = None;
     let mut btfr_2019: Option<PathBuf> = None;
     let mut highz_table: Option<PathBuf> = None;
+    let mut chae_tsv: Option<PathBuf> = None;
     let mut i = 1usize;
     while i < args.len() {
         if args[i] == "--out-dir" && i + 1 < args.len() {
@@ -454,6 +547,9 @@ fn main() -> std::io::Result<()> {
             i += 2;
         } else if args[i] == "--highz-table" && i + 1 < args.len() {
             highz_table = Some(PathBuf::from(&args[i + 1]));
+            i += 2;
+        } else if args[i] == "--chae-tsv" && i + 1 < args.len() {
+            chae_tsv = Some(PathBuf::from(&args[i + 1]));
             i += 2;
         } else {
             i += 1;
@@ -500,8 +596,12 @@ fn main() -> std::io::Result<()> {
     let br = bullet_reckoning::run();
     // Pass 39: High-redshift BTFR & median-disk test (Ubler+ 2017 published summary).
     let hz = highz_btfr::run(highz_table.as_deref());
+    // Pass 41: Real SPARC EFE (Chae+ 2020), f_D decomposition & 5 real UDGs/dSphs.
+    let efe = sparc_efe_udg::run(sparc_mrt.as_deref(), mass_models.as_deref(), chae_tsv.as_deref());
+    // Pass 42: Real per-galaxy high-z BTFR & compact-disk test (n=25, z=0.81-4.77).
+    let hzp = highz_per_galaxy::run();
 
-    println!("=== dm-landscape discovery engine (Pass 39) ===");
+    println!("=== dm-landscape discovery engine (Pass 42) ===");
     println!("RAR ({}, n={}): a_H(0)={:.4} dex | 1p g_dag={:.3e} ({:.4} dex) | 2p f_bulk={:.2} ({:.4} dex) | lin={:.4} dex", rar.source_label, rar.n_points_kept, rar.models[0].rms_dex, rar.best_g_dag_si, rar.models[1].rms_dex, rar.best_f_bulk, rar.models[2].rms_dex, rar.models[3].rms_dex);
     println!("LOO-CV ({} gal, {} pts): a_H(0)={:.5} | 1p={:.5} | 2p={:.5} | paired dRMS={:.5} [{:.5}, {:.5}] crosses0={}", cv.n_galaxies, cv.n_points, cv.loocv_rms_ah0, cv.loocv_rms_1p, cv.loocv_rms_2p, cv.paired_delta_mean, cv.paired_ci_low, cv.paired_ci_high, cv.ci_crosses_zero);
     println!("BTFR 2019 ({}): Vf beta={:.3}+/-{:.3} (D={:.3}+/-{:.3}, RMS={:.3}) | V2exp D={:.3}", b19.source_label, b19.fits[0].beta_orth, b19.fits[0].beta_orth_err, b19.fits[0].d_eff, b19.fits[0].d_eff_err, b19.fits[0].rms_orth_dex, b19.fits[3].d_eff);
@@ -512,14 +612,16 @@ fn main() -> std::io::Result<()> {
     println!("CONTROLS: raw_d={:+.5} (shift={:+.3} dex) | finebin={:+.5} (z={:+.2}, {}, shift={:+.3}) | OLS={:+.5} (z={:+.2}, R2={:.3}) | Q1+Inc45={:+.5} ({}) | fD>=2={:+.5} ({}) | M/L 0.3/0.5/0.7: {:+.4}/{:+.4}/{:+.4}", ctrl.raw_w2_delta, ctrl.raw_w2_gbar_shift, ctrl.fine_bin_w2.delta_dex, ctrl.fine_bin_w2.z_score, ctrl.fine_bin_w2.verdict, ctrl.fine_bin_w2.resid_gbar_shift, ctrl.ols.beta[1], ctrl.ols.z[1], ctrl.ols.r2, ctrl.clean_q1_inc45.delta_dex, ctrl.clean_q1_inc45.verdict, ctrl.direct_dist_fd2.delta_dex, ctrl.direct_dist_fd2.verdict, ctrl.ml_sweep[0].delta_dex, ctrl.ml_sweep[1].delta_dex, ctrl.ml_sweep[2].delta_dex);
     println!("BULLET (z={:.3}, a_H(z)={:.3e}): core ratio={:.2}x-{:.2}x | ACS MOND={:.2}x | 0-param passes all 4@1sigma={}", br.z, br.a_hz_si, br.core_ratio_min, br.core_ratio_max, br.acs_mond_ratio, br.zero_param_passes_all_4_1sigma);
     println!("HIGH-Z ({}): z=0.9 obs={:+.2} vs aHz={:+.3} / aH0=0 | z=2.3 obs={:+.2} vs aHz={:+.3} / aH0=0 | {}", if hz.is_published_summary { "Ubler+17 summary" } else { "per-gal" }, hz.zero_points[0].obs_btfr, hz.zero_points[0].pred_ahz, hz.zero_points[1].obs_btfr, hz.zero_points[1].pred_ahz, hz.verdict);
+    println!("EFE-UDG (matched={}/{}): SPARC={} | chi2(5) Newt={:.1} Iso={:.1} EFE={:.1} | {}", efe.n_chae_matched, efe.n_chae_total, efe.sparc_efe_verdict, efe.chi2_newt, efe.chi2_iso, efe.chi2_efe, efe.udg_verdict);
+    println!("HIGHZ-25 (n=18+7): z0.9 med={:.3}x (gas={:.3}x, pred={:.3}x) | z4.5 med={:.3}x (pred={:.3}x) | {}", hzp.med_ratio_z09_star, hzp.med_ratio_z09_gas, hzp.pred_ratio_z09, hzp.med_ratio_z45, hzp.pred_ratio_z45, hzp.verdict);
     println!("2048-patch merger kick: inner tau_1/2={} steps, outer tau_1/2={} steps", pm.tau_half_inner_steps, pm.tau_half_outer_steps);
 
     if let Some(dir) = out_dir {
         let base = Path::new(&dir);
         let figs = base.join("figures");
         fs::create_dir_all(&figs)?;
-        fs::write(base.join("results.json"), build_json(&td, &sc, &ba, &pa, &sp, &sl, &ph, &rar, &pm, &cv, &b19, &sbm, &gr, &msb, &ctrl, &br, &hz))?;
-        fs::write(base.join("RESULTS.md"), build_results_md(&td, &sc, &ba, &pa, &sp, &sl, &ph, &rar, &pm, &cv, &b19, &sbm, &gr, &msb, &ctrl, &br, &hz))?;
+        fs::write(base.join("results.json"), build_json(&td, &sc, &ba, &pa, &sp, &sl, &ph, &rar, &pm, &cv, &b19, &sbm, &gr, &msb, &ctrl, &br, &hz, &efe, &hzp))?;
+        fs::write(base.join("RESULTS.md"), build_results_md(&td, &sc, &ba, &pa, &sp, &sl, &ph, &rar, &pm, &cv, &b19, &sbm, &gr, &msb, &ctrl, &br, &hz, &efe, &hzp))?;
         svg_plots::write_fig1_transient_dim(&figs.join("fig1_transient_dimension_primes.svg"), &td)?;
         svg_plots::write_fig2_scaling(&figs.join("fig2_scaling_law_tournament.svg"), &sc)?;
         svg_plots::write_fig3_bullet_archs(&figs.join("fig3_bullet_cluster_architectures.svg"), &ba)?;
@@ -537,7 +639,9 @@ fn main() -> std::io::Result<()> {
         svg_plots::write_fig15_sparc_sb_controls(&figs.join("fig15_sparc_sb_controls.svg"), &ctrl)?;
         svg_plots::write_fig16_bullet_reckoning(&figs.join("fig16_bullet_reckoning.svg"), &br)?;
         svg_plots::write_fig17_highz_btfr(&figs.join("fig17_highz_btfr.svg"), &hz)?;
-        println!("Wrote results.json, RESULTS.md, and 17 SVGs to {dir}");
+        svg_plots::write_fig18_sparc_efe_udg(&figs.join("fig18_sparc_efe_udg.svg"), &efe)?;
+        svg_plots::write_fig19_highz_per_galaxy(&figs.join("fig19_highz_per_galaxy.svg"), &hzp)?;
+        println!("Wrote results.json, RESULTS.md, and 19 SVGs to {dir}");
     }
 
     Ok(())

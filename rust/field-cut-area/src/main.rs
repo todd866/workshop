@@ -8,10 +8,12 @@ use field_cut_area::continuum_3d_mutual::run_3d_continuum_experiment;
 use field_cut_area::dim_cut_scaling::run_dim_cut_experiment;
 use field_cut_area::exact_phi4_ed::run_exact_phi4_experiment;
 use field_cut_area::modular_vacuum::run_modular_vacuum_experiment;
+use field_cut_area::multisite_phi4_ed::run_multisite_phi4_experiment;
 use field_cut_area::srednicki_sphere::run_srednicki_experiment;
 use field_cut_area::svg_plots::{
     render_fig1_srednicki, render_fig2_vacuum, render_fig3_dim_cut, render_fig4_uv_continuum,
     render_fig5_3d_continuum, render_fig6_phi4_hartree, render_fig7_exact_phi4,
+    render_fig8_multisite_phi4,
 };
 use field_cut_area::uv_continuum_limit::run_uv_continuum_experiment;
 
@@ -32,7 +34,7 @@ fn main() {
     let fig_dir = out_dir.join("figures");
     fs::create_dir_all(&fig_dir).expect("create figures dir");
 
-    let (sred, vac, dimc, uvc, c3d, p4, ed4) = std::thread::scope(|s| {
+    let (sred, vac, dimc, uvc, c3d, p4, ed4, ms4) = std::thread::scope(|s| {
         let h1 = s.spawn(run_srednicki_experiment);
         let h2 = s.spawn(run_modular_vacuum_experiment);
         let h3 = s.spawn(run_dim_cut_experiment);
@@ -40,6 +42,7 @@ fn main() {
         let h5 = s.spawn(run_3d_continuum_experiment);
         let h6 = s.spawn(run_phi4_hartree_experiment);
         let h7 = s.spawn(run_exact_phi4_experiment);
+        let h8 = s.spawn(run_multisite_phi4_experiment);
         (
             h1.join().expect("srednicki thread"),
             h2.join().expect("modular_vacuum thread"),
@@ -48,6 +51,7 @@ fn main() {
             h5.join().expect("continuum_3d thread"),
             h6.join().expect("phi4_hartree thread"),
             h7.join().expect("exact_phi4 thread"),
+            h8.join().expect("multisite_phi4 thread"),
         )
     });
 
@@ -58,6 +62,7 @@ fn main() {
     fs::write(fig_dir.join("fig5_3d_continuum_shell_cut.svg"), render_fig5_3d_continuum(&c3d)).expect("write fig5");
     fs::write(fig_dir.join("fig6_interacting_phi4_cut.svg"), render_fig6_phi4_hartree(&p4)).expect("write fig6");
     fs::write(fig_dir.join("fig7_exact_nongaussian_cut.svg"), render_fig7_exact_phi4(&ed4)).expect("write fig7");
+    fs::write(fig_dir.join("fig8_multisite_nongaussian_cut.svg"), render_fig8_multisite_phi4(&ms4)).expect("write fig8");
 
     let sred_pts: Vec<String> = sred
         .points
@@ -141,6 +146,18 @@ fn main() {
             )
         })
         .collect();
+    let ms_fmt = |rows: &[field_cut_area::multisite_phi4_ed::MultiSiteRow]| -> String {
+        rows.iter()
+            .map(|r| {
+                let d3 = r.mi_d3_exact.map(|v| format!("{v:.6}")).unwrap_or_else(|| "null".to_string());
+                format!(
+                    "{{\"n\":{},\"d_loc\":{},\"dim\":{},\"lambda\":{:.2},\"e0\":{:.6},\"res\":{:.2e},\"s1_exact\":{:.6},\"s1_gauss\":{:.6},\"s1_hf\":{:.6},\"mi1_exact\":{:.6},\"mi1_gauss\":{:.6},\"mi1_hf\":{:.6},\"mi2_exact\":{:.6},\"mi3_exact\":{},\"k4\":{:.6}}}",
+                    r.n_sites, r.d_loc, r.hilbert_dim, r.lambda, r.e0, r.residual, r.s1_exact, r.s1_gauss, r.s1_hf, r.mi_d1_exact, r.mi_d1_gauss, r.mi_d1_hf, r.mi_d2_exact, d3, r.excess_kurtosis
+                )
+            })
+            .collect::<Vec<_>>()
+            .join(",")
+    };
 
     let json = format!(
         "{{\n\
@@ -200,6 +217,13 @@ fn main() {
     \"local_dim\": {},\n\
     \"hilbert_dim\": {},\n\
     \"rows\": [{}]\n\
+  }},\n\
+  \"multisite_phi4\": {{\n\
+    \"omega\": {:.2},\n\
+    \"coupling_g\": {:.2},\n\
+    \"max_residual\": {:.2e},\n\
+    \"rows_n4\": [{}],\n\
+    \"rows_n6\": [{}]\n\
   }}\n\
 }}\n",
         sred.n_shells, sred.l_max, sred.min_symplectic_eig, sred.c_area, sred.c_area_intercept,
@@ -209,7 +233,8 @@ fn main() {
         uvc.m_phys, uvc.t_shift, uvc.sa_growth, uvc.mi_rel_drift_pct, uvc.rel_ent_drift_pct, uv_pts.join(","),
         c3d.m_phys, c3d.t_phys, c3d.sa_ratio_max_to_min, c3d.mi_drift_24_to_40_pct, c3d.rel_ent_drift_24_to_40_pct, c3d_pts.join(","),
         p4.m0, p4.n_1d, p4.n_3d, p4.l_max_3d, p4_1d.join(","), p4_3d.join(","),
-        ed4.omega, ed4.coupling_g, ed4.local_dim, ed4.hilbert_dim, ed4_rows.join(",")
+        ed4.omega, ed4.coupling_g, ed4.local_dim, ed4.hilbert_dim, ed4_rows.join(","),
+        ms4.omega, ms4.coupling_g, ms4.max_residual, ms_fmt(&ms4.rows_n4), ms_fmt(&ms4.rows_n6)
     );
     fs::write(out_dir.join("results.json"), json).expect("write results.json");
 
@@ -265,13 +290,25 @@ fn main() {
     for r in &ed4.rows {
         md.push_str(&format!("| {:.2} | {:.4} | {:.4} | {:.4} | {:.4} | {:.4} | {:.4} | {:.4} | {:.4} |\n", r.lambda, r.e0, r.gap, r.s_exact, r.s_gauss, r.s_hf, r.ext_gap, r.purity, r.excess_kurtosis));
     }
+    md.push_str(&format!("\n## 8. Multi-Site Non-Gaussian Periodic `λ φ⁴` Chains (`N = 4, 6`, max res `{:.2e}`, Pass 43)\n\n", ms4.max_residual));
+    for (label, rows) in [("`N = 4` (`d_loc = 5`, `dim = 625`)", &ms4.rows_n4), ("`N = 6` (`d_loc = 5`, `dim = 15,625`)", &ms4.rows_n6)] {
+        md.push_str(&format!("### {label}\n\n"));
+        md.push_str("| `λ` | `E_0` | res | `S₁(HF)` | `S₁(ex)` | `S₁(G)` | `I(0:1)` ex | `I(0:1)` G | `I(0:2)` ex | `I(0:3)` ex | `κ₄` |\n|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|\n");
+        for r in rows {
+            let i3 = r.mi_d3_exact.map(|v| format!("{v:.4}")).unwrap_or_else(|| "—".to_string());
+            md.push_str(&format!("| {:.1} | {:.4} | {:.1e} | {:.4} | {:.4} | {:.4} | {:.4} | {:.4} | {:.4} | {} | {:.4} |\n", r.lambda, r.e0, r.residual, r.s1_hf, r.s1_exact, r.s1_gauss, r.mi_d1_exact, r.mi_d1_gauss, r.mi_d2_exact, i3, r.excess_kurtosis));
+        }
+        md.push('\n');
+    }
+    md.push_str("- `figures/fig8_multisite_nongaussian_cut.svg`\n");
     fs::write(out_dir.join("RESULTS.md"), md).expect("write RESULTS.md");
 
     println!(
-        "field-cut-area complete: c_area={:.4} (R2={:.5} vs vol {:.5}), vac_D={:.2e}, c_eff={:.3}, c3d_sa={:.2}x, p4_S0={:.3}->S8={:.3}, p4_c3d={:.3}->{:.3}, ed4_k16={:.3}, ext16={:.4}",
+        "field-cut-area complete: c_area={:.4} (R2={:.5} vs vol {:.5}), vac_D={:.2e}, c_eff={:.3}, c3d_sa={:.2}x, p4_S0={:.3}->S8={:.3}, p4_c3d={:.3}->{:.3}, ed4_k16={:.3}, ext16={:.4}, ms_max_res={:.2e}",
         sred.c_area, sred.r2_area, sred.r2_vol, vac.vac_rel_entropy, dimc.c_eff,
         c3d.sa_ratio_max_to_min, p4.rows_1d[0].s_a, p4.rows_1d.last().unwrap().s_a,
         p4.curves_3d[0].c_area, p4.curves_3d.last().unwrap().c_area,
-        ed4.rows.last().unwrap().excess_kurtosis, ed4.rows.last().unwrap().ext_gap
+        ed4.rows.last().unwrap().excess_kurtosis, ed4.rows.last().unwrap().ext_gap,
+        ms4.max_residual
     );
 }

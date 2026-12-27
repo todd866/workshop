@@ -177,5 +177,54 @@
       {"z": 1.5, "n": 24, "log_mbar": 10.97, "r_e_kpc": 4.9, "r_eval_kpc": 6.42, "g_bar_si": 2.683e-10, "v_obs": 263.0, "v_ahz": 285.8, "v_ah0": 258.0},
       {"z": 2.3, "n": 46, "log_mbar": 10.89, "r_e_kpc": 4.0, "r_eval_kpc": 5.24, "g_bar_si": 3.349e-10, "v_obs": 260.0, "v_ahz": 295.1, "v_ah0": 255.0}
     ]
+  },
+  "sparc_efe_udg": {
+    "source": "real SPARC + Chae+2020 (arXiv:2009.11525)", "n_chae_matched": 153, "n_chae_total": 153, "sparc_efe_verdict": "NEGATIVE TREND (CI crosses zero)", "udg_verdict": "ISOLATED & EFE BOTH IN TENSION",
+    "env_windows": [
+      {"label": "g_bar < 0.30 a_H(0)", "n_gal": 143, "n_pts": 1607, "delta_hi_minus_lo": -0.03315, "se": 0.03267, "z": -1.01, "ci_low": -0.09713, "ci_high": 0.03171, "crosses_zero": true, "efe_sign_match": false},
+      {"label": "g_bar < 0.10 a_H(0)", "n_gal": 111, "n_pts": 1004, "delta_hi_minus_lo": -0.06784, "se": 0.04498, "z": -1.51, "ci_low": -0.15191, "ci_high": 0.02119, "crosses_zero": true, "efe_sign_match": false}
+    ],
+    "fd_strata": [
+      {"label": "f_D==1 (Hubble flow)", "n_hsb_gal": 43, "n_lsb_gal": 38, "mean_e_env": 0.0304, "delta": 0.04560, "se": 0.03499, "z": 1.30, "ci_low": -0.02313, "ci_high": 0.11486, "crosses_zero": true},
+      {"label": "f_D==2 (TRGB direct)", "n_hsb_gal": 15, "n_lsb_gal": 21, "mean_e_env": 0.0332, "delta": 0.12408, "se": 0.04359, "z": 2.85, "ci_low": 0.04091, "ci_high": 0.21466, "crosses_zero": false},
+      {"label": "f_D==4 (Ursa Major)", "n_hsb_gal": 13, "n_lsb_gal": 8, "mean_e_env": 0.0420, "delta": -0.02480, "se": 0.03781, "z": -0.66, "ci_low": -0.09520, "ci_high": 0.05542, "crosses_zero": true},
+      {"label": "f_D>=2 (all direct)", "n_hsb_gal": 32, "n_lsb_gal": 29, "mean_e_env": 0.0358, "delta": 0.08493, "se": 0.03191, "z": 2.66, "ci_low": 0.02409, "ci_high": 0.14646, "crosses_zero": false}
+    ],
+    "ext_ols": {
+      "n_gal": 142, "r2": 0.0953, "is_hsb": 0.06124, "is_hsb_z": 1.77, "q1": 0.05683, "q1_z": 2.24, "fd1": 0.02767, "fd1_z": 0.97, "fd4_uma": 0.02316, "fd4_uma_z": 0.57, "log_eenv": -0.04095, "log_eenv_z": -0.42
+    },
+    "udgs": [
+      {"name": "NGC1052-DF2 (host 80 kpc)", "ref": "1901.03711", "is_primary": false, "sigma_obs": 8.50, "e_sigma": 2.70, "e_ext": 0.156, "s_newt": 7.29, "s_iso": 20.48, "s_efe": 13.52, "z_newt": -0.45, "z_iso": 4.44, "z_efe": 1.86},
+      {"name": "NGC1052-DF2 (TRGB 22.1 Mpc)", "ref": "2104.03319", "is_primary": true, "sigma_obs": 8.50, "e_sigma": 2.70, "e_ext": 0.006, "s_newt": 7.66, "s_iso": 21.52, "s_efe": 21.09, "z_newt": -0.31, "z_iso": 4.82, "z_efe": 4.66},
+      {"name": "NGC1052-DF4 (host 165 kpc)", "ref": "1901.05973", "is_primary": true, "sigma_obs": 4.20, "e_sigma": 3.30, "e_ext": 0.075, "s_newt": 7.31, "s_iso": 19.16, "s_efe": 15.68, "z_newt": 0.94, "z_iso": 4.53, "z_efe": 3.48},
+      {"name": "Dragonfly 44 (Coma)", "ref": "1904.04838", "is_primary": true, "sigma_obs": 33.00, "e_sigma": 3.00, "e_ext": 0.413, "s_newt": 6.43, "s_iso": 22.39, "s_efe": 9.06, "z_newt": -8.86, "z_iso": -3.54, "z_efe": -7.98},
+      {"name": "Crater II (MW dSph)", "ref": "1612.06398", "is_primary": true, "sigma_obs": 2.70, "e_sigma": 0.30, "e_ext": 0.128, "s_newt": 0.39, "s_iso": 3.91, "s_efe": 0.84, "z_newt": -7.70, "z_iso": 4.02, "z_efe": -6.20},
+      {"name": "Antlia II (MW dSph)", "ref": "1811.04082", "is_primary": true, "sigma_obs": 5.71, "e_sigma": 1.08, "e_ext": 0.114, "s_newt": 0.40, "s_iso": 5.11, "s_efe": 0.91, "z_newt": -4.91, "z_iso": -0.56, "z_efe": -4.44}
+    ],
+    "chi2_newt": 162.91, "chi2_iso": 72.82, "chi2_efe": 155.69, "n_primary_udg": 5
+  },
+  "highz_per_galaxy": {
+    "n_edt": 18, "n_alma": 7, "a_h0": 1.0422e-10, "a_lambda": 8.6257e-11, "verdict": "a_H(z) FLOOR VIOLATED (FAVORS FIXED a_H(0)/a_Lambda OR COMPACT BARYONS)",
+    "med_ratio_z09_star": 1.2651, "med_ratio_z09_gas": 1.1338, "med_ratio_z45": 1.8257, "pred_ratio_z09": 1.1396, "pred_ratio_z45": 1.6408,
+    "floor_stats": [
+      {"sample": "z~0.9 (M* only, n=18)", "model": "a_H(z)", "n": 18, "mean_dlog_v": 0.0523, "rms_dlog_v": 0.0523, "chi2_dof": 1.07, "viol_1sig": 0, "viol_2sig": 0},
+      {"sample": "z~0.9 (M* only, n=18)", "model": "a_H(0)", "n": 18, "mean_dlog_v": 0.1084, "rms_dlog_v": 0.1061, "chi2_dof": 4.11, "viol_1sig": 0, "viol_2sig": 0},
+      {"sample": "z~0.9 (M* only, n=18)", "model": "a_Lambda", "n": 18, "mean_dlog_v": 0.1290, "rms_dlog_v": 0.1263, "chi2_dof": 5.76, "viol_1sig": 0, "viol_2sig": 0},
+      {"sample": "z~0.9 (M*+0.55M* gas)", "model": "a_H(z)", "n": 18, "mean_dlog_v": 0.0033, "rms_dlog_v": 0.0223, "chi2_dof": 0.10, "viol_1sig": 0, "viol_2sig": 0},
+      {"sample": "z~0.9 (M*+0.55M* gas)", "model": "a_H(0)", "n": 18, "mean_dlog_v": 0.0596, "rms_dlog_v": 0.0604, "chi2_dof": 0.87, "viol_1sig": 0, "viol_2sig": 0},
+      {"sample": "z~0.9 (M*+0.55M* gas)", "model": "a_Lambda", "n": 18, "mean_dlog_v": 0.0802, "rms_dlog_v": 0.0799, "chi2_dof": 1.49, "viol_1sig": 0, "viol_2sig": 0},
+      {"sample": "z~4.5 ALMA (M_bar, n=7)", "model": "a_H(z)", "n": 7, "mean_dlog_v": 0.0806, "rms_dlog_v": 0.0874, "chi2_dof": 71.70, "viol_1sig": 2, "viol_2sig": 2},
+      {"sample": "z~4.5 ALMA (M_bar, n=7)", "model": "a_H(0)", "n": 7, "mean_dlog_v": 0.2912, "rms_dlog_v": 0.2584, "chi2_dof": 628.11, "viol_1sig": 0, "viol_2sig": 0},
+      {"sample": "z~4.5 ALMA (M_bar, n=7)", "model": "a_Lambda", "n": 7, "mean_dlog_v": 0.3118, "rms_dlog_v": 0.2780, "chi2_dof": 716.03, "viol_1sig": 0, "viol_2sig": 0}
+    ],
+    "alma_disks": [
+      {"name": "SPT0113-46", "z": 4.23, "log_mbar": 11.04, "r_bar_kpc": 2.20, "v_obs": 358.0, "vf_ahz": 318.5, "vf_ah0": 197.5, "vf_alam": 188.4, "g_over_ahz_22": 0.93, "v_newt_22": 312.7, "v_rar_ahz_22": 397.6, "v_rar_ah0_22": 326.2, "viol_ahz_sigma": 5.04, "baryon_dom": false},
+      {"name": "SPT0345-47", "z": 4.29, "log_mbar": 10.60, "r_bar_kpc": 0.64, "v_obs": 280.0, "vf_ahz": 248.4, "vf_ah0": 153.4, "vf_alam": 146.3, "g_over_ahz_22": 3.92, "v_newt_22": 349.6, "v_rar_ahz_22": 376.5, "v_rar_ah0_22": 350.5, "viol_ahz_sigma": 1.24, "baryon_dom": true},
+      {"name": "SPT0441-46", "z": 4.48, "log_mbar": 10.51, "r_bar_kpc": 0.35, "v_obs": 342.0, "vf_ahz": 238.0, "vf_ah0": 145.0, "vf_alam": 138.3, "g_over_ahz_22": 9.96, "v_newt_22": 422.8, "v_rar_ahz_22": 432.1, "v_rar_ah0_22": 422.8, "viol_ahz_sigma": 19.05, "baryon_dom": true},
+      {"name": "SPT2146-55", "z": 4.57, "log_mbar": 10.34, "r_bar_kpc": 1.30, "v_obs": 194.0, "vf_ahz": 218.0, "vf_ah0": 132.1, "vf_alam": 126.0, "g_over_ahz_22": 0.48, "v_newt_22": 181.9, "v_rar_ahz_22": 256.9, "v_rar_ah0_22": 197.3, "viol_ahz_sigma": -2.80, "baryon_dom": false},
+      {"name": "SPT2132-58", "z": 4.77, "log_mbar": 10.59, "r_bar_kpc": 2.50, "v_obs": 196.0, "vf_ahz": 254.9, "vf_ah0": 152.4, "vf_alam": 145.4, "g_over_ahz_22": 0.22, "v_newt_22": 174.6, "v_rar_ahz_22": 285.3, "v_rar_ah0_22": 204.3, "viol_ahz_sigma": -3.89, "baryon_dom": false},
+      {"name": "SPT0418-47", "z": 4.23, "log_mbar": 10.40, "r_bar_kpc": 0.75, "v_obs": 259.0, "vf_ahz": 219.9, "vf_ah0": 136.4, "vf_alam": 130.1, "g_over_ahz_22": 1.82, "v_newt_22": 255.3, "v_rar_ahz_22": 296.7, "v_rar_ah0_22": 259.2, "viol_ahz_sigma": 11.34, "baryon_dom": false},
+      {"name": "ALESS073.1", "z": 4.75, "log_mbar": 10.72, "r_bar_kpc": 0.79, "v_obs": 309.0, "vf_ahz": 273.5, "vf_ah0": 163.8, "vf_alam": 156.2, "g_over_ahz_22": 2.96, "v_newt_22": 358.7, "v_rar_ahz_22": 395.9, "v_rar_ah0_22": 360.2, "viol_ahz_sigma": 0.72, "baryon_dom": true}
+    ]
   }
 }
