@@ -1051,9 +1051,9 @@
 <div class="eyebrow">Section 6 · Real-Data Check (Updated December 2026)</div>
 <h2>What Has Held Up, and What Hasn’t</h2>
 
-<p>Math proofs tell you what follows from your starting assumptions. They never tell you whether nature plays along. In Passes 11–44 we put the framework’s plainest galaxy, dwarf, and cluster claims up against published astronomical data — with zero tuned parameters — and wrote down every win, tie, and failure.</p>
+<p>Math proofs tell you what follows from your starting assumptions. They never tell you whether nature plays along. In Passes 11–48 we put the framework’s plainest galaxy, Milky Way, wide-binary, dwarf, and cluster claims up against published astronomical data — with zero tuned parameters — and wrote down every win, tie, and failure.</p>
 
-<table style="font-size:7.6pt;">
+<table style="font-size:7.1pt;margin-bottom:5pt;">
   <thead>
     <tr>
       <th style="width:21%;">Test &amp; Dataset</th>
@@ -1064,70 +1064,82 @@
   </thead>
   <tbody>
     <tr>
-      <td><strong>Local galaxy rotation</strong><br><span style="color:#6b7280;font-size:7.2pt;">SPARC (170 galaxies, 3,082 points)</span></td>
+      <td><strong>Local galaxy rotation</strong><br><span style="color:#6b7280;font-size:6.8pt;">SPARC (170 galaxies, 3,082 points)</span></td>
       <td><span class="badge-ok">HELD UP ✓</span></td>
-      <td><code>a_H(0) = 1.042e-10 m/s²</code> (0 free params) hits <strong>0.1586 dex</strong> RMS; standard MOND <code>a_0 = 1.20e-10</code> gives <strong>0.1595 dex</strong>; 1-param fit gives <strong>0.1585 dex</strong>.</td>
+      <td><code>a_H(0) = 1.042e-10 m/s²</code> (0 free params) hits <strong>0.1586 dex</strong> RMS; MOND <code>a_0 = 1.20e-10</code> gives <strong>0.1595</strong>; 1-param fit <strong>0.1585</strong>.</td>
       <td>One cosmic acceleration number matches nearby disk galaxies as tightly as standard or fitted MOND.</td>
     </tr>
     <tr>
-      <td><strong>Bright vs. faint + <code>f_D</code> split</strong><br><span style="color:#6b7280;font-size:7.2pt;">Passes 34, 37 &amp; 41 controls</span></td>
+      <td><strong>Bright vs. faint + <code>f_D</code> split</strong><br><span style="color:#6b7280;font-size:6.8pt;">Passes 34, 37 &amp; 41 controls</span></td>
       <td><span class="badge-warn">REAL TENSION</span></td>
-      <td><code>0.05-dex</code> bins: <strong>+0.072 dex</strong> (<code>z=+2.48</code>). <strong>TRGB (<code>f_D=2</code>): +0.124</strong> (<code>z=+2.85</code>). <strong>Ursa Major (<code>f_D=4</code>): −0.025</strong> (<code>z=−0.66</code>). With <code>Q=1</code>: <code>is_hsb=+0.061</code> (<code>z=+1.77</code>).</td>
-      <td>TRGB direct-distance galaxies carry the split, while Ursa Major flips to zero. Data quality (<code>Q=1</code>) and surface brightness both remain in play.</td>
+      <td><code>0.05-dex</code> bins: <strong>+0.072 dex</strong> (<code>z=+2.48</code>). <strong>TRGB (<code>f_D=2</code>): +0.124</strong> (<code>+2.85σ</code>). <strong>UMa (<code>f_D=4</code>): −0.025</strong> (<code>−0.66σ</code>).</td>
+      <td>TRGB direct-distance galaxies carry the split; Ursa Major flips to zero. Quality (<code>Q=1</code>) &amp; SB stay entangled.</td>
     </tr>
     <tr>
-      <td><strong>External field &amp; 5 UDGs</strong><br><span style="color:#6b7280;font-size:7.2pt;">Pass 41 · Chae+20 (153/153) &amp; dwarfs</span></td>
+      <td><strong>Milky Way outer decline</strong><br><span style="color:#6b7280;font-size:6.8pt;">Pass 45 · Ou+24, Jiao+23, Eilers+19</span></td>
+      <td><span class="badge-no">SHAPE TENSION</span></td>
+      <td><code>v(25 kpc)=183.6 km/s</code> (<strong>−0.36σ / −0.40σ / −1.27σ</strong>), but global <code>χ²/dof</code>=<strong>17.9 / 18.8 / 13.5</strong> (NFW: 0.59 / 1.55 / 0.58).</td>
+      <td>Outer point lands close, yet inner+outer shape &amp; slope (−3.4 to −3.8 vs. −1.0 km/s/kpc) reject fixed <code>M_bar=6.16e10</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Gaia DR3 wide binaries</strong><br><span style="color:#6b7280;font-size:6.8pt;">Pass 47 · Banik+24 &amp; Chae 23/24</span></td>
+      <td><span class="badge-warn">SPLIT BY IF</span></td>
+      <td>Isolated <code>a_H(0)</code>: <strong>+40.5σ</strong> out. Simple QUMOND (<code>α=0.87</code>): <strong>+13.7σ</strong> vs Banik, −0.66σ vs Chae. Std (<code>α=0.13</code>): <strong>+2.4σ</strong> vs Banik, −6.3σ vs Chae.</td>
+      <td>Surveys themselves disagree. Simple IF fits Chae &amp; fails Banik; Std IF sits ~2σ near Banik &amp; fails Chae.</td>
+    </tr>
+    <tr>
+      <td><strong>External field &amp; 5 UDGs</strong><br><span style="color:#6b7280;font-size:6.8pt;">Pass 41 · Chae+20 (153/153) &amp; dwarfs</span></td>
       <td><span class="badge-no">TENSION ✗</span></td>
-      <td>SPARC <code>Δ(Q4−Q1)</code>: <strong>−0.068 dex</strong> (<code>z=−1.51</code>, crosses 0). 5 primary UDGs/dSphs <code>χ²</code>: Newt <strong>162.9</strong>, Iso <strong>72.8</strong>, EFE <strong>155.7</strong>.</td>
-      <td>SPARC shows the right downward EFE hint, not significant alone. EFE rescues close-host DF2, but fails TRGB DF2 (+4.7σ), DF4, DF44, Crater II &amp; Antlia II.</td>
+      <td>SPARC <code>Δ(Q4−Q1)</code>: <strong>−0.068 dex</strong> (<code>z=−1.51</code>, crosses 0). 5 UDGs/dSphs <code>χ²</code>: Newt <strong>162.9</strong>, Iso <strong>72.8</strong>, EFE <strong>155.7</strong>.</td>
+      <td>EFE rescues close-host DF2, but fails TRGB DF2 (+4.7σ), DF4, DF44, Crater II &amp; Antlia II.</td>
     </tr>
     <tr>
-      <td><strong>The Bullet Cluster</strong><br><span style="color:#6b7280;font-size:7.2pt;">Bradač+ 2006 &amp; Clowe+ 2006 (<code>z = 0.296</code>)</span></td>
+      <td><strong>The Bullet Cluster</strong><br><span style="color:#6b7280;font-size:6.8pt;">Bradač+ 2006 &amp; Clowe+ 2006 (<code>z = 0.296</code>)</span></td>
       <td><span class="badge-no">NOT SOLVED ✗</span></td>
-      <td>Core aperture ratios: <strong>2.86×–9.16×</strong> short (<code>+6.8σ</code> to <code>+19.2σ</code>). ACS field: 3.18× (MOND: 3.19×). Lag fixes offset only.</td>
-      <td>At <code>z≈0.3</code>, <code>a_H(z)=1.21e-10 ≈ MOND a_0</code>, inheriting MOND’s famous ~2× cluster shortfall (Angus+ 2007).</td>
+      <td>Core aperture ratios: <strong>2.86×–9.16×</strong> short (<code>+6.8σ</code> to <code>+19.2σ</code>). ACS: 3.18× (MOND: 3.19×). Lag fixes offset only.</td>
+      <td>At <code>z≈0.3</code>, <code>a_H(z)=1.21e-10 ≈ MOND a_0</code>, inheriting MOND’s ~2× cluster shortfall (Angus+ 2007).</td>
     </tr>
     <tr>
-      <td><strong>High-z summaries (<code>z=0.9, 2.3</code>)</strong><br><span style="color:#6b7280;font-size:7.2pt;">Pass 39 · Übler+ 2017 KMOS³ᴰ</span></td>
+      <td><strong>High-z summaries (<code>z=0.9, 2.3</code>)</strong><br><span style="color:#6b7280;font-size:6.8pt;">Pass 39 · Übler+ 2017 KMOS³ᴰ</span></td>
       <td><span class="badge-warn">MIXED</span></td>
-      <td><code>Δb_bTFR</code>: <strong>−0.44 ± 0.04</strong> (<code>z≈0.9</code>) &amp; <strong>−0.27 ± 0.05</strong> (<code>z≈2.3</code>) vs. pred <code>−0.220</code> &amp; <code>−0.530</code> (fixed <code>a_H(0)</code>: 0).</td>
-      <td>Negative sign matches <code>a_H(z)</code>, but magnitude jumps the wrong way; inner <code>2.2 R_d</code> disks are baryon-heavy.</td>
+      <td><code>Δb_bTFR</code>: <strong>−0.44±0.04</strong> (<code>z≈0.9</code>) &amp; <strong>−0.27±0.05</strong> (<code>z≈2.3</code>) vs. pred <code>−0.220</code> &amp; <code>−0.530</code> (fixed <code>a_H(0)</code>: 0).</td>
+      <td>Negative sign matches <code>a_H(z)</code>, but magnitude jumps the wrong way; inner disks are baryon-heavy.</td>
     </tr>
     <tr>
-      <td><strong>25 individual high-z disks</strong><br><span style="color:#6b7280;font-size:7.2pt;">Pass 42 · EdT+16 &amp; Rizzo+/Lelli+ ALMA</span></td>
+      <td><strong>25 individual high-z disks</strong><br><span style="color:#6b7280;font-size:6.8pt;">Pass 42 · EdT+16 &amp; Rizzo+/Lelli+ ALMA</span></td>
       <td><span class="badge-no">SPLIT / FLOOR HIT</span></td>
-      <td><code>z≈0.9</code> (<code>n=18</code>, gas): <code>a_H(z)</code> <strong>+0.003 dex</strong> (RMS 0.022). <code>z≈4.5</code> (<code>n=7</code>): <strong>SPT2146 (−2.8σ) &amp; SPT2132 (−3.9σ)</strong> break the <code>a_H(z)</code> floor.</td>
-      <td>At <code>z≈0.9</code> evolving <code>a_H(z)</code> fits tightly; at <code>z≈4.5</code> the two widest low-<code>g</code> ALMA disks sit below <code>a_H(z)</code> (fixed <code>a_H(0)/a_Λ</code> match them, modulo <code>α_[CII]</code>).</td>
+      <td><code>z≈0.9</code> (<code>n=18</code>, gas): <code>a_H(z)</code> <strong>+0.003 dex</strong> (RMS 0.022). <code>z≈4.5</code> (<code>n=7</code>): <strong>SPT2146 (−2.8σ) &amp; SPT2132 (−3.9σ)</strong> break the floor.</td>
+      <td>At <code>z≈0.9</code> evolving <code>a_H(z)</code> fits tightly; at <code>z≈4.5</code> two wide ALMA disks sit below <code>a_H(z)</code> (modulo <code>α_[CII]</code>).</td>
     </tr>
   </tbody>
 </table>
 
-<div class="two-col" style="margin-top:6pt;">
-  <div class="callout green" style="padding:5pt 8pt;">
+<div class="two-col" style="margin-top:5pt;">
+  <div class="callout green" style="padding:4.5pt 7.5pt;">
     <div class="callout-title">Actually Proved in Lean 4</div>
-    <ul style="margin-bottom:0;font-size:7.5pt;line-height:1.28;">
-      <li>Finite lossless worlds always repeat; a forward arrow needs infinitely many states.</li>
-      <li>Incompatible low-D records need a higher-D bridge to avoid erasure heat (<code>(m − k) k_B T ln 2</code>), minimized uniquely at <code>k = m</code>.</li>
-      <li><code>n</code> hysteresis latches force ≥ <code>2^n</code> states; reversible gates keep zero entropy drift until a boundary bit is erased.</li>
-      <li>Living upkeep gives linear cost, exponential state gain (<code>2^Δk</code>), and a hard power cap.</li>
-      <li><strong>Scale:</strong> 1,708 Lean files, 46,012+ theorems; <strong>31 bridges / 155 headline theorems</strong> (incl. multi-site non-Gaussian <code>λ φ⁴</code> Pass 43) and <strong>129 passing Rust tests</strong> (0 warnings).</li>
+    <ul style="margin-bottom:0;font-size:7.1pt;line-height:1.25;">
+      <li>Finite lossless worlds repeat; a forward arrow needs infinitely many states.</li>
+      <li>Incompatible low-D records need a higher-D bridge to minimize erasure heat (<code>k = m</code>).</li>
+      <li><code>n</code> hysteresis latches force ≥ <code>2^n</code> states; reversible gates keep zero drift until erasure.</li>
+      <li>Living upkeep gives linear cost, exponential state gain (<code>2^Δk</code>), and a power cap.</li>
+      <li><strong>Scale:</strong> 1,711 Lean files, 46,034+ theorems; <strong>34 bridges / 177 headline theorems</strong> (incl. 2D <code>λ φ⁴</code> ladders Pass 46: <code>R²=0.969</code>, <code>dNG</code> up to 39%) and <strong>254 passing workspace Rust tests</strong> (142 sprint, 0 warnings).</li>
     </ul>
   </div>
-  <div class="callout red" style="padding:5pt 8pt;">
+  <div class="callout red" style="padding:4.5pt 7.5pt;">
     <div class="callout-title">Still Assumed (Not Proved)</div>
-    <ul style="margin-bottom:0;font-size:7.5pt;line-height:1.28;">
-      <li>Why nature’s microscopic law is prime-rooted oscillators, and why records match the <code>9/4</code> shape.</li>
-      <li>Full continuum 4D interacting QFT (without a lattice cutoff) and full Einstein gravity from one dynamical law.</li>
+    <ul style="margin-bottom:0;font-size:7.1pt;line-height:1.25;">
+      <li>Why nature’s microscopic law is prime-rooted oscillators, and why records match <code>9/4</code>.</li>
+      <li>Full continuum 4D interacting QFT and Einstein gravity from one dynamical law.</li>
       <li>Why the Bullet Cluster misses ~2× lensing mass (and stays centered on the galaxies).</li>
-      <li>Why <code>SPT2146-55</code> &amp; <code>SPT2132-58</code> break the <code>a_H(z)</code> floor at <code>z≈4.5</code> (and why constant <code>a_Λ</code> avoids it).</li>
-      <li>Why TRGB bright vs. faint galaxies still split by +0.12 dex, and why both Iso &amp; EFE struggle on the 5 UDGs/dSphs.</li>
+      <li>Why <code>SPT2146/2132</code> break the <code>a_H(z)</code> floor at <code>z≈4.5</code> &amp; why MW inner RC favors larger boost while wide binaries cap it.</li>
+      <li>Why TRGB galaxies split by +0.12 dex, and why both Iso &amp; EFE struggle on the 5 UDGs/dSphs.</li>
     </ul>
   </div>
 </div>
 
-<div class="callout blue" style="margin-top:6pt;padding:5pt 8pt;">
+<div class="callout blue" style="margin-top:5pt;padding:4.5pt 7.5pt;font-size:7.4pt;">
   <div class="callout-title">Where the Live Evidence Lives</div>
-  <strong><code>todd866/workshop-private</code></strong> (mirrored cleanly to public <strong><code>todd866/workshop</code></strong>) holds the full library, all 10 Rust discovery labs, <code>docs/BULLET_CLUSTER.md</code>, and the complete honest Pass 3–44 ledger in <code>docs/ANOMALIES_AND_PREDICTIONS.md</code>. The small 3-file finished core stays at <strong><code>todd866/dimensional-unification</code></strong>.
+  <strong><code>todd866/workshop-private</code></strong> (mirrored cleanly to public <strong><code>todd866/workshop</code></strong>) holds the full library, all 10 Rust discovery labs, <code>docs/BULLET_CLUSTER.md</code>, figures <code>fig20–22</code>, and the honest Pass 3–48 ledger in <code>docs/ANOMALIES_AND_PREDICTIONS.md</code>. The small 3-file finished core stays at <strong><code>todd866/dimensional-unification</code></strong>.
 </div>
 
 </body>

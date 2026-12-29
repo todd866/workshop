@@ -10,6 +10,8 @@ pub mod bullet_architectures;
 pub mod bullet_reckoning;
 pub mod highz_btfr;
 pub mod highz_per_galaxy;
+pub mod mw_gaia_rc;
+pub mod wide_binaries;
 pub mod patch_alignment;
 pub mod patch_halo_3d;
 pub mod patch_merger_2048;

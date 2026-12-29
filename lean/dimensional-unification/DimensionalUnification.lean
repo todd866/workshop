@@ -110,3 +110,6 @@ import DimensionalUnification.Hangs.ExactAnharmonicCut
 import DimensionalUnification.Hangs.MatchedAccelerationSplit
 import DimensionalUnification.Hangs.HysteresisProgramDepth
 import DimensionalUnification.Hangs.MultiSiteAnharmonicCut
+import DimensionalUnification.Hangs.MilkyWayDeclineBounds
+import DimensionalUnification.Hangs.Lattice2DAnharmonicCut
+import DimensionalUnification.Hangs.WideBinaryScreening
