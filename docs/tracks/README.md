@@ -4,7 +4,7 @@ Choose a 10-minute entry route based on your background. Every claim in these tr
 
 Every route ends at [`Unification.Spine.emergent_spacetime`](../../lean/mathlib/Unification/Spine.lean), and earlier bundles are steps toward it.
 
-> **Fastest standalone start:** **[`todd866/dimensional-unification`](https://github.com/todd866/dimensional-unification)** distils the minimal `S0`–`S11` spine (`3,335` lines, Mathlib only) alongside an [8-page plain-English Field Guide PDF](https://github.com/todd866/dimensional-unification/blob/main/docs/Dimensional_Unification_Field_Guide.pdf) and 6 granular Lean + Rust science modules (`domains/`).
+> **Fastest start:** [Dimensional Unification](https://github.com/todd866/dimensional-unification), three short Mathlib-only Lean files. The longer version (`S0`–`S11`, with Lean and Rust science modules in `domains/`) is [`lean/dimensional-unification`](../../lean/dimensional-unification) in this repository, with a plain-English [Field Guide](../../lean/dimensional-unification/docs/Dimensional_Unification_Field_Guide.pdf).
 
 | Track | Audience | Core Entry Question | Interactive Companion |
 |---|---|---|---|

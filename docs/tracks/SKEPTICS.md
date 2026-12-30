@@ -2,7 +2,7 @@
 
 **Core question:** What is actually proved with zero physical assumptions, what is conditional on $\omega = 9/4$ (from a 2026 preprint), what depends on `P`, `H1`, or `H2`, and how are the hardest objections answered?
 
-> **Standalone fast-track:** See **[`todd866/dimensional-unification`](https://github.com/todd866/dimensional-unification)** (`S7_DimensionalClassification.lean`, [`Capstone.lean`](https://github.com/todd866/dimensional-unification/blob/main/DimensionalUnification/Capstone.lean) 65-theorem axiom audit, and [`docs/ANOMALIES_AND_PREDICTIONS.md`](https://github.com/todd866/dimensional-unification/blob/main/docs/ANOMALIES_AND_PREDICTIONS.md) warrant grading).
+> **Standalone fast-track:** See [`lean/dimensional-unification`](../../lean/dimensional-unification) (`S7_DimensionalClassification.lean`, [`Capstone.lean`](../../lean/dimensional-unification/Chapters/Capstone.lean) 65-theorem axiom audit, and [`docs/ANOMALIES_AND_PREDICTIONS.md`](../../lean/dimensional-unification/docs/ANOMALIES_AND_PREDICTIONS.md) warrant grading).
 
 ### 1. Epistemic separation in Lean 4
 Every premise is an explicit theorem argument or `structure` field — **zero** global Lean `axiom` declarations exist beyond `{propext, Classical.choice, Quot.sound}`:

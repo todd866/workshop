@@ -4,7 +4,7 @@ Explanatory guides to the Lean 4 + Mathlib formalisation in `Whole/`, `Unificati
 
 Every route through the library ends at [`Unification.Spine.emergent_spacetime`](../lean/mathlib/Unification/Spine.lean), and earlier bundles are steps toward it.
 
-> **Compact standalone companion:** For a fast, Mathlib-only entry point (`3,335` lines, `S0`–`S11`, `65` core + `18` domain audited Lean theorems, pure-`std` Rust evaluators, and an 8-page plain-English Field Guide PDF), see **[`todd866/dimensional-unification`](https://github.com/todd866/dimensional-unification)**.
+> **New here?** Start with [Dimensional Unification](https://github.com/todd866/dimensional-unification): three short Mathlib-only Lean files. The longer version is [`lean/dimensional-unification`](../lean/dimensional-unification) in this repository, with a plain-English [Field Guide](../lean/dimensional-unification/docs/Dimensional_Unification_Field_Guide.pdf).
 
 | Document | Scope | Primary Lean modules |
 | --- | --- | --- |

@@ -6,7 +6,7 @@ Nine-Fourths puts a dimension-free, infinite-border-rank branching structure cau
 
 This document summarises what is actually formalised and proved in `lean/mathlib/Unification/Rivals/`, using explicit status tags per claim:
 
-> **Standalone six-regime classification:** For the compact Mathlib-only classification theorem contrasting five obstructed dimensional regimes against the surviving variable-dimensional hybrid, see [`S7_DimensionalClassification.lean`](https://github.com/todd866/dimensional-unification/blob/main/DimensionalUnification/S7_DimensionalClassification.lean) in **[`todd866/dimensional-unification`](https://github.com/todd866/dimensional-unification)**.
+> **Standalone six-regime classification:** For the compact Mathlib-only classification theorem contrasting five obstructed dimensional regimes against the surviving variable-dimensional hybrid, see [`S7_DimensionalClassification.lean`](../lean/dimensional-unification/Chapters/S7_DimensionalClassification.lean) in [`lean/dimensional-unification`](../lean/dimensional-unification).
 - **PROVED**: Lean theorem statement matches the claim verbatim.
 - **PROVED-WEAKER**: Lean proves a restricted, finite-dimensional, or toy-model version (exact gap stated).
 - **CONDITIONAL**: Lean proves the implication from explicit named structure fields / premises (listed).

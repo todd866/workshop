@@ -4,7 +4,7 @@ This is the picture everything is placed in. One commitment runs through it: **r
 
 The spine of the repository is the assumption that a high-dimensional whole leaves a low-dimensional record (README, "One assumption, and the two nine-fourths"). Hysteresis is how that assumption acts: programmability is which reversible loops stay open, which close, and which registrations stick.
 
-> **Standalone Lean 4 distillation:** See [`S4_ReversiblePrograms.lean`](https://github.com/todd866/dimensional-unification/blob/main/DimensionalUnification/S4_ReversiblePrograms.lean) and [`S5_CrossDomainCascade.lean`](https://github.com/todd866/dimensional-unification/blob/main/DimensionalUnification/S5_CrossDomainCascade.lean) in **[`todd866/dimensional-unification`](https://github.com/todd866/dimensional-unification)** for the compact Myhill–Nerode `2^n` state bounds, bidirectional anchor–substrate entanglement, tick-triggered tape dilation, and local-clock differential proper time.
+> **Standalone Lean 4 distillation:** See [`S4_ReversiblePrograms.lean`](../lean/dimensional-unification/Chapters/S4_ReversiblePrograms.lean) and [`S5_CrossDomainCascade.lean`](../lean/dimensional-unification/Chapters/S5_CrossDomainCascade.lean) in [`lean/dimensional-unification`](../lean/dimensional-unification) for the compact Myhill–Nerode `2^n` state bounds, bidirectional anchor–substrate entanglement, tick-triggered tape dilation, and local-clock differential proper time.
 
 ---
 
