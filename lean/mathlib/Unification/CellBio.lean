@@ -35,6 +35,7 @@ import Unification.Signalling.ResonantInput
 import Unification.Signalling.RelativeInput
 import Unification.Signalling.PaidContact
 import Unification.Signalling.ContactHeat
+import Unification.Signalling.ImperfectReset
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
