@@ -30,6 +30,7 @@ import Unification.Signalling.DisplaySequence
 import Unification.Signalling.PolarityGrowth
 import Unification.Signalling.AudienceFeedback
 import Unification.Signalling.ReaderAcquisition
+import Unification.Signalling.SharedReserve
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
