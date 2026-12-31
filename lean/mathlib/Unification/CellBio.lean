@@ -27,6 +27,7 @@ import Unification.Signalling.EcologicalEntry
 import Unification.Signalling.AssociationSteps
 import Unification.Signalling.JointQuestions
 import Unification.Signalling.DisplaySequence
+import Unification.Signalling.PolarityGrowth
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
