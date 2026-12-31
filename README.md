@@ -22,6 +22,7 @@ When something here is settled and one of those needs it, it moves there.
 
 ## What is on the bench
 
+- **[Open-channel packing](docs/OPEN_CHANNEL_PACKING.md)** gives a uniform upper bound on distinct Fourier records for two crossing waves. The note includes the written proof, Lean checks of supporting steps and numerical controls.
 - **[The full version of Dimensional Unification](lean/dimensional-unification)**: everything that hangs off the three short files. Each file in
   [`Hangs/`](lean/dimensional-unification/DimensionalUnification/Hangs) opens with what it shows and what it takes for granted.
 - **[The main library](lean/mathlib)**: clocks, records, heat, gravity, turbulence, matrix multiplication and games. [LIBRARY.md](LIBRARY.md) is the

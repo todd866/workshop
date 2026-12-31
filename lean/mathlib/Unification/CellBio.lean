@@ -21,6 +21,8 @@ import Unification.CellBio.Origins.Changing
 import Unification.CellBio.Origins.ReaderCost
 import Unification.CellBio.Origins.ReaderAccess
 import Unification.Signalling.CourtshipTransfer
+import Unification.Signalling.DisplayOrder
+import Unification.Signalling.ConventionEntry
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
