@@ -2,6 +2,8 @@
 
 [Lean proofs](KitCarrier.lean) · [Independent finite checks](verify_phase_order.py) · [Reproduce the result](#what-was-checked)
 
+Related result — [two signals that agree on every three-reading distribution can favour opposite clock rules](../four-readings/).
+
 Two sites can agree on **which exchange comes next** while the order in
 which they reach it still depends on a private rotor. For example, suppose
 a sender alternates between two positions and a receiver cycles through
