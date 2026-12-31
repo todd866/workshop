@@ -15,6 +15,11 @@ import Unification.CellBio.Folding.JointRenewal
 import Unification.CellBio.Folding.RenewingIdentity
 import Unification.CellBio.Folding.Basin
 import Unification.CellBio.Origins.WetDry
+import Unification.CellBio.Origins.Triple
+import Unification.CellBio.Origins.Memory
+import Unification.CellBio.Origins.Changing
+import Unification.CellBio.Origins.ReaderCost
+import Unification.CellBio.Origins.ReaderAccess
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
