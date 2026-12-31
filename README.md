@@ -22,6 +22,7 @@ When something here is settled and one of those needs it, it moves there.
 
 ## What is on the bench
 
+- **[First returns and the matrix trace](docs/FIRST_RETURN_TRACE.md)** shows how a measured near return certifies exact averaging on a comparison cycle. Five symbols work in the example. Six fail even though all pairwise checks pass.
 - **[Open-channel packing](docs/OPEN_CHANNEL_PACKING.md)** gives a uniform upper bound on distinct Fourier records for two crossing waves. The note includes the written proof, Lean checks of supporting steps and numerical controls.
 - **[The full version of Dimensional Unification](lean/dimensional-unification)**: everything that hangs off the three short files. Each file in
   [`Hangs/`](lean/dimensional-unification/DimensionalUnification/Hangs) opens with what it shows and what it takes for granted.
