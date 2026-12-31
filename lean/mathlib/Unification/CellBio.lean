@@ -33,6 +33,7 @@ import Unification.Signalling.ReaderAcquisition
 import Unification.Signalling.SharedReserve
 import Unification.Signalling.ResonantInput
 import Unification.Signalling.RelativeInput
+import Unification.Signalling.PaidContact
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
