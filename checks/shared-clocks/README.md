@@ -27,12 +27,13 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 19. [Learning from a blocked claim](CLOCK_RAY_PATCH.md) shows how better routing fills more sites while reversing which clock spreads.
 20. [Paying for feedback](CLOCK_RAY_TOLL.md) derives which strategy spreads over many generations when the cost of a receiver delays the next payment.
 21. [Pairing local offspring](CLOCK_RAY_BROOD.md) replaces assigned partner frequencies with a settlement rule and locates a sharp threshold for shared clocks.
+22. [Releasing local pairs](CLOCK_RAY_RELAY.md) removes the population-wide harvest and shows how setup time reverses which design spreads.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
 ## How to check a result
 
-The index covers 84 Kit notes and 93 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
+The index covers 84 Kit notes and 94 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
 
 For a quick check, run the following from this directory with Python 3.11 or later and assertions enabled.
 
@@ -135,6 +136,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 
 ## Physical clocks, phases and records
 
+- [Can a shared clock spread without a population-wide tick?](CLOCK_RAY_RELAY.md)
 - [Can local offspring placement select a shared clock?](CLOCK_RAY_BROOD.md)
 - [When does it pay to listen to a competitor?](CLOCK_RAY_TOLL.md)
 - [Can a failed claim change which clock spreads?](CLOCK_RAY_PATCH.md)
