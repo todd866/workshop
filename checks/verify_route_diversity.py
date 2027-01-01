@@ -47,12 +47,6 @@ def compare(j):
     return two
 
 
-assert b + (1-b)*x == q
-assert compare(b*b) > K
-assert compare(b) < 0
-for i in (1,2,3,5,10):
-    assert (compare(b*i/100) > K) == (i == 1)
-
 # On the balanced ABAB schedule, perturb only the four-way law.
 def fourth(delta):
     atoms = {}
@@ -84,30 +78,37 @@ def fourth(delta):
     return triples,traffic,net
 
 
-base = fourth(Q(0))
-changed = fourth(Q(2,10000000))
-assert base[:2] == changed[:2] and base[2] > 0 > changed[2]
+if __name__ == '__main__':
+    assert b + (1-b)*x == q
+    assert compare(b*b) > K
+    assert compare(b) < 0
+    for i in (1,2,3,5,10):
+        assert (compare(b*i/100) > K) == (i == 1)
+
+    base = fourth(Q(0))
+    changed = fourth(Q(2,10000000))
+    assert base[:2] == changed[:2] and base[2] > 0 > changed[2]
 
 
-def no_failure_bounds(n,prob):
-    """Bonferroni bounds after 13 and 14 terms, with exact fractions."""
-    term = total = Q(1)
-    for k in range(1,15):
-        term *= -(n-k+1)*prob/k
-        total += term
-    return total-term,total
+    def no_failure_bounds(n,prob):
+        """Bonferroni bounds after 13 and 14 terms, with exact fractions."""
+        term = total = Q(1)
+        for k in range(1,15):
+            term *= -(n-k+1)*prob/k
+            total += term
+        return total-term,total
 
 
-def certificate(n):
-    p = channel((0,1,0,1),(1,1,0,0),b*b)[0]
-    t = p + Q(2,10000000)
-    lo,hi = no_failure_bounds(n,p)
-    low,high = no_failure_bounds(n,t)
-    # A particular string with one failure favours the higher rate.
-    # Replacing further successes by failures increases that likelihood ratio.
-    assert t*no_failure_bounds(n-1,t)[0] > p*no_failure_bounds(n-1,p)[1]
-    return (1+lo-high)/2,(1+hi-low)/2
+    def certificate(n):
+        p = channel((0,1,0,1),(1,1,0,0),b*b)[0]
+        t = p + Q(2,10000000)
+        lo,hi = no_failure_bounds(n,p)
+        low,high = no_failure_bounds(n,t)
+        # A particular string with one failure favours the higher rate.
+        # Replacing further successes by failures increases that likelihood ratio.
+        assert t*no_failure_bounds(n-1,t)[0] > p*no_failure_bounds(n-1,p)[1]
+        return (1+lo-high)/2,(1+hi-low)/2
 
 
-assert certificate(3699135)[1] < Q(3,4) < certificate(3699136)[0]
-print('first 75 percent from binary outcomes at equal priors',3699136)
+    assert certificate(3699135)[1] < Q(3,4) < certificate(3699136)[0]
+    print('first 75 percent from binary outcomes at equal priors',3699136)
