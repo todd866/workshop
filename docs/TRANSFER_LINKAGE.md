@@ -34,6 +34,8 @@ Start at 1% linked, against 99% independent. Use accurate readings, 5% switch mu
 | Whole group | 91.89% | 0.0244% |
 | Two parents | 0.3375% | 0.0735% |
 
+The [persistence test](TRANSFER_PERSISTENCE.md) compares growth across histories with growth in one shared environment.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferLinkage.lean) checks the first step, connection to the frequency recurrence, weight identity, bounds, reversal and geometric inequalities. The limiting argument is on paper. [Exact checks](../checks/verify_transfer_linkage.py) compare six generations of the full eight configurations with the recurrence and check the identity over 200 generations in 162 settings. Run python3 checks/verify_transfer_linkage.py and, from lean/mathlib, lake build Unification.Signalling.TransferLinkage.
