@@ -1,6 +1,6 @@
 # How much of a flow can a shared clock capture?
 
-A clock can tell us **when** to look. How many independent measurements do we still need at those times? The first two calculations separate the cost of timing from the cost of representing a velocity field. Three contests ask which phases and scales competition selects in a shear receiver. The last study asks how a local connection can supply a shared signal.
+A clock can tell us **when** to look. How many independent measurements do we still need at those times? The first two calculations separate the cost of timing from the cost of representing a velocity field. Three contests ask which phases and scales competition selects in a shear receiver. The last two studies ask how a local connection can supply a shared signal and how a finite population can retain it.
 
 | Question | Result | Evidence |
 | --- | --- | --- |
@@ -10,16 +10,17 @@ A clock can tell us **when** to look. How many independent measurements do we st
 | [Can two independently wired receivers discover a common phase ladder?](SHEAR_LOOP.md) | A hidden three-way correlation rewards closing contacts. Minimum damping picks the cadence. A rate preference selects the exact ladder. | [20 Lean results](ShearLoop.lean), [exact controls](shear_loop.py) and written arguments |
 | [Can competition select the matrix side as well as the phase width?](SHEAR_SCALE.md) | Two resource stages and transmission loss select both scales. Irregular shared readings can beat independent timing. | [24 Lean results](ShearScale.lean), [finite checks](shear_scale.py) and written arguments |
 | [Can costly local connections create a shared timing signal?](SHEAR_TAP.md) | Independent rotors supply overlapping packets. A reversible split can spread despite a private cost, depending on how groups form. | [25 Lean results](ShearTap.lean), [finite checks](shear_tap.py) and written arguments |
+| [Can a population find a shared pulse connection from zero and keep it?](SHEAR_SEED.md) | With rare mutation, discovery needs bounded mean proposals at fixed resolution. Mean residence grows at least exponentially with founder count. | [21 Lean results](ShearSeed.lean), [finite checks](shear_seed.py) and written probability arguments |
 
 **A concrete example.** On the 384-point shear grid, four snapshots cover 25 modes at a threshold of $e^{-0.1}$ of each mode’s own peak sensitivity. A single snapshot covers at most eight. Raising the threshold to $e^{-0.001}$ requires 25 separate times on that grid. These counts depend on resolution. Each snapshot contains a spatially resolved average. Four scalar readings would be a different experiment. The phases are present in the initial conditions.
 
 **A counterexample to a tempting inference.** Many fixed spatial patterns can be needed even when a single rule generates them all by rescaling one profile. Growth of linear dimension alone cannot establish growth in independent information. The radial example tests this distinction and is not a fluid solution.
 
-The second calculation takes selected estimates from [OpenAI’s Paper IV](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf) as hypotheses. This repository does not certify the upstream blowup claim. All six calculations assume ordinary physical time. None derives an irreversible record or extra spatial dimensions.
+The second calculation takes selected estimates from [OpenAI’s Paper IV](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf) as hypotheses. This repository does not certify the upstream blowup claim. All seven calculations assume ordinary physical time. None derives an irreversible record or extra spatial dimensions.
 
 ## Reproduce the results
 
-From the Workshop repository root, use Python 3.11 or newer and the Lean 4.36.0 environment pinned by [the manifest](../../lean/mathlib/lake-manifest.json). Python uses only the standard library. The first six Python commands include the exact checks. The final Python command adds the finest grid.
+From the Workshop repository root, use Python 3.11 or newer and the Lean 4.36.0 environment pinned by [the manifest](../../lean/mathlib/lake-manifest.json). Python uses only the standard library. The first seven Python commands include the exact checks. The final Python command adds the finest grid.
 
 ```sh
 set -e
@@ -31,6 +32,7 @@ set -e
   python3 -B shear_loop.py
   python3 -B shear_scale.py
   python3 -B shear_tap.py
+  python3 -B shear_seed.py
   python3 -B -c 'from shear_octave import pde; pde(384, 8)'
 )
 (
@@ -44,6 +46,7 @@ set -e
   LEAN_PATH="$R" lake env lean -j1 -DwarningAsError=true -R "$D" -o "$R/ShearLoop.olean" "$D/ShearLoop.lean"
   LEAN_PATH="$R" lake env lean -j1 -DwarningAsError=true "$D/ShearScale.lean"
   lake env lean -j1 -DwarningAsError=true "$D/ShearTap.lean"
+  lake env lean -j1 -DwarningAsError=true "$D/ShearSeed.lean"
 )
 ```
 
