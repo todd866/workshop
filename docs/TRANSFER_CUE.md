@@ -26,6 +26,8 @@ Group histories by readable balance. Within each group, sum the probability-weig
 
 Run python3 checks/verify_transfer_cue.py and, in lean/mathlib, lake build Unification.Signalling.TransferCue.
 
+The [two-pool model](TRANSFER_FLOW.md) derives a readable mark from the transfer and mixing of the stock itself.
+
 ## Biological interpretation
 
 [Lambert and Kussell (2014)](https://pubmed.ncbi.nlm.nih.gov/25255314/) studied bacterial memory during changes of carbon source. Inherited metabolic proteins can carry history and also help use a resource. The distinction here depends on what the baseline reader can access. A comparison at equal external nutrient concentration alone leaves internal stocks uncontrolled. The study does not establish this transfer model.
