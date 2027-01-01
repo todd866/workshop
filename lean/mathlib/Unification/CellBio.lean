@@ -159,6 +159,7 @@ import Unification.Signalling.EchoSponsor
 import Unification.Signalling.EchoTariff
 import Unification.Signalling.EchoContacts
 import Unification.Signalling.EchoSampling
+import Unification.Signalling.EchoQuorum
 import Unification.Signalling.EchoLinkage
 import Unification.Signalling.EchoFirstBirth
 import Unification.Signalling.EchoArrivals

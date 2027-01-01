@@ -40,4 +40,6 @@ Use the same diversity estimate for target membership with u = 1/100000. This gi
 
 Run `python3 -B checks/verify_echo_sampling.py` at the root and `lake build Unification.Signalling.EchoSampling` in `lean/mathlib`.
 
+The [large population bound](ECHO_QUORUM.md) gives a finite window of reliable assembly and retention.
+
 **Thesis.** A population can repeatedly assemble a receiver without reliably preserving it. At small population size, sampling can remove the variation on which selection acts. The model leaves open how much population size, exchange across groups or biased inheritance is needed for dependable retention.
