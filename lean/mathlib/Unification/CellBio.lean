@@ -68,6 +68,7 @@ import Unification.Signalling.FiniteSurvival
 import Unification.Signalling.HistoryResolution
 import Unification.Signalling.OneBitTransfer
 import Unification.Signalling.SharedReader
+import Unification.Signalling.ReaderDuration
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
