@@ -36,6 +36,8 @@ Mean percentage of ticks with a probe across 32 seeds per income rate, 20,000 ti
 
 The previous balance used repairs per probe. Here income arrives per tick even when the reader pauses. High finite throughput at 3/14 does not establish indefinite uninterrupted reading.
 
+The [read timing model](TRANSFER_SPACING.md) compares immediate and delayed spending when the target changes.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferBank.lean) proves feasibility, deadline dominance and the full-speed criterion for natural counts. Run `lake env lean Unification/Signalling/TransferBank.lean` in lean/mathlib with imports built. The [simulation](../checks/verify_transfer_bank.py) also enumerates all six-tick binary cost and income strings at seven capacities, comparing feasible schedules and the storage criterion in 28,672 cases. Run `python3 -B checks/verify_transfer_bank.py` at the root.
