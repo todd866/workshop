@@ -37,6 +37,8 @@ At width 32 the estimated position retains about 99.98% of the additional decisi
 
 Start at slot zero in a smaller 128-slot reserve with B = 64. Run 2,000 observations for each of 256 seeds. Under fresh baseline sampling, all 256 finished within four slots of B. If every released slot instead returns fresh and never matures again, none finished within four slots. The mean number of fresh slots rose from 64 to 124.5. This control is an extreme case. Intermediate rates of recovery are open.
 
+The [repair budget](TRANSFER_RENEWAL.md) bounds the rate needed to maintain the reference.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferSeek.lean) checks the drift range and optimum, neighbouring flow identities, geometric arithmetic, crossing-time inequalities given the recurrences and a displacement bound. The Markov interpretation is on paper. The [check](../checks/verify_transfer_seek.py) averages the exact release laws over the truncated distribution and simulates the two controls. Run `python3 -B checks/verify_transfer_seek.py` at the root and `lake env lean Unification/Signalling/TransferSeek.lean` in `lean/mathlib` with the import built.
