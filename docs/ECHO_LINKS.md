@@ -41,6 +41,8 @@ All shares are positive when 0 < q ≤ 1 and 0 < u < 1/2. The first equation giv
 
 For each size the checker searches for a nonnegative test f supported on its best types. It verifies Tf ≥ Lf on that support and uses nonnegativity elsewhere. The equilibrium average of f is positive. A second test verifies the share inequality on every parent column. The search steps need no accuracy assumption. Positive returns, single edits connecting all types and positive copying probability give convergence from any starting mixture by Perron–Frobenius. This last step is on paper.
 
+The [changing exchange model](ECHO_REOPEN.md) asks when an upstream trace becomes worth reading again.
+
 **Thesis.** An economic reason to maintain a boundary can arise from how a receiver transmits errors. The model supplies the possible connections and their inheritance. It does not explain their material origin.
 
 ```sh
