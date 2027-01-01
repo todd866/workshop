@@ -32,7 +32,8 @@ def trial(delta,n,price,expected):
     print(float(delta),n,float(price),expected)
 
 
-for n,first in ((24,4),(25,5)):
-    trial(Q(2,10000000),n,Q(25,10000000),first)
-for n,first in ((22,6),(25,39),(26,75)):
-    trial(Q(0),n,Q(1,1000000),first)
+if __name__ == '__main__':
+    for n,first in ((24,4),(25,5)):
+        trial(Q(2,10000000),n,Q(25,10000000),first)
+    for n,first in ((22,6),(25,39),(26,75)):
+        trial(Q(0),n,Q(1,1000000),first)
