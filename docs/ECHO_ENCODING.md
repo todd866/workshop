@@ -28,6 +28,8 @@ To change just action k in the cumulative code, flip bit k and, when k is positi
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoEncoding.lean) proves both round trips on arbitrary finite lists and the effect of a flipped entry on the remaining actions. It also proves the strict growth bound from a positive test. The checker tests both edit conventions on all 896 directed bit edits of the 128 tables and applies the [equilibrium certificate](ECHO_WIRING.md) to 896 population types per setting.
 
+The [mutable link model](ECHO_LINKS.md) lets each connection evolve separately.
+
 **Thesis.** The code determines which functions a single physical error can disrupt together. An inventory of behaviours and their immediate payoffs can therefore miss a determinant of long-run complexity. This comparison fixes the code in each population and assumes equal decoding costs. It leaves the origin of the decoding machinery open.
 
 ```sh

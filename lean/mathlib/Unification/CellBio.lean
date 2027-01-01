@@ -141,6 +141,7 @@ import Unification.Signalling.EchoOrientation
 import Unification.Signalling.EchoStock
 import Unification.Signalling.EchoWiring
 import Unification.Signalling.EchoEncoding
+import Unification.Signalling.EchoLinks
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement
