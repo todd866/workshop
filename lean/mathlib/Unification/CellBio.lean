@@ -117,6 +117,7 @@ import Unification.Signalling.EchoDivision
 import Unification.Signalling.EchoRegeneration
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
+import Unification.Signalling.EchoDisagreement
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
