@@ -14,20 +14,21 @@ def repair(u, v, s, f, e):
     return value
 
 
-for k in (3, 4):
-    rows = list(outcomes(4, k))
-    groups = [learn(rows, seed, 60000) for seed in SEEDS]
-    pairs = [score(rows, a, d)[:2] for i, (a, _) in enumerate(groups)
-             for j, (_, d) in enumerate(groups) if i != j]
-    base = ceiling(rows, 3)
-    print('K', k, 'pairs', len(pairs), 'short', base, 'direct', mean(u for u, v in pairs))
+if __name__ == "__main__":
+    for k in (3, 4):
+        rows = list(outcomes(4, k))
+        groups = [learn(rows, seed, 60000) for seed in SEEDS]
+        pairs = [score(rows, a, d)[:2] for i, (a, _) in enumerate(groups)
+                 for j, (_, d) in enumerate(groups) if i != j]
+        base = ceiling(rows, 3)
+        print('K', k, 'pairs', len(pairs), 'short', base, 'direct', mean(u for u, v in pairs))
 
-    def average(n, f, e):
-        return mean(repair(u, v, 1-1/n, f, e) for u, v in pairs)
+        def average(n, f, e):
+            return mean(repair(u, v, 1-1/n, f, e) for u, v in pairs)
 
-    for n in (1, 2, 5, 10, 50, 1000):
-        print(n, *[round(average(n, f, e), 6) for f, e in
-                   [(0, 0), (.5, 0), (1, 0), (.5, .1), (.5, .5), (.5, .7)]])
-    for f, e in ((.5, 0), (1, 0), (.5, .1)):
-        first = next((n for n in range(1, 1001) if average(n, f, e) > base), None)
-        print('first', f, e, first)
+        for n in (1, 2, 5, 10, 50, 1000):
+            print(n, *[round(average(n, f, e), 6) for f, e in
+                       [(0, 0), (.5, 0), (1, 0), (.5, .1), (.5, .5), (.5, .7)]])
+        for f, e in ((.5, 0), (1, 0), (.5, .1)):
+            first = next((n for n in range(1, 1001) if average(n, f, e) > base), None)
+            print('first', f, e, first)
