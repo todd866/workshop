@@ -33,6 +33,8 @@ The fixed-bill limit follows from E|z| ≤ 1/√m and the unit slope bound on th
 
 Even without fluctuations, lowering the fixed bill from 860.16 to 860.15 reduces takeover to 2.79356%. Lowering it to 859.16 gives 0.90472%. The original large effect depends on leaving very little income after repair.
 
+The [mutual repair model](TRANSFER_MUTUAL.md) removes the external reserve and derives the required joint constraint.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferRepair.lean) checks the balance, contraction, finite common-law ratio bound and the two-to-three reversal. The limiting argument and application to the fixation formula are on paper. The [exact check](../checks/verify_transfer_repair.py) sums binomial weights using integer arithmetic and reuses the previous replacement recurrence.

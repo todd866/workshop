@@ -4,7 +4,7 @@ from math import lcm
 from verify_transfer_choice import trial
 
 
-def fixation(base, own, w, weights=None):
+def fixation(base, own, w, weights=None, *, settled=None):
     # Integer weights use one common scale for all compositions.
     scale = lcm(base.denominator, own.denominator, w.denominator)
     a,b,s = [int(z*scale) for z in (base,own,w)]
@@ -17,6 +17,8 @@ def fixation(base, own, w, weights=None):
         assert carrier-resident == b-s
         if weights is not None:
             carrier, resident = weights(carrier, resident, n*scale)
+        if settled is not None:
+            carrier, resident = settled(carrier, resident, n*scale, k)
         # den/num is one plus the new ratio times the suffix normalizer.
         num,den = carrier*num,carrier*num+resident*den
     return num,den
