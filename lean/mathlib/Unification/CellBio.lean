@@ -155,6 +155,7 @@ import Unification.Signalling.EchoResetInvasion
 import Unification.Signalling.EchoContext
 import Unification.Signalling.EchoRelocation
 import Unification.Signalling.EchoGates
+import Unification.Signalling.EchoSponsor
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement

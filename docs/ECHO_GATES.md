@@ -37,4 +37,6 @@ With free opening the extra slot earns just 0.00005813 error units per contest. 
 
 Run `python3 -B checks/verify_echo_gates.py` from the root and `lake build Unification.Signalling.EchoGates` in `lean/mathlib`.
 
+The [voluntary upgrade game](ECHO_SPONSOR.md) asks who pays for the second slot.
+
 **Thesis.** A shared route can give a receiver a reason to retain a particular memory rule before either party sends an intentional message. The same route can favour the opposite rule when access is exclusive.
