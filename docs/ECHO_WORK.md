@@ -1,6 +1,6 @@
 # Does a population still help when preparation costs work?
 
-The [common drive](ECHO_DRIVE.md) uses two independently biased bits per kick. Here we pay for preparing them. The benefit of parallel pairs depends on how strongly a single input can be polarised. The timing of preparation also matters.
+The [common drive](ECHO_DRIVE.md) uses two independently biased bits per kick. Here we pay for preparing them. The serial bound below applies to one continuously updated pair. [A pair with stored readings](ECHO_BUFFER.md) can exceed it. The benefit of parallel pairs depends on how strongly a single input can be polarised. The timing of preparation also matters.
 
 ## A thermal source
 
@@ -34,7 +34,7 @@ These are numerical optima for the menu. For a continuous lower bound, put x = 2
 
 For equal-budget balanced vote trees at the four tested budgets of 1, 3, 10 and 30 kBT, a single pair wins for both caps and both protocols. There is a stronger comparison at larger budgets.
 
-At p ≤ 0.875 the serial bias cannot exceed 0.339623. Every kick is bounded by the maximal-p kick, whose fixed point is 0.33962264. Nine independent pairs each given 27 maximal kicks, followed by two vote levels, reach 0.371185. The expected preparation bill is 153.76 kBT slow or 354.64 kBT sudden, rounded. This feasible schedule beats the serial ceiling. It need not be the cheapest schedule to do so.
+At p ≤ 0.875 the serial bias cannot exceed 0.339623. Every kick is bounded by the maximal-p kick, whose fixed point is 0.33962264. Nine independent pairs each given 27 maximal kicks, followed by two vote levels, reach 0.371185. The expected preparation bill is 153.76 kBT slow or 354.64 kBT sudden, rounded. This feasible schedule beats the single-state ceiling. It need not be the cheapest schedule to do so.
 
 Relaxing the cap changes the conclusion. At p ≤ 0.999, a single pair reaches 0.89348 with a slow budget of 30 kBT on the grid. Every tree with a final 80% retention vote is bounded by 0.8. Thus a strong enough source removes the need to pool for this objective.
 
