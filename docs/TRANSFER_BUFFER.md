@@ -35,6 +35,8 @@ Below e = (4−√6)/10 ≈ 15.51%, odd wins. Above it, even wins up to e = 1/2.
 
 At 25% error the even law wins at the smallest capacity, where all three fare badly. With room for 48 credits the odd law leads. The larger-capacity comparison covers the three displayed laws at this horizon.
 
+The [inheritance model](TRANSFER_INHERITANCE.md) lets the relative frequencies change with funding success.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferBuffer.lean) checks the pair equations, positive funding invariant, depletion by a run of empty rounds and failure slope. The conditional probabilities, root and infinite-time argument are on paper. [Exact enumeration](../checks/verify_transfer_buffer.py) checks the slope at 51 error rates and propagates integer probability weights over 100 rounds for 48 settings. Run python3 checks/verify_transfer_buffer.py and, under lean/mathlib, lake build Unification.Signalling.TransferBuffer.
