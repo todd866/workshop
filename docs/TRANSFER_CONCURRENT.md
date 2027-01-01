@@ -38,6 +38,8 @@ Fix the sequence of assignments and random choices. Until backup runs out the fe
 
 Begin uniformly over all 220 networks, ignore the queue and force exactly nine attempts once. The protected share falls from 1.82% to 1.34% with the lottery and 1.04% with rejection. Forcing three or six also lowers it. One attempt preserves the uniform distribution. This control concerns a single round. It shows why the earlier symmetric single-edit transition law cannot simply be reused for simultaneous moves. In the queue, a protected group no longer needs to edit.
 
+The [turnover comparison](TRANSFER_TURNOVER.md) keeps contacts changing even after the group reaches protection.
+
 ## Verification
 
 The [checker](../checks/verify_transfer_concurrent.py) enumerates waiting subsets and proposals for representatives under relabelling of the four sources. It checks that relabelling preserves neighbourhoods and return laws. Occupied targets are collapsed into a failed attempt with their multiplicity. Each vacancy has at most four possible claimants, so twelve equally likely tickets split any tie exactly. The single-attempt counts agree with the earlier graph.
