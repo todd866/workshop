@@ -4,6 +4,8 @@ A clock can keep running smoothly across a boundary where the initial data cease
 
 This note uses the claims of OpenAI's [vacuum collapse series](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/CONTENTS.md#family-390) conditionally. The authors describe the collection as [raw research](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/README.md). We checked an implication for scalar records in [TidalBranch.lean](TidalBranch.lean). We have not independently verified the gravitational construction.
 
+A [smooth cylinder with a collapsing record](TIDAL_FOLD.md) illustrates a different mechanism. The recorded geometry develops unbounded curvature, yet the complete past still selects one future. Its nonzero Ricci curvature rules it out as a vacuum model.
+
 ## Which part of the headline survives?
 
 [Paper I](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf), Theorems A and B, pp. 2–3, makes three distinct claims in four spacetime dimensions.
