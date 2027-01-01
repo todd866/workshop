@@ -46,4 +46,6 @@ For each possible last visit to 61% or higher, take that next step and stop on r
 
 Run `python3 -B checks/verify_echo_quorum.py` at the root and `lake build Unification.Signalling.EchoQuorum` in `lean/mathlib`.
 
+The [stage-specific bounds](ECHO_BANDS.md) lower the sufficient size to 35 million in the same model.
+
 **Thesis.** A large population can make individually costly intermediate forms available often enough for selection to sustain a shared response. The result depends on the specified contact machinery, persistent mutation, random sampling and fitness law. Real groups may also differ in exchange rates, spatial organisation and resource supply.
