@@ -41,6 +41,8 @@ A perfect label is worth about 0.276 resource units per exchange. At or above 11
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoTransit.lean) checks binary routing, history counts, configuration weights, two placement comparisons, the four example path counts and the timing inequalities. The [exact checker](../checks/verify_echo_transit.py) propagates all four configurations and compares the resulting joint laws to the earlier model across 1,296 settings plus a slow-crossing control. It checks the population bounds and optimises decisions at five label error rates. The independence argument and general optimal timing calculation are on paper.
 
+The [inherited timer](ECHO_TIMER.md) lets a receiver pay for a binary state and evolve its update and response tables.
+
 **Thesis.** A reversible movement can give a reader an economic reason to distinguish delays. The useful timing distinction depends on the physical coupling and the receiver's task.
 
 ```sh

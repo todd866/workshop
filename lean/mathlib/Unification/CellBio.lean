@@ -144,6 +144,7 @@ import Unification.Signalling.EchoEncoding
 import Unification.Signalling.EchoLinks
 import Unification.Signalling.EchoReopen
 import Unification.Signalling.EchoTransit
+import Unification.Signalling.EchoTimer
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement
