@@ -64,6 +64,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 56. [A chance phase preference](CLOCK_RAY_SPARK.md) can grow after one round of local contact reuse, even without a synchronized rival. Independent sampling leaves exact uniformity intact. A finite settlement can lose the eventual winner.
 57. [Finite invasion](CLOCK_RAY_CLAN.md) depends sharply on access to rare partners. In the model, successful families share at least 0.64 nats per separately funded forty-wheel block across repetitions with uniform founder phases. The copied phase planes are invariant. Attraction remains open.
 58. [Repair by local losses](CLOCK_RAY_MEND.md) gives an initially incompatible ring a positive chance of a shared rate. Under repeated fresh drives the wiring develops a small full-ring correlation while every smaller subset stays fair. The gain falls exponentially with loop length.
+59. [Continuing the motion](CLOCK_RAY_BIAS.md) changes the preference for compatible wiring from an exponentially weak effect under fresh one-pass drives to an inverse-size effect. Includes a finite waiting bound and the costs left outside the model.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -183,6 +184,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can local encounters seed a shared phase without a leader?](CLOCK_RAY_SPARK.md)
 - [Can a shared clock invade a million occupied sites?](CLOCK_RAY_CLAN.md)
 - [Can local energy losses repair a broken collective clock?](CLOCK_RAY_MEND.md)
+- [Does a clock have to start over after every encounter?](CLOCK_RAY_BIAS.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
