@@ -34,6 +34,8 @@ For a cue pair with r repeat users, total backup delay is zero through 29 and r 
 
 The second trade reduced excess by six but increased the number of overloaded cue pairs by three. The 87 additional units of shared delay outweighed the saving. These are two examples selected for trader savings. They give no estimate of how often other users lose across all profitable exchanges.
 
+The [threshold audit](TRANSFER_PIVOTAL.md) checks every exchange and derives the missing cost signal.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferTrade.lean) proves the cancellation given the split into common and exclusive costs, integer compensation conditions and the population delay identity. The [enumeration](../checks/verify_transfer_trade.py) reconstructs both endpoints, evaluates every eligible exchange and independently recomputes the full ledger for selected trades and periodic samples. Run `python3 -B checks/verify_transfer_trade.py` from the root and `lake env lean Unification/Signalling/TransferTrade.lean` in `lean/mathlib` with the import built.

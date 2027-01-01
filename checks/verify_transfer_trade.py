@@ -7,7 +7,7 @@ def private(row, x, busy):
     return sum(x[a]-1 for a in row) + sum((busy[a]>>b)&1 for a,b in combinations(row,2))
 
 
-def scan(rows):
+def scan(rows, observe=None):
     w,s,x,busy,full = ledger(rows)
     masks = [sum(1<<a for a in r) for r in rows]
     total = good = willing = strict = 0
@@ -24,6 +24,8 @@ def scan(rows):
                 shift = x[b]+(common&busy[b]).bit_count()-share
                 di = shift+(ua&full[b]).bit_count()-left
                 dj = -shift+(vb&full[a]).bit_count()-(vb&busy[b]).bit_count()
+                if observe is not None:
+                    observe(i,j,a,b,ua,vb,di,dj)
                 total += 1
                 if total == 1 or total % 500000 == 0:
                     best["sample"+str(total)] = (di+dj,i,j,a,b,di,dj)
@@ -54,7 +56,8 @@ def scan(rows):
     return total,good,willing,strict
 
 
-for start,expected in [(base,(5610059,0,0,0)),(many,(5656228,400,77,24))]:
-    rows = []
-    print("endpoint",improve(start,115,capture=rows),flush=True)
-    assert scan(rows) == expected
+if __name__ == "__main__":
+    for start,expected in [(base,(5610059,0,0,0)),(many,(5656228,400,77,24))]:
+        rows = []
+        print("endpoint",improve(start,115,capture=rows),flush=True)
+        assert scan(rows) == expected
