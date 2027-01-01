@@ -66,6 +66,7 @@ import Unification.Signalling.ResourceWindow
 import Unification.Signalling.MixedPersistence
 import Unification.Signalling.FiniteSurvival
 import Unification.Signalling.HistoryResolution
+import Unification.Signalling.OneBitTransfer
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing

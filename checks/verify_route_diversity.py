@@ -48,7 +48,7 @@ def compare(j):
 
 
 # On the balanced ABAB schedule, perturb only the four-way law.
-def fourth(delta):
+def delivery_law(delta):
     atoms = {}
     for bits in product((0,1),repeat=4):
         prob = Q(1)
@@ -57,6 +57,11 @@ def fourth(delta):
             prob *= b*(k==2)+(1-b)*x**k*(1-x)**(2-k)
         atoms[bits] = prob + (-1)**sum(bits)*delta
     assert min(atoms.values()) >= 0 and sum(atoms.values()) == 1
+    return atoms
+
+
+def fourth(delta):
+    atoms = delivery_law(delta)
     triples = [{t[:i]+t[i+1:]: v+atoms[t[:i]+(1,)+t[i+1:]]
                 for t,v in atoms.items() if not t[i]} for i in range(4)]
     miss = atoms[1,1,1,1]
@@ -78,6 +83,26 @@ def fourth(delta):
     return triples,traffic,net
 
 
+def no_failure_bounds(n,prob):
+    """Bonferroni bounds after 13 and 14 terms, with exact fractions."""
+    term = total = Q(1)
+    for k in range(1,15):
+        term *= -(n-k+1)*prob/k
+        total += term
+    return total-term,total
+
+
+def certificate(n):
+    p = channel((0,1,0,1),(1,1,0,0),b*b)[0]
+    t = p + Q(2,10000000)
+    lo,hi = no_failure_bounds(n,p)
+    low,high = no_failure_bounds(n,t)
+    # A particular string with one failure favours the higher rate.
+    # Replacing further successes by failures increases that likelihood ratio.
+    assert t*no_failure_bounds(n-1,t)[0] > p*no_failure_bounds(n-1,p)[1]
+    return (1+lo-high)/2,(1+hi-low)/2
+
+
 if __name__ == '__main__':
     assert b + (1-b)*x == q
     assert compare(b*b) > K
@@ -88,27 +113,6 @@ if __name__ == '__main__':
     base = fourth(Q(0))
     changed = fourth(Q(2,10000000))
     assert base[:2] == changed[:2] and base[2] > 0 > changed[2]
-
-
-    def no_failure_bounds(n,prob):
-        """Bonferroni bounds after 13 and 14 terms, with exact fractions."""
-        term = total = Q(1)
-        for k in range(1,15):
-            term *= -(n-k+1)*prob/k
-            total += term
-        return total-term,total
-
-
-    def certificate(n):
-        p = channel((0,1,0,1),(1,1,0,0),b*b)[0]
-        t = p + Q(2,10000000)
-        lo,hi = no_failure_bounds(n,p)
-        low,high = no_failure_bounds(n,t)
-        # A particular string with one failure favours the higher rate.
-        # Replacing further successes by failures increases that likelihood ratio.
-        assert t*no_failure_bounds(n-1,t)[0] > p*no_failure_bounds(n-1,p)[1]
-        return (1+lo-high)/2,(1+hi-low)/2
-
 
     assert certificate(3699135)[1] < Q(3,4) < certificate(3699136)[0]
     print('first 75 percent from binary outcomes at equal priors',3699136)
