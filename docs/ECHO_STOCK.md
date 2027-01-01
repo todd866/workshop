@@ -34,6 +34,8 @@ Among these seven possibilities five independent sites are best. Starting at one
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoStock.lean) checks the loss comparison, optimality over count rules, the cost ordering through six sites, the unused response and the two-path algebra. The checker enumerates all raw configurations and count rules, tests common errors and follows both populations using integer weights.
 
+The [inherited wiring model](ECHO_WIRING.md) allows all seven sizes and derives long-run bounds with copying errors.
+
 **Thesis.** A transaction can pay for retaining a trace of itself. The model explains selection for a receiver from available parts. It assumes the link between resource flow and occupancy, the possibility of wiring a response, and inheritance. How a material flow produces those parts remains open.
 
 ```sh
