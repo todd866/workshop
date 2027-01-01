@@ -42,4 +42,6 @@ With the joint window, mapping absence of funding to sign zero and funding to si
 
 Run `python3 -B checks/verify_echo_phase_window.py` from the root and `lake build Unification.Signalling.EchoPhaseWindow` from `lean/mathlib`. Lean checks integer window implications in common units, parity, the slot counts and score comparisons. Python clips polygons with rational arithmetic for 501 offsets in each of three modes and both signs and evaluates all 32 wirings. The continuous area and time-average arguments remain on paper.
 
+The [phase choice game](ECHO_PHASE_CHOICE.md) lets both signs compete at equal cost.
+
 **Thesis.** A population can gain by selecting when a collective relation enters a simple response. Its value here comes from aligning action with an unobserved resource movement. The background, switching mechanism and hardware budget remain modelling choices.
