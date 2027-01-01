@@ -7,7 +7,7 @@ T = range(3)
 paths = list(product((0, 1), repeat=3))
 
 
-def encounter(i, j, flips, private=0):
+def intake(i, j, flips, private=0):
     sign = [0]
     for a in flips:
         sign.append(sign[-1] ^ a)
@@ -17,6 +17,11 @@ def encounter(i, j, flips, private=0):
         for r in (0, 1):
             stock[r] += int(ok[r]) * (private if private else 2-int(ok[1-r]))
     assert min(stock) >= 2
+    return stock
+
+
+def encounter(i, j, flips, private=0):
+    stock = intake(i, j, flips, private)
     return tuple(next(t for t in T if k+t+1 >= 5) for k in stock)
 
 

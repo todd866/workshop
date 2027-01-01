@@ -62,6 +62,8 @@ For the seventh-order example, iteration gives the following limiting percentage
 
 Equal partition preserves the same total supply. A reader then earns exactly what it would against its own schedule. Diversity survives. Competition changes the mixture and is unnecessary for the initial split. In a separate abundance control give each reader two half-units per hit, doubling the available supply. Two sure hits now force an early read in every next block.
 
+The [capture comparison](TRANSFER_YIELD.md) checks when the generated mixture pays and what matching can add.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferPrecharge.lean) verifies the threshold window, minimum income, path-count bounds, common-mass and contraction arithmetic, and the abundance control. The conditioning, coupling, fixed-point argument and independent-pair probabilities are on paper. [Python](../checks/verify_transfer_precharge.py) independently computes intake from signs, checks 72 pair paths and the redraw expansion at 51 flip rates, and iterates from three pure starts. Run `python3 -B checks/verify_transfer_precharge.py` at the root and `lake env lean Unification/Signalling/TransferPrecharge.lean` in lean/mathlib with imports built.
