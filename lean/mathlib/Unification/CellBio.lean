@@ -126,6 +126,7 @@ import Unification.Signalling.EchoHiddenGroups
 import Unification.Signalling.EchoLoop
 import Unification.Signalling.EchoRewire
 import Unification.Signalling.EchoCapacity
+import Unification.Signalling.EchoStores
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
