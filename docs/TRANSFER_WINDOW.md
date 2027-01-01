@@ -57,6 +57,8 @@ At any fixed number of blocks, √N times the displacement converges to the line
 
 To justify using the sign for fixation, first exclude a small interval about zero in the limiting scalar. At a sufficiently large fixed horizon k the remaining scaled states are, with arbitrarily high probability, in the corresponding escape cones with signed score at least a positive constant times λᵏ/√N. This uses differentiability of S and the strict eigenvector bound. The expected discounted future error is at most C/√N uniformly by the [escape estimate](TRANSFER_ESCAPE.md). Markov's inequality bounds failure after this horizon by a constant times λ⁻ᵏ plus the vanishing error after reaching the compact exit set. Take N to infinity at fixed k, then k to infinity, then shrink the excluded interval. The limiting scalar has no atom at zero. No fixed-time approximation is extrapolated to an N-dependent horizon.
 
+The [repeated-use calculation](TRANSFER_REPLAY.md) compares staying paired with using one observation across fresh encounters.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferWindow.lean) checks the correction, kernel and cone inequalities and finite geometric sum. The [numerical calculation](../checks/verify_transfer_window.py) enumerates pair outcomes, bisects the stationary tie, iterates the adjoint on scores modulo constants, checks the derivative along a spanning set by central differences and compares 26- and 45-digit arithmetic. The displayed constants are numerical estimates. Spectral, normal-limit and fixation arguments are on paper. Run `python3 -B checks/verify_transfer_window.py` and, from lean/mathlib with imports built, `lake env lean Unification/Signalling/TransferWindow.lean`.
