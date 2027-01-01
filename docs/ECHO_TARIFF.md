@@ -48,4 +48,6 @@ The multiplier is positive since P > s, and below one in the interior since the 
 
 Run `python3 -B checks/verify_echo_tariff.py` at the root and `lake build Unification.Signalling.EchoTariff` in `lean/mathlib`.
 
+The [contact model](ECHO_CONTACTS.md) separates the cost of wiring from the cost of switching.
+
 **Thesis.** A receiver can have an economic reason to attend to a resource before anyone provides shared infrastructure. Once that response is available, it can change who is willing to provide the infrastructure. The example leaves open whether this sequence occurred in early life.
