@@ -1,0 +1,36 @@
+# How much of a flow can a shared clock capture?
+
+A clock can tell us **when** to look. How many independent measurements do we still need at those times? These two calculations separate the cost of timing from the cost of representing a velocity field. They use different flows.
+
+| Question | Result | Evidence |
+| --- | --- | --- |
+| [How many times must we sample a smooth shear?](SHEAR_OCTAVE.md) | At fixed relative sensitivity, roughly a constant times $\sqrt K$ snapshots suffice and are necessary for modes $K$ through $2K$. At extreme precision every mode can need its own time. | Written heat-kernel and sampling argument, [18 Lean lemmas](ShearOctave.lean), [exact control and numerical grids](shear_octave.py) |
+| [How many spatial patterns can a single collapsing flow require?](COLLAPSE_RANK.md) | Under the stated whole-space estimates, approximating $n$ selected changes to sufficiently small relative error requires at least $n(\beta-\varepsilon)^2$ fixed linear patterns. Two readers can alternate without knowing the endpoint time. | Conditional analytical argument, [12 Lean results](CollapseRank.lean), [exact controls](collapse_rank.py) |
+
+**A concrete example.** On the 384-point shear grid, four snapshots cover 25 modes at a threshold of $e^{-0.1}$ of each mode’s own peak sensitivity. A single snapshot covers at most eight. Raising the threshold to $e^{-0.001}$ requires 25 separate times on that grid. These counts depend on resolution. Each snapshot contains a spatially resolved average. Four scalar readings would be a different experiment. The phases are present in the initial conditions.
+
+**A counterexample to a tempting inference.** Many fixed spatial patterns can be needed even when a single rule generates them all by rescaling one profile. Growth of linear dimension alone cannot establish growth in independent information. The radial example tests this distinction and is not a fluid solution.
+
+The second calculation takes selected estimates from [OpenAI’s Paper IV](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf) as hypotheses. This repository does not certify the upstream blowup claim. Both calculations assume ordinary physical time. Neither derives an irreversible record or extra spatial dimensions.
+
+## Reproduce both results
+
+From the Workshop repository root, use Python 3.10 or newer and the Lean 4.36.0 environment pinned by [the manifest](../../lean/mathlib/lake-manifest.json). Python uses only the standard library. The first two Python commands include the exact checks. The final Python command adds the finest grid.
+
+```sh
+set -e
+(
+  cd checks/fluid-clocks || exit 1
+  python3 -B collapse_rank.py
+  python3 -B shear_octave.py
+  python3 -B -c 'from shear_octave import pde; pde(384, 8)'
+)
+(
+  cd lean/mathlib || exit 1
+  lake exe cache get
+  lake env lean -j1 -DwarningAsError=true ../../checks/fluid-clocks/ShearOctave.lean
+  lake env lean -j1 -DwarningAsError=true ../../checks/fluid-clocks/CollapseRank.lean
+)
+```
+
+For an independent review, start with `CollapseRank.rank_floor`. In [the definition of `approx`](CollapseRank.lean#L75-L76), the approximant is the orthogonal projection onto the span of the supplied orthonormal family. The shell witnesses must be orthonormal. The observed changes can overlap. Then check the two uses of `ShearOctave.tangent` against the direction of the supporting line. The continuum estimates, the sampling asymptotics and the application of the rank theorem to the fluid are written arguments. The Lean files check the named steps.
