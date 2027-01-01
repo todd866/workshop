@@ -57,6 +57,8 @@ For a strictly positive starting mixture, K(y) = Σ r_i log(r_i/y_i) is finite a
 
 The last step uses a_i ≥ f/2, a_i r_i ≤ 1/2, P_i ≥ 3/2 and c ≤ 4. Summing bounds the series of squared deviations, so y tends to r. An absent type stays absent. At order seven, starting without late readers gives about 74% middle in the simulation. The model selects inherited variation and cannot invent a missing schedule.
 
+The [reserve model](TRANSFER_PRECHARGE.md) lets each reader carry its own intake into the next block.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferContest.lean) checks the split identity, positive equal-return solution, challenger loss, majority criterion, relative payoff differences and cleared numerator for the log estimate in scaled integer algebra. The probability calculation, translation to real shares and convergence proof are on paper. [Exact checks](../checks/verify_transfer_contest.py) enumerate all eight sign paths at 101 grid points and five example orders. They compare the payoff differences and loss formula against direct resource accounting. Fifteen floating-point runs from three skewed starts at each example order reached the predicted shares within 0.00001 after 20,000 updates. Run `python3 -B checks/verify_transfer_contest.py` at the root and `lake env lean Unification/Signalling/TransferContest.lean` in lean/mathlib with imports built.
