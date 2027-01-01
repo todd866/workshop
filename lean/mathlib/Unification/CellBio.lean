@@ -134,6 +134,7 @@ import Unification.Signalling.EchoLatch
 import Unification.Signalling.EchoPortability
 import Unification.Signalling.EchoRebound
 import Unification.Signalling.EchoReserve
+import Unification.Signalling.EchoReceipt
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement

@@ -8,7 +8,7 @@ Start each round with one unit on each side. A fair independent draw determines 
 
 The comparison assumes the first settlement is hidden until the end of the round. A blind controller can preselect two routes. Repeating one route guarantees exactly one miss. Choosing opposite routes gives either zero or two with equal probability. Both average one miss. A reader prepares the first route blind and uses its reading to prepare the return.
 
-**Control.** If the first match or miss is available immediately, the controller knows which way the unit went from that bit and its own action. It can always prepare the return correctly. Its expected miss cost is L/2. This beats a separate noisy stock reader at any positive fee if remembering and using the bit is free. The timing and cost of settlement information matter.
+**Control.** If the first match or miss is available immediately, the controller knows which way the unit went from that bit and its own action. It can always prepare the return correctly. Its expected miss cost is L/2. This beats a separate noisy stock reader at any positive fee if remembering and using the bit is free. The [fading mark model](ECHO_RECEIPT.md) charges for retaining that outcome and compares all sixteen binary codes.
 
 ## A finite reserve
 
