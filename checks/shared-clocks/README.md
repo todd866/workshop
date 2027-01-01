@@ -86,6 +86,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 78. [A common period from competition](CLOCK_RAY_BEAT.md) removes shared trials and resets. Two chances at one site favour integer turns per resource window. A single contact gives no such selection. Identical pair statistics can hide different access. The lifetime, accessible wiring and random phases are inputs.
 79. [Retaining a collective phase](CLOCK_RAY_YIELD.md) connects three mechanically restoring rings to three resource boards. With a fair initial sign the group falls behind on the first test but leads on passing both. Repeating the same reading removes the gain.
 80. [Paying for transfer and separation](CLOCK_RAY_REMOUNT.md) uses a successful board output to attach the coupling springs. A group made entirely of recipients can repeat the transfer. With two local opportunities one sign can spread and the other dies out. The new rings are supplied.
+81. [Random rotor intake](CLOCK_RAY_INTAKE.md) replaces prepared phases and prescribed free rates with random input. Weak springs consume work from the bid. Rare rates and failed transfers enter the survival bounds. The hardware and a founding budget are supplied.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -227,6 +228,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can competition for one site select a common period without shared trials?](CLOCK_RAY_BEAT.md)
 - [When does retaining a collective phase help a population survive?](CLOCK_RAY_YIELD.md)
 - [Can resource access pay for a shared phase to spread again?](CLOCK_RAY_REMOUNT.md)
+- [Can a shared phase spread from random angles and velocities?](CLOCK_RAY_INTAKE.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
