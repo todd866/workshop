@@ -29,12 +29,13 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 21. [Pairing local offspring](CLOCK_RAY_BROOD.md) replaces assigned partner frequencies with a settlement rule and locates a sharp threshold for shared clocks.
 22. [Releasing local pairs](CLOCK_RAY_RELAY.md) removes the population-wide harvest and shows how setup time reverses which design spreads.
 23. [Reading a transfer](CLOCK_RAY_UNION.md) shows when the direction of a resource exchange can finance the growth of a shared rotation.
+24. [Selecting the wiring](CLOCK_RAY_FORK.md) separates the sharing needed to keep a common rotation from the sharing needed to reach it by local changes.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
 ## How to check a result
 
-The index covers 84 Kit notes and 95 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
+The index covers 84 Kit notes and 96 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
 
 For a quick check, run the following from this directory with Python 3.11 or later and assertions enabled.
 
@@ -137,6 +138,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 
 ## Physical clocks, phases and records
 
+- [Can resource sharing select the wiring of a shared clock?](CLOCK_RAY_FORK.md)
 - [Can the exchange that pays for a shared clock also carry its signal?](CLOCK_RAY_UNION.md)
 - [Can a shared clock spread without a population-wide tick?](CLOCK_RAY_RELAY.md)
 - [Can local offspring placement select a shared clock?](CLOCK_RAY_BROOD.md)
