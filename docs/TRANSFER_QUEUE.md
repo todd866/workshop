@@ -22,6 +22,8 @@ With ties between new options broken by lowest index, an identical start takes a
 
 With equal priority in random service order, each other simultaneous request costs half a unit in expectation. Under the same synchronous update and tie rule, an identical start alternates between roles 0 and 1 forever. This example isolates the effect of priority. Other ways of breaking symmetry remain possible.
 
+The [local rule](TRANSFER_LOCAL.md) uses only actual waits and gives a sharp initial reserve.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferQueue.lean) takes the two overlap counts as inputs and proves the delay formula, vacancy, stability and separation. Score errors of at most 14 units preserve strict ordering across a gap of 29. They can break ties between unused roles, so the convergence proof uses exact scores. The [Python check](../checks/verify_transfer_queue.py) computes overlaps from the actual patterns and tests the examples above.
