@@ -36,4 +36,6 @@ Here (L,U) is (4266,4346) or (16530,17362) in table order. The checker also sums
 
 Run `python3 -B checks/verify_echo_first_birth.py` at the root and `lake build Unification.Signalling.EchoFirstBirth` in `lean/mathlib`.
 
+The [repeated supply model](ECHO_ARRIVALS.md) gives new single carriers a share of the available places each generation.
+
 **Thesis.** A combination can be valuable once present and still be very unlikely to appear. Repeated supply, spatial association and larger populations are distinct possible ways of changing that constraint. This calculation assumes none of them.
