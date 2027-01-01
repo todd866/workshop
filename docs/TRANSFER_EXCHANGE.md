@@ -38,6 +38,8 @@ The last law has signed totals −5 and 23, mean zero and second moment 115. It 
 
 A second restriction concerns precision. The final all-cheap probability is 1/116. No deterministic mapping of a fixed finite number of independent fair bits can produce that exact probability, since 29 divides 116. Exact rational redistribution is more permissive than a fixed collection of equally weighted histories.
 
+The [ring construction](TRANSFER_REACH.md) generates the final law through neighbour messages and bounds the required reach.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferExchange.lean) checks donor existence for rational empirical laws in signed coordinates, preservation of moments, the drop in failure mass and the increase in the cubic moment. The finite termination count and the symmetry argument are on paper. The [exact check](../checks/verify_transfer_exchange.py) tests both orders for odd populations from 3 to 115, the sparse obstruction and recovery after an error.
