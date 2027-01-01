@@ -51,6 +51,8 @@ With only early and private rules, 98% early lies above the 92.95% threshold and
 
 The mechanism depends on the cost of an unreciprocated offer. If offers are free and only selective and private rules remain, the advantage of selective sharing is fH. The displacement of early sharing alone does not force a return to private reserves.
 
+The [continuing contact](TRANSFER_CONTACT.md) gives a condition for repeated voluntary offers to resist withdrawal.
+
 ## Verification
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferConsent.lean) proves the individual funding comparison, middle-claim tie, payoff difference, selective onset, payoff bound and ratio contraction step. The [checker](../checks/verify_transfer_consent.py) enumerates ordered claim pairs, checks the full payoff matrix at eight reserves and encloses 400 population updates with outward rounding. The limiting argument is on paper. Run python3 checks/verify_transfer_consent.py and, under lean/mathlib, lake build Unification.Signalling.TransferConsent.
