@@ -37,6 +37,8 @@ For a fixed rule, let F be the probability one claim fits the entire reserve and
 
 At twelve rounds and 18 credits with free edits, the split optimum is eight with a lottery after shortage and one otherwise. Pooling changes the optimum to nine with a lottery. At 72 credits with the 0.1 fee, five rules have no strictly better one-edit neighbour under the [earlier edit convention](TRANSFER_SELECTION.md). Only one wins globally. The earlier absence of local traps does not extend to this criterion.
 
+The [voluntary offer model](TRANSFER_CONSENT.md) lets each party decide whether to participate.
+
 ## Verification
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferRation.lean) proves the two-claim count, both rescue conditions, the counterexample family, the small-requests-first bound and the independent-count identity. The [checker](../checks/verify_transfer_ration.py) propagates the full distribution of cumulative claims over source relabelling classes and evaluates all policy pairs. It packs integer coefficients into fields wider than the largest possible total path count. In the tenth-credit case charges above 72 are omitted because claims never decrease. All omitted paths remain in the denominator.
