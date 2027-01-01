@@ -26,7 +26,7 @@ For the stronger one-time test, orient the observations so the curve increases. 
 
 ## How close are the two misses?
 
-In units of 0.000001 per minute, widening each range on both sides by 21 still fails for experiment 11 and 22 suffices. For experiment 12 the corresponding values are 5 and 6. Two times suffice without widening. In the normalised curves above, mix z = 0.01 with z = 0.5 in proportions 0.02 and 0.98 for experiment 11. For experiment 12 use z = 0.01 and 0.25 with coefficients −0.02 and 1.02 before reversing the orientation. The latter witness uses opposing responses. Their necessity remains open.
+In units of 0.000001 per minute, widening each range on both sides by 21 still fails for experiment 11 and 22 suffices. For experiment 12 the corresponding values are 5 and 6. Two times suffice without widening. In the normalised curves above, mix z = 0.01 with z = 0.5 in proportions 0.02 and 0.98 for experiment 11. For experiment 12 use z = 0.01 and 0.25 with coefficients −0.02 and 1.02 before reversing the orientation. The latter witness uses opposing responses. The [four-period inequality](ECHO_POLARITY.md) shows why opposing signs are required within this model for the original glucose ranges.
 
 This limits what we can infer about persistent defences. A slow response can resemble a retained rule over several cycles. These measurements leave open whether any rule persists after the forcing ends. A useful discriminator would be recovery under a common final environment after different histories.
 
