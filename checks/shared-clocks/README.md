@@ -19,12 +19,13 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 11. [Competing local rotations](KIT_TWINE.md) compares eight ways to inherit timing. Every three full phases stay independent while selection balances two pairs of contacts.
 12. [Collective phase](CLOCK_ASSEMBLY.md) asks when a phase that forms spontaneously can also serve as a useful clock.
 13. [A spring and two loads](CLOCK_RAY.md) shows how the same interaction can provide crossing events and carry a signal through the energy received.
+14. [The next spring](CLOCK_RAY_FRONT.md) asks how far a rhythm can spread when each new site must pay to connect the next neighbour.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
 ## How to check a result
 
-The index covers 84 Kit notes and 85 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
+The index covers 84 Kit notes and 86 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
 
 For a quick check, run the following from this directory with Python 3.11 or later and assertions enabled.
 
@@ -127,6 +128,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 
 ## Physical clocks, phases and records
 
+- [How far can a rhythm spread on its own energy?](CLOCK_RAY_FRONT.md)
 - [Can an exchange of energy carry a message and sustain a shared rhythm?](CLOCK_RAY.md)
 - [A collective phase can form before it is a useful clock](CLOCK_ASSEMBLY.md)
 - [Cancelling two clock readings without cancelling the joint phase](CLOCK_BALANCE.md)
