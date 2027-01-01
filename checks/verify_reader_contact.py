@@ -17,13 +17,13 @@ def hits(a,b):
     return Q(n,K)
 
 
-def run(lo,hi,price,start=None):
+def alternatives(lo,hi,price,bonus=lambda a,b: 0,joint=j):
     def payoff(a,b,s,r):
         z = hits(a,b)
         value,send,listen = table[s,r]
         delta = value-table[0,12][0]
-        return (z*j*(base+delta)-send-(a-lo)*price*unit,
-                z*(j*base+(1-m)*delta)-listen-(b-hi)*price*unit)
+        return (z*joint*(base+delta)+bonus(a,b)*unit-send-(a-lo)*price*unit,
+                z*(joint*base+(1-m)*delta)+bonus(b,a)*unit-listen-(b-hi)*price*unit)
     first,second = range(lo,K+1),range(hi,K+1)
     scores = {(a,b,s,r):payoff(a,b,s,r) for a in first for b in second
               for s,r in table}
@@ -39,6 +39,11 @@ def run(lo,hi,price,start=None):
                 v = a,x,s,y
                 if scores[v][1] > scores[k][1]:
                     yield v
+    return scores,better
+
+
+def run(lo,hi,price,start=None):
+    scores,better = alternatives(lo,hi,price)
     todo = [start or (lo,hi,0,12)]
     graph = {}
     while todo:

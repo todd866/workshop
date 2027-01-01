@@ -80,6 +80,7 @@ import Unification.Signalling.ReaderSupply
 import Unification.Signalling.ReaderConsult
 import Unification.Signalling.ReaderBarter
 import Unification.Signalling.ReaderContact
+import Unification.Signalling.ReaderPulse
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
