@@ -36,6 +36,8 @@ Indeed Kₜ tends to infinity. Set Xₜ = |log(max(1,Lₜ)/(h Kₜ))|. For K sou
 
 Finally use the [reciprocal survival calculation](TRANSFER_FOUNDER.md). Replace the two current expected parent counts by fₜ times those counts and use the funded slot probabilities. The row ratio bound is unchanged. The reciprocal increment is at most 9/(2 fₜ Sₜ), hence at most 9/Sₜ₊₁ because each funded parent has at most two offspring. The sum is finite, giving positive conditional survival. This comparison assumes an uncapped population and no rescue after an outage.
 
+The [source budget](TRANSFER_UPKEEP.md) charges for independent sources before reproduction.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferSiblings.lean) checks the sibling penalty, monotonicity, covariance algebra, shifted survival bound, telescoping and finite block inequalities. [Exact checks](../checks/verify_transfer_siblings.py) propagate outward-rounded probabilities for the displayed horizons and test ten blocks. Run python3 checks/verify_transfer_siblings.py and, from lean/mathlib, lake build Unification.Signalling.TransferSiblings. The probability limits and survival equivalence are on paper.
