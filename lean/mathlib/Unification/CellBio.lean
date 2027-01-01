@@ -95,6 +95,7 @@ import Unification.Signalling.EchoTranslation
 import Unification.Signalling.EchoRoles
 import Unification.Signalling.EchoSupport
 import Unification.Signalling.EchoTriples
+import Unification.Signalling.EchoPhase
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
