@@ -40,6 +40,8 @@ At an interior stationary census, births of each type must exactly replace its l
 
 For the two interior calculations the [same derivative certificate](TRANSFER_SPILLOVER.md) checks that the contributor advantage increases strictly across 2048 intervals per case. The duration bounds also give strictly increasing census share. Opposite signs at the endpoints give existence and uniqueness, and rational bisection encloses each tie. No assumption of equilibrium before every birth is needed.
 
+The [partner assignment argument](TRANSFER_INSTABILITY.md) proves convergence and opposite outcomes at identical census counts in two cases.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferReplacement.lean) checks the probability split, renewal cancellation, weighted drift and both sign implications after clearing denominators. The linearisation, renewal interpretation and stationary arguments above are on paper. The [rational checker](../checks/verify_transfer_replacement.py) checks the signs and interior enclosures. Run `python3 -B checks/verify_transfer_replacement.py` at the root and `lake env lean Unification/Signalling/TransferReplacement.lean` in lean/mathlib with imports built.
