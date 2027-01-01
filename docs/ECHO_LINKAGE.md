@@ -44,4 +44,6 @@ The higher mixing rate initially produces more combined readers. Later the ranki
 
 Run `python3 -B checks/verify_echo_linkage.py` from the root and `lake build Unification.Signalling.EchoLinkage` in `lean/mathlib`.
 
+The [finite population test](ECHO_FIRST_BIRTH.md) bounds the probability of ever producing one combined offspring.
+
 **Thesis.** The conditions that bring a reader and its supporting resource pathway together can differ from those that preserve their association. This example gives both effects to a single inheritance process.

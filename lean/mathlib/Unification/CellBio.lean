@@ -157,6 +157,7 @@ import Unification.Signalling.EchoRelocation
 import Unification.Signalling.EchoGates
 import Unification.Signalling.EchoSponsor
 import Unification.Signalling.EchoLinkage
+import Unification.Signalling.EchoFirstBirth
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement
