@@ -76,6 +76,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 68. [Using the return to control a relay](CLOCK_RAY_CHIME.md) replaces the recovery wait with a phase event. Immediate engagement can flip a bit and lose a future energy source. Contact memory, a latch, compatible drives and bounded errors are supplied.
 69. [A shared clock through energy exchange](CLOCK_RAY_LINK.md) compares equally early and late newcomers. They receive the same total energy on the first transfer but only one joins the group. Each group retains 16 independent directions of internal motion. The passive network and packet rules are supplied.
 70. [Learning the collective coupling](CLOCK_RAY_POLAR.md) lets competing connections pay for their own installation. Under bounded errors and fixed bandwidth, evenly spaced rates permit linear learning time, while independent uniform rates require quadratic time for fixed high reliability. The candidate bank is supplied.
+71. [Selecting a coupling for energy](CLOCK_RAY_SORT.md) shows how selection for useful power favours pairing by rank. With two uniform input bands, new receivers learn the winning coupling in time of order k^(3/2) versus k^2 for shuffled inputs. The founding population has a long pilot and a fixed environment.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -207,6 +208,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can a collective return decide when it is safe to pass on a pattern?](CLOCK_RAY_CHIME.md)
 - [Can the order of arrival decide who joins a shared clock?](CLOCK_RAY_LINK.md)
 - [Can a recipient learn which phase relationships to restore?](CLOCK_RAY_POLAR.md)
+- [Can competition for energy make a shared clock easier to inherit?](CLOCK_RAY_SORT.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
