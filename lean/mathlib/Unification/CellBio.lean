@@ -88,6 +88,7 @@ import Unification.Signalling.ReaderReuse
 import Unification.Signalling.DefensiveEcho
 import Unification.Signalling.EchoLearning
 import Unification.Signalling.EchoResolution
+import Unification.Signalling.EchoReturn
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
