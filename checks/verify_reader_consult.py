@@ -19,17 +19,22 @@ def bit(mask,i):
     return (mask >> i) & 1
 
 
-def game(leak,share,send=Q(1,10**8),listen=Q(4,10**13)):
+def reading(leak,s,r,send,listen):
     # The reader uses its own flag first, then the other member's message.
+    contrast = 0
+    for i in range(4):
+        a,b = divmod(i,2)
+        m = 1 if bit(s,b) else b*leak
+        contrast += (t[i]-p[i])*((1-m)*bit(r,2*a)+m*bit(r,2*a+1))
+    value = contrast*partner/4
+    cost = send*((1-rate)*bit(s,0)+rate*bit(s,1))
+    return value,cost,listen*(r not in (0,3,12,15))
+
+
+def game(leak,share,send=Q(1,10**8),listen=Q(4,10**13)):
     def pay(s,r):
-        contrast = 0
-        for i in range(4):
-            a,b = divmod(i,2)
-            m = 1 if bit(s,b) else b*leak
-            contrast += (t[i]-p[i])*((1-m)*bit(r,2*a)+m*bit(r,2*a+1))
-        value = contrast*partner/4
-        cost = send*((1-rate)*bit(s,0)+rate*bit(s,1))
-        return share*value-cost,(1-share)*value-listen*(r not in (0,3,12,15))
+        value,cost,charge = reading(leak,s,r,send,listen)
+        return share*value-cost,(1-share)*value-charge
 
     scores = {(s,r):pay(s,r) for s in range(4) for r in range(16)}
     def edges(k):
