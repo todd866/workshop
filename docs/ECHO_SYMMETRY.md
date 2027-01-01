@@ -39,6 +39,8 @@ At 12 minutes no windows qualify. At 24 minutes the result depends on the counti
 
 The windows overlap and counting choices share observations. These are descriptive comparisons. Experiment 12 is labelled Glu0 in Figure 2b and Glu2Sor1 in the supplement. We retain the recorded ON and OFF labels without assigning a causal effect to a particular medium. Unequal inputs, timing offsets, growth delays, sampling noise or transient responses could produce differences. The contrast alone cannot establish memory or multiple attractors.
 
+The [timing comparison](ECHO_TIMING.md) tests the extra predictive value of early and late readings within each condition across experiments 11 and 47.
+
 ## Reproduction
 
 The [checker](../checks/verify_echo_symmetry.py) verifies both hashes and tests sign counts using rational arithmetic. Lean checks the symmetry argument and drift cancellation separately.
