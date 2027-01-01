@@ -40,6 +40,8 @@ Start at 64 with no backlog. For each rate use 32 seeds of 20,000 probes. A serv
 
 At 1/5, serving the oldest job first left the reader an average of 386.6 slots to the right of its reference at the final tick. A small queue gave a poor account of the damage. Immediate repair on demand used about 0.2136 repairs per probe and kept the reader close 99.75% of the time in this finite run. It may repair every time there is damage, so it does not satisfy the uniform conditional cap.
 
+The [banked repair model](TRANSFER_BANK.md) gives the exact storage needed when the reader can wait.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferRenewal.lean) checks the balance, deficit, conditional square inequality, iteration and movement-rule dependence in scaled integer arithmetic. The translation to conditional expectations is on paper. The [simulation](../checks/verify_transfer_renewal.py) tests the two service orders and immediate repair, and checks the one-step moments. Run `python3 -B checks/verify_transfer_renewal.py` at the root and `lake env lean Unification/Signalling/TransferRenewal.lean` in `lean/mathlib` with the import built.
