@@ -44,4 +44,6 @@ While M remains above one it at least halves every million steps. The initial bo
 
 Run `python3 -B checks/verify_echo_entry.py` at the root and `lake build Unification.Signalling.EchoEntry` in `lean/mathlib`.
 
+The [finite population analysis](ECHO_LINEAGE.md) bounds the first appearance of type 53 from two founders.
+
 **Thesis.** Reuse can change whether a population acquires a reader whose return depends on a three-way relationship. The model supplies the movement laws and the editable machinery. It allows arbitrarily small frequencies. Whether finite groups can traverse the same costly intermediates remains open.
