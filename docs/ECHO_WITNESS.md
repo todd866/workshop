@@ -38,4 +38,6 @@ This is a performance budget. It does not measure heat or biological fitness. Th
 
 Run `python3 -B checks/verify_echo_witness.py` from the root and `lake build Unification.Signalling.EchoWitness` in `lean/mathlib`.
 
+The [report window](ECHO_REPORT_WINDOW.md) uses one encounter per generation and keeps earlier evidence.
+
 **Thesis.** A resource transaction can supply the evidence that controls later access. The useful distinction is who did both things, which can disappear when the separate counts are pooled.
