@@ -24,6 +24,8 @@ For a proposed pair of laws at the centre of an interval of radius r, bound the 
 
 Under proportional reproduction after equilibration, narrow odds multiply by the ratio of the two rates. The rate gap exceeds 2 × 0.00001 × 27/64 and both rates are positive and at most three. Hence the multiplier is uniformly above one and narrow frequency tends to one from every interior mixture without mutation. Contraction here concerns the equation for released schedules. Convergence of the actual block dynamics before reproduction remains open.
 
+The [passive contact model](TRANSFER_OVERFLOW.md) replaces the specified payment decision with independent trials on surplus.
+
 ## Verification and scope
 
 Run `python3 -B checks/verify_transfer_prevalence.py` from the root. In lean/mathlib with imports built run `lake env lean Unification/Signalling/TransferPrevalence.lean`. [Lean](../lean/mathlib/Unification/Signalling/TransferPrevalence.lean) checks the duration and residual inequalities, rate ordering and proportional share increase after clearing denominators. Python checks the rational bounds. The stationary construction and limiting argument are on paper.
