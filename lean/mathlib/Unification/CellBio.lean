@@ -150,6 +150,7 @@ import Unification.Signalling.EchoContinuity
 import Unification.Signalling.EchoHistory
 import Unification.Signalling.EchoHybrid
 import Unification.Signalling.EchoSharedBit
+import Unification.Signalling.EchoEventReset
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement

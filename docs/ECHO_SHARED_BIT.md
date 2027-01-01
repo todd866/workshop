@@ -38,6 +38,8 @@ For each remaining independent pair the checker finds two shared policies whose 
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoSharedBit.lean) verifies the information loss and recovery identities, decision conflict criterion, averaging step, quadratic subdivision and coefficient bound. The finite policy comparisons use exact rational arithmetic.
 
+The [event reset model](ECHO_EVENT_RESET.md) lets the update vary.
+
 **Thesis.** A stored event can set the initial condition of a reversible process. Its value can then depend on the relation between past and present even when the original event cannot be recovered from the final state alone.
 
 ```sh
