@@ -155,6 +155,7 @@ import Unification.Signalling.TransferInheritance
 import Unification.Signalling.TransferLinkage
 import Unification.Signalling.TransferPersistence
 import Unification.Signalling.TransferFidelity
+import Unification.Signalling.TransferCrossing
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation

@@ -35,6 +35,8 @@ For each fixed q, express the two class counts as a column vector. A step multip
 
 By [Kingman's subadditive ergodic theorem, Theorem 2.2.3](https://irtg.math.uni-bielefeld.de/_media/rds_detailed_lecture_notes.pdf#page=31), G is the infimum of the expected log product norms divided by n. Each finite expression is continuous in q. Their infimum is upper semicontinuous, so a maximum is attained on [0,1]. Bounded convergence also transfers the conditional mean bounds above to G. At q = 1 the two fixed classes each spend half the time favoured almost surely. This gives the endpoint in the table. A positive witness therefore puts every maximiser strictly inside the interval. This also holds whenever a < ρ s². The argument neither locates a unique optimum nor supplies an evolutionary path to it.
 
+The [finite supply calculation](TRANSFER_CROSSING.md) tests a route across the barrier by small steps.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferFidelity.lean) checks the rational contrast bounds, cleared lower expression and sufficient gain and loss inequalities. [Exact checks](../checks/verify_transfer_fidelity.py) cover 2,460 rational cases and reuse the interval calculation for all 65,536 strings of 16 transitions. The logarithmic inequalities, limit, derivative and existence argument are on paper. Run python3 checks/verify_transfer_fidelity.py and, from lean/mathlib, lake build Unification.Signalling.TransferFidelity.
