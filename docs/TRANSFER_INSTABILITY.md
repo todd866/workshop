@@ -49,6 +49,8 @@ Since V ≤ 250, both errors and absolute census movements are summable. The cen
 
 For the rearrangement above, N sends the perturbed pair law exactly back to the mixed equilibrium in one block. The actual update instead moves the census by m > 0 with e′ ≤ 44m. Hence V′ ≥ 206m > 0. The sign of the first change therefore selects the final population. This gives a sufficient basin test without classifying every initial matrix by a closed formula.
 
+The [finite population argument](TRANSFER_FIXATION.md) adds random deaths, parent draws and matching.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferInstability.lean) checks the shift, progress, crossing and first-step inequalities, the finite telescoping bound and swap arithmetic on common integer scales. The [checker](../checks/verify_transfer_instability.py) enumerates all 36 ordered rows, checks the contraction constants and swap, and tests four one-step perturbations of a uniform population. The stationary derivative signs come from the earlier replacement checker. The norm, convergence and biological interpretation arguments are on paper. Run `python3 -B checks/verify_transfer_instability.py` and `python3 -B checks/verify_transfer_replacement.py` from the root and `lake env lean Unification/Signalling/TransferInstability.lean` in lean/mathlib with imports built.
