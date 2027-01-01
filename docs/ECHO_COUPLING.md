@@ -48,4 +48,6 @@ At T = 6 million and N = 35 million this is below 0.000074.
 
 Run `python3 -B checks/verify_echo_coupling.py` at the root and `lake build Unification.Signalling.EchoCoupling` in `lean/mathlib`.
 
+The [three-way gate](ECHO_THREEWAY.md) keeps all raw movement pairs fixed.
+
 **Thesis.** Reading a resource and maintaining an arrangement that changes its joint movement with another resource can have different economic foundations. This example isolates a pairwise relationship. It does not establish a requirement for higher-order correlations in living systems.
