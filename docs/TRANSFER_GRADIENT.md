@@ -37,6 +37,8 @@ Two controls delimit the finding.
 * If earlier contacts cannot be revised, greedily adding the best next distance gives 330 ordered paths through five rounds. Only 60 attain the optimum. On 130 paths a reachable low-intake placement matches or exceeds a high-intake reading, defeating an increasing threshold. Path counts carry no probability weights.
 * With alternating high and low stocks, every odd distance multiplies the deviation by −1/3. Five repetitions of distance one tie the selected schedule on this input. Structured placement can remove the incentive for varied contacts.
 
+The [individual participation test](TRANSFER_RECIPROCITY.md) adds reciprocal refusal and costs of intermediate imbalance.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferGradient.lean) checks the existing kernel, covariance algebra, integer inequality and price comparisons given the table bounds. The covariance argument and summation are on paper. [Exact enumeration](../checks/verify_transfer_gradient.py) checks the table, uniqueness, edit paths and controls. Run from the repository root with Python 3 and from lean/mathlib with the project toolchain.
