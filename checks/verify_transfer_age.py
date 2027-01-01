@@ -18,14 +18,16 @@ def model(n,t,s,low=1,high=8):
     return score(n,high*s*s-(high-low)*s*t,high*s*s-(high-low)*t*t,16*s*s)
 
 
-for t in range(65):
-    assert model(8,t,64,8,8)[0] == Q(1,2)
-    a,_,_ = model(1,t,64)
-    assert a == Q(1,2)+Q(7*t*(64-t),32*64**2)
+if __name__ == "__main__":
+    for t in range(65):
+        assert model(8,t,64,8,8)[0] == Q(1,2)
+        a,_,_ = model(1,t,64)
+        assert a == Q(1,2)+Q(7*t*(64-t),32*64**2)
 
-for n in (1,4,16,64,128):
-    p,k,r = model(n,1,2)
-    print("half",n,k,float(p),float(r))
+    for n in (1,4,16,64,128):
+        p,k,r = model(n,1,2)
+        print("half",n,k,float(p),float(r))
+
 
 def shared(n,t,s):
     fresh = [comb(n,k)*15**(n-k) for k in range(n+1)]
@@ -35,23 +37,24 @@ def shared(n,t,s):
     return Q(sum(map(max,recent,older)),2*s*s*16**n)
 
 
-grid = []
-for t in range(65):
-    for n in range(1,129):
-        p,k,r = model(n,t,64)
-        coupled = shared(n,t,64)
-        assert coupled <= Q(5,8)
-        if n==1:
-            assert coupled==p
-        if n==128 and t==32:
-            print("shared at half",float(coupled))
-        grid.append((p,n,t,k,r))
+if __name__ == "__main__":
+    grid = []
+    for t in range(65):
+        for n in range(1,129):
+            p,k,r = model(n,t,64)
+            coupled = shared(n,t,64)
+            assert coupled <= Q(5,8)
+            if n==1:
+                assert coupled==p
+            if n==128 and t==32:
+                print("shared at half",float(coupled))
+            grid.append((p,n,t,k,r))
 
-for fee in (Q(0),Q(1,1000),Q(1,100),Q(1,10),Q(1)):
-    best = (Q(1,2),0,0,0,Q(0))
-    for p,n,t,k,r in grid:
-        if p-fee*r>best[0]:
-            best = (p-fee*r,n,t,k,r)
-    net,n,t,k,r = best
-    print("fee, n, t/64 numerator, cutoff, expected released, net",
-          fee,n,t,k,float(r),float(net),flush=True)
+    for fee in (Q(0),Q(1,1000),Q(1,100),Q(1,10),Q(1)):
+        best = (Q(1,2),0,0,0,Q(0))
+        for p,n,t,k,r in grid:
+            if p-fee*r>best[0]:
+                best = (p-fee*r,n,t,k,r)
+        net,n,t,k,r = best
+        print("fee, n, t/64 numerator, cutoff, expected released, net",
+              fee,n,t,k,float(r),float(net),flush=True)

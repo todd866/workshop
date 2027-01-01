@@ -41,6 +41,8 @@ The table maximises accuracy minus c times mean releases, allowing no probe, 1 t
 
 These are grid optima. Hardware, refilling and the cost of retaining a decision are outside this calculation. A release is charged once. The reward is a decision score, with no conversion to metabolic energy.
 
+The [spending trace](TRANSFER_WRITE.md) connects release readiness to a decision about repeating an exchange.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferAge.lean) checks the release gap, its upper bound, the one-unit decision and price shift, and the bound for any reader of a single shared maturity state. The [exact calculation](../checks/verify_transfer_age.py) compares count likelihoods, checks the cutoff and evaluates both models at 8,320 settings. Run `python3 -B checks/verify_transfer_age.py` at the root and `lake env lean Unification/Signalling/TransferAge.lean` in `lean/mathlib` with the import built.
