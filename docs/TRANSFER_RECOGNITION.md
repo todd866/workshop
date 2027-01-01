@@ -31,6 +31,8 @@ With no fixed fee or false alarms and an affordable alarm fee, the chance of a n
 
 The [founder survival comparison](TRANSFER_PROVISION.md) also extends. Let D count duplicate draws after the first two purchases. Then E[D] = (E[K]−2)/t and the second-moment increment gives E[K] = O(√N). Thus the chance of more than 1% of families lacking two distinct free draws is O(1/√N). Every remaining family has the previous growth margin. Expected overlap is at most 4N(1+E[D]) by the same two-probe count. The conditional variance and first-failure bounds still give a positive chance of indefinite survival in the uncapped model.
 
+The [shared standby model](TRANSFER_STANDBY.md) splits maintenance costs and limits alarm deliveries.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferRecognition.lean) checks the free baseline, silence, decision comparisons, margin, alarm price and second-moment algebra. [Exact checks](../checks/verify_transfer_recognition.py) compare all four paid actions with both free actions in 594 settings and propagate six pool distributions through 100 families. Run python3 checks/verify_transfer_recognition.py and, under lean/mathlib, lake build Unification.Signalling.TransferRecognition. Growth limits and survival are on paper.
