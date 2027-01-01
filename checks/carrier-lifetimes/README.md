@@ -25,3 +25,5 @@ do
     lake env lean -j1 -DwarningAsError=true "$HERE/$file.lean" || exit 1
 done
 ```
+
+[How inheritance changes access to a shared count](../carrier-vocabulary/KIT_VOCAB.md) compares all 32,768 local exchange rules in a separate two-carrier model. A reversible change of encoding moves the nearest successful variant from eight edits away to one.
