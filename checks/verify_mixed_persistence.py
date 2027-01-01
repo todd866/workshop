@@ -17,7 +17,8 @@ def flow(j):
                for i in range(1,j+1) for h in range(1,6-j)),Q(0))
 
 
-def patch(payer,others,k):
+def patch(payer,others,k,model=(C,S,T)):
+    C,S,T = model
     j = others+int(payer)
     t = -flow(j)/j if payer else flow(j)/(5-j)
     x = C if payer else S
