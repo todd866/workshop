@@ -41,6 +41,8 @@ Draw both bills independently from the earlier seasonal law. At 10% error and a 
 
 The optional policy assumes free access to the decision to consult. Its gain bounds the additional fixed overhead it could tolerate in expected completions. A fixed stock charge must be evaluated separately.
 
+The [shared account](TRANSFER_BUFFER.md) funds ongoing operation from the flows themselves.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferCarry.lean) proves the known-bill criterion, existence threshold, completion counts, example rows and hidden-bill inequality. The probabilistic interpretation is on paper. [Exact enumeration](../checks/verify_transfer_carry.py) checks 101,332 small cases at 10% error and evaluates all four binary rules for the seasonal comparison. Run python3 checks/verify_transfer_carry.py and, under lean/mathlib, lake build Unification.Signalling.TransferCarry.
