@@ -39,4 +39,6 @@ Run `python3 -B checks/verify_echo_sponsor.py` from the root and `lake build Uni
 
 The [inheritance model](ECHO_LINKAGE.md) tests how two separately introduced changes can combine.
 
+The [movement cue](ECHO_TARIFF.md) lets readers switch tables after a resource moves.
+
 **Thesis.** Shared resource infrastructure and the rule for interpreting its consequences can depend on each other. The benefits of a working arrangement alone cannot explain how it arose.
