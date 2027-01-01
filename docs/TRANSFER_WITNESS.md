@@ -39,6 +39,8 @@ The following bounds concern a deterministic large-population law with uniform r
 
 These bounds hold conditional on the focal reader's history before each trial. Three false marks in a narrow population have probability at most choose(1152,3)/20000³ by a union bound over triples. In a broad population couple each trial to a uniform draw conditional on its history. Its marks dominate independent Bernoulli draws at rate 0.013. The probability of fewer than three is at most the corresponding binomial tail. Both error bounds are below 1/12000, so the next epoch again satisfies the initial mass bound. This controls population fractions each epoch. It gives no permanent guarantee for a particular individual or a finite population.
 
+The [horizon comparison](TRANSFER_HORIZON.md) tests whether a convention that readers copy remains individually profitable over time.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferWitness.lean) checks the inference, path counts, probability arithmetic, both integer tail inequalities and counter saturation. [Exact Python checks](../checks/verify_transfer_witness.py) verify the marker and path probabilities, centre margins, tail calculations and false-mark control. The conditional coupling and population induction are on paper. Run `python3 -B checks/verify_transfer_witness.py` at the root and `lake env lean Unification/Signalling/TransferWitness.lean` in lean/mathlib with imports built.
