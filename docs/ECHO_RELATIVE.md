@@ -39,6 +39,8 @@ Hold the average accuracy at 75% but allow both reversals to occur in the same p
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoRelative.lean) checks the flag comparisons, unflagged bound, marginal identities and saving arithmetic. The [exact checker](../checks/verify_echo_relative.py) compares all triples at all 16 balanced routings, scores all designs and uses the [population certificate](ECHO_WIRING.md) for the three equilibrium bounds. Convergence uses the same primitive matrix argument on paper. All balances are positive, single edits connect the population and unchanged copying has positive probability.
 
+The [continuous exchange model](ECHO_CONTINUITY.md) retains the end positions and phase, and compares a one-bit record.
+
 **Thesis.** A clock can be useful through the relationship it preserves between contacts. Here it carries no stand-alone delay signal. The example assumes ticks, a readable phase and a specified price. It leaves the cost of physical coupling open.
 
 ```sh
