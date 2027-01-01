@@ -40,6 +40,8 @@ Starting fraction 50%. Switch mutation probability 5% per edge.
 | 10% | 55.01% | 50.49% | 50% |
 | 25% | 43.38% | 49.35% | 50% |
 
+The [linkage comparison](TRANSFER_LINKAGE.md) lets the copying modes compete for recruitment.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferInheritance.lean) checks the funding difference, mask averaging identity, mutation factor, selection algebra, persistence bound and distance identity. The probability interpretation, mask count and convergence argument are on paper. [Exact checks](../checks/verify_transfer_inheritance.py) enumerate local phases, readings, switches and the two-parent masks. They compare the full distribution with the recurrence over six generations at 45 parameter settings and check the cut loop. Run python3 checks/verify_transfer_inheritance.py and, under lean/mathlib, lake build Unification.Signalling.TransferInheritance.
