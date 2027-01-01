@@ -1,6 +1,6 @@
 # How much of a flow can a shared clock capture?
 
-A clock can tell us **when** to look. How many independent measurements do we still need at those times? The first two calculations separate the cost of timing from the cost of representing a velocity field. Three contests ask which phases and scales competition selects in a shear receiver. Two studies ask how a local connection can supply a shared signal and how a finite population can retain it. The last two studies ask how the load can correct a circuit duration and whether that correction pays for itself.
+A clock can tell us **when** to look. How many independent measurements do we still need at those times? The first two calculations separate the cost of timing from the cost of representing a velocity field. Three contests ask which phases and scales competition selects in a shear receiver. Two studies ask how a local connection can supply a shared signal and how a finite population can retain it. The last three studies ask how the load can correct a circuit duration, whether that correction pays for itself and how local contacts can find the signal.
 
 | Question | Result | Evidence |
 | --- | --- | --- |
@@ -13,12 +13,13 @@ A clock can tell us **when** to look. How many independent measurements do we st
 | [Can a population find a shared pulse connection from zero and keep it?](SHEAR_SEED.md) | With rare mutation, discovery needs bounded mean proposals at fixed resolution. Mean residence grows at least exponentially with founder count. | [21 Lean results](ShearSeed.lean), [finite checks](shear_seed.py) and written probability arguments |
 | [Can the load correct its own timing error?](SHEAR_TRIM.md) | A terminal velocity component gives a signed correction. The circuit can approach a nearby integer from a quarter-turn error, given a calibrated feedback path. | [13 Lean results](ShearTrim.lean), [numerics](shear_trim.py) and a written transport estimate |
 | [Can useful work select the feedback that corrects a clock?](SHEAR_BID.md) | A signed response can spread from zero despite its private cost. Concentration at fixed selection strength requires founder count to outgrow period squared in this contest. | [21 Lean results](ShearBid.lean), [numerics](shear_bid.py) and written population arguments |
+| [Can local contacts find the timing signal without a wired sensor?](SHEAR_PAIR.md) | Two leads can find the corrective placement by local moves. Paying for each silent contact can delay assembly exponentially even when the completed pair wins. | [25 Lean results](ShearPair.lean), [finite checks](shear_pair.py) and a written selection argument |
 
 **A concrete example.** On the 384-point shear grid, four snapshots cover 25 modes at a threshold of $e^{-0.1}$ of each mode’s own peak sensitivity. A single snapshot covers at most eight. Raising the threshold to $e^{-0.001}$ requires 25 separate times on that grid. These counts depend on resolution. Each snapshot contains a spatially resolved average. Four scalar readings would be a different experiment. The phases are present in the initial conditions.
 
 **A counterexample to a tempting inference.** Many fixed spatial patterns can be needed even when a single rule generates them all by rescaling one profile. Growth of linear dimension alone cannot establish growth in independent information. The radial example tests this distinction and is not a fluid solution.
 
-The second calculation takes selected estimates from [OpenAI’s Paper IV](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf) as hypotheses. This repository does not certify the upstream blowup claim. All nine calculations assume ordinary physical time. None derives an irreversible record or extra spatial dimensions.
+The second calculation takes selected estimates from [OpenAI’s Paper IV](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf) as hypotheses. This repository does not certify the upstream blowup claim. All ten calculations assume ordinary physical time. None derives an irreversible record or extra spatial dimensions.
 
 ## Reproduce the results
 
@@ -37,6 +38,7 @@ set -e
   python3 -B shear_seed.py
   python3 -B shear_trim.py
   python3 -B shear_bid.py
+  python3 -B shear_pair.py
   python3 -B -c 'from shear_octave import pde; pde(384, 8)'
 )
 (
@@ -53,6 +55,7 @@ set -e
   lake env lean -j1 -DwarningAsError=true "$D/ShearSeed.lean"
   lake env lean -j1 -DwarningAsError=true "$D/ShearTrim.lean"
   lake env lean -j1 -DwarningAsError=true "$D/ShearBid.lean"
+  lake env lean -j1 -DwarningAsError=true "$D/ShearPair.lean"
 )
 ```
 
