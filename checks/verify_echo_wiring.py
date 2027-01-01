@@ -17,8 +17,10 @@ def edits(i):
         i ^ (1 << j) for j in range(7)]
 
 
-def certify(shared, den, size, limit, rewire=False):
+def certify(shared, den, size, limit, rewire=False, decode=None):
     w = list(landscape(shared))
+    if decode is not None:
+        w = [w[i+decode(bits)] for i in range(0,len(w),128) for bits in range(128)]
     if rewire:
         w = [max(w[i:i+128]) for i in range(0,len(w),128) for _ in range(128)]
     links = [edits(i) for i in range(len(w))]

@@ -38,6 +38,8 @@ Here S is positive and P nonnegative. The average left side is (L−λ) E(h) ≤
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoWiring.lean) proves the averaging implication and the two retained-weight comparisons. The [integer checker](../checks/verify_echo_wiring.py) constructs the four matrices from the earlier exchange costs and verifies the inequalities. Primitivity and the application of Perron–Frobenius are paper arguments.
 
+The [encoding comparison](ECHO_ENCODING.md) keeps the entire repertoire fixed and changes which actions mutate together.
+
 **Thesis.** A lineage must reproduce the coordination that makes extra storage useful. A larger receiver can perform better in isolation and still lose its majority through errors in the responses it needs. A different encoding of those responses could change the outcome.
 
 ```sh
