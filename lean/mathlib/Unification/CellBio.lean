@@ -116,6 +116,7 @@ import Unification.Signalling.EchoTurnover
 import Unification.Signalling.EchoDivision
 import Unification.Signalling.EchoRegeneration
 import Unification.Signalling.EchoSpacing
+import Unification.Signalling.EchoRetention
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement
