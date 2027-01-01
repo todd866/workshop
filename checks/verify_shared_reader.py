@@ -4,7 +4,7 @@ from verify_one_bit_transfer import P, T, den, totals, n
 scale = 10**24
 
 
-def power(base, count, den=den):
+def power(base, count, den=den, scale=scale):
     """Enclose (base/den)^count in integer units of 1/scale."""
     lo = base*scale//den
     hi = -(-base*scale//den)

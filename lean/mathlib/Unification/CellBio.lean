@@ -84,6 +84,8 @@ import Unification.Signalling.ReaderPulse
 import Unification.Signalling.ReaderNoise
 import Unification.Signalling.ReaderCoincidence
 import Unification.Signalling.ReaderRepertoire
+import Unification.Signalling.ReaderReuse
+import Unification.Signalling.DefensiveEcho
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
