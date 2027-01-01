@@ -40,4 +40,6 @@ The checker rounds the bound upward at every step. For the low and high populati
 
 Run `python3 -B checks/verify_echo_phase_stability.py` from the root and `lake build Unification.Signalling.EchoPhaseStability` from `lean/mathlib`. Lean checks supporting algebra, scalar margins and the edit-distance bound. The fixed-point and matrix certificates run in Python. The analytic justification and application of local stability theory are written arguments.
 
+The [stationary curve](ECHO_PHASE_TURNS.md) has two verified turning points near this setting error.
+
 **Thesis.** Under the same economic conditions, a population may maintain widespread use of a relationship or almost entirely forgo it. A local disturbance can leave either organisation intact. This example supplies the possible readers, phase settings and reproduction law.
