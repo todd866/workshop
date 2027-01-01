@@ -47,6 +47,8 @@ Now let either policy act once from the uniform start. Retained pairs stay toget
 
 All four gains fall below the price 0.09765625. Six earners still prefer paying in each comparison. The initial coexistence of two strict choices disappears after one update. This rules out inferring a durable convention from the first comparison alone.
 
+The [repeated comparison](TRANSFER_CONVENTION.md) checks when the incentives survive changes in available partners.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferPayer.lean) checks partner inference, pool inequalities, individual path counts, scaled gain ordering and lower bound, endpoint totals and the exact price comparison. The expected-return interpretation is on paper. The [checker](../checks/verify_transfer_payer.py) independently sums individual receipts for 1,800 exact comparisons, tests the initial-share grid and verifies the first update with fractions. Later printed trajectories use floating point. Run `python3 -B checks/verify_transfer_payer.py` at the root and `lake env lean Unification/Signalling/TransferPayer.lean` in lean/mathlib with imports built.
