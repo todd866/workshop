@@ -20,7 +20,7 @@ A reader confuses empty with full at symmetric conditional error e between zero 
 
     2f < L (min(r,1−r) − e).
 
-At r = 1/2 and e = 0.1 it can spend up to 0.2 L per event before breaking even. At r = 0.9 the same error removes the premium. Free preparation in both directions would also remove it. The fee compares expected costs. A finite reserve could still run out during a bad sequence.
+At r = 1/2 and e = 0.1 it can spend up to 0.2 L per event before breaking even. At r = 0.9 the same error removes the premium. Free preparation in both directions would also remove it. The fee compares expected costs. The [finite reserve model](ECHO_RESERVE.md) derives when intermittent reading can sustain operation.
 
 ## Why three states matter for the timing example
 
