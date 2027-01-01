@@ -163,6 +163,7 @@ import Unification.Signalling.EchoQuorum
 import Unification.Signalling.EchoBands
 import Unification.Signalling.EchoCoupling
 import Unification.Signalling.EchoThreeWay
+import Unification.Signalling.EchoPhaseWindow
 import Unification.Signalling.EchoEntry
 import Unification.Signalling.EchoLineage
 import Unification.Signalling.EchoShelter
