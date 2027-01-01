@@ -18,29 +18,35 @@ def balance(i, cost, initial=0):
 def certify(den, pay):
     scale=lcm(*(p.denominator for p in pay))
     w=[int(p*scale) for p in pay]
-    links=[[i^(1<<j) for j in range(11)] for i in range(2048)]
     assert scale == 4096 and min(w) > 0
     target={1446} if den==10000 else set(range(1024))
+    bound,peak,count=share_bound(den,w,target,11)
+    assert count == (1 if den==10000 else 64)
+    assert bound > (Q(95,100) if den==10000 else Q(92,100))
+    print(den,peak,scale,count,float(bound))
+
+
+def share_bound(den,w,target,bits):
+    """Exact lower bound for a positive landscape with single bit edits."""
+    assert den>bits and len(w)==1<<bits and min(w)>0
+    links=[[i^(1<<j) for j in range(bits)] for i in range(len(w))]
     peak=max(w[i] for i in target)
     core={i for i in target if w[i]==peak}
-    low=peak*min(den-11+sum(j in core for j in links[i]) for i in core)
-    assert len(core) == (1 if den==10000 else 64)
+    low=peak*min(den-bits+sum(j in core for j in links[i]) for i in core)
     # The witness is checked against every column before returning.
-    h=[0]*2048
+    h=[0]*len(w)
     S=10**18
     for _ in range(100):
-        for i in range(2048):
+        for i in range(len(w)):
             if i in core:continue
-            gap=low-w[i]*(den-11)
+            gap=low-w[i]*(den-bits)
             assert gap>0
             h[i]=((0 if i in target else 101*S//100)+w[i]*sum(h[j] for j in links[i]))//gap+1
-        r=[low*h[i]-w[i]*((den-11)*h[i]+sum(h[j] for j in links[i])) for i in range(2048)]
+        r=[low*h[i]-w[i]*((den-bits)*h[i]+sum(h[j] for j in links[i])) for i in range(len(w))]
         if all(i in target or a>=S for i,a in enumerate(r)):
             assert min(h)>=0 and min(r)<=0
             bound=Q(S,S-min(r))
-            assert bound > (Q(95,100) if den==10000 else Q(92,100))
-            print(den,peak,scale,len(core),float(bound))
-            return
+            return bound,peak,len(core)
     raise AssertionError()
 
 

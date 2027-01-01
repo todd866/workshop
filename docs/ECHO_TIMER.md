@@ -32,6 +32,8 @@ Every single edit removes the best timed design from its optimum. Without a time
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoTimer.lean) checks the binary dynamics, uniform phase control, entry penalties and retained-weight comparisons. The [integer checker](../checks/verify_echo_timer.py) enumerates the balances and applies the [equilibrium bound](ECHO_WIRING.md) to every parent column. The lower growth test uses the indicator of the best group within each target. Positive balances, single flips connecting all designs and positive copying probability give convergence from any nonempty starting mixture by Perron–Frobenius. That last argument is on paper.
 
+The [relative phase model](ECHO_RELATIVE.md) allows the initial phase to route the trace without a reset.
+
 **Thesis.** An exchange can fund the use of a reversible alternation as a clock. The result explains a selective advantage for timing relative to an event. It assumes a tick process and leaves the physical cost of establishing the reference open.
 
 ```sh
