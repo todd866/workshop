@@ -4,7 +4,7 @@ from itertools import product
 from verify_echo_continuity import rows
 
 
-def risks(prev, complement, refreshed):
+def histories(prev, complement, refreshed):
     # Joint weights include the previous flag probability. Given the
     # number of refreshed bits, uniformly choose their positions.
     cells = [[[0]*4 for _ in range(2)] for _ in range(2)]
@@ -17,6 +17,13 @@ def risks(prev, complement, refreshed):
             parity, end = divmod(dest,4)
             cells[parity][int(end==0)][start] += w
     denom = 4*4*(2 if refreshed==1 else 1)*8192*2
+
+    return cells, denom//2
+
+
+def risks(prev, complement, refreshed):
+    cells, weight = histories(prev, complement, refreshed)
+    denom = 2*weight
 
     def loss(a,b,rule):
         value = 0

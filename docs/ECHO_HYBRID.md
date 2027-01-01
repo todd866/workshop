@@ -35,6 +35,8 @@ Below the tie, memory is best overall and remains best on set flags. The possibl
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoHybrid.lean) verifies the difference identities, monotonicity, peak arithmetic and the bound for the two sides of the tie. The finite policy comparisons use exact integer and rational arithmetic. The economic conclusion assumes a miss costs ten units and routing is free. No claim is made about a physical energy per bit or all possible clocks.
 
+The [reused bit](ECHO_SHARED_BIT.md) lets the old flag set the phase and checks what an additional copy buys.
+
 **Thesis.** Two information sources can complement one another without paying for separate hardware. Sharing a physical component could change which combinations are sustainable.
 
 ```sh
