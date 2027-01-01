@@ -78,6 +78,7 @@ import Unification.Signalling.ReaderGroups
 import Unification.Signalling.ReaderOverlap
 import Unification.Signalling.ReaderSupply
 import Unification.Signalling.ReaderConsult
+import Unification.Signalling.ReaderBarter
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
