@@ -29,7 +29,7 @@ Hence 20b ≤ 9a + 20c. The previous ratio bound gives c ≤ 2d. Both inequaliti
 
 ## Biological scope
 
-The signed fit in the preceding note uses only two time scales and still gives a decreasing overall curve. Opposing contributions can therefore be hidden in a monotone response. The data do not identify distinct cellular pathways. A nonlinear readout, transients, measurement uncertainty or differences between chambers could also matter. This contrast was selected after inspecting these measurements. It remains to be tested on independent data.
+The signed fit in the preceding note uses only two time scales and still gives a decreasing overall curve. Opposing contributions can therefore be hidden in a monotone response. The data do not identify distinct cellular pathways. A [cubic readout](ECHO_MOMENTS.md) fits all five ranges with one response. Transients, measurement uncertainty or differences between chambers could also matter. This contrast was selected after inspecting these measurements. It remains to be tested on independent data.
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoPolarity.lean) checks polynomial positivity, the mode bound given the algebraic drop relations, addition, elimination and the widening bound. The continuous model and limit argument are on paper. The [exact checker](../checks/verify_echo_polarity.py) also reruns the signed witness and archive hash check.
 
