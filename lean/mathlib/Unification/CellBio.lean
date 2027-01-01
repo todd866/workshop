@@ -163,6 +163,7 @@ import Unification.Signalling.EchoResidence
 import Unification.Signalling.EchoBoundary
 import Unification.Signalling.EchoWitness
 import Unification.Signalling.EchoReportWindow
+import Unification.Signalling.EchoRigidity
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement

@@ -47,4 +47,6 @@ Valuing each carrier-generation at one unit, seven still beats the fixed alterna
 
 Run `python3 -B checks/verify_echo_report_window.py` at the root and `lake build Unification.Signalling.EchoReportWindow` in `lean/mathlib`.
 
+The [long retention comparison](ECHO_RIGIDITY.md) bounds the loss from keeping a report indefinitely.
+
 **Thesis.** A boundary can use the trace of an earlier transaction to protect an association it cannot reliably detect in the present. The same trace can restrict access after the association has gone.
