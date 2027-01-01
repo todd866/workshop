@@ -36,6 +36,8 @@ At either endpoint they tie. The comparison concerns this particular oscillator 
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoHistory.lean) checks symmetry preservation, the two position minima, the uniform component bound and the comparison arithmetic for integer weights. The conditioning argument and extension to real probabilities are on paper. The [exact checker](../checks/verify_echo_history.py) independently replaces each bit by a fair draw with probability 2s, complementing afterwards when needed. It checks 384 comparisons at each refresh count, covering every site and response table on the three symmetric prior components. Nonnegative mixtures extend the checks to all gap probabilities.
 
+The [combined reader](ECHO_HYBRID.md) puts a price on access to both sources.
+
 **Thesis.** The value of a record depends on what it can change. Giving a small record control over the next observation can remove the advantage of a much larger archive.
 
 ```sh
