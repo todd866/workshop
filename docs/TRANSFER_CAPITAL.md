@@ -34,6 +34,8 @@ Before any overflow, cumulative losses cannot exceed L. After the last overflow,
 
 Both bounds are tight here. Put two double losses before four loss-then-gain pairs. With 65 credits the last temporary debit fails. With capacity 119, put six gains before that adverse run and follow it immediately with another such run at the start of the next block. Even starting full fails. At capacity 120 and initial balance 66 the two blocks finish with 78.
 
+The [shared-source model](TRANSFER_NETWORK.md) tests whether simultaneous differences between readers can replace balanced blocks.
+
 ## Independent control
 
 At each step keep surviving mass by balance, branch with multiplicities 6, 4 and 2 and discard failed paths. Divide the surviving integer count by 12 raised to the number of pairs. From 66 with capacity 120 the survival probabilities are 89.511% after 12 pairs, 48.149% after 100 and 0.130824% after 1,000. Five consecutive double losses defeat even a full reserve. Independent nonoverlapping groups of five have a fixed positive chance of that sequence, so perpetual operation has probability zero. Any finite capacity has a sufficiently long adverse run.
