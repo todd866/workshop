@@ -34,6 +34,8 @@ Start uniformly among the 216 exposed networks. Protection means reaching one of
 
 Capacity is empty space, so the initial endowment is identical. With any finite C, a long enough run of a losing assignment forces a queue in every exposed network. With unlimited backup the sequence of edit proposals therefore follows the earlier connected random walk to protection. A larger store weakly delays each proposal under a coupling that restarts the same assignment stream for the two stores at each proposal. The backup required at the delayed proposal can move in either direction.
 
+The [concurrent comparison](TRANSFER_CONCURRENT.md) allows all waiting contacts to compete for vacancies.
+
 ## Unlimited storage changes the conclusion
 
 For every network the [checker](../checks/verify_transfer_maintenance.py) verifies that the mean of (19/20)^(x/3) over the six assignments is below one. Start at zero without clipping. Until a shortfall, the exponential of the accumulated balance in these units is a nonnegative supermartingale starting at one. At the first shortfall it is at least 20/19, since all increments are multiples of three. Stop at that round or a finite deadline. The probability of a shortfall by any deadline is at most 19/20. Thus even an exposed network has at least a 5% chance of never needing its first edit. This concerns an unbounded store with continuing external offers.
