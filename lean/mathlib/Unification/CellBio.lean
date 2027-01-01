@@ -208,6 +208,7 @@ import Unification.Signalling.TransferInstability
 import Unification.Signalling.TransferFixation
 import Unification.Signalling.TransferMasking
 import Unification.Signalling.TransferEscape
+import Unification.Signalling.TransferWindow
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation

@@ -50,6 +50,8 @@ The previous masking bound handles b/√N tending to zero. For b ≤ C√N, use 
 
 For n ≥ cN fair trials each shift has magnitude at most K√n for a fixed K. At least 3/4 of the mass lies within √n of the centre by Chebyshev. For each such index, the translated point probability divided by the original is bounded below by a positive constant depending only on K for large n. Along the translation the ratio of adjacent binomial masses in either direction is at least 1−Cₖ/√n, by the formula (n−j)/(j+1) and its reciprocal. At most K√n factors occur. Hence each translated law has overlap bounded away from zero. Conditional independence gives a positive product overlap for the three coordinates. On matching the totals the entire future can be coupled identically. This excludes simultaneous certainty even at a large fixed multiple of √N.
 
+The [boundary calculation](TRANSFER_WINDOW.md) estimates fixation odds at fixed multiples of the square-root scale.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferEscape.lean) checks the signed progress, amplification, perturbation and accumulated error inequalities on common integer scales. The [checker](../checks/verify_transfer_escape.py) reuses the stationary certificate with a stronger derivative floor. Run `python3 -B checks/verify_transfer_escape.py` at the root and `lake env lean Unification/Signalling/TransferEscape.lean` in lean/mathlib with imports built. The probability bounds, compactness argument and limiting result are on paper.
