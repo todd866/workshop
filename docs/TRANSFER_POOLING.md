@@ -31,6 +31,8 @@ If the recommended action flips with probability ε independently of the offer, 
 
 For a fixed construction cost A and upkeep c per offer, N independent repetitions under the same conditions repay the receiver in expectation when N times the per-offer advantage exceeds A + Nc. The pair still needs capital up front. No acquisition cost, physical energy conversion or mechanism of inheritance is inferred here.
 
+The [trial calculation](TRANSFER_TRIAL.md) charges the first loss and compares users with equal starting capital.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferPooling.lean) verifies conservation, the switching condition, the two-offer threshold, the value identity, zero value for private gains without pooling and the error criterion. The [exact calculation](../checks/verify_transfer_pooling.py) reconstructs the trades and evaluates every point where an individual saving or class total can change sign. Between consecutive points the value is linear. The two sets have 88 and 8 observation classes and 48 and 11 evaluation points including endpoints.
