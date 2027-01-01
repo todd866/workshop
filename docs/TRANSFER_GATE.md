@@ -32,6 +32,8 @@ The steps reflect gaps in this discrete claim distribution. A fee of four defeat
 
 Let the owner see its bill before choosing, at no cost. Open exactly when the balance falls short. An affordable bill succeeds with the gate closed. An unaffordable bill can only be rescued by opening on an inflow. This matches a free perfect sign reader for every realised bill and sign. A paid reader cannot do better. This argument depends on the single binary objective and fails as an argument about conserving leftovers for tomorrow.
 
+The [two-demand model](TRANSFER_CARRY.md) lets the owner carry unused stock forward.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferGate.lean) proves the waiting policy identity, fee comparison, orientation inequality, bound on constant opening and profitability criterion given the band scores. The probability interpretation is on paper. [Exact checks](../checks/verify_transfer_gate.py) compare all four binary policies against the free alternatives at 5,578 settings, including feasible break-even errors. Run python3 checks/verify_transfer_gate.py and, under lean/mathlib, lake build Unification.Signalling.TransferGate.
