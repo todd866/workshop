@@ -37,6 +37,8 @@ Let H = 34, the first level above 0.30. Start a vector with N at zero and zero e
 
 These are upper bounds under an illustrative step size, rate and horizon. A wider mutation kernel or standing variation can change the calculation.
 
+The [assembly calculation](TRANSFER_ASSEMBLY.md) starts with complementary parts already circulating.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferCrossing.lean) checks the tangent, price exclusion, positive path induction, retention threshold and exponential weight inequalities. [Exact checks](../checks/verify_transfer_crossing.py) evaluate the grid and both finite bounds. The expectation, sampling and long-run comparisons are on paper. Run python3 checks/verify_transfer_crossing.py and, from lean/mathlib, lake build Unification.Signalling.TransferCrossing.
