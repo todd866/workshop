@@ -27,7 +27,7 @@ For L = 10, c = 2 and independent survival of 3/4 per delay step, the codes need
 
 ## Where the selection disappears
 
-If the mark never decays, the double miss is absent. If a blank can spontaneously become a mark with probability h, the same two policies save (L(p−h)−c)/2. For 0 < h < p < 1 a false mark after a miss can now make the match code miss twice. Its required balance rises to max(c−1,L−1). The advantage depends on the physical asymmetry of the memory channel and the settlement rule. The calculation ranks feasible policies. It supplies no dynamics that discover them.
+If the mark never decays, the double miss is absent. If a blank can spontaneously become a mark with probability h, the same two policies save (L(p−h)−c)/2. For 0 < h < p < 1 a false mark after a miss can now make the match code miss twice. Its required balance rises to max(c−1,L−1). The advantage depends on the physical asymmetry of the memory channel and the settlement rule. The calculation ranks feasible policies. The [population model](ECHO_INHERITANCE.md) adds mutation and reproduction from settled balances.
 
 **Thesis.** A transaction can leave a usable distinction before a separate signalling system exists. Even when the meanings assigned to two physical states appear interchangeable, the cost of losing one state can favour a particular convention.
 
