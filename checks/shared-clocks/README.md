@@ -48,12 +48,13 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 40. [A shared rotation from rest](CLOCK_RAY_START.md) derives opposite cubic rates from the same phase pattern near two allocations, with momentum balanced by a free rotor.
 41. [A second contact without the original source](CLOCK_RAY_SPLIT.md) checks the energy needed for two separated populations to retain a collective sign and pass it to a third.
 42. [Permanent local contacts](CLOCK_RAY_MARCH.md) derive where competing phase patterns meet, what each boundary costs and how long a near tie takes to resolve.
+43. [Two rings lifting one load](CLOCK_RAY_HOIST.md) bound competitive work and distinguish a ladder of different speeds from independent frequencies.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
 ## How to check a result
 
-The index covers 84 Kit notes and 114 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
+The index covers 84 Kit notes and 115 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
 
 For a quick check, run the following from this directory with Python 3.11 or later and assertions enabled.
 
@@ -156,6 +157,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 
 ## Physical clocks, phases and records
 
+- [Can competing rotors win by sharing a phase while moving at different rates?](CLOCK_RAY_HOIST.md)
 - [Can a collective phase spread without anyone scheduling the contacts?](CLOCK_RAY_MARCH.md)
 - [Can a population pass on a collective pattern after the original source leaves?](CLOCK_RAY_SPLIT.md)
 - [Can a shared rotation start from rest with zero total momentum?](CLOCK_RAY_START.md)
