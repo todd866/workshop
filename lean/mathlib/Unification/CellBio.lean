@@ -167,6 +167,7 @@ import Unification.Signalling.TransferHub
 import Unification.Signalling.TransferSurplus
 import Unification.Signalling.TransferDepletion
 import Unification.Signalling.TransferRetiming
+import Unification.Signalling.TransferChoice
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation

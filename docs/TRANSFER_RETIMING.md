@@ -35,6 +35,8 @@ For mean gross gain g, the expected margin after fees is (347g−430.08)/348. Th
 
 This is an expected return under advance commitment. It gives no guarantee that every realised family gains or that a family can profitably start by subscribing for one round. The mechanism assumes shared slot boundaries, memory of a slot, a uniform opportunity to move and an alarm response. It neither assigns positions nor derives the response rule. Contact times can still coincide.
 
+The [rare response comparison](TRANSFER_CHOICE.md) tests all four binary timing rules in one family.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferRetiming.lean) checks the alarm identity, interference bounds, local inequalities, iteration from the stated drift, persistence of the bound and payoff arithmetic. The conditional expectation argument is on paper. The [exact check](../checks/verify_transfer_retiming.py) enumerates transitions from 81 small states, checks all 116 rival counts, and iterates the bound for 256 rounds.
