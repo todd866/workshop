@@ -39,6 +39,8 @@ For a target fraction a/b, assign each target type the score b−a and each othe
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoReopen.lean) verifies the three pair identities for integer weights, the optimal decisions, gate neutrality at equality and the positive sum for finite founder lists. The [exact checker](../checks/verify_echo_reopen.py) tests the tables on 41 environments and certifies the seven bounds over all 32 founder types. The extension to arbitrary real mixtures and convergence at equality are paper arguments.
 
+The [conserved exchange model](ECHO_TRANSIT.md) derives the joint distribution from two moving units.
+
 **Thesis.** A transaction can support a reader for a relationship that no pairwise survey would detect. Opening access and acquiring a specific interpretation are separate evolutionary outcomes. The joint error process is supplied by the environment. Its physical origin remains open.
 
 ```sh
