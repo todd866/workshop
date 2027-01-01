@@ -28,6 +28,8 @@ A protected network has three vacant routes, all ending at the same source. Each
 
 A single attempt therefore exits with probability 6/36. For nine attempts the lottery exits with probability 1−(3/4)⁶ = 3367/4096. Rejection exits with probability 1−(10/16)³ = 3096/4096. If λ is the per-round probability of leaving protection and T the mean time to return conditional on exit, the protected share is 1/(1+λT). The checker independently solves for stationary weights and first return times.
 
+The [earnings comparison](TRANSFER_SELECTION.md) asks which inherited rules spread when advances and attempts cost resources.
+
 ## What the checks establish
 
 The [exact checker](../checks/verify_transfer_turnover.py) reuses the proposal counts for each batch size. Source permutations preserve payoffs and edit probabilities, giving 13 network classes and a single protected class. It checks connectivity in both directions and positive self-loops for the fixed pairs. For the full controller it solves for a number a and potential v such that, at each network, current protection (zero or one) plus the expected change in v is at most a under every action. The chosen policy attains equality. Conditional on an event, its action determines the transition independently of event type. Thus each of the two event types can use the same maximiser. Relabelling lifts the inequalities to all 220 networks.
