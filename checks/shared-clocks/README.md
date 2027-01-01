@@ -62,6 +62,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 54. [Copying the assignment](CLOCK_RAY_STAMP.md) takes two elastic impacts on a supplied template. Two blank banks acquire the same split of wheels. The pulse energy required for guaranteed decoding grows linearly with wheel count at fixed absolute noise.
 55. [Selecting the split](CLOCK_RAY_FOUNDRY.md) starts with independent local assignments. Energy recovery favours equal group sizes when the incoming wheels turn in a common direction. Independent fair directions make every assignment tie.
 56. [A chance phase preference](CLOCK_RAY_SPARK.md) can grow after one round of local contact reuse, even without a synchronized rival. Independent sampling leaves exact uniformity intact. A finite settlement can lose the eventual winner.
+57. [Finite invasion](CLOCK_RAY_CLAN.md) depends sharply on access to rare partners. In the model, successful families share at least 0.64 nats per separately funded forty-wheel block across repetitions with uniform founder phases. The copied phase planes are invariant. Attraction remains open.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -179,6 +180,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can oscillators copy which wheels share a clock?](CLOCK_RAY_STAMP.md)
 - [Can competition select a balanced split for a shared clock?](CLOCK_RAY_FOUNDRY.md)
 - [Can local encounters seed a shared phase without a leader?](CLOCK_RAY_SPARK.md)
+- [Can a shared clock invade a million occupied sites?](CLOCK_RAY_CLAN.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
