@@ -90,6 +90,7 @@ import Unification.Signalling.EchoLearning
 import Unification.Signalling.EchoResolution
 import Unification.Signalling.EchoReturn
 import Unification.Signalling.EchoCode
+import Unification.Signalling.EchoContact
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
