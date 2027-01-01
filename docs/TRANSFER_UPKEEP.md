@@ -40,6 +40,8 @@ for falling below r times the charged mean in either class. On success the actua
 
 The necessary starting size can depend on the future history. To avoid assuming foresight, take the countable union over population sizes L = 2, 4, 8, … . Some fixed L works on a positive-probability set of future histories. From one founder a finite sequence of complete funding, successful slots and a final even split of classes reaches that L with positive probability. Future flips are independent of that prefix.
 
+The [local provision model](TRANSFER_PROVISION.md) lets individual families choose whether to pay for a source.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferUpkeep.lean) checks dilution of the charge, numerical growth slack, funding covariance, variance algebra, the minimum class entry, comparison monotonicity and the dense policy's upper bound. [Exact checks](../checks/verify_transfer_upkeep.py) enumerate 44 parental states per policy, verify means and variance bounds and propagate the first four generations. Run python3 checks/verify_transfer_upkeep.py and, under lean/mathlib, lake build Unification.Signalling.TransferUpkeep. The concentration and survival argument is on paper.
