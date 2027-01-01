@@ -30,6 +30,8 @@ An intact parent can reproduce each role locally. A missing part ends that desce
 
 The comparison uses the same recruitment costs for both arrangements and charges failed copies. Any extra cost of holding the parts together must be counted separately. The probability of assembly is finite and exact. The subsequent comparison concerns relative growth in a divisible population. It gives no probability of establishment from a single founder.
 
+The [founder calculation](TRANSFER_FOUNDER.md) adds a demographic model for descendants of a single complete group.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferAssembly.lean) checks the moment cancellations, coverage inequality from the square, contrast and two cost comparisons. [Exact checks](../checks/verify_transfer_assembly.py) compare inclusion-exclusion and both moments against exhaustive enumeration of 304 inventories at sizes six and nine, then evaluate the larger cases. Run python3 checks/verify_transfer_assembly.py and, under lean/mathlib, lake build Unification.Signalling.TransferAssembly. Counting, probability limits and the interpretation of the growth bounds are on paper.
