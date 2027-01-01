@@ -35,6 +35,8 @@ At equal charges the crossover is about 20.3% corruption. The comparison keeps t
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoContinuity.lean) checks exact correction, persistence of nonnegative increments and positive cumulative leads, and the stationary price comparison. The [integer checker](../checks/verify_echo_continuity.py) propagates all eight starts and 64 history-free alternatives with a common denominator of 8192 per exchange. It takes the minimum advantage separately at every exchange number before summing. This permits the opponent to adapt to the schedule but prevents it from learning the realised history.
 
+The [history comparison](ECHO_HISTORY.md) allows resource movement between exchanges and lets a saved flag steer the next route.
+
 **Thesis.** The value of a clock depends on the histories a competing receiver can retain. Here the environment carries a useful distinction from one exchange to the next. Remembering that distinction can outperform tracking phase.
 
 ```sh
