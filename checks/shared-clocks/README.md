@@ -68,6 +68,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 60. [Financing new sites](CLOCK_RAY_TITHE.md) from separate local stores can reward link replacement when extraction is weak and the rival is stuck with incompatible wiring. An already compatible rival or a faster tap can overturn the comparison.
 61. [Passing on collective rhythms](CLOCK_RAY_COPY.md) lets 64 coupled oscillators transfer 16 collective choices while retaining 48 phase directions. The coupling law is shared in advance. Identical natural rates preserve memory but restrict settled motion to common rotation.
 62. [Paying for transmission](CLOCK_RAY_FUEL.md) selects 32 of 65,536 patterns on a bank of compatible loads. Another 1,120 face a drop in output under every one-bit change. Random wiring rarely matches and free oscillators can win by a close beat.
+63. [Finding compatible connections](CLOCK_RAY_SEEK.md) takes two controlled perturbations with hidden Walsh wiring. A receiver that can collect the brighter output removes the earlier selection advantage. A different orthogonal coupling defeats the method.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -191,6 +192,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can a shared rate pay for new sites from local stores?](CLOCK_RAY_TITHE.md)
 - [Can a population pass on a rhythm without passing on its individual frequencies?](CLOCK_RAY_COPY.md)
 - [Can a collective rhythm pay for its own transmission?](CLOCK_RAY_FUEL.md)
+- [Can oscillators find the connections that pay for a transfer?](CLOCK_RAY_SEEK.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
