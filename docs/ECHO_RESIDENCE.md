@@ -45,4 +45,6 @@ The selected double frequency d is bounded by the double type's weight divided b
 
 Run `python3 -B checks/verify_echo_residence.py` at the root and `lake build Unification.Signalling.EchoResidence` in `lean/mathlib`.
 
+The [one-bit boundary](ECHO_BOUNDARY.md) lets current presence determine the next batch size.
+
 **Thesis.** A population can supply complementary traits often enough to accelerate discovery while leaving fewer places for their descendants. This effect depends on the fixed number of places and the assumed small reproductive advantage.

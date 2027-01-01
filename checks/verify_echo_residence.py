@@ -9,11 +9,11 @@ r=m[3][0]/(2*(W+m[3][0]))
 L=Q(W+min(min(row) for row in m),W+max(max(row) for row in m))
 
 
-def bound(k,h,j):
+def weights(k,h,variance=0):
     M=100-k
     a=M*h/100
-    b=M*(M-1)*h*h/10000
-    f=k*a/2
+    b=(M*(M-1)+variance)*h*h/10000
+    f=(k*M-variance)*h/200
     e=(1-r)*a
     c=M*r*h*h/10000
     w=1/(1-e-c/(1-b))
@@ -21,12 +21,21 @@ def bound(k,h,j):
     u=v*f/(1-a)
     assert min(u,v,w-v)>0
     assert u*(1-a)==v*f and v*(1-b)==w*c and w-v-w*e==1
+    return u,v,w
+
+
+def endpoint(u,v,w,M):
     # V = u S + v P + (w-v) D with S <= 200, P <= 10000, D <= 100.
     rho=M*(W+m[3][0])/(100*(W+min(min(row) for row in m)))
     assert 0<rho<1
     # Starting with no double type, E[D] <= M*r/(4*(1-rho)).
     cap=M*r/(4*(1-rho))
-    return u*k+v*j,200*u+10000*v+cap*(w-v)
+    return 200*u+10000*v+cap*(w-v)
+
+
+def bound(k,h,j):
+    u,v,w=weights(k,h)
+    return u*k+v*j,endpoint(u,v,w,100-k)
 
 
 def check_moments():
