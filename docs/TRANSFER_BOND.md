@@ -40,6 +40,8 @@ Start all readers early. Iterate the deterministic pair distribution for 100 upd
 
 In the middle row the one-block break-even price is about 0.157 units per retained pair. These trajectories do not prove convergence or a cumulative advantage from every initial mixture.
 
+The [payer comparison](TRANSFER_PAYER.md) derives when the reader with a surplus would pay to keep its partner.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferBond.lean) checks the two local signals against every path, released-pool counts, lower-bound arithmetic, variance identity, price ceiling and preservation of the payer's timing. The expectation and matching argument is on paper. [Python](../checks/verify_transfer_bond.py) checks 2,754 exact policy comparisons and iterates six example orders. Run `python3 -B checks/verify_transfer_bond.py` at the root and `lake env lean Unification/Signalling/TransferBond.lean` in lean/mathlib with imports built.
