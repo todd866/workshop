@@ -32,6 +32,8 @@ This decreases with B. With a constant positive cost per copy, stop when the nex
 
 For example, take 192 minutes, experiment 11 to 47, cumulative increments, opposite signs and q = 7/8. In squared units of 10⁻³ per minute, gains are 0.177 for one bit, 0.392 for four and 0.609 for 32. An illustrative cost of 0.01 in these units per bit gives an optimum of 11 copies. This cost has no measured conversion to energy.
 
+The [cross-period test](ECHO_PORTABILITY.md) keeps the calibration fixed when both experiment and period change.
+
 ## Verification
 
 [Lean](../lean/mathlib/Unification/Signalling/EchoLatch.lean) checks the bit moment, covariance update, training and transfer identities, and marginal gain algebra. The probability model and cost interpretation are stated assumptions. The [checker](../checks/verify_echo_latch.py) uses rational arithmetic and independently sums binomial outcomes at 192 minutes for q = 7/8 and banks of one and four.
