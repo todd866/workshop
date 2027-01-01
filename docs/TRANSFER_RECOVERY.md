@@ -37,6 +37,8 @@ For integer x, (x−28)(x−29) ≥ 0. Each identical pair of schedules contribu
 
 For a single fixed schedule, sum x over its comparisons with all users. Its 58 cues each have at least 57 users, so the sum is at least 58 × 57. The corresponding sum of x(x−1) is at most 58 × 57 × 29. The same inequality bounds its identical copies, including itself, by four.
 
+The [private incentive model](TRANSFER_INCENTIVES.md) tests whether individual changes discover those limits.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferRecovery.lean) verifies the capacity lower bound from the total, availability of a fresh source, the complement overlap bound and both diversity bounds given the counting identities above. The [exact check](../checks/verify_transfer_recovery.py) enumerates all cue pairs and tests all 115 anchors. Run `python3 -B checks/verify_transfer_recovery.py` at the root and `lake env lean Unification/Signalling/TransferRecovery.lean` in `lean/mathlib` with the import built.
