@@ -31,4 +31,6 @@ For each reset frequency k/4, four times the best loss is 40 times its minimum e
 
 Run `python3 -B checks/verify_echo_event_reset.py` from the repository root and `lake build Unification.Signalling.EchoEventReset` from `lean/mathlib`.
 
+The [one-entry invasion test](ECHO_RESET_INVASION.md) starts the variant in the resident state.
+
 **Thesis.** Resource movement can give a particular event value as a timing reference. The comparison assumes access to the flag and the phase. It leaves open how a population acquires the detector, whether the same strategy spreads from rarity and whether a cheaper external clock could replace it.
