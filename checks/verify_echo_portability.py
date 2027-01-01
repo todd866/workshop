@@ -70,7 +70,7 @@ def score(model,y,recenter):
     return value
 
 
-def check(fig,supp):
+def observations(fig,supp):
     assert sha256(Path(fig).read_bytes()).hexdigest()==SHA
     assert sha256(Path(supp).read_bytes()).hexdigest()==SUPP
     with ZipFile(fig) as z:
@@ -84,6 +84,11 @@ def check(fig,supp):
                and int(f['Switch.Period'])==p]
         for j in range(4):
             data[e,p,j] = list(map(mean,zip(*(a[j] for a in arm))))
+    return data
+
+
+def check(fig,supp):
+    data = observations(fig,supp)
     def vect(z):
         a,b,d=z
         return b+d-2*a,2*d-a-b
