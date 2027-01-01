@@ -34,4 +34,6 @@ For the copier the first error changes by −622854144/2⁴¹ per unit of j. Its
 
 Run `python3 -B checks/verify_echo_relocation.py` at the root and `lake build Unification.Signalling.EchoRelocation` in `lean/mathlib`.
 
+The [gate comparison](ECHO_GATES.md) derives the movement law from shared routes with and without exclusion.
+
 **Thesis.** A receiver can benefit from relationships in resource movement that separate movement counts miss. A shared external disturbance suffices here. Observing the benefit alone would give no reason to infer cooperation or intentional communication.
