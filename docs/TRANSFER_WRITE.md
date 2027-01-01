@@ -43,6 +43,8 @@ Return to all 400 equally likely offers under [full pooling](TRANSFER_POOLING.md
 
 The random count added less than 0.00000001 units at every tested size. Perfect advance knowledge would add 0.20461. The 32-position count recovers about 98% of this value. Expanding the band can dilute the signal of small savings because the reader sees a single total. A reader retaining the original count separately could always ignore the additional positions.
 
+The [local calibration model](TRANSFER_SEEK.md) tests how a reader can locate the reference and when its probes erase it.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferWrite.lean) verifies the overwritten count, sign at the level of readiness, reference placement, mean release response and counting inequalities for the coupling bound. The [exact calculation](../checks/verify_transfer_write.py) uses independent release probabilities conditional on readiness and hypergeometric sampling for random positions. Run `python3 -B checks/verify_transfer_write.py` from the root and `lake env lean Unification/Signalling/TransferWrite.lean` in `lean/mathlib` with the import built.

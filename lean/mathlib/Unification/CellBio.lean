@@ -187,6 +187,7 @@ import Unification.Signalling.TransferPooling
 import Unification.Signalling.TransferTrial
 import Unification.Signalling.TransferAge
 import Unification.Signalling.TransferWrite
+import Unification.Signalling.TransferSeek
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation
