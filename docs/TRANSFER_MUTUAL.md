@@ -45,6 +45,8 @@ Alternatively draw fresh shocks each episode, settle bills and then choose a par
 
 For carrier and resident balances a > b, bW(a)−aW(b) = 115 × 116 × (a−b) > 0. Selection is stronger in this order of events. The exact takeover probability rises to **9.43634%**. This assumes one replacement even when little surplus remains. No takeover probability is assigned to the insolvent controls.
 
+The [selection model](TRANSFER_EXCHANGE.md) reduces shortfalls while preserving every pair law.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferMutual.lean) checks the finite moment argument, endpoint restriction, third moment, pair probabilities, coverage and weight identity. The transfer interpretation and expansion into distinct triples are on paper. Exact arithmetic checks all carrier counts and shock totals, then both replacement conventions.
