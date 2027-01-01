@@ -102,6 +102,7 @@ import Unification.Signalling.EchoWork
 import Unification.Signalling.EchoBuffer
 import Unification.Signalling.EchoDrift
 import Unification.Signalling.EchoRenew
+import Unification.Signalling.EchoPartner
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
