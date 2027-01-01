@@ -1,6 +1,6 @@
 # How much of a flow can a shared clock capture?
 
-A clock can tell us **when** to look. How many independent measurements do we still need at those times? The first two calculations separate the cost of timing from the cost of representing a velocity field. Three contests ask which phases and scales competition selects in a shear receiver. Two studies ask how a local connection can supply a shared signal and how a finite population can retain it. The last four studies ask how the load can correct a circuit duration, whether that correction pays for itself and how local contacts can find the signal even when the first contact is costly.
+A clock can tell us **when** to look. How many independent measurements do we still need at those times? The first two calculations separate the cost of timing from the cost of representing a velocity field. Three contests ask which phases and scales competition selects in a shear receiver. Two studies ask how a local connection can supply a shared signal and how a finite population can retain it. The last five studies ask how the load can correct a circuit duration, when that correction pays for itself and how local contacts can find a signal that survives changes in sensor gain.
 
 | Question | Result | Evidence |
 | --- | --- | --- |
@@ -15,12 +15,13 @@ A clock can tell us **when** to look. How many independent measurements do we st
 | [Can useful work select the feedback that corrects a clock?](SHEAR_BID.md) | A signed response can spread from zero despite its private cost. Concentration at fixed selection strength requires founder count to outgrow period squared in this contest. | [21 Lean results](ShearBid.lean), [numerics](shear_bid.py) and written population arguments |
 | [Can local contacts find the timing signal without a wired sensor?](SHEAR_PAIR.md) | Two leads can find the corrective placement by local moves. Paying for each silent contact can delay assembly exponentially even when the completed pair wins. | [25 Lean results](ShearPair.lean), [finite checks](shear_pair.py) and a written selection argument |
 | [Can a timing circuit evolve if its first contact always hurts?](SHEAR_RELAY.md) | A costly first contact can pass on a second edit before fixation. This changes the mean discovery bound from exponential to polynomial in a specified contest. | [20 Lean results](ShearRelay.lean), [interval checks](shear_relay.py) and written transport and population proofs |
+| [Can selection find a timing signal when the sensors change gain?](SHEAR_CROSS.md) | The signed area of two readings corrects timing under changing sensor gains. Random reversal of the orientation can favour silence. | [20 Lean results](ShearCross.lean), [interval checks](shear_cross.py) and written selection proof |
 
 **A concrete example.** On the 384-point shear grid, four snapshots cover 25 modes at a threshold of $e^{-0.1}$ of each mode’s own peak sensitivity. A single snapshot covers at most eight. Raising the threshold to $e^{-0.001}$ requires 25 separate times on that grid. These counts depend on resolution. Each snapshot contains a spatially resolved average. Four scalar readings would be a different experiment. The phases are present in the initial conditions.
 
 **A counterexample to a tempting inference.** Many fixed spatial patterns can be needed even when a single rule generates them all by rescaling one profile. Growth of linear dimension alone cannot establish growth in independent information. The radial example tests this distinction and is not a fluid solution.
 
-The second calculation takes selected estimates from [OpenAI’s Paper IV](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf) as hypotheses. This repository does not certify the upstream blowup claim. All eleven calculations assume ordinary physical time. None derives an irreversible record or extra spatial dimensions.
+The second calculation takes selected estimates from [OpenAI’s Paper IV](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/paper.pdf) as hypotheses. This repository does not certify the upstream blowup claim. All twelve calculations assume ordinary physical time. None derives an irreversible record or extra spatial dimensions.
 
 ## Reproduce the results
 
@@ -41,6 +42,7 @@ set -e
   python3 -B shear_bid.py
   python3 -B shear_pair.py
   python3 -B shear_relay.py
+  python3 -B shear_cross.py
   python3 -B -c 'from shear_octave import pde; pde(384, 8)'
 )
 (
@@ -59,6 +61,7 @@ set -e
   lake env lean -j1 -DwarningAsError=true "$D/ShearBid.lean"
   lake env lean -j1 -DwarningAsError=true "$D/ShearPair.lean"
   lake env lean -j1 -DwarningAsError=true "$D/ShearRelay.lean"
+  lake env lean -j1 -DwarningAsError=true "$D/ShearCross.lean"
 )
 ```
 
