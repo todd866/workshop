@@ -42,6 +42,8 @@ Even the best weights fail through four rounds. The five-round construction atta
 
 With fourteen later uses, the gross gain over using the best fixed map for all fifteen batches is about 0.060639 whole units per group. The five rounds require 220 directed transfers. If every transfer has the same additional cost, even with free storage and control the cost must be below 0.000276 whole units per transfer to retain the gain. The exact ceiling is the gross gain divided by 220. Costs here are debited separately after reading. Losses in transit would also have to meet the accuracy requirement. These are resource units and the calculation gives no conversion to heat.
 
+The [exchange selection model](TRANSFER_GRADIENT.md) derives these distances from group imbalance and a price per round.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferDiffusion.lean) checks the path vector, threshold and error arithmetic, balancing step and obstruction at balanced weights. The [checker](../checks/verify_transfer_diffusion.py) enumerates 1,442 low and 414 high reachable stock multisets, verifies both witnesses, tests fixed links and prices the extra transfers. The rearrangement and path arguments are on paper. Run `python3 -B checks/verify_transfer_diffusion.py` at the root and `lake env lean Unification/Signalling/TransferDiffusion.lean` in lean/mathlib with imports built.
