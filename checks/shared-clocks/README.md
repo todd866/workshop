@@ -80,6 +80,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 72. [An intermediate change that cannot be copied](CLOCK_RAY_DETOUR.md) compares transmission after each move with transmission after pairs of moves. A short packet and a conflict lockout can force a four-move detour around a two-swap transition. Fewer transmissions require internal memory.
 73. [What survives transmission](CLOCK_RAY_HOLD.md) compares an inherited one-bit trigger with counting contacts. Six changing triples can persist while exact copies of the starting wiring die out. The receiver, policy inheritance and access to fresh sites are supplied.
 74. [When one port changes the winner](CLOCK_RAY_PORT.md) derives transmission timing from a mixer and its activation cost. Two wirings of equal total power win in different environments. The receiver and a protected triple remain supplied.
+75. [Local reuse of interference energy](CLOCK_RAY_FLUX.md) lets every triple change. Strong local feedback sustains nine triples where pooling fails. A reversible walk can retain more than 13 bits of wiring diversity in one handoff from a uniform clear start. The router and receiver remain supplied.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -215,6 +216,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can a shared clock survive a change that cannot be copied?](CLOCK_RAY_DETOUR.md)
 - [What survives when an oscillator population copies a relationship?](CLOCK_RAY_HOLD.md)
 - [Can a phase relationship carry its own transmission rule?](CLOCK_RAY_PORT.md)
+- [Can unused energy organise a shared transmission event without protected wiring?](CLOCK_RAY_FLUX.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
