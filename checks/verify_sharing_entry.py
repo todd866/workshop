@@ -24,15 +24,15 @@ def faster(X,Y):
 
 def certify(fast,slow):
     # All matrices share the denominator den*scale. Work in scaled units.
-    a,b1,c,d = slow
-    L = (a+d+isqrt((a-d)**2+4*b1*c))//2+1
+    a,b1,c,d = fast
+    L = (a+d+isqrt((a-d)**2+4*b1*c))//2-1
     for mat,sign in ((fast,1),(slow,-1)):
         a,b1,c,d = mat
         assert L > max(a,d)
         assert sign*((a-L)*(L-d)+b1*c) > 0
 
 
-def compare(delta):
+def matrices(delta):
     g = Q(1,8000)
     p,traffic = channel((0,1,0,1),(1,1,0,0),b*b)
     r,c,h,_ = run(14,p+delta)
@@ -47,6 +47,11 @@ def compare(delta):
     loose = base+g*V-full
     even = ((1-z)*loose+z*base)/2
     solo = (full+loose/2,even,loose/2,(1-z)*full+even)
+    return pool,solo,gift
+
+
+def compare(delta):
+    pool,solo,gift = matrices(delta)
     den = lcm(*(x.denominator for x in pool+solo+gift))
     scale = 10**14
     P,S,T = (tuple(int(x*den)*scale for x in mat) for mat in (pool,solo,gift))
@@ -79,5 +84,6 @@ def compare(delta):
     assert cutoffs[0][1] < cutoffs[1][0]
 
 
-compare(Q(0))
-compare(Q(2,10000000))
+if __name__ == "__main__":
+    compare(Q(0))
+    compare(Q(2,10000000))
