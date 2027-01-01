@@ -35,7 +35,7 @@ def baseline():
     return plain, {n: {s: ceiling(s, n) for s in states} for n in (1, 2)}
 
 
-def response(plain, flagged):
+def response(plain, flagged, detect=0):
     # Entries sum conditional scores over masks with k swaps. Every step
     # carries five bath outcomes, including when no exchange occurs.
     end = step(plain[H-10], True)
@@ -64,6 +64,10 @@ def response(plain, flagged):
                 s = canonical(key[0], 0)[0]
                 cold = [5*x for x in restart[s]] if flagged else [
                     sum(table[canonical(s, i)][k] for i in range(5)) for k in range(n+1)]
+                if detect:
+                    assert not flagged and 0 <= detect <= 1
+                    cold = [(1-detect)*x+detect*(y+4*z)
+                            for x, y, z in zip(cold, line, restart[s])]
                 result[key] = [x+y for x, y in zip([5*z for z in line]+[0], [0]+cold)]
             return result
         lock, seek = map(contact, direct)
@@ -73,6 +77,24 @@ def response(plain, flagged):
 
 def score(row, f):
     return sum(x*comb(8, k)*f**k*(1-f)**(8-k) for k, x in enumerate(row))
+
+
+def cutoff(table, budget):
+    bounds = []
+    for s in states:
+        row = [x-budget[s] for x in table[s]]
+        assert row[0] > 0 > row[-1]
+        signs = [x > 0 for x in row if x]
+        assert sum(a != b for a, b in zip(signs, signs[1:])) == 1
+        lo, hi = 0, 10**7
+        while hi-lo > 1:
+            mid = (hi+lo)//2
+            if score(row, F(mid, 10**7)) > 0:
+                lo = mid
+            else:
+                hi = mid
+        bounds.append((lo, hi, s))
+    return min(bounds)
 
 
 if __name__ == '__main__':
@@ -94,21 +116,7 @@ if __name__ == '__main__':
           for a, b in zip(flagged[s], silent[s])))
     for name, table in [('silent', silent), ('flagged', flagged)]:
         for n, budget in ceilings.items():
-            bounds = []
-            for s in states:
-                row = [x-budget[s] for x in table[s]]
-                assert row[0] > 0 > row[-1]
-                signs = [x > 0 for x in row if x]
-                assert sum(a != b for a, b in zip(signs, signs[1:])) == 1
-                lo, hi = 0, 10**7
-                while hi-lo > 1:
-                    mid = (hi+lo)//2
-                    if score(row, F(mid, 10**7)) > 0:
-                        lo = mid
-                    else:
-                        hi = mid
-                bounds.append((lo, hi, s))
-            print(name, n, min(bounds))
+            print(name, n, cutoff(table, budget))
     for pct in (1, 5, 10, 25, 50, 90, 100):
         deltas = [(score(flagged[s], F(pct, 100))-score(silent[s], F(pct, 100)), s)
                   for s in states]
