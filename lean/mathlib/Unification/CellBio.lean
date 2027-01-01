@@ -165,6 +165,7 @@ import Unification.Signalling.EchoCoupling
 import Unification.Signalling.EchoThreeWay
 import Unification.Signalling.EchoEntry
 import Unification.Signalling.EchoLineage
+import Unification.Signalling.EchoShelter
 import Unification.Signalling.EchoLinkage
 import Unification.Signalling.EchoFirstBirth
 import Unification.Signalling.EchoArrivals

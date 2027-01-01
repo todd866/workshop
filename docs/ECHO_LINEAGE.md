@@ -26,4 +26,6 @@ This uses independence only within a single draw of the next generation. The che
 
 Run `python3 -B checks/verify_echo_lineage.py` from the repository root and `lake build Unification.Signalling.EchoLineage` from `lean/mathlib`. Lean checks founder equality, distances, neighbour counts, fitness envelope and quadratic monotonicity. Python checks the numerical bounds by integer arithmetic. The probability induction above remains on paper.
 
+The [retention calculation](ECHO_SHELTER.md) compares reproduction by earnings with neutral inheritance after establishment.
+
 **Thesis.** A resource movement can both affect a budget and supply a cue for a later response. Two ways of reading it can pay equally today while leaving different routes to a new response. This depends on the permitted edits. Swapping X and Y in the target swaps the distance advantage. The example assumes existing contacts and reproduction. It cannot establish the historical origin of communication.
