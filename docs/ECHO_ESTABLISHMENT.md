@@ -48,4 +48,6 @@ Stop R on first reaching 55%. Its expectation at the deadline is at least its in
 
 Run `python3 -B checks/verify_echo_establishment.py` from the root and `lake build Unification.Signalling.EchoEstablishment` from `lean/mathlib`. Lean checks the 64 row inequalities, margins and block schedule. Python checks both mutation conventions and the three numerical bounds with rational arithmetic. The population averaging, conditional expectation and stopping arguments above remain on paper.
 
+The [return bound](ECHO_RETURN_BAND.md) follows this first crossing through a billion more generations.
+
 **Thesis.** Recovering resources through a shared response can increase the chance that a rare reader becomes common, even when other readers exploit the arrangement. This example assumes an editable reader and a specified link between earnings and reproduction. It does not estimate a natural population size or an origin date.
