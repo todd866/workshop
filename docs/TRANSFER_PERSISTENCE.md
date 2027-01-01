@@ -39,6 +39,8 @@ For a fixed window length, splitting overlapping windows by their ending index m
 
 At q = 1, each original class keeps its identity. For 0 < p < 1 the symmetric two-state environment spends half its time in either state almost surely. Each class therefore has geometric growth factor √(1−s²)/(1+c) relative to independent copying. Their sum has the same rate. Even at 75% persistence perfect copying loses here, while the partially mutating lineage grows. A permanently fixed environment is a different case.
 
+The [fidelity comparison](TRANSFER_FIDELITY.md) allows the cost to vary with the fraction transmitted.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferPersistence.lean) checks the average update, cutoff algebra, intact and exchanged class identities and interval ordering. [Python](../checks/verify_transfer_persistence.py) checks the finite window bounds and coefficient inequalities. The probability limits and log remainder argument are on paper. Run python3 checks/verify_transfer_persistence.py and, under lean/mathlib, lake build Unification.Signalling.TransferPersistence.
