@@ -10,13 +10,12 @@ from verify_echo_adaptation import Q, SHA
 from verify_echo_switch_rate import SUPP, read
 
 
-def chamber(field, series):
+def blocks(field, series):
     p = int(field['Switch.Period'])
     rows = sorted((r for r in series if all(r[k]==field[k] for k in
                    ('Experiment','Strain','Position','Switch.Period'))
                    and int(field['First.Frame'])<=int(r['Frame'])<=int(field['Last.Frame'])
                    and r['Cumulative.Relative.New']!='NA'), key=lambda r:int(r['Time.Relative']))
-    bins = {'ON': [], 'OFF': []}
     for _, group in groupby(rows, key=lambda r:r['Switch']):
         block = list(group)
         times = [int(r['Time.Relative']) for r in block]
@@ -32,6 +31,12 @@ def chamber(field, series):
             delta = Q(end['Cumulative.Relative.New'])-Q(r['Cumulative.Relative.New'])
             assert abs(delta-counts(end)[0]) <= Q(1,10**8)
             values.append([delta,counts(r)[0],counts(r)[1],counts(end)[1]])
+        yield label, values
+
+
+def chamber(field, series):
+    bins = {'ON': [], 'OFF': []}
+    for label, values in blocks(field, series):
         k = len(values)//2
         assert k > 0
         bins[label].append([(mean(col[:k])*1000/6,mean(col[-k:])*1000/6)

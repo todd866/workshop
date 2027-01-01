@@ -130,6 +130,7 @@ import Unification.Signalling.EchoPolarity
 import Unification.Signalling.EchoMoments
 import Unification.Signalling.EchoSymmetry
 import Unification.Signalling.EchoTiming
+import Unification.Signalling.EchoLatch
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement
