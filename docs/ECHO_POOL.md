@@ -31,6 +31,8 @@ Freeze both balances after the first closure, retaining the survivor's balance f
 
 The [exact checker](../checks/verify_echo_pool.py) also tests all fourteen remaining four-entry codes as rare invaders. Each earns strictly less than the residents at either interior equilibrium against the resident mixture. This comparison keeps the first preparation fixed. It gives no global convergence claim for an arbitrary mixture of all sixteen codes. Changing the first match outcomes from opposite to independent or identical in fully pooled pairs raises the equilibrium match share to about 98.8% or 99.4% respectively. Those are controls for correlation between partners.
 
+The [inherited route model](ECHO_ORIENTATION.md) lets populations evolve their first preparation.
+
 **Thesis.** A convention can persist through the dependence of its economic value on other conventions in the population. The model assumes pairing, exchange and a settlement rule. It does not establish the history of any biological code.
 
 ```sh
