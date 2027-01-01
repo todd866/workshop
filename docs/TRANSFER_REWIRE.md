@@ -12,6 +12,8 @@ This is a model of turnover triggered by a shortfall. The trigger is an assumpti
 
 Each network admits 36 proposals. Each successful move has a reverse proposal. The [enumeration](../checks/verify_transfer_rewire.py) finds one connected graph. Distances to the nearest protected network are zero through four, with counts 4, 24, 120, 68 and 4 respectively. Every unprotected network has a negative return on at least one of the six assignments. With uninterrupted funding there is therefore at least a (1/216)⁴ chance of reaching protection within the next four rounds from any start. Iterating the failure bound gives eventual acquisition with probability one. Once protected there are no withdrawals.
 
+The [maintenance queue](TRANSFER_MAINTENANCE.md) derives the proposal trigger from competition for renewal credits.
+
 ## How often does the pool last?
 
 Reserve 225 credits to start each round, the conservative prefunding rule of 25 per reader. Stop if the settled balance falls below 225, even if the next particular assignment would have been affordable. Start at capacity, uniformly among the 216 unprotected networks. With perfect withdrawal detection, count paths for 512 rounds.
