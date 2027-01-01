@@ -7,18 +7,23 @@ types = range(2)
 fee = F(189, 2000)
 
 
-def lifetime(t, b):
+def threshold(t,a):
+    pay = int(a >= 6-t)
+    return pay,fee*pay
+
+
+def lifetime(t, b, action=threshold):
     # Solve for exit timing, expected length and cumulative net receipts.
     rows = []
     for s in states:
         row = [F(s == r) for r in states] + [F(0)]*3 + [F(1), F(0)]
         for p, a, d, i, j in events[s]:
-            pay = a >= 6-t
-            if pay or d >= 6-b:
-                row[states.index((i,j))] -= p
-            else:
-                row[9+i] += p
-            row[-1] += p*(F(a,2)-fee*pay)
+            hold,charge = action(t,a)
+            other,_ = action(b,d)
+            stay = 1-(1-hold)*(1-other)
+            row[states.index((i,j))] -= p*stay
+            row[9+i] += p*(1-stay)
+            row[-1] += p*(F(a,2)-charge)
         rows.append(row)
     for k in range(9):
         v = rows[k][k]
@@ -40,10 +45,15 @@ def variation(f):
                    if (i,j)[axis] == (k,l)[axis]) for axis in range(2))
 
 
-L = sum(max(abs(a[i,j][m]-a[k,l][m]) for a in A.values() for m in T
+def contraction(A):
+    return sum(max(abs(a[i,j][m]-a[k,l][m]) for a in A.values() for m in T
             for i,j in states for k,l in states if (i,j)[axis] == (k,l)[axis])
         for axis in range(2))
-print("L",float(L))
+
+
+L = contraction(A)
+if __name__ == "__main__":
+    print("L",float(L))
 assert L < 1
 fast = {key:{s:list(map(float,row)) for s,row in a.items()} for key,a in A.items()}
 VR = variation(lambda t,b,i,j:A[t,b][i,j][4]-2*A[t,b][i,j][3])
@@ -54,7 +64,7 @@ def average(M,u,t,b,k):
     return sum(u[t][i]*u[b][j]*M[t,b][i,j][k] for i,j in states)
 
 
-def certificate(q,r):
+def enclosure(q,r,A,fast,L):
     x = [[1.,0.,0.]]*2
     for _ in range(16):
         x = [[sum(p*average(fast,x,t,b,k) for b,p in enumerate((float(q),1-float(q))))
@@ -69,6 +79,11 @@ def certificate(q,r):
         return q*m[t,0,k]+(1-q)*m[t,1,k]
     delta = max(abs(mid(t,k)-u[t][k])+r*abs(m[t,0,k]-m[t,1,k])
                 for t in types for k in T)/(1-L)
+    return m,mid,delta,u
+
+
+def certificate(q,r):
+    m,mid,delta,_ = enclosure(q,r,A,fast,L)
     c = sum(mid(t,4)/mid(t,3) for t in types)/2
     margins = []
     for t in types:

@@ -29,6 +29,8 @@ Now use the stationary rematching population and allow the rare reader to retain
 
 At fixed p, charges leave the transitions unchanged, so the return is affine in price. The first two positive results therefore cover the intervening interval. An additional maintenance cost of 0.000003 per block would erase the advantage at 1/9.
 
+The [mixed population calculation](TRANSFER_SPILLOVER.md) tests whether the passive response can spread.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferOverflow.lean) checks the scaled curve, sign, completed square, control loss and example rates using the existing payer expressions. The [checker](../checks/verify_transfer_overflow.py) enumerates activation patterns and original paths at 65 probabilities. For the stationary comparison it encloses the resident distribution by the [three-schedule contraction](TRANSFER_PRECHARGE.md). Twice the largest kernel coordinate range bounds contraction in total variation since there are three outcomes and two draws. For each trial bias vector it evaluates expected net intake plus next bias minus current bias in each ordered schedule pair. The smallest and largest residuals, widened by pool uncertainty times bias range, bound average return by [telescoping](TRANSFER_HORIZON.md). Floating point proposes candidates only. The probability and limiting arguments are on paper.
