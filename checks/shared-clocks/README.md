@@ -21,12 +21,13 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 13. [A spring and two loads](CLOCK_RAY.md) shows how the same interaction can provide crossing events and carry a signal through the energy received.
 14. [The next spring](CLOCK_RAY_FRONT.md) asks how far a rhythm can spread when each new site must pay to connect the next neighbour.
 15. [Joining two active clocks](CLOCK_RAY_MERGE.md) asks which contacts increase the usable energy of both partners.
+16. [Inheriting a relationship](CLOCK_RAY_PAIR.md) shows how the cost of waiting can reverse selection on paired clocks.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
 ## How to check a result
 
-The index covers 84 Kit notes and 87 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
+The index covers 84 Kit notes and 88 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
 
 For a quick check, run the following from this directory with Python 3.11 or later and assertions enabled.
 
@@ -129,6 +130,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 
 ## Physical clocks, phases and records
 
+- [Can selection preserve a relationship while leaving both traits unchanged?](CLOCK_RAY_PAIR.md)
 - [When does joining another clock pay both partners?](CLOCK_RAY_MERGE.md)
 - [How far can a rhythm spread on its own energy?](CLOCK_RAY_FRONT.md)
 - [Can an exchange of energy carry a message and sustain a shared rhythm?](CLOCK_RAY.md)
