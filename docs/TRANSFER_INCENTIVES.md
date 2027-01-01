@@ -42,6 +42,8 @@ These are first visits. The trials give no evidence that accepting costly moves 
 
 In a separate 115-user check, we resumed the trapped design with 200,000 random draws of a user and two cue indices, skipping invalid swaps. There were 170 accepted ties and no strict gains. Waiting fell from 188,457 to 188,453 while total excess rose from 2 to 6. A constant score can hide worsening recovery. This single run does not prove escape is impossible.
 
+The [trade calculation](TRANSFER_TRADE.md) tests whether exchanging requests can escape a local minimum and who pays.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferIncentives.lean) checks the private cost identity given the changed pair lists, the minimum criterion and the power arithmetic for balance and suppression. The finite-chain argument is on paper. The [simulation](../checks/verify_transfer_incentives.py) recomputes the score after every accepted swap. Use `python3 -B checks/verify_transfer_incentives.py` for all runs, adding `--small` for just the seven-user experiment after fixture checks or `--escape` to include the trapped design and its follow-up. Run `lake env lean Unification/Signalling/TransferIncentives.lean` in `lean/mathlib` with the import built.

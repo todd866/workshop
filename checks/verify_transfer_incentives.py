@@ -56,13 +56,15 @@ def improve(rows,seed,weight=1,capture=None):
 
 import sys
 
-trapped = []
-for name,rows in (("design",base),("diverse",many),("protected",protected)):
-    if "--small" not in sys.argv and ("--escape" not in sys.argv or name == "design"):
-        result = improve(rows,115,capture=trapped if name == "design" else None)
-        print(name, result,flush=True)
-        assert result == {"design":(55,188457,2,115),"diverse":(533,188442,2335,115),
-                          "protected":(0,188442,0,115)}[name]
+if __name__ == "__main__":
+    trapped = []
+    for name,rows in (("design",base),("diverse",many),("protected",protected)):
+        if "--small" not in sys.argv and ("--escape" not in sys.argv or name == "design"):
+            result = improve(rows,115,capture=trapped if name == "design" else None)
+            print(name, result,flush=True)
+            assert result == {"design":(55,188457,2,115),"diverse":(533,188442,2335,115),
+                              "protected":(0,188442,0,115)}[name]
+
 
 def trial(seed,q):
     rng = Random(seed)
@@ -85,31 +87,32 @@ def trial(seed,q):
     return None
 
 
-for q in (None,0,4,16,64):
-    times = [t for seed in range(20) if (t:=trial(seed,q)) is not None]
-    print("q, successes, first/last hits", q,len(times),min(times,default=None),
-          max(times,default=None),flush=True)
-# No target schedule, just private comparisons at the trapped design.
-if trapped:
-    rng = Random(115)
-    w,s,x,busy,full = ledger(trapped)
-    neutral = gains = 0
-    for t in range(1,200001):
-        i = rng.randrange(115)
-        row = trapped[i]
-        a,b = rng.randrange(116),rng.randrange(116)
-        if a not in row or b in row:
-            continue
-        mask = sum(1<<j for j in row if j!=a)
-        d = x[b]-x[a]+1 + (mask&full[b]).bit_count()-(mask&busy[a]).bit_count()
-        if d <= 0:
-            neutral += d == 0
-            gains += d < 0
-            old = w+s
-            row.remove(a)
-            row.add(b)
-            w,s,x,busy,full = ledger(trapped)
-            assert w+s == old+d
-            if w+s == 188442:
-                break
-    print("large attempts, ties, gains, final wait/spill",t,neutral,gains,w,s)
+if __name__ == "__main__":
+    for q in (None,0,4,16,64):
+        times = [t for seed in range(20) if (t:=trial(seed,q)) is not None]
+        print("q, successes, first/last hits", q,len(times),min(times,default=None),
+              max(times,default=None),flush=True)
+    # No target schedule, just private comparisons at the trapped design.
+    if trapped:
+        rng = Random(115)
+        w,s,x,busy,full = ledger(trapped)
+        neutral = gains = 0
+        for t in range(1,200001):
+            i = rng.randrange(115)
+            row = trapped[i]
+            a,b = rng.randrange(116),rng.randrange(116)
+            if a not in row or b in row:
+                continue
+            mask = sum(1<<j for j in row if j!=a)
+            d = x[b]-x[a]+1 + (mask&full[b]).bit_count()-(mask&busy[a]).bit_count()
+            if d <= 0:
+                neutral += d == 0
+                gains += d < 0
+                old = w+s
+                row.remove(a)
+                row.add(b)
+                w,s,x,busy,full = ledger(trapped)
+                assert w+s == old+d
+                if w+s == 188442:
+                    break
+        print("large attempts, ties, gains, final wait/spill",t,neutral,gains,w,s)
