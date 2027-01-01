@@ -200,6 +200,7 @@ import Unification.Signalling.TransferConvention
 import Unification.Signalling.TransferReceipts
 import Unification.Signalling.TransferWitness
 import Unification.Signalling.TransferHorizon
+import Unification.Signalling.TransferPrevalence
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation

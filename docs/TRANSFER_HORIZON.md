@@ -51,6 +51,8 @@ After an eligible receipt the decision changes only the next partner. For five c
 
 The [population contraction](TRANSFER_CONVENTION.md) bounds the error after eight updates by the next residual divided by one minus the contraction coefficient. The fresh-pool error in total variation is at most 8/5 times this bound since released mass is at least 5/8. Multiply the pool error by the range of h to bound each release expectation. For the finite horizon, accumulate this error at every backward step since maximisation is nonexpansive in the maximum norm.
 
+The [frequency comparison](TRANSFER_PREVALENCE.md) extends the rare-reader test to every stationary mixture.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferHorizon.lean) checks the common reset, the two eligible transitions, scaled residual arithmetic, telescoping and the one-to-two-block reversal at the rounded broad pool (0.66623, 0.21192, 0.12185). The [checker](../checks/verify_transfer_horizon.py) bounds the actual resident pool, finite decisions, long-run returns and fee intervals with fractions. Floating point proposes trial vectors only. The contraction and optimality arguments above are on paper. Run `python3 -B checks/verify_transfer_horizon.py` at the root and `lake env lean Unification/Signalling/TransferHorizon.lean` in lean/mathlib with imports built.
