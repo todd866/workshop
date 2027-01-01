@@ -66,6 +66,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 58. [Repair by local losses](CLOCK_RAY_MEND.md) gives an initially incompatible ring a positive chance of a shared rate. Under repeated fresh drives the wiring develops a small full-ring correlation while every smaller subset stays fair. The gain falls exponentially with loop length.
 59. [Continuing the motion](CLOCK_RAY_BIAS.md) changes the preference for compatible wiring from an exponentially weak effect under fresh one-pass drives to an inverse-size effect. Includes a finite waiting bound and the costs left outside the model.
 60. [Financing new sites](CLOCK_RAY_TITHE.md) from separate local stores can reward link replacement when extraction is weak and the rival is stuck with incompatible wiring. An already compatible rival or a faster tap can overturn the comparison.
+61. [Passing on collective rhythms](CLOCK_RAY_COPY.md) lets 64 coupled oscillators transfer 16 collective choices while retaining 48 phase directions. The coupling law is shared in advance. Identical natural rates preserve memory but restrict settled motion to common rotation.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -187,6 +188,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can local energy losses repair a broken collective clock?](CLOCK_RAY_MEND.md)
 - [Does a clock have to start over after every encounter?](CLOCK_RAY_BIAS.md)
 - [Can a shared rate pay for new sites from local stores?](CLOCK_RAY_TITHE.md)
+- [Can a population pass on a rhythm without passing on its individual frequencies?](CLOCK_RAY_COPY.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
