@@ -153,6 +153,7 @@ import Unification.Signalling.EchoSharedBit
 import Unification.Signalling.EchoEventReset
 import Unification.Signalling.EchoResetInvasion
 import Unification.Signalling.EchoContext
+import Unification.Signalling.EchoRelocation
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement

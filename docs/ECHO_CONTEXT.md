@@ -35,4 +35,6 @@ Every vertex has positive cumulative advantage by eleven and stays positive ther
 
 Run `python3 -B checks/verify_echo_context.py` from the root and `lake build Unification.Signalling.EchoContext` from `lean/mathlib`.
 
+The [relocation comparison](ECHO_RELOCATION.md) generates these associations by moving resources after a write.
+
 **Thesis.** A resource history gives a memory its use through the receiver that acts on it. Preserving a record while changing its relation to the environment can change which rule spreads, even when the initial information content is preserved.
