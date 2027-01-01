@@ -37,6 +37,8 @@ The winning first map is LME for zero to thirteen later batches and MEM for four
 
 The initial sacrifice is 17/16 units. Each use recovers about 0.07986 units relative to starting with LME and also using its best bit. At fourteen uses the net edge is just 0.05553 whole units. An additional cost of that size for the more informative policy would remove the advantage. If arrangements are redrawn independently for each batch, the first total gives no predictive benefit and LME remains optimal throughout.
 
+The [distributed reader](TRANSFER_DIFFUSION.md) implements the receipt threshold by redistributing the stock.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferReplay.lean) checks the decision inequality, crossover, extra cost ceiling and extension of endpoint comparisons. The [exact calculation](../checks/verify_transfer_replay.py) checks the moment bounds, payoff lines, competing maps and receipt rule. Run `python3 -B checks/verify_transfer_replay.py` from the root and `lake env lean Unification/Signalling/TransferReplay.lean` in lean/mathlib with imports built. The repeated-contact variance argument is on paper.
