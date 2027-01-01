@@ -27,6 +27,8 @@ Starting at the [116-pattern construction](TRANSFER_PATTERNS.md), at most 1,653 
 
 **Thesis.** Economic competition can explain complementary use of a resource without explaining why a population maintains many distinct responses. Even perfect coverage leaves that question open. A separate benefit would have to justify preserving exact pair independence against these incentives.
 
+The [recovery bound](TRANSFER_RECOVERY.md) adds a second demand before recovery and forces diversity.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferCongestion.lean) checks the two-load potential change, existence of a user in the larger set only, balance from the absence of a load gap, minimum cost, premium and move bound. The interpretation of the loads and the double count over user pairs are given above. The [exact check](../checks/verify_transfer_congestion.py) updates the individual schedules and verifies savings and final loads. The examples assume serial access to improving moves and a common set of cues. They leave the cost of finding those moves open.
