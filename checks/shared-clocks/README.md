@@ -11,13 +11,14 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 3. [One more packet](KIT_DUEL.md) reverses selection in a race for a vacant site. Specialists contribute disproportionately within winning groups at both stock thresholds. Raising the target from 12 to 13 makes all seven sites necessary and reverses the population outcome under the stated assortment rule.
 4. [All 32,768 local tables](../carrier-vocabulary/KIT_VOCAB.md) show how the inherited encoding changes the chance of finding a successful rule.
 5. [Overlapping mutations](../carrier-vocabulary/KIT_BASIS.md) and [sequential fixation](../carrier-vocabulary/KIT_ROAM.md) give different answers about how long a useful switch survives. In the finite model the first successful switch persists over a long window, yet at equilibrium only about 0.046% of encodings contain it.
-6. [Collective phase](CLOCK_ASSEMBLY.md) asks when a phase that forms spontaneously can also serve as a useful clock.
+6. [A deterministic carrier](KIT_CONTOUR.md) visits every available branch. Three private rotors generate 385 different packet histories with the same sequence of public pulses. The study separates what selection favours from the variation it tolerates.
+7. [Collective phase](CLOCK_ASSEMBLY.md) asks when a phase that forms spontaneously can also serve as a useful clock.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
 ## How to check a result
 
-The index covers 78 Kit notes and 84 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
+The index covers 79 Kit notes and 84 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
 
 For a quick check, run the following from this directory with Python 3.11 or later and assertions enabled.
 
@@ -41,6 +42,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can competition select a shared clock and keep a costly minority?](KIT_BRAID.md)
 - [Can a shared clock grow and carry different messages in the order of arrivals?](KIT_CARRIER.md)
 - [Can a shared clock spread within a population and become harder to establish elsewhere?](KIT_CHOICE.md)
+- [Can a reversible population produce the same pulses while its private dynamics change?](KIT_CONTOUR.md)
 - [Can a shared clock keep ticking when the whole population reverses?](KIT_CROWD.md)
 - [Can identical local timing statistics hide radically different shared clocks?](KIT_CURRENT.md)
 - [Can competition teach two sites to send a message by varying their order on a shared clock?](KIT_DEFER.md)
