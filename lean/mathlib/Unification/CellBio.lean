@@ -197,6 +197,7 @@ import Unification.Signalling.TransferYield
 import Unification.Signalling.TransferBond
 import Unification.Signalling.TransferPayer
 import Unification.Signalling.TransferConvention
+import Unification.Signalling.TransferReceipts
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation

@@ -39,6 +39,8 @@ Released mass is at least 5/8 even under broad retention. B is the mean of score
 
 At the centres B is respectively about 0.092493 and 0.096481. The error bound (7/20)(1/500+1/6000) keeps the two replies strict throughout the common price interval [0.094,0.0955]. Six earners still pay in both. With ongoing disturbances the neighbourhoods persist. After disturbances cease, contraction returns each population to its own limit.
 
+The [receipt estimator](TRANSFER_RECEIPTS.md) tests whether local histories suffice to maintain each convention.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferConvention.lean) checks the rematching identity, coefficient comparisons, perturbation arithmetic, strict margins and induction for invariant neighbourhoods in scaled arithmetic. [Exact Python checks](../checks/verify_transfer_convention.py) provide the finite row comparisons, entry steps and residual enclosures. The convexity, total variation and fixed-point arguments are on paper. Run `python3 -B checks/verify_transfer_convention.py` at the root and `lake env lean Unification/Signalling/TransferConvention.lean` in lean/mathlib with imports built.
