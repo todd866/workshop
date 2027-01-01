@@ -41,6 +41,8 @@ Individual counts lie between zero and two. Bounding each conditional variance a
 
 This is a loose bound for large N. Starting sufficiently large, its sum along 2% growth is below one. A first-failure union bound gives positive probability of growing forever. One founder can reach any required finite starting scale by a finite run of complete funding and successful slots. The proof gives no practical estimate of that probability.
 
+The [recognition budget](TRANSFER_RECOGNITION.md) charges for consultation and alarms and allows mistakes.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferProvision.lean) checks the two purchase thresholds, hidden-label comparison, moment and waiting-time algebra, overlap count and growth margins. [Exact checks](../checks/verify_transfer_provision.py) enumerate source outcomes, pool distributions through 100 families and probe overlaps through 50 sources. Run python3 checks/verify_transfer_provision.py and, under lean/mathlib, lake build Unification.Signalling.TransferProvision. The probability limits and survival argument are on paper.
