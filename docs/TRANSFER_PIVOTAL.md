@@ -37,6 +37,8 @@ Indices start at zero. A reader with only the two private cost changes must make
 
 In this sample a coefficient of seven on K suffices to stop every harmful joint saving if traders require a strict adjusted gain. The trade saving seven and increasing K by one shows that any smaller coefficient fails. This sample-specific veto does not recover the actual change in delay. That requires 29.
 
+The [pooling calculation](TRANSFER_POOLING.md) derives when the pair would pay for this distinction.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferPivotal.lean) proves the alarm ambiguity, entry cost, cancellation and unique exact coefficient given the decomposition of the trade. The [audit](../checks/verify_transfer_pivotal.py) counts threshold crossings for every exchange, recomputes total delay and both private changes independently for the 400 joint savings, and uses the original two starting populations. Run `python3 -B checks/verify_transfer_pivotal.py` from the root and `lake env lean Unification/Signalling/TransferPivotal.lean` in `lean/mathlib` with the import built.

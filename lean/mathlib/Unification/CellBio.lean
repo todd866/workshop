@@ -183,6 +183,7 @@ import Unification.Signalling.TransferRecovery
 import Unification.Signalling.TransferIncentives
 import Unification.Signalling.TransferTrade
 import Unification.Signalling.TransferPivotal
+import Unification.Signalling.TransferPooling
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation

@@ -4,7 +4,7 @@ from itertools import combinations
 from verify_transfer_trade import base, many, ledger, improve, private, scan
 
 
-def audit(rows):
+def audit(rows, record=None):
     cols = [sum((j in row)<<i for i,row in enumerate(rows)) for j in range(116)]
     near = [sum(((x&y).bit_count()==29)<<j for j,y in enumerate(cols)) for x in cols]
     edge = [sum(((x&y).bit_count()==30)<<j for j,y in enumerate(cols)) for x in cols]
@@ -32,6 +32,8 @@ def audit(rows):
             gain["missed"] += delta >= 0
         if delta >= 0:
             return
+        if record is not None:
+            record(di,dj,net)
         bygroup["joint"][sign] += 1
         if max(di,dj)<=0:
             bygroup["willing"][sign] += 1
@@ -62,7 +64,8 @@ def audit(rows):
     print(dict(bygroup),gain,"veto price",minprice,"witness",witness,flush=True)
 
 
-for start in (base,many):
-    rows = []
-    print("endpoint",improve(start,115,capture=rows),flush=True)
-    audit(rows)
+if __name__ == "__main__":
+    for start in (base,many):
+        rows = []
+        print("endpoint",improve(start,115,capture=rows),flush=True)
+        audit(rows)
