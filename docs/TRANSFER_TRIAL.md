@@ -37,6 +37,8 @@ The largest first debit is 104/23. Five credits cover any single trial even with
 
 With ample credit and no fee, trying every offer beats the best private rule when H exceeds 20989/4706, hence from five opportunities. Selective trial already adds 1029/23000 per block at H = 2, by trying on 61 of the 400 offers. At H = 1 the trial supplies no actionable information.
 
+The [reserve age model](TRANSFER_AGE.md) tests how recovery can retain a trace of prior use.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferTrial.lean) checks the threshold probe, settlement sign, first-trial bound, payoff identity and capital constraints. The [exact calculation](../checks/verify_transfer_trial.py) reconstructs the 400 offers and checks each capital-limited benchmark against all feasible commitment lengths. Run `python3 -B checks/verify_transfer_trial.py` at the root and `lake env lean Unification/Signalling/TransferTrial.lean` in `lean/mathlib` with its import built.
