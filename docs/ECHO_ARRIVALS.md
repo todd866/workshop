@@ -37,4 +37,6 @@ Use V = D − MS/2 − P until the first combined birth and zero afterwards. D i
 
 Run `python3 -B checks/verify_echo_arrivals.py` at the root and `lake build Unification.Signalling.EchoArrivals` in `lean/mathlib`.
 
+The [continued population comparison](ECHO_RESIDENCE.md) counts carriers after the first combined birth.
+
 **Thesis.** The supply of complementary changes can compete for space with the descendants that bring them together. The optimum here depends on this fixed population budget. It concerns a first birth, with no guarantee of persistence or explanation of how the incoming changes originate.
