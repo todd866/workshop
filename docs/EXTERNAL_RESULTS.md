@@ -17,6 +17,7 @@ Sources read for this page (22 Dec 2026): openai/math at 25d68c07 (19 Dec merge)
 
 | Result | Source, date | How it is checked | Used in nine-fourths | What it settles or changes |
 |---|---|---|---|---|
+| Glucose and osmotic input timing | [Duveau et al., 2024](https://doi.org/10.7554/eLife.88750) | Figure 7 source tables, two panels, decimal arithmetic. | [Composition bounds](ECHO_PHASE_DATA.md) | Reweighting observed group means preserves the sign of the time-averaged contrast. |
 | Paired yeast reporter profiles | [Ben Meriem et al., 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6627694/) | Methods §2.4, results §§3.1–3.5, figures 1, 2 and 4. | [Paired responses](ECHO_EXCHANGE.md) | Profile redistribution constrains explanations based on reduced signal strength. |
 | Yeast osmotic timing | [Mitchell et al., 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4721531/) | Primary study, figures 1–4. | [Recovery intervals](ECHO_RECOVERY.md) | Intermediate growth inhibition and signalling peaks challenge a monotone shortage proxy. |
 | Simultaneous successes under limited independence | [Peled, Yadin and Yehudayoff, 2011 revision](https://arxiv.org/abs/0801.0059) | Published probability problem. Local derivations cover a special pairwise optimum and a sufficient construction. | [Finite phase memory](ECHO_ORDER.md) | Low-order independence permits surprisingly frequent simultaneous resets. |
