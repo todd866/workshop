@@ -38,6 +38,8 @@ Exact enumeration finds 226 is the smallest viable slot count. For fixed B, each
 
 **Control.** Assign each family a distinct slot. With 256 slots every cohort from 38 to 256 can renew. In particular 116 families can sustain the reader by changing timing alone, at the same fee and within the same time window. This comparison assumes a free schedule. It leaves open whether the families can develop one themselves.
 
+The [timing model](TRANSFER_RETIMING.md) lets families change slots after alarms without assigning positions.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferDepletion.lean) checks isolated recovery, the payoff identity, competing policies, renewal, monotonic loss of gross gain and the separated threshold. The traffic probabilities are derived above. The [exact check](../checks/verify_transfer_depletion.py) enumerates small contact histories independently and uses integer arithmetic to check the larger cohorts.
