@@ -30,6 +30,8 @@ For n families, the supplier needs nr > 1/4. A price acceptable to both sides fi
 
 An intermediary with less than a quarter in reserve cannot use this sequence of moves without credit. A screening cost per family of at least 65/7233 prevents profitable entry at every scale. With strict participation the price ceiling itself is excluded. The argument establishes a profitable offer, leaving optimal price choice on a discrete grid open.
 
+The [surplus model](TRANSFER_SURPLUS.md) builds the reserve from zero and tests whether fee receipts can renew it.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferHub.lean) checks the uniform reduction, cost of always buying, universal price bound, first viable count, 32-family interval and screening obstruction. The interpretation of timing and source draws is on paper. The [exact check](../checks/verify_transfer_hub.py) compares all four paid responses and both free actions at 1,003 rational probabilities, including both interval endpoints.
