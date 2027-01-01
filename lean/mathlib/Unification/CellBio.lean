@@ -164,6 +164,7 @@ import Unification.Signalling.EchoBoundary
 import Unification.Signalling.EchoWitness
 import Unification.Signalling.EchoReportWindow
 import Unification.Signalling.EchoProceeds
+import Unification.Signalling.EchoDividend
 import Unification.Signalling.EchoRigidity
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch

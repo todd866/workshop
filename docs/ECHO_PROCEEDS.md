@@ -47,4 +47,6 @@ The first line uses the largest realised weight after silence. Using the mean we
 
 Run `python3 -B checks/verify_echo_proceeds.py` at the root and `lake build Unification.Signalling.EchoProceeds` in `lean/mathlib`.
 
+The [population score](ECHO_DIVIDEND.md) can rank admission rules differently from combined abundance.
+
 **Thesis.** The same transaction can determine access to resources now and supply evidence for changing access later. A separate signalling encounter is unnecessary in this example. The contest rule, reporting machinery and admissions controller are supplied. Their origin, operating costs and selection remain open.
