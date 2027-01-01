@@ -2,6 +2,8 @@
 
 Two ways of encoding an exchange can earn exactly the same expected return and require different reserves. In the [out-and-back model](ECHO_RESERVE.md), a limited balance can leave just one profitable code safe to use.
 
+The [stock comparison](TRANSFER_CUE.md) allows the receiver to inspect its remaining balance.
+
 ## What the receiver can do
 
 One unit moves in a fair random direction and then returns. Before each transfer the receiver prepares a route. Each miss costs L. The first route is fixed and its success or failure is available immediately. The receiver may spend c to write a mark after either outcome. Until the return, only the mark carries information about that outcome. A written mark survives with probability p, independently of the first direction. An unwritten mark stays blank.
