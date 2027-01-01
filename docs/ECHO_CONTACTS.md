@@ -36,4 +36,6 @@ Reproduce in proportion to 2⁴⁴ plus expected net savings against a random pa
 
 Run `python3 -B checks/verify_echo_contacts.py` at the root and `lake build Unification.Signalling.EchoContacts` in `lean/mathlib`.
 
+The [finite sampling comparison](ECHO_SAMPLING.md) tests the same five edits with 100 offspring.
+
 **Thesis.** A response that could pay for itself once assembled may require several individually costly changes. A supply of rare variants can bridge the gap in a frequency model. A fraction of 10⁻²¹ need not correspond to a single individual in a finite population. This leaves the waiting time and risk of extinction in finite groups open.
