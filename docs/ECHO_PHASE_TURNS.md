@@ -39,4 +39,6 @@ Rounded Newton steps propose centres. All acceptance tests use integers with sca
 
 Lean checks the cubic expansion, a tangent uniqueness implication and scalar comparisons. Python verifies the matrix and root enclosures. The contraction, differentiation and local fold arguments are written mathematics.
 
+The [population cycle](ECHO_PHASE_CYCLE.md) verifies a repeatable switch directly in the reproduction equations.
+
 **Thesis.** A population can face different local limits for retaining an organisation as conditions improve or deteriorate. A claim about remembered history requires following the population as conditions actually change.
