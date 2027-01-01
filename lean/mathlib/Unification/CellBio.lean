@@ -144,6 +144,7 @@ import Unification.Signalling.TransferMaintenance
 import Unification.Signalling.TransferConcurrent
 import Unification.Signalling.TransferTurnover
 import Unification.Signalling.TransferSelection
+import Unification.Signalling.TransferRation
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation

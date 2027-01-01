@@ -42,6 +42,8 @@ Write W for the winning output, S for the best rival output and q for the ratio 
 
 Since μW < W−S the affine upper bound contracts to μW/(W−S−μW). Thus the limiting lower bound on winner share is 1−μW/(W−S), above **98.9%**. This is the share inheriting a policy. Its network is protected only 69.13% of the time. The calculation assumes the stationary timescale for each type and gives no fixation guarantee for a finite population.
 
+The [finite reserve comparison](TRANSFER_RATION.md) replaces stationary earnings with settlement after a short season.
+
 ## Verification
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferSelection.lean) checks the ledger identity, linear comparison, two-type increase, rank descent, mass inequality and fixed-point algebra. Python checks all income laws, exact winning intervals, neighbour comparisons, connectivity and the numerical concentration bound. The passage to the limiting lower bound is on paper. Run python3 checks/verify_transfer_selection.py and, in lean/mathlib, lake build Unification.Signalling.TransferSelection.
