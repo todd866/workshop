@@ -53,6 +53,8 @@ The [previous contraction](TRANSFER_PRECHARGE.md) is at most 5/8 in total variat
 
 Two independent readers differ under this coupling with probability at most 2d for the pair. Capture lies in [2,4]. The change in the gain is therefore at most 4d + 12r, allowing 6r for each of the two schedules being compared. This gives the error bound (32R+132r)/3. Floating point only proposes trial shares. Rational arithmetic checks the bound. The first three orders have negative upper bounds. The 75 subintervals covering [(1−0.9⁴)/2,1/2] all have positive lower bounds. No assertion of a unique continuous crossover is needed.
 
+The [local surplus model](TRANSFER_BOND.md) bounds what readers can gain by keeping a partner on the strength of their own earnings.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferYield.lean) checks the missed counts from the previous income function, scaled accounting and optimum identities, matching arithmetic and error-bound arithmetic. The probability and coupling arguments are on paper. The [exact checker](../checks/verify_transfer_yield.py) covers 3,366 share and rate combinations including opposite-point matches, then verifies the stationary comparison. Run `python3 -B checks/verify_transfer_yield.py` at the root and `lake env lean Unification/Signalling/TransferYield.lean` in lean/mathlib with imports built.
