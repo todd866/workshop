@@ -53,12 +53,13 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 45. [Overlapping phase relations](CLOCK_RAY_WEAVE.md) shows how 16 oscillators can pass on eight signs while every group of eight has the same long-run phase statistics.
 46. [A contest for stored energy](CLOCK_RAY_FILTER.md) derives when the three-way relation wins, which speed ratios deliver repeatable work and why the winner can lose when rare.
 47. [A common return across a population](CLOCK_RAY_ORBIT.md) covers arbitrary stationary mixtures, shows how an inherited phase bias grows and identifies a barrier to selecting the rates.
+48. [One elastic impact](CLOCK_RAY_DOCK.md) shows how a population can acquire a three-way phase relation from unrelated rates with a positive expected gain after the transfer cost.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
 ## How to check a result
 
-The index covers 84 Kit notes and 119 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
+The index covers 84 Kit notes and 120 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
 
 For a quick check, run the following from this directory with Python 3.11 or later and assertions enabled.
 
@@ -161,6 +162,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 
 ## Physical clocks, phases and records
 
+- [Can one elastic impact create a competitive three-way rhythm?](CLOCK_RAY_DOCK.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
