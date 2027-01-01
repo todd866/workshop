@@ -26,6 +26,8 @@ follows from the squares of x−2 and x−16 on the two branches. Averaging give
 
 The receiver still screens 32k pairs. Even with unlimited delivery, adding a fixed positive fee per pair to the subscription fraction eventually costs more than the gross gain of 15/2 per family in scaled units. Only delivery capacity stays bounded. The calculation assumes free screening beyond standby and excludes incentives from future rounds.
 
+The [exchange intermediary](TRANSFER_HUB.md) can advance the first standby bill and post a price before families decide.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferStandby.lean) checks the funding identity, clipping inequality, moment implication and aggregate payoff bounds over rationals. The probability and incentive arguments above are on paper. The [exact check](../checks/verify_transfer_standby.py) uses the payoff table and binomial lower tail for k = 2 through 128. Eight slots pay through 98 and fail from 99 through 128 in that sweep.
