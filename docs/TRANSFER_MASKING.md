@@ -47,6 +47,8 @@ Let x be the initial contributor fraction, A their total reward and T the popula
 
 The two centres differ by at least 3dxb/(32N). Indeed the contributor reward distribution is unchanged, E[A] ≥ xN, total expected receipts differ by 3b/8 and each is at most 2N. Thresholding midway therefore has error at most 4 divided by N times the squared centre separation. This tends to zero when b/√N diverges. The constants are conservative, especially at slow replacement.
 
+The [escape argument](TRANSFER_ESCAPE.md) locates the scale for reliable opposite fixation near the mixed equilibrium.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferMasking.lean) checks count identities, the row split, the central-mass induction inequality and arithmetic for census separation and variance. The [checker](../checks/verify_transfer_masking.py) generates the two arrangements from the original swap, enumerates path moments and checks 129 binomial cases. Coupling, concentration and asymptotic arguments are on paper. Run `python3 -B checks/verify_transfer_masking.py` at the root and `lake env lean Unification/Signalling/TransferMasking.lean` in lean/mathlib with imports built.

@@ -24,11 +24,11 @@ def classify(params):
     return tuple(out)
 
 
-def interior(params):
+def interior(params, minimum=0):
     n = 2048
     for i in range(n):
         (_,_,a,e),(_,_,b,f) = bounds(F(2*i+1,2*n),F(1,2*n),*params)
-        assert a-b-e-f > 0
+        assert a-b-e-f > minimum
     return crossing(params)[2:]
 
 
