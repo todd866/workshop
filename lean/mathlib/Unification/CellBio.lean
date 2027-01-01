@@ -191,6 +191,7 @@ import Unification.Signalling.TransferSeek
 import Unification.Signalling.TransferRenewal
 import Unification.Signalling.TransferBank
 import Unification.Signalling.TransferSpacing
+import Unification.Signalling.TransferContest
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation

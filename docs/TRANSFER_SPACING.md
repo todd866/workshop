@@ -36,6 +36,8 @@ Sum over gaps. For a fixed number of reads and duration the right side is fixed.
 
 **Reversal.** Redraw the sign independently after tick one and then freeze it. Early reads achieve perfect accuracy. Spaced reads average 7/8. Here the score depends on the location of a gap as well as its length. The equal-spacing result assumes a common value function across start times.
 
+The [timing contest](TRANSFER_CONTEST.md) asks which schedules persist when readers compete for the same resource.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferSpacing.lean) proves the burst credit bound using TransferBank.Legal, the gap inequality and optimum for natural-valued scores, and the scaled two-read gain and peak. Rational scores on a finite horizon can use a common denominator. The stochastic interpretation and feasibility construction are on paper. The [exact checks](../checks/verify_transfer_spacing.py) compare 81,915 gap lists and scores through 14 ticks, enumerate the four-tick transition paths at 64 orders and check the reversal. Run `python3 -B checks/verify_transfer_spacing.py` at the root and `lake env lean Unification/Signalling/TransferSpacing.lean` in lean/mathlib with imports built.
