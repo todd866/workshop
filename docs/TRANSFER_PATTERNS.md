@@ -30,6 +30,8 @@ Let cᵢⱼₖ = E[XᵢXⱼXₖ]. For a minimum repertoire the constant column a
 
 Thus the mean square over triples is 1/113. The earlier coverage theorem fixes the mean at 1/113. In the symmetric law every triple has that same expectation. In the compact law the expectations must vary. In the constructed example they range from −108/116 to 60/116. A measurement of the spread of triple expectations can therefore distinguish organisations that agree on every pair and on the average triple product.
 
+The [queue model](TRANSFER_QUEUE.md) derives role separation from the cost of waiting for service.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferPatterns.lean) checks the overlap bound for empirical laws with the stated moments, equality conditions and distance arithmetic. The basis argument is on paper. Exact checks cover all 116 rows, 6,555 pair tables, 6,670 distances and 246,905 triple expectations.
