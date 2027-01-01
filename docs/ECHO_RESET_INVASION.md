@@ -38,4 +38,6 @@ Write A:B for up versus down odds. The first-step equation for takeover from i s
 
 Run `python3 -B checks/verify_echo_reset_invasion.py` at the root and `lake build Unification.Signalling.EchoResetInvasion` in `lean/mathlib`.
 
+The [context comparison](ECHO_CONTEXT.md) varies the association between the starting bit and position.
+
 **Thesis.** The value of a memory edit can appear only after the exchange that writes it. These contests give the reader a fresh resource history each time. Passing on the parent's phase or letting competition deplete the resource may change the outcome.
