@@ -40,6 +40,8 @@ Its maximum occurs at q = S/[2(S+T)]. Any displacement from this point loses exa
 
 At the given prices the most favourable individual reliability is **98.1366%**. With r = 0 even this requires δ ≥ 0.99963946 approximately. At δ = 0.9998 a grid spaced by 0.0001 accepts reliabilities from 96.90% through 99.38%. These are grid endpoints. A reconnection probability at or above S²/[4T(S+T)] ≈ 0.0361% per inactive season rules out universal offers for every δ below one. The narrow window is a consequence of the chosen claim law and cost. It is not an estimate of biological reliability.
 
+The [formation condition](TRANSFER_FORMATION.md) adds voluntary search while the parties are separate.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferContact.lean) checks the worst-claim comparison, value gap, threshold equivalence, quadratic peak and discounted telescoping inequality. Python checks the finite distribution, exact thresholds and 10,001 reliability values. The interpretation of the value equations and infinite-horizon argument are on paper. Run python3 checks/verify_transfer_contact.py and, under lean/mathlib, lake build Unification.Signalling.TransferContact.
