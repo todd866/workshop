@@ -26,6 +26,8 @@ At nine, each successful group omits the three connections ending at a single so
 
 Repeated connections change the minimum to eight. Among multisets of eight readers, 36 cover every assignment. Each earns at least four credits per round. This requires separate transactions even for identical connections.
 
+The [turnover model](TRANSFER_REWIRE.md) tests acquisition of the protected networks through random changes after shared losses.
+
 ## Why small groups fail
 
 For a nonempty protected group, G−2D is an integer at least one. For source i let a be its count of first connections and b its count of second connections. Sum G−2D over the three patterns with i negative. The result is 2(m−2a−b), an even integer at least four. Thus 2a+b+2 ≤ m. Summing over sources gives m ≥ 8.

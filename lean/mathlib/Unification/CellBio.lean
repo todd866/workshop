@@ -139,6 +139,7 @@ import Unification.Signalling.TransferCue
 import Unification.Signalling.TransferFlow
 import Unification.Signalling.TransferCapital
 import Unification.Signalling.TransferNetwork
+import Unification.Signalling.TransferRewire
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation
