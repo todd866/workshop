@@ -121,6 +121,7 @@ import Unification.Signalling.EchoOrder
 import Unification.Signalling.EchoContest
 import Unification.Signalling.EchoClaim
 import Unification.Signalling.EchoSupply
+import Unification.Signalling.EchoRecovery
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement
