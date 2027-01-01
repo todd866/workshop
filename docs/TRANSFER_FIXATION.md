@@ -38,6 +38,8 @@ With one-step error at most R/5, exit therefore requires minority mass above R/1
 
 Finally choose a fixed deterministic entry time far enough along the trajectory that W₀ at entry is arbitrarily small relative to R. Fixed-time convergence transfers this to the finite process with probability tending to one. This proves the claim. For the two opposite swaps, round a common starting pair table and apply opposite integer multiples of the symmetric swap, using even diagonal counts. The row sums stay identical and rounding errors vanish.
 
+The [detection bounds](TRANSFER_MASKING.md) compare small and large rearrangements in growing populations.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferFixation.lean) checks five scaled inequalities for trapping, margin loss, stopped expectations, geometric decay and exit probability. The [checker](../checks/verify_transfer_fixation.py) verifies 72 rational drift bounds and solves the two-reader absorption equations with and without a fee. Run `python3 -B checks/verify_transfer_fixation.py` at the root and `lake env lean Unification/Signalling/TransferFixation.lean` in lean/mathlib with imports built. Concentration, stopping and the limit are paper arguments. The small margins make the asymptotic estimates unsuitable as experimental sample sizes.
