@@ -60,16 +60,17 @@ def ceiling(rows, depth):
     return sum(max(a) for a in counts.values())/sum(w for _, _, w in rows)
 
 
-for k in (3, 4):
-    rows = list(outcomes(4, k))
-    print('channel', k, 'best short/full', ceiling(rows, 3), ceiling(rows, 4))
-    for steps in (3000, 60000):
-        groups = [learn(rows, s, steps) for s in SEEDS]
-        home = [score(rows, *g) for g in groups]
-        away = [score(rows, a, d) for i, (a, _) in enumerate(groups)
-                for j, (_, d) in enumerate(groups) if i != j]
-        control = [score(rows, *learn(rows, s, steps, False))[0] for s in SEEDS]
-        print(steps, 'home, flipped, blind, frozen sender, away, oracle relabel, beats short')
-        print(*[round(v, 5) for v in (
-            *(mean(z) for z in zip(*home)), mean(control), mean(x[0] for x in away),
-            mean(max(x[:2]) for x in away))], sum(x[0] > ceiling(rows, 3) for x in home))
+if __name__ == "__main__":
+    for k in (3, 4):
+        rows = list(outcomes(4, k))
+        print('channel', k, 'best short/full', ceiling(rows, 3), ceiling(rows, 4))
+        for steps in (3000, 60000):
+            groups = [learn(rows, s, steps) for s in SEEDS]
+            home = [score(rows, *g) for g in groups]
+            away = [score(rows, a, d) for i, (a, _) in enumerate(groups)
+                    for j, (_, d) in enumerate(groups) if i != j]
+            control = [score(rows, *learn(rows, s, steps, False))[0] for s in SEEDS]
+            print(steps, 'home, flipped, blind, frozen sender, away, oracle relabel, beats short')
+            print(*[round(v, 5) for v in (
+                *(mean(z) for z in zip(*home)), mean(control), mean(x[0] for x in away),
+                mean(max(x[:2]) for x in away))], sum(x[0] > ceiling(rows, 3) for x in home))
