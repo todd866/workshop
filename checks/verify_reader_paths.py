@@ -5,7 +5,7 @@ from verify_switching_reader import P,T,all_masks,den,Q,optimum
 ps,qs = all_masks(P),all_masks(T)
 
 
-def trial(h,target,expected):
+def landscape(h,target):
     side = 1 if qs[target]>ps[target] else -1
 
     @lru_cache(None)
@@ -42,6 +42,19 @@ def trial(h,target,expected):
             return False
         return X*X*c>Y*Y*a if X>0 else Y*Y*a>X*X*c
 
+    return data,score,improves
+
+
+def terminal(improves,joint):
+    @lru_cache(None)
+    def ends(m):
+        options = [m^(1<<i) for i in range(16) if improves(m,m^(1<<i),joint)]
+        return set().union(*(ends(z) for z in options)) if options else {m}
+    return ends
+
+
+def trial(h,target,expected):
+    data,score,improves = landscape(h,target)
     seeds = [1<<i for i in range(16) if data(1<<i)[0]>0]
     assert len(seeds)==8
     if h == Q(1,100):
@@ -76,10 +89,7 @@ def trial(h,target,expected):
             assert c*hi*hi > a and 2*hi < 20911
         assert optimum(Q(ps[m],den),Q(qs[m],den),h)[2]==Q(20911233,1000)
     for joint in (False,True):
-        @lru_cache(None)
-        def ends(m):
-            options = [m^(1<<i) for i in range(16) if improves(m,m^(1<<i),joint)]
-            return set().union(*(ends(z) for z in options)) if options else {m}
+        ends = terminal(improves,joint)
         possible = sum(target in ends(s) for s in seeds)
         forced = sum(ends(s)=={target} for s in seeds)
         assert possible == forced == (8 if joint else expected)
