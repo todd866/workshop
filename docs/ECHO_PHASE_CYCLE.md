@@ -67,4 +67,6 @@ These bounds hold on return down to e* − 10⁻⁷. Indeed q ≥ 0.00005/1.0021
 
 Run `python3 -B checks/verify_echo_phase_cycle.py` from the root and `lake build Unification.Signalling.EchoPhaseCycle` from `lean/mathlib`. Lean checks the control range, selected boundary inequalities, deadline arithmetic and a scalar barrier lemma. Python checks exact rational bounds, the edit graph and the remaining margins. The induction and group comparisons are written arguments. No trajectory was simulated for billions of generations.
 
+The [finite sampling bound](ECHO_PHASE_HOLD.md) tests retention after preparation.
+
 **Thesis.** The population can remember a past change in the reliability of a shared signal through who carries the response. No individual stores the earlier error rate. The memory here is a population composition sustained by selection and copying. The setting mechanism and its physical costs still require a separate account.
