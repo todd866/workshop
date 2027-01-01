@@ -25,6 +25,8 @@ The match code earns 10, 0 or 1 with probabilities 3/8, 1/8 and 1/2. It never fa
 
 With unlimited credit and signed terminal accounting, both expect 17h/4. That control compares balances only, since negative offspring weights would be meaningless. Varying miss costs over 4, 6, 8, 10 and 12 and mark survival over 1/2, 3/4 and 9/10 moves the first strict match advantage between rounds four and six. The checker follows those comparisons through round 32.
 
+The [paired exchange model](ECHO_POOL.md) allows a surviving account to claim its failed partner’s future allocation.
+
 ## Why the match code stays ahead in the main example
 
 For the miss code let P(n,b) be expected payout from balance b multiplied by 8ⁿ. A negative branch contributes zero. The recursion adds four copies at b+11, three at b and one at b−10 if affordable. Induction bounds P(n,b)/8ⁿ by b+10+17n/4. After the first round only seven of eight branches remain. Applying the bound to them gives strict defeat by the match code for every horizon at least 20. Exact enumeration checks horizons 5 through 19.
