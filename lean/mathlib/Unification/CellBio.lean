@@ -70,6 +70,7 @@ import Unification.Signalling.OneBitTransfer
 import Unification.Signalling.SharedReader
 import Unification.Signalling.ReaderDuration
 import Unification.Signalling.ReaderLoss
+import Unification.Signalling.SwitchingReader
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
