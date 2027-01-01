@@ -49,4 +49,6 @@ Run `python3 -B checks/verify_echo_report_window.py` at the root and `lake build
 
 The [long retention comparison](ECHO_RIGIDITY.md) bounds the loss from keeping a report indefinitely.
 
+The [paired contest](ECHO_PROCEEDS.md) lets the reported encounters also determine reproduction.
+
 **Thesis.** A boundary can use the trace of an earlier transaction to protect an association it cannot reliably detect in the present. The same trace can restrict access after the association has gone.
