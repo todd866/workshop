@@ -44,4 +44,6 @@ Choose any two bits. Score each +1 for agreement with 53 and −1 otherwise. Tra
 
 Run `python3 -B checks/verify_echo_shelter.py` from the root and `lake build Unification.Signalling.EchoShelter` from `lean/mathlib`. Lean checks the fitness and drift rows, share bound and numerical margins. Python verifies the rows and second moments by rational arithmetic. The probabilistic argument remains on paper.
 
+The [first majority bound](ECHO_ESTABLISHMENT.md) follows rare founders to 55%.
+
 **Thesis.** An arrangement that changes which encounters receive a response can sustain its own readers through the resources they recover. Separate evidence is needed for how those readers first become common.
