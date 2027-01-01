@@ -42,7 +42,9 @@ def trial(n, slots):
     print(*[float(x) for x in (p,v,resident,free_margin,v/p,(v-resident)/p,
                                (v+2*free_margin)/p)])
     assert 0 < resident < v and 2*free_margin+v-p > 0 and v-p > resident
+    return p, v, resident, free_margin
 
 
-trial(115,256)
-trial(116,256)
+if __name__ == "__main__":
+    trial(115,256)
+    trial(116,256)

@@ -35,6 +35,8 @@ For 256 slots and a renewal fee of 1/(3n), the exact calculation gives the follo
 
 At 115 families the existing service pays. A redraw cost of one gives the responsive family a relative advantage. At 1.245 it still gains, but each resident gains more on average. At 116 families even the full per-resident benefit fails to cover two rounds of baseline losses. A lone responsive family cannot justify universal subscription there.
 
+The [inheritance model](TRANSFER_SPREAD.md) follows the response through proportional replacement.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferChoice.lean) checks the paired identity, strict ordering from interference, policy comparison and relative threshold. The averaging and neighbour accounting are on paper. The [exact check](../checks/verify_transfer_choice.py) uses the binomial current load and the joint multinomial loads of two distinct slots, including the chance of redrawing the original slot. It also runs the previous timing checks.
