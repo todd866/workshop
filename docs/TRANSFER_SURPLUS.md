@@ -31,6 +31,8 @@ After entry, switch off surplus transfers. Keep the [fixed price and private ser
 
 At the most favourable duplicate probability 13/25, **28** families can repay the first bill before leakage. **38** are needed for repeated payment after leakage. A price of 0.0089 works at 38. No price and source mix works with fewer. If fees must instead fit in the three-unit store before leakage, renewal from fees alone is impossible.
 
+The [depletion model](TRANSFER_DEPLETION.md) derives the alarm from temporary resource use and tests interference during renewal.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferSurplus.lean) checks the intake table, matched moments, leakage barrier, burst and run bounds, and renewal threshold. The probability arguments above are on paper. The [exact enumeration](../checks/verify_transfer_surplus.py) propagates first-passage counts for 12 rounds across 36 regimes and checks 100 population sizes.
