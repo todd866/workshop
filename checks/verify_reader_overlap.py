@@ -28,7 +28,7 @@ def moments():
     return z
 
 
-def check():
+def changes():
     z = moments()
     def contrast(k):
         v = z[k,0]-z[k,1]
@@ -38,7 +38,6 @@ def check():
     group = [contrast((g-j,j)) for j in range(g+1)]
     traffic = sum(z[(1,0),s]-z[(0,1),s] for s in (0,1))
     extra = Q(traffic-2*n,2*scale),Q(traffic+2*n,2*scale)
-    print('extra',float(extra[0]))
     assert 0 < extra[0] <= extra[1]
     a,b = group[0],single[0]
     assert a[0] > b[1]
@@ -49,8 +48,13 @@ def check():
         # Lower bounds on the two negative endpoint derivatives.
         assert 2*a[0]*d[0] > b[1]*d[1]+a[1]*e[1]
         assert a[0]*e[0]+b[0]*d[0] >= 2*b[1]*e[1]
-        def gain(c,i):
+        def gain(c,i,a=a,b=b,d=d,e=e):
             return ((1-c)*a[i]+c*b[i])*((1-c)*d[i]+c*e[i])/4
+        yield gain,extra
+
+
+def check():
+    for j,(gain,extra) in enumerate(changes()):
         def pays(c,fee):
             price = Q(8,10**12)
             if gain(c,0) > price+fee*extra[1]:
