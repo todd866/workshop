@@ -24,6 +24,8 @@ After k cues at most 115 min(k,58) requests have occurred. The worst deficit the
 
 With everyone in one role and its 58 expensive cues first, equality is attained. At M = 1 this requires 6,612 units. Once roles separate, at most 58 requests occur together, so the same margin covers each cue with zero reserve. Every complete sweep adds 116M, so a single initial reserve suffices throughout learning. If M is negative, repeated complete sweeps eventually exhaust any finite reserve. This is a liquidity calculation. It does not price the machinery or explain how the initial reserve arose.
 
+The [rank calculation](TRANSFER_RANK.md) shows why knowing queue position can bypass learning and when it can be inferred.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferLocal.lean) proves the detector, conservation, backward occupancy argument, maximum final occupancy and scaled integer reserve inequality. The passage from individual decisions to the count recurrence and the tight example are given above. The [exact check](../checks/verify_transfer_local.py) uses actual request rows, tests both error extremes, checks the first update after all 13,110 single substitutions in one assignment, and runs the convergence examples.
