@@ -52,4 +52,6 @@ The symmetric equilibrium has x = 278266/356391, about 78.08%. Both roles use th
 
 Run `python3 -B checks/verify_echo_threeway.py` at the root and `lake build Unification.Signalling.EchoThreeWay` in `lean/mathlib`.
 
+The [six-edit model](ECHO_ENTRY.md) tests whether individual changes can assemble the response.
+
 **Thesis.** A population can have an incentive to maintain a relationship invisible in every raw pair. Its return depends on the reader, the third resource and how often the arrangement is reused. The construction assumes that funding can change that relationship.
