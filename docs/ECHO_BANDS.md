@@ -47,4 +47,6 @@ The total is below 0.001. All four estimates decrease with N. The table describe
 
 Run `python3 -B checks/verify_echo_bands.py` at the root and `lake build Unification.Signalling.EchoBands` in `lean/mathlib`.
 
+The [scrambling control](ECHO_COUPLING.md) preserves individual movement rates and changes joint passage.
+
 **Thesis.** The same organisation can enjoy a large advantage while rare and little protection once common. The benefit of sharing the gate also reaches readers who do not fund it. This makes the return from contributing depend on what the population already supplies.

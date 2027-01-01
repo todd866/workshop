@@ -161,6 +161,7 @@ import Unification.Signalling.EchoContacts
 import Unification.Signalling.EchoSampling
 import Unification.Signalling.EchoQuorum
 import Unification.Signalling.EchoBands
+import Unification.Signalling.EchoCoupling
 import Unification.Signalling.EchoLinkage
 import Unification.Signalling.EchoFirstBirth
 import Unification.Signalling.EchoArrivals
