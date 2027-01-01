@@ -38,6 +38,8 @@ Here is the argument for arbitrarily many epochs in the deterministic population
 
 The statement concerns population fractions at each epoch. Individual readers may err repeatedly. It gives no infinite-time guarantee for a finite population. The training duration, recharge rule, calibrated score, shared epoch clock and continuing availability of random new partners are assumptions. The estimate is a sufficient sample count, not a minimum or a proposed biological timescale.
 
+The [contact test](TRANSFER_WITNESS.md) checks what a reader gains by also observing whether a partnership continued.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferReceipts.lean) checks the marker, score range, exact path means, separation margins, tail constants and conversion from reader errors to affected pairs. The conditional probability argument and population induction above are on paper. The [checker](../checks/verify_transfer_receipts.py) independently compares the score against direct earnings, checks the biased control using rational populations and verifies the accumulator and concentration bounds. Run `python3 -B checks/verify_transfer_receipts.py` at the root and `lake env lean Unification/Signalling/TransferReceipts.lean` in lean/mathlib with imports built.
