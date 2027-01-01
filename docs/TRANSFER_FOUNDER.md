@@ -39,6 +39,8 @@ Conditional expected counts follow the previous two-class growth calculation bec
 
 These are conditional on starting with a complete founder. Even in the favourable case more than 78% die out by generation twelve. A different absolute recruitment scale can shift both outcomes. A fixed finite population with a uniform chance of losing every remaining member in a round eventually goes extinct.
 
+The [shared funding model](TRANSFER_SIBLINGS.md) gives siblings one parental decision and varies the number of independent sources.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferFounder.lean) checks the survival polynomial identities, row comparison, bounds and telescoping step. [Exact checks](../checks/verify_transfer_founder.py) compare the bounds with outward-rounded backward probabilities on all 4,096 twelve-transition histories for each mode. The two averaged intervals have widths below 10⁻¹⁵. Run python3 checks/verify_transfer_founder.py and, from lean/mathlib, lake build Unification.Signalling.TransferFounder. The stochastic construction and infinite-time inference are on paper.
