@@ -88,3 +88,5 @@ python3 -B kit_vocab.py
 ```
 
 Fifteen Lean statements cover marked-word counting, edit distance, selection margins and odds, mutation bounds and reversible recoding. The reachable-class and limit arguments are written. Python computes the finite contest with exact integers and fractions, checks every decoded table and its inverse encoding, and compares selected formulas against 429,546 reachable labelled states across small control cases. The 256-site graph is counted analytically. No large-population mixing time, spontaneous choice of encoding, or pre-existing arrow of time has been derived.
+
+[Follow-up on inherited encodings](KIT_BASIS.md) compares the growth of clonal populations when the same mutations change different combinations of decisions.
