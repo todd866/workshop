@@ -125,6 +125,7 @@ import Unification.Signalling.EchoRecovery
 import Unification.Signalling.EchoExchange
 import Unification.Signalling.EchoPhaseData
 import Unification.Signalling.EchoSwitchRate
+import Unification.Signalling.EchoAdaptation
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement

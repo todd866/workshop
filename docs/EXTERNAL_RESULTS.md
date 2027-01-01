@@ -17,6 +17,7 @@ Sources read for this page (22 Dec 2026): openai/math at 25d68c07 (19 Dec merge)
 
 | Result | Source, date | How it is checked | Used in nine-fourths | What it settles or changes |
 |---|---|---|---|---|
+| Yeast period series | [Duveau et al., 2024](https://doi.org/10.7554/eLife.88750) | Figure 2 source tables, 113 chamber rows. | [Adaptation rates](ECHO_ADAPTATION.md) | Two one-time fits fail and small range expansions restore both. |
 | Yeast division rates | [Duveau et al., 2024](https://doi.org/10.7554/eLife.88750) | Figure 3 source tables and Figure 2 supplement 2 timestamps. | [Switching and division](ECHO_SWITCH_RATE.md) | Reconstructed 26 field slopes. Experiment 12 carries inconsistent medium labels. |
 | Glucose and osmotic input timing | [Duveau et al., 2024](https://doi.org/10.7554/eLife.88750) | Figure 7 source tables, two panels, decimal arithmetic. | [Composition bounds](ECHO_PHASE_DATA.md) | Reweighting observed group means preserves the sign of the time-averaged contrast. |
 | Paired yeast reporter profiles | [Ben Meriem et al., 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6627694/) | Methods §2.4, results §§3.1–3.5, figures 1, 2 and 4. | [Paired responses](ECHO_EXCHANGE.md) | Profile redistribution constrains explanations based on reduced signal strength. |
