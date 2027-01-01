@@ -83,6 +83,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 75. [Local reuse of interference energy](CLOCK_RAY_FLUX.md) lets every triple change. Strong local feedback sustains nine triples where pooling fails. A reversible walk can retain more than 13 bits of wiring diversity in one handoff from a uniform clear start. The router and receiver remain supplied.
 76. [Selection and assembly](CLOCK_RAY_LINKS.md) prices each feedback link. Selection favours every additional link while all intermediate forms decline. Two one-time exchange rules agree through third order yet their survival probabilities differ by over a factor of 100. Selector inheritance and exchange are supplied.
 77. [Local oscillators and exchange](CLOCK_RAY_MESH.md) replaces a random mask with six rotor commands. A four-position invariant limits assembly even when all commands occur. An explicit schedule visits all commands in 64 trials, while advancing each sign by half a turn repeats one mask forever.
+78. [A common period from competition](CLOCK_RAY_BEAT.md) removes shared trials and resets. Two chances at one site favour integer turns per resource window. A single contact gives no such selection. Identical pair statistics can hide different access. The lifetime, accessible wiring and random phases are inputs.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -221,6 +222,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can unused energy organise a shared transmission event without protected wiring?](CLOCK_RAY_FLUX.md)
 - [Can selection assemble a shared clock one connection at a time?](CLOCK_RAY_LINKS.md)
 - [Can local oscillators assemble a shared clock by exchanging connections?](CLOCK_RAY_MESH.md)
+- [Can competition for one site select a common period without shared trials?](CLOCK_RAY_BEAT.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
