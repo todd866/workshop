@@ -36,12 +36,13 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 28. [A clock that slips](CLOCK_RAY_SLIP.md) connects finite torque, unequal individual returns and the evolution of a shared rotation.
 29. [Shared settlement](CLOCK_RAY_NEST.md) derives changing neighbourhoods from power-funded reproduction and bounds the fate of rare founders.
 30. [Sharing a launch](CLOCK_RAY_FARE.md) tests whether joint travel itself can spread and protect a shared rotation against solo competitors.
+31. [A beat from differences](CLOCK_RAY_CHOIR.md) shows how nonlinear interactions generate a common oscillation from zero mean motion on fixed sites.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
 ## How to check a result
 
-The index covers 84 Kit notes and 102 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
+The index covers 84 Kit notes and 103 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
 
 For a quick check, run the following from this directory with Python 3.11 or later and assertions enabled.
 
@@ -144,6 +145,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 
 ## Physical clocks, phases and records
 
+- [Can oscillators generate a shared beat from zero collective motion?](CLOCK_RAY_CHOIR.md)
 - [When does it pay to send two clock builders together?](CLOCK_RAY_FARE.md)
 - [Can a shared clock spread from randomly mixed founders?](CLOCK_RAY_NEST.md)
 - [Can selection pay for a clock that sometimes slips?](CLOCK_RAY_SLIP.md)
