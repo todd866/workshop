@@ -120,6 +120,7 @@ import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement
 import Unification.Signalling.EchoSharedNoise
 import Unification.Signalling.EchoContrast
+import Unification.Signalling.EchoResidual
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
