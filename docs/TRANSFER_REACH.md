@@ -40,6 +40,8 @@ Stopping one hop early sometimes leaves the group unable to pay. Exhaustive enum
 
 At 115 families, changing only the marker from smallest to largest flips exactly 58 signs. This example does not establish that 29 rounds suffice.
 
+The [deadline model](TRANSFER_DEADLINE.md) samples the same patterns with finite messages and a variable bit count.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferReach.lean) checks the support-path obstruction using the earlier finite moment theorem, the ring arithmetic, the alternating sum and the fairness equations. The independent resampling argument, propagation bound and permutation reasoning are on paper. The [exact check](../checks/verify_transfer_reach.py) simulates individual packets, checks every pair table for the three small sizes and tests the 115-family marker change.
