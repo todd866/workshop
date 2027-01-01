@@ -55,6 +55,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 47. [A common return across a population](CLOCK_RAY_ORBIT.md) covers arbitrary stationary mixtures, shows how an inherited phase bias grows and identifies a barrier to selecting the rates.
 48. [One elastic impact](CLOCK_RAY_DOCK.md) shows how a population can acquire a three-way phase relation from unrelated rates with a positive expected gain after the transfer cost.
 49. [Three contacts](CLOCK_RAY_PASS.md) pass a phase relationship to two fresh trios. One exact copy and one noisy copy can either maintain a population bias or lose it, depending on the available stops.
+50. [Higher-order transfer](CLOCK_RAY_ORDER.md) bounds how many stops are needed to preserve an all-member phase bias as a series of gates gets longer. The contest counts gross return.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -165,6 +166,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 
 - [Can one elastic impact create a competitive three-way rhythm?](CLOCK_RAY_DOCK.md)
 - [Can a trio pass its phase relationship to two new trios?](CLOCK_RAY_PASS.md)
+- [How accurately must a population copy a higher-order phase relationship?](CLOCK_RAY_ORDER.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
