@@ -138,6 +138,7 @@ import Unification.Signalling.EchoReceipt
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation
+import Unification.Signalling.EchoStock
 import Unification.Signalling.EchoRecurrence
 import Unification.Signalling.EchoSwitch
 import Unification.Signalling.EchoDisagreement
