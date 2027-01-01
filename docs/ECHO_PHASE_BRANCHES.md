@@ -78,4 +78,6 @@ Consequently T = H = R = 0. The definition of L and R = 0 give the separate bala
 
 Run `python3 -B checks/verify_echo_phase_branches.py` from the root and `lake build Unification.Signalling.EchoPhaseBranches` from `lean/mathlib`. Lean checks core neighbours, menu bounds, the balance identity and selected face inequalities. Python checks the edit graph and rational enclosures. The fixed-point construction and its interpretation remain written mathematics.
 
+The [local stability calculation](ECHO_PHASE_STABILITY.md) finds two attractors and an unstable stationary point at the threshold.
+
 **Thesis.** The prevalence of a code and the prevalence of the apparatus that pays for it can separate. The earlier reversal of the payoff table alone does not prove identical mutation dynamics in the reversed environment. Flipping a contact can also change how the two response entries must be relabelled.

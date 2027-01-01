@@ -166,6 +166,7 @@ import Unification.Signalling.EchoThreeWay
 import Unification.Signalling.EchoPhaseWindow
 import Unification.Signalling.EchoPhaseChoice
 import Unification.Signalling.EchoPhaseBranches
+import Unification.Signalling.EchoPhaseStability
 import Unification.Signalling.EchoEntry
 import Unification.Signalling.EchoLineage
 import Unification.Signalling.EchoShelter
