@@ -178,6 +178,7 @@ import Unification.Signalling.TransferPatterns
 import Unification.Signalling.TransferQueue
 import Unification.Signalling.TransferLocal
 import Unification.Signalling.TransferRank
+import Unification.Signalling.TransferCongestion
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation

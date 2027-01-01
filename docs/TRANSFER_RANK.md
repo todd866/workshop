@@ -31,6 +31,8 @@ One joint round consumes 115 services and can take up to 115(q+d) ticks. A natur
 
 **Thesis.** A resource encounter can give otherwise interchangeable participants different histories. An individual can use its place in that history as a temporary identity. The model leaves open how a population acquires the common interpretation of those histories.
 
+The [congestion model](TRANSFER_CONGESTION.md) removes shared role labels and tests which differences survive.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferRank.lean) checks equal total waits, the trace argument given the active count, disjointness, the ambiguity witness and the decoder. The [exact check](../checks/verify_transfer_rank.py) constructs both traces for all 115 roles and checks 356 timing settings, of which 180 separate every position.
