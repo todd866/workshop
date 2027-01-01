@@ -13,9 +13,14 @@ def wins(X,Y):
     return out
 
 
-def test(delta,price):
+def setup(delta,price):
     P,S,T = matrices(delta)
     cost = tuple((p-t)*g*price/base for p,t in zip(P,T))
+    return P,S,T,cost
+
+
+def test(delta,price):
+    P,S,T,cost = setup(delta,price)
     def rare(n):
         return tuple(p-t/2**(n+1)-n*c for p,t,c in zip(P,T,cost))
     def resident(n):
@@ -49,6 +54,7 @@ def test(delta,price):
     return peak,viable
 
 
-for delta in (Q(0),Q(2,10000000)):
-    for price in (Q(1,1000000),Q(25,10000000),Q(1,100000)):
-        test(delta,price)
+if __name__ == '__main__':
+    for delta in (Q(0),Q(2,10000000)):
+        for price in (Q(1,1000000),Q(25,10000000),Q(1,100000)):
+            test(delta,price)

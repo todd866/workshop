@@ -60,6 +60,7 @@ import Unification.Signalling.IndividualEntry
 import Unification.Signalling.SharingEntry
 import Unification.Signalling.SiblingDispersal
 import Unification.Signalling.AttachmentEntry
+import Unification.Signalling.FiniteRematch
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing
