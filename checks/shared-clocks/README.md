@@ -44,12 +44,13 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 36. [Directional exchange](CLOCK_RAY_TUNE.md) derives a frequency window in which initially less excited fast sites hold most of the bound energy on average.
 37. [A collective phase relation](CLOCK_RAY_IMPRINT.md) follows an n-body constraint through three rings with distinct frequencies and quantifies the precision needed to retain it.
 38. [Attraction with distinct rates](CLOCK_RAY_BRAID.md) shows how three populations on a sliding load can correct one collective sign and keep independent internal motion.
+39. [Competition for a rotating load](CLOCK_RAY_MARKET.md) derives two basins of contact allocation and tests how rearranging the same phases can change the selected load.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
 ## How to check a result
 
-The index covers 84 Kit notes and 110 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
+The index covers 84 Kit notes and 111 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
 
 For a quick check, run the following from this directory with Python 3.11 or later and assertions enabled.
 
@@ -152,6 +153,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 
 ## Physical clocks, phases and records
 
+- [Can the same visible start send a shared rhythm to opposite loads?](CLOCK_RAY_MARKET.md)
 - [Can a whole population correct a phase relation while its members keep drifting?](CLOCK_RAY_BRAID.md)
 - [Can a population copy a relationship that no smaller group retains?](CLOCK_RAY_IMPRINT.md)
 - [Can a frequency mismatch help a rhythm spread?](CLOCK_RAY_TUNE.md)
