@@ -32,4 +32,6 @@ For noisy sensing, first average over the two actions using the false alarm prob
 
 Run `python3 -B checks/verify_echo_residence.py` and `python3 -B checks/verify_echo_boundary.py` at the root and `lake build Unification.Signalling.EchoBoundary` in `lean/mathlib`.
 
+The [local observation test](ECHO_WITNESS.md) derives evidence from a payment and a write by the same reader.
+
 **Thesis.** Restricting entry after a useful combination appears can follow from the competition for space between arrivals and descendants. The available signal and the ability to act on it remain assumptions. The calculation does not explain how a population learns to detect the combination.
