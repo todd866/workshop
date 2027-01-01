@@ -74,6 +74,7 @@ import Unification.Signalling.SwitchingReader
 import Unification.Signalling.ReaderPaths
 import Unification.Signalling.ReaderExcursion
 import Unification.Signalling.ReaderFounder
+import Unification.Signalling.ReaderGroups
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing

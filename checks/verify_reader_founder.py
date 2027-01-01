@@ -6,7 +6,7 @@ scale = 10**26
 edited = seed+8
 
 
-def margins(m,h,L,steps):
+def empty_flags(m,h,L,steps):
     p,q = Q(ps[m],den),Q(qs[m],den)
     r = 1-1/L
     def row(u):
@@ -19,6 +19,11 @@ def margins(m,h,L,steps):
     x = y = scale
     for n in range(1,steps+1):
         x,y = (a+b*x+c*y)//d,(e+f*y+g*x)//j
+        yield x,y
+
+
+def margins(m,h,L,steps):
+    for x,y in empty_flags(m,h,L,steps):
         yield x-y
 
 
