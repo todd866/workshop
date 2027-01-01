@@ -26,7 +26,7 @@ Use [Duveau et al. (2024), Figure 2b](https://doi.org/10.7554/eLife.88750), expe
 | 96 | 2.614348–2.697755 | 2.693998 |
 | 192 | 2.339418–3.093963 | 2.344000 |
 
-These are fits selected after seeing the data. The ranges are chamber extrema, and a small widening admits a linear response. The fitted rate immediately after a switch is an extrapolation. The model predicts that excess rate above baseline decays as exp(−3t/τ) within every half-cycle. A time-resolved comparison could challenge this prediction even when cycle averages agree. The measurements here do not establish that yeast division follows such fast changes.
+These are fits selected after seeing the data. The ranges are chamber extrema, and a small widening admits a linear response. The fitted rate immediately after a switch is an extrapolation. The model predicts that excess rate above baseline decays as exp(−3t/τ) within every half-cycle. The [half-cycle comparison](ECHO_SYMMETRY.md) finds a consistent difference between phases at longer periods. The measurements here do not establish that yeast division follows such fast changes.
 
 ## Verification
 
