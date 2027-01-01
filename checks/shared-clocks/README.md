@@ -16,13 +16,14 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 8. [Joining two regions](KIT_SPREAD.md) compares reversible devices with the same copying rule. A broadening wave makes later contacts cheaper and can reverse which strategy spreads.
 9. [Starting from random settings](KIT_MOSAIC.md) removes the two prepared regions. A four-way timing relationship can reverse selection even when every three local schedules have the same joint distribution.
 10. [Selection from independent phases](KIT_LOOM.md) shows how four contacts acquire a timing relationship. With a specified rule for filling new groups, costly adjustment can recover after an initial decline.
-11. [Collective phase](CLOCK_ASSEMBLY.md) asks when a phase that forms spontaneously can also serve as a useful clock.
+11. [Competing local rotations](KIT_TWINE.md) compares eight ways to inherit timing. Every three full phases stay independent while selection balances two pairs of contacts.
+12. [Collective phase](CLOCK_ASSEMBLY.md) asks when a phase that forms spontaneously can also serve as a useful clock.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
 ## How to check a result
 
-The index covers 83 Kit notes and 84 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
+The index covers 84 Kit notes and 84 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
 
 For a quick check, run the following from this directory with Python 3.11 or later and assertions enabled.
 
@@ -50,6 +51,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can a shared clock keep ticking when the whole population reverses?](KIT_CROWD.md)
 - [Can identical local timing statistics hide radically different shared clocks?](KIT_CURRENT.md)
 - [Can competition teach two sites to send a message by varying their order on a shared clock?](KIT_DEFER.md)
+- [Can competition select which timing relationship survives?](KIT_TWINE.md)
 - [Can competition build a timing relationship that no three contacts reveal?](KIT_LOOM.md)
 - [Can a shared clock emerge from an unorganised line?](KIT_MOSAIC.md)
 - [Can a shared clock form before the local signals fade?](KIT_SPREAD.md)
