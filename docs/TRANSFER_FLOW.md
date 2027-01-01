@@ -30,6 +30,8 @@ Give the [stock reader](TRANSFER_CUE.md) access to the current total. With M equ
 
 For M = 4 and n = 2 the gate earns an extra 1/8 unit per pair. A recurring cost below that amount pays if the receiver can afford the outlay. At M = 1 the stock reader already has the answer. The comparison assumes both actions stay feasible, the same first transaction for both readers and no other information about the remaining offers. Only two draws enter this calculation. Replenishment, solvency over repeated pairs and selection of the gate itself remain open.
 
+The [finite balance model](TRANSFER_CAPITAL.md) charges for construction and upkeep over repeated exchanges.
+
 ## Verification
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferFlow.lean) checks the rational flow identity, invariant interval criterion, existence and impossibility of a perfect reader, and the factored window inequality. The integer inventory and earnings lemmas apply the earlier optimal-policy result to the signed totals. Counting the equiprobable draws and normalising the payoff are explained above. [Independent enumeration](../checks/verify_transfer_flow.py) checks 120 mixing settings, 3,840 five-transfer histories and 48 comparisons with exhaustive action tables, including replacement controls.
