@@ -57,6 +57,7 @@ import Unification.Signalling.ReceiptWindow
 import Unification.Signalling.RouteDiversity
 import Unification.Signalling.RouteEntry
 import Unification.Signalling.IndividualEntry
+import Unification.Signalling.SharingEntry
 import Unification.CellBio.Chemistry.Balance
 import Unification.CellBio.Networks.SubnetworkSearch
 import Unification.CellBio.Networks.MessagePassing

@@ -77,5 +77,6 @@ def test(delta):
             assert (aa-L)*(L-dd)+bb*cc == g*(alpha+g*(beta+t*correction))
 
 
-test(Q(0))
-test(Q(2,10000000))
+if __name__ == "__main__":
+    test(Q(0))
+    test(Q(2,10000000))
