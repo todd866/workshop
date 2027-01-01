@@ -37,4 +37,6 @@ This is a symmetric game equilibrium. The payoff comparisons do not establish co
 
 Run `python3 -B checks/verify_echo_sponsor.py` from the root and `lake build Unification.Signalling.EchoSponsor` in `lean/mathlib`.
 
+The [inheritance model](ECHO_LINKAGE.md) tests how two separately introduced changes can combine.
+
 **Thesis.** Shared resource infrastructure and the rule for interpreting its consequences can depend on each other. The benefits of a working arrangement alone cannot explain how it arose.
