@@ -36,6 +36,8 @@ At 1.245 the response benefits its carrier in isolation but reduces its chance o
 
 For the table B is about 860.17516. As a separate test, let only the expected surplus above the free action fund a replacement pool. This subtracts 860.16 from both scores and leaves both positive here. With the same cost of one, takeover rises to **4.34529%**. The score difference is unchanged. The ratio changes because the common background is much smaller. This alternative needs an independent reason to reserve baseline output for other uses. It fails as a proportional sampling rule wherever weights go negative.
 
+The [repair model](TRANSFER_REPAIR.md) tests a variable maintenance bill before replacement.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferSpread.lean) checks the score gap, transition numerator, telescoping identity from first-step balance, and bounds on the variable-ratio denominator. The sampling and absorption arguments are on paper. The [exact check](../checks/verify_transfer_spread.py) uses integer weights at all 114 mixed counts in five cases, reusing the earlier joint occupancy calculation.
