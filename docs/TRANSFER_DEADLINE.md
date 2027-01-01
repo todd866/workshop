@@ -34,6 +34,8 @@ One marker starts the draw and sends the result around the directed ring. It can
 
 The marker makes a central choice. This implementation replaces distributed comparisons with a shared draw. Independence of the number of random bits does not conceal packet contents or implementation-dependent delays.
 
+The [minimum repertoire](TRANSFER_PATTERNS.md) relaxes symmetry among recipients and reduces fresh randomness.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferDeadline.lean) checks the fair-bit obstruction, prefix quota, digit and frontier arithmetic, fairness equation and independence bound. The tree and routing arguments are on paper. The [exact check](../checks/verify_transfer_deadline.py) enumerates both trees through depth 24 for five small populations, checks ordinary ranks and computes the 115-family tails.

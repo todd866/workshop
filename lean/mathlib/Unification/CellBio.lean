@@ -174,6 +174,7 @@ import Unification.Signalling.TransferMutual
 import Unification.Signalling.TransferExchange
 import Unification.Signalling.TransferReach
 import Unification.Signalling.TransferDeadline
+import Unification.Signalling.TransferPatterns
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation
