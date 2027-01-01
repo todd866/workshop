@@ -36,6 +36,8 @@ Costly replacement can sustain offers by making separation worse. Raising k also
 
 There is a hard limit. Willingness to seek implies D(1−δh) ≤ S. Consequently if T(1−δh) > δ(h−v)S, even permanent loss of access gives too little incentive, and no mutually acceptable search cost can fix that.
 
+The [single receiver](TRANSFER_GATE.md) can benefit from reading an incidental flow before coordinated search begins.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferFormation.lean) checks the value gap, joint incentive equivalence, ceiling and starting value identity over rationals. The interval rearrangement and infinite-horizon interpretation are on paper. [Exact enumeration](../checks/verify_transfer_formation.py) checks 532 settings including feasible endpoints against 70 supported claims. Run python3 checks/verify_transfer_formation.py and, from lean/mathlib, lake build Unification.Signalling.TransferFormation.
