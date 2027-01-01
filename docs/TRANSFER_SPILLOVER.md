@@ -35,6 +35,8 @@ For rate R/D, centre the reward column at the trial rate c by subtracting cD. Bo
 
 Over both price cases the nonpayer rate derivative exceeds 0.0002 and the derivative of the payer advantage exceeds 0.000007. These strict bounds and the endpoint signs give the outcomes in the table. Proportional reproduction moves the share in the direction of the advantage. Monotonicity and continuity exclude any other limit on either side of the tie.
 
+The [replacement model](TRANSFER_REPLACEMENT.md) allows births to interrupt active partnerships.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferSpillover.lean) checks five algebraic steps for the tangent error, census order, slope comparison and declining share. The previous increase lemma covers the other direction. The contraction, differentiation and population limit arguments are on paper. The threshold is conditional on this particular ecology and on equilibration between generations. Finite populations and simultaneous ecological and reproductive change remain open.

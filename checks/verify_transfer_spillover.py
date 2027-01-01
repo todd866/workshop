@@ -14,7 +14,7 @@ def response(fee):
 
 
 
-def bounds(q,r):
+def bounds(q,r,A,fast,L,VR,VD):
     m,mid,delta,u = enclosure(q,r,A,fast,L)
     def slope(M,x,v,t,b,k):
         return sum((v[t][i]*x[b][j]+x[t][i]*v[b][j])*M[t,b][i,j][k]
@@ -52,12 +52,37 @@ def bounds(q,r):
     return result
 
 
-def gap(q):
-    (a,e,_,_),(b,f,_,_) = bounds(q,0)
+def gap(q,*params):
+    (a,e,_,_),(b,f,_,_) = bounds(q,0,*params)
     return a-b-e-f,a-b+e+f
 
 
-for fee in [price,F(14,125)]:
+def crossing(params):
+    A,fast,L,_,VD = params
+    lo,hi = F(0),F(1)
+    for _ in range(12):
+        q = (lo+hi)/2
+        a,b = gap(q,*params)
+        if b < 0:
+            lo = q
+        elif a > 0:
+            hi = q
+        else:
+            break
+    assert gap(lo,*params)[1] < 0 < gap(hi,*params)[0]
+    assert hi-lo <= F(1,4096)
+    def census(q):
+        _,mid,delta,_ = enclosure(q,0,A,fast,L)
+        a,b = mid(0,3),mid(1,3)
+        e = VD*delta
+        def share(x,y):
+            return q*x/(q*x+(1-q)*y)
+        return share(a-e,b+e),share(a+e,b-e)
+    left,right = census(lo)[0],census(hi)[1]
+    return lo,hi,left,right
+
+
+def check(fee):
     action = response(fee)
     A = {(t,b):lifetime(t,b,action) for t in types for b in types}
     fast = {key:{s:list(map(float,row)) for s,row in a.items()} for key,a in A.items()}
@@ -65,38 +90,24 @@ for fee in [price,F(14,125)]:
     assert L < F(467,1000)
     VR = variation(lambda t,b,i,j:A[t,b][i,j][4]-2*A[t,b][i,j][3])
     VD = variation(lambda t,b,i,j:A[t,b][i,j][3])
+    params = A,fast,L,VR,VD
     for q in (0,1):
-        print(fee,q,list(map(float,gap(F(q)))))
+        print(fee,q,list(map(float,gap(F(q),*params))))
     n = 2048
     lower = []
     for i in range(n):
-        (_,_,a,e),(_,_,b,f) = bounds(F(2*i+1,2*n),F(1,2*n))
+        (_,_,a,e),(_,_,b,f) = bounds(F(2*i+1,2*n),F(1,2*n),*params)
         assert b-f > F(2,10000)
         lower.append(a-b-e-f)
     print("minimum gap derivative bound",float(min(lower)),flush=True)
     assert min(lower) > F(7,10**6)
     if fee == price:
-        assert gap(F(0))[0] > F(2,10**6)
+        assert gap(F(0),*params)[0] > F(2,10**6)
     else:
-        lo,hi = F(0),F(1)
-        for _ in range(12):
-            q = (lo+hi)/2
-            a,b = gap(q)
-            if b < 0:
-                lo = q
-            elif a > 0:
-                hi = q
-            else:
-                break
-        assert gap(lo)[1] < 0 < gap(hi)[0]
-        assert hi-lo <= F(1,4096)
-        def census(q):
-            _,mid,delta,_ = enclosure(q,0,A,fast,L)
-            a,b = mid(0,3),mid(1,3)
-            e = VD*delta
-            def share(x,y):
-                return q*x/(q*x+(1-q)*y)
-            return share(a-e,b+e),share(a+e,b-e)
-        left,right = census(lo)[0],census(hi)[1]
+        lo,hi,left,right = crossing(params)
         print("threshold",lo,hi,"census",float(left),float(right))
         assert F(4115,10000) < left < right < F(4118,10000)
+
+if __name__ == "__main__":
+    for fee in (price,F(14,125)):
+        check(fee)

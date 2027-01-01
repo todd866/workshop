@@ -12,7 +12,7 @@ def threshold(t,a):
     return pay,fee*pay
 
 
-def lifetime(t, b, action=threshold):
+def lifetime(t, b, action=threshold, death=F(0), newborn=0):
     # Solve for exit timing, expected length and cumulative net receipts.
     rows = []
     for s in states:
@@ -20,9 +20,10 @@ def lifetime(t, b, action=threshold):
         for p, a, d, i, j in events[s]:
             hold,charge = action(t,a)
             other,_ = action(b,d)
-            stay = 1-(1-hold)*(1-other)
+            stay = (1-death)**2*(1-(1-hold)*(1-other))
             row[states.index((i,j))] -= p*stay
-            row[9+i] += p*(1-stay)
+            row[9+i] += p*(1-death-stay)
+            row[9+newborn] += p*death
             row[-1] += p*(F(a,2)-charge)
         rows.append(row)
     for k in range(9):
