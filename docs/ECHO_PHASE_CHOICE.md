@@ -62,4 +62,6 @@ At zero error an extra charge below 194,831,010.75 per payment still permits spr
 
 Run `python3 -B checks/verify_echo_phase_choice.py` from the root and `lake build Unification.Signalling.EchoPhaseChoice` in `lean/mathlib`. Lean checks menu bounds, the background reversal, contest identities, thresholds and a ratio identity. Python enumerates all 96 choices on 231 partner mixtures at each of six errors. The asymptotic argument is on paper. This enlarged game replaces the earlier funding convention. The finite lineage bounds do not automatically transfer.
 
+The [stationary mixture calculation](ECHO_PHASE_BRANCHES.md) allows seven ongoing edits near this threshold.
+
 **Thesis.** The environment can select a setting together with the response that reads it. This construction assumes both settings can already be requested and inherited. The formation of that machinery is a separate question.
