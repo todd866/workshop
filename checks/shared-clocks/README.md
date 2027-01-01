@@ -50,12 +50,13 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 42. [Permanent local contacts](CLOCK_RAY_MARCH.md) derive where competing phase patterns meet, what each boundary costs and how long a near tie takes to resolve.
 43. [Two rings lifting one load](CLOCK_RAY_HOIST.md) bound competitive work and distinguish a ladder of different speeds from independent frequencies.
 44. [A race from rest](CLOCK_RAY_LAUNCH.md) derives when the optimal timing group grows from two sites to three and then four as the capacity increases.
+45. [Overlapping phase relations](CLOCK_RAY_WEAVE.md) shows how 16 oscillators can pass on eight signs while every group of eight has the same long-run phase statistics.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
 ## How to check a result
 
-The index covers 84 Kit notes and 116 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
+The index covers 84 Kit notes and 117 Clock notes. Nine entries link to earlier Workshop releases. Each note identifies its own claims, computations and formal scope. The code here is research source outside Workshop’s default library build. Labels such as “checked” in individual notes describe the checks reported for that example. The collection has had a source and dependency review. Only selected examples were replayed for this edition.
 
 For a quick check, run the following from this directory with Python 3.11 or later and assertions enabled.
 
@@ -158,6 +159,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 
 ## Physical clocks, phases and records
 
+- [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
 - [When does a shared clock win a mechanical contest?](CLOCK_RAY_LAUNCH.md)
 - [Can competing rotors win by sharing a phase while moving at different rates?](CLOCK_RAY_HOIST.md)
 - [Can a collective phase spread without anyone scheduling the contacts?](CLOCK_RAY_MARCH.md)
