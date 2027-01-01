@@ -78,7 +78,7 @@ These results concern persistence across generations. Each ancestor also needs a
 
 ## Verification
 
-[Lean](RayIntake.lean) checks 18 algebraic steps including work bounds, aperture and arrival inequalities, the branching barrier and the weighted contraction. Convergence of the damped system, symmetry at stopping, uniform sampling outside a small exceptional set and the branching comparison are written mathematics.
+[Lean](RayIntake.lean) checks 17 algebraic steps including work bounds, aperture and arrival inequalities, the branching barrier and the weighted contraction. Convergence of the damped system, symmetry at stopping, uniform sampling outside a small exceptional set and the branching comparison are written mathematics.
 
 [Python](check_ray_intake.py) uses [RayBraid](clock_ray_braid.py) and [RayRemount](check_ray_remount.py). It integrates full rotor motion from random inputs, with wave forces reduced to damping. It tests successful transfers conditional on funding. At steps 0.04 and 0.02 it scans seeds from zero until both conventions have passed. Seeds 8, 10, 12 and 13 met the founding test and completed two transfers each, using a fresh recipient group as the second donor. The largest transfer cost upper estimate was below 384.53 units and the largest pilot energy residual below $7\times10^{-9}$ mechanical units. The fixed pilot duration 64 in scaled time corresponds to about 5,793 physical model time units. These runs do not estimate survival or certify uniform timing tolerances.
 
