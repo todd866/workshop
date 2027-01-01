@@ -5,10 +5,12 @@ from verify_reader_founder import Q, seed, edited, ps, qs, den, scale, empty_fla
 h,L,n,g = Q(1,25),Q(10130496,1000),100,10
 
 
-def moments():
+def moments(exact_pair=False):
     # Conditional joint empty probabilities for every subset composition.
     r = 1-1/L
     keys = [(a,b) for a in range(g+1) for b in range(g+1-a)]
+    if exact_pair:
+        keys = [(0,0),(1,0),(2,0)]
     def row(a,b,law):
         miss = (1-Q(law[seed],den))**a*(1-Q(law[edited],den))**b
         weights = {(i,j): miss*comb(a,i)*comb(b,j)*r**(i+j)*(1-r)**(a+b-i-j)
@@ -17,12 +19,15 @@ def moments():
         d = lcm(*(w.denominator for w in weights.values()))
         return [(k,int(d*w)) for k,w in weights.items()],d*h.denominator
     rows = {(k,s):row(*k,law) for k in keys for s,law in enumerate((ps,qs))}
-    z = {(k,s):scale for k,s in rows}
+    z = {(k,s):(Q(1) if exact_pair else scale) for k,s in rows}
     for _ in range(n):
         mixed = {(k,s):(h.denominator-h.numerator)*z[k,s]+h.numerator*z[k,1-s]
                  for k,s in rows}
-        z = {(k,s):sum(w*mixed[t,s] for t,w in terms)//d
+        total = {(k,s):sum(w*mixed[t,s] for t,w in terms)
              for (k,s),(terms,d) in rows.items()}
+        z = {k:(v/rows[k][1] if exact_pair else v//rows[k][1]) for k,v in total.items()}
+    if exact_pair:
+        return z
     for k,m in [((1,0),seed),((0,1),edited)]:
         assert (z[k,0],z[k,1]) == list(empty_flags(m,h,L,n))[-1]
     return z
