@@ -1,5 +1,7 @@
 # What can a fixed detector miss in a collapsing fluid or an escaping quantum system?
 
+[Can variable phase strides select prime-sized cycles?](SHELL_STRIDE.md) · [Lean proof](ShellStride.lean)
+
 [Can timing and feedback evolve together?](SHELL_ADAPT.md) · [Lean proof](ShellAdapt.lean)
 
 [Can a phase-sensitive receiver cross the shell replacement barrier?](SHELL_ENTRAIN.md) · [Lean proof](ShellEntrain.lean)
