@@ -107,6 +107,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 99. [Finite encounters](CLOCK_RAY_DWELL.md) timed by an unregulated rhythm preserve the selection signs in averages over attempts. The encounter order is supplied.
 100. [Overlapping observations](CLOCK_RAY_OVERLAP.md) preserve the weak selection signs in elapsed time under sparse local proposals and symmetric readiness gates.
 101. [Phase crossings](CLOCK_RAY_TICK.md) schedule local writes and preserve selection under a separation condition. Aligned counters can block all writes.
+102. [Relative beats](CLOCK_RAY_VERNIER.md) replace turn counters. Equal periods can give perfect access or complete exclusion depending on phase.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -269,6 +270,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can one rhythm time the transfer of another?](CLOCK_RAY_DWELL.md)
 - [Does selection survive overlapping local observations?](CLOCK_RAY_OVERLAP.md)
 - [Can the oscillators trigger their own encounters?](CLOCK_RAY_TICK.md)
+- [Can a slow beat replace a turn counter?](CLOCK_RAY_VERNIER.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
