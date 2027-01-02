@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Which sampling offsets expose a hidden timing record?](ACTION_OFFSET.md) · [Lean](ActionOffset.lean)
+
 [Can the clock hide a crossing record?](ACTION_MARK.md) · [Lean](ActionMark.lean)
 
 [Can a gravitating shell carry the quantum return spectrum?](ACTION_APERTURE.md) · [Lean](ActionAperture.lean)
