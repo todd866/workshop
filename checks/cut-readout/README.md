@@ -1,5 +1,7 @@
 # What can a fixed detector miss in a collapsing fluid or an escaping quantum system?
 
+[Can a phase-sensitive receiver cross the shell replacement barrier?](SHELL_ENTRAIN.md) · [Lean proof](ShellEntrain.lean)
+
 [Can a closed three-dimensional arrangement reproduce?](SHELL_CONTEST.md) · [Lean proof](ShellContest.lean)
 
 [Does competition among loops close a surface?](LOOP_CONTEST.md) · [Lean proof](LoopContest.lean)
