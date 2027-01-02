@@ -23,6 +23,8 @@ For independent accounts with independent draws the probability of losing both i
 
 Charge one fee per active pair per round, requiring the fee in addition to the thresholds and deducting it before clipping. At ρ = 0.90 a one-tick fee still improves shutdown risk (65.53%), while four ticks make it worse than separate accounts (73.05%). With independent draws even sixteen ticks leave shutdown at 23.94%. At ρ = 0.50 and sixteen ticks the pool lowers shutdown to 67.63% yet authorises slightly fewer full searches than separate accounts (48.08). These are tested points, with no assumption of monotonicity.
 
+The [exit comparison](TRANSFER_EXIT.md) allows either member to refuse renewal.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferInsurance.lean) proves pathwise equality under doubled balances, thresholds, capacity and identical increments. For nonnegative balances before clipping it also proves the one-step resource saving equals the smaller of one member’s excess and the other’s spare capacity when they straddle the cap, and zero otherwise. This identity alone does not determine long-run survival.

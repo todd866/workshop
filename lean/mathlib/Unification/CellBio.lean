@@ -230,6 +230,7 @@ import Unification.Signalling.TransferForaging
 import Unification.Signalling.TransferSolvency
 import Unification.Signalling.TransferSettlement
 import Unification.Signalling.TransferInsurance
+import Unification.Signalling.TransferExit
 import Unification.Signalling.TransferSeating
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
