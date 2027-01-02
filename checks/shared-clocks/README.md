@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can a stationary state hide every local tick but preserve the clock in pairs?](ACTION_RADAR.md) · [Lean](ActionRadar.lean)
+
 [Can local quantum records distinguish curvature from independent clocks?](ACTION_LAPSE.md) · [Lean](ActionLapse.lean)
 
 [How much work can a whole phase reservoir release?](ACTION_WORK.md) · [Lean](ActionWork.lean)
