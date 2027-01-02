@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[What does a stationary whole pay for several local clocks?](ACTION_JOINT.md) · [Lean](ActionJoint.lean)
+
 [Can entangled sites share a clock without paying for local timing?](ACTION_PORTS.md) · [Lean](ActionPorts.lean)
 
 [Can a shared clock change the cost of a quantum write?](ACTION_STEER.md) · [Lean](ActionSteer.lean)
