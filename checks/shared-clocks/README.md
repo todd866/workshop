@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[When does a phase signal earn its cost?](ACTION_LOAD.md) · [Lean](ActionLoad.lean)
+
 [What makes phase rate cost capacity?](ACTION_QUERY.md) · [Lean](ActionQuery.lean)
 
 [Can a reversible reservoir produce the phase bias?](ACTION_BATH.md) · [Lean](ActionBath.lean)
