@@ -110,6 +110,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 102. [Relative beats](CLOCK_RAY_VERNIER.md) replace turn counters. Equal periods can give perfect access or complete exclusion depending on phase.
 103. [Competition for deliveries](CLOCK_RAY_TEMPO.md) selects a common period for one phase preparation. Private incentives and harmonic alternatives change the result.
 104. [Joint selection](CLOCK_RAY_REPHASE.md) finds both a common speed and working phase slots from arbitrary starts under noisy group contests with supplied trial copies.
+105. [Protecting a rhythm](CLOCK_RAY_SHIELD.md) can pay through a shared spare when no private expansion pays. The advantage depends on routing costs and error independence.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -275,6 +276,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can a slow beat replace a turn counter?](CLOCK_RAY_VERNIER.md)
 - [Can competition for successful transmissions select a common beat?](CLOCK_RAY_TEMPO.md)
 - [Can selection find both a common beat and its phase arrangement?](CLOCK_RAY_REPHASE.md)
+- [When does protecting an inherited rhythm pay?](CLOCK_RAY_SHIELD.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
