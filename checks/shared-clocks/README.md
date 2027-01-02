@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can a quantum clock change the fastest shell radius?](ACTION_TICKS.md) · [Lean](ActionTicks.lean)
+
 [Where does a gravitating clock register fastest?](ACTION_SHELL.md) · [Lean](ActionShell.lean)
 
 [Can the oscillator supply its own action scale?](ACTION_PERIOD.md) · [Lean](ActionPeriod.lean)
