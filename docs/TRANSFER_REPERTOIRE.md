@@ -40,6 +40,8 @@ Under discrete proportional reproduction with positive fitness affine in expecte
 
 No mixed fixed point can be attracting. Any mixture supported on at least two distinct trigger sets admits a mass-transfer direction between them that changes p by a nonzero vector d. Because M is positive definite, F is strictly convex along d, so F(p + ε d) + F(p − ε d) − 2 F(p) = ε^2 d^T M d > 0 (and at a tied fixed point both signs increase F). Arbitrarily close states therefore have strictly higher potential and cannot return under monotone ascent. No general convergence claim for arbitrary interior orbits is made here.
 
+The [stock misreading comparison](TRANSFER_MISREADING.md) tests independent and shared interruption.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferRepertoire.lean) proves the asymmetric contraction identity, the quadratic potential expansion and the two-sided perturbation identities over integers after clearing denominators. [Exact arithmetic](../checks/verify_transfer_repertoire.py) builds the two matrix pairs across all 60 prefix-optimal orders, checks symmetry, single-cue slope sums, exact positive pivots, welfare row bounds, all 32 candidates for pure equilibrium (4 versus 7 qualify), the 43% best response across all 32 rules, and the exact universal-refusal potential and welfare. The random-group expectation formulas, the marginal-probability representation under independent inheritance, the positive definiteness and welfare deductions from the certificates, the fitness variance argument and the continuity step from higher nearby potential to non-attraction are on paper.
