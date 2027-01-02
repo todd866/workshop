@@ -18,6 +18,8 @@ Suppose a discrete chain on plans uses these local moves and holds, with detaile
 
 There are 32 depth-two plans. By a union bound the chance of reaching any profitable plan by T steps is at most min(1, 32 T exp(−λ 5(1+p))). The bound can be loose. Stronger selection can suppress discovery even when it favours a completed reader. Installing a whole subtree in one step can bypass the barrier.
 
+The [foraging model](TRANSFER_FORAGING.md) tests a second use for the first probes.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferValley.lean) proves the depth crossing and conditional score bound for finite edit paths. The [exact checker](../checks/verify_transfer_valley.py) checks the gross scores and costs, the attaining path and connectivity with and without the threshold. With two leaves and the recurrence N(d+1) = 2 + N(d)² there are 2, 6, 38 and 1446 plans through successive depths. Only three through depth three earn positive scores in each schedule. After fee shuffling none do. The waiting bound is on paper.
