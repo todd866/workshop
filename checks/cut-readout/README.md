@@ -1,5 +1,7 @@
 # What can a fixed detector miss in a collapsing fluid or an escaping quantum system?
 
+[Can environmental shocks select twelve instead of thirteen?](SHELL_SHOCK.md) · [Lean proof](ShellShock.lean)
+
 [Do prime sizes win when team size can mutate?](SHELL_OPEN.md) · [Lean proof](ShellOpen.lean)
 
 [Does competition select persistence and prime-sized teams?](SHELL_INHERIT.md) · [Lean proof](ShellInherit.lean)
