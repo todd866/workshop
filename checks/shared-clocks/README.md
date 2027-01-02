@@ -100,6 +100,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 92. [Unequal rates](CLOCK_RAY_BEATLOCK.md) can stay in step through a reversible interaction. The reduced model supplies a potential favouring phase separation. The uncoupled pair fails.
 93. [Terminal polarity](CLOCK_RAY_POLARITY.md) can spread through service competition from random starts. Matching signs favour staggered operation. The elastic element and assortment are supplied.
 94. [Local replacement](CLOCK_RAY_LOCALITY.md) can spread a costly connector from one founder when service earned on one edge can fund expansion across another. The ring and inheritance are supplied.
+95. [Noisy phase writes](CLOCK_RAY_MOSAIC.md) need logarithmic fresh biased tape per launch for a clean takeover with probability bounded away from zero. The reversible gate is supplied.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -255,6 +256,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can two different operating rates stay in step without a timer?](CLOCK_RAY_BEATLOCK.md)
 - [Can service competition select a shared period with staggered phases?](CLOCK_RAY_POLARITY.md)
 - [Can a lone connector spread without preferential matching?](CLOCK_RAY_LOCALITY.md)
+- [Can a noisy collective phase spread from one founder?](CLOCK_RAY_MOSAIC.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
