@@ -1,5 +1,7 @@
 # What can a fixed detector miss in a collapsing fluid or an escaping quantum system?
 
+[Can competition for a finite substrate select an operator algebra?](OPERATOR_CONTEST.md) · [Lean proof](OperatorContest.lean)
+
 [Can opposite rotations win without a reward for diversity?](ROTATION_CONTEST.md) · [Lean proof](RotationContest.lean)
 
 [Can log-prime oscillators carry an AdS₃ scalar record?](ADS_PRIME.md) · [Lean proof](AdSPrime.lean)
