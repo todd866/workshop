@@ -98,6 +98,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 90. [Reversible binding](CLOCK_RAY_RATCHET.md) needs at least N+1 register states for N consecutive bound intervals under a fixed autonomous update. Wraparound drains a store in the pair model.
 91. [Continuous service](CLOCK_RAY_DUTY.md) can survive periodic failure of both finite registers when their risk windows alternate. Incommensurate periods force joint failure. Recovery and duplicate loads are supplied.
 92. [Unequal rates](CLOCK_RAY_BEATLOCK.md) can stay in step through a reversible interaction. The reduced model supplies a potential favouring phase separation. The uncoupled pair fails.
+93. [Terminal polarity](CLOCK_RAY_POLARITY.md) can spread through service competition from random starts. Matching signs favour staggered operation. The elastic element and assortment are supplied.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -251,6 +252,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [How much reversible memory keeps a spring engaged?](CLOCK_RAY_RATCHET.md)
 - [Can a population give continuous service when every link fails?](CLOCK_RAY_DUTY.md)
 - [Can two different operating rates stay in step without a timer?](CLOCK_RAY_BEATLOCK.md)
+- [Can service competition select a shared period with staggered phases?](CLOCK_RAY_POLARITY.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
