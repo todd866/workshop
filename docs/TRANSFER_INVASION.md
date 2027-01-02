@@ -35,6 +35,8 @@ A fixed rule that always refuses on both extremes breaks even at r ≈ 0.289359.
 
 For every order, stock and nonempty refusal plan the group total decreases in conditional expectation. At zero pooling the exact search checks the private optimum for each stock. At full pooling all refusals lose. For each extreme, it also checks every plan at the tie between sharing and the single refusal. Differences between fixed plans are affine in r, so these endpoint checks cover every intermediate share. A cue cannot improve on choosing separately for each stock. One binary split attains that upper bound because the same refusal is optimal on all stocks where refusal pays.
 
+The [frequency comparison](TRANSFER_FREQUENCY.md) accounts for several readers refusing in the same round.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferInvasion.lean) checks the gain threshold, interpolation of plan comparisons and the effect of combining cue classes. [Exact enumeration](../checks/verify_transfer_invasion.py) evaluates all 60 prefix-optimal orders and 1,023 nonempty plans per order at five stocks. It propagates all 22 basis inputs forward to measure group effects and compares the focal row with the backwards calculation. It checks all 15 binary partitions for the share or single-refusal decision at zero and half pooling. The rare-limit interpretation and the application of the conditional moment formula are on paper.

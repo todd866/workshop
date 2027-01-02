@@ -215,6 +215,7 @@ import Unification.Signalling.TransferGradient
 import Unification.Signalling.TransferReciprocity
 import Unification.Signalling.TransferSelfStock
 import Unification.Signalling.TransferInvasion
+import Unification.Signalling.TransferFrequency
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
 import Unification.Signalling.EchoOrientation
