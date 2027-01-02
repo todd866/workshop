@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can a second shell supply the clock at fixed total mass?](ACTION_NESTED.md) · [Lean](ActionNested.lean)
+
 [What changes when the clock contributes to the shell mass?](ACTION_RECOIL.md) · [Lean](ActionRecoil.lean)
 
 [Is there a single threshold for hiding a fair timing bit?](ACTION_HARMONIC.md) · [Lean](ActionHarmonic.lean)
