@@ -34,6 +34,8 @@ For k ≥ 2 form a pair score by replacing a and c in the founder formula by the
 
 For each schedule class the check covers every unordered pair including repeats and every size from 2 through 22. It also checks all singletons. Except for pure sharing, all three quadratic Bernstein coefficients in truth probability are strictly negative for each independent-interruption score. The common-interruption score joins the same two endpoints, so the bound persists under mixing. The result for mixed cohorts concerns their mean. It does not imply that each lineage within a cohort loses.
 
+The [contest model](TRANSFER_CONTEST_SCALE.md) connects local takeover to spread between groups.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferFounders.lean) checks the endpoint, within-group, expectation and pair algebra after clearing denominators. [Exact arithmetic](../checks/verify_transfer_founders.py) checks the signs and local comparison. The exchangeability and multinomial arguments are on paper. The script stores d/2 as its fourth coefficient.
