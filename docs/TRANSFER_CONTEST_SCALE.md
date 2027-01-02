@@ -21,9 +21,11 @@ The sum runs from 1 to 21. Here a + bp is the T versus S score difference with i
 
 The cancellation depends on the contest law. With separate logistic sensitivities the two terms receive different weights. With win probability (1+x/B)/2 at both levels, the odds are (B+x)/(B−x). For the unconditional comparison the conversion ratio is 0.5920 at B = 5000 and 1.2738 at B = 10000. Both scales exceed every absolute gap in this comparison. Continuous one-way immigration from an unaffected reservoir would also change the process, since a group taken over could immediately receive a new rival.
 
+The [conversion proof](TRANSFER_CONVERSION.md) derives the odds from first-step balance and compares unequal sensitivities.
+
 ## Verification and scope
 
-[Lean](../lean/mathlib/Unification/Signalling/TransferContestScale.lean) checks the integer prefix identity, its 22-member specialisation, the two-rule potential algebra and finite denominator bounds for the linear comparison. [Exact arithmetic](../checks/verify_transfer_contest_scale.py) checks the identity for 992 ordered pairs of distinct rules per schedule class under accurate readings, the shared interruption example and the two linear ratios. The fixation recurrence and logistic interpretation are on paper.
+[Lean](../lean/mathlib/Unification/Signalling/TransferContestScale.lean) checks the integer prefix identity, its 22-member specialisation, the two-rule potential algebra and finite denominator bounds for the linear comparison. [Exact arithmetic](../checks/verify_transfer_contest_scale.py) checks the identity for 992 ordered pairs of distinct rules per schedule class under accurate readings, the shared interruption example and the two linear ratios. The companion proof handles the recurrence algebra. The probabilistic interpretation remains on paper.
 
     python3 checks/verify_transfer_contest_scale.py
     cd lean/mathlib
