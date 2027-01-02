@@ -26,6 +26,8 @@ Waiting for both cannot change a mixed pair. Switching on either gives W a posit
 
 At every checked state, the private value of the proposed balance is at most the larger private alternative. Thus a successful renewal at that benchmark requires at least one zero margin. A pair reaches its second encounter if and only if its first renewal succeeds, conditional on a horizon of at least two and counting absorbing states as rounds. Every continuing pair has therefore switched under the either-member policy. Automatically switching after round one reproduces its decisions on every surviving path. The improved outcomes alone cannot establish learning.
 
+The [memory comparison](TRANSFER_MEMORY_VALUE.md) holds time and balance fixed.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferVotes.lean) proves the identification criterion and the tie implication given the private-value bound. The [exact checker](../checks/verify_transfer_votes.py) verifies that bound across 541 balances and 100 horizons, checks both roles after one confirmation and computes the payoff comparisons. The timer equivalence follows from the implication and the absorbing exit rule.
