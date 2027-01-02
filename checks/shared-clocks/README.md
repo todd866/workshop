@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Is there a single threshold for hiding a fair timing bit?](ACTION_HARMONIC.md) · [Lean](ActionHarmonic.lean)
+
 [How much information can the timing record carry?](ACTION_BIT.md) · [Lean](ActionBit.lean)
 
 [How narrow can a reciprocal clock be while hiding a record?](ACTION_ARC.md) · [Lean](ActionArc.lean)
