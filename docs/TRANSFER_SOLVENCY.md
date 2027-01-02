@@ -25,6 +25,8 @@ One unit equals nine ticks. A probe costs 45 ticks, a first hit pays 117, 78 or 
 
 With 100 encounters remaining, three probes are optimal at balances 147–152, one at 153–172, and three again from 173. With ten encounters left, three win everywhere they are affordable. These switches depend on discrete payouts and the horizon. The comparison with 173 uses a threshold suggested by the optimal table.
 
+The [settlement model](TRANSFER_SETTLEMENT.md) lets gains and losses enter the reserve.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferSolvency.lean) proves a general finite-horizon Bellman verification lemma for integer tables. Nonnegative transition weights preserve continuation bounds, and an attaining feasible policy is optimal among time and state policies. The [exact checker](../checks/verify_transfer_solvency.py) derives the response signs, scales each horizon by the common probability denominator raised to that horizon, and compares all feasible actions at each balance. A separate forward propagation from full capacity matches the optimum and preserves total probability. The numerical instance is checked outside Lean.
