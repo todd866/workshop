@@ -2,7 +2,7 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **2,004 files**, **47,848 theorems and lemmas**, **961,183 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **2,006 files**, **47,866 theorems and lemmas**, **961,634 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
@@ -14,7 +14,7 @@ Generated from module docstrings across `lean/`: **2,004 files**, **47,848 theor
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
 - [Mathlib root and scripts (`lean/mathlib`)](#mathlib-root-and-scripts-leanmathlib) — 56 files, 666 theorems/lemmas
 - [BioSystems companion (`lean/pulse`)](#biosystems-companion-leanpulse) — 98 files, 2,271 theorems/lemmas
-- [Dimensional unification (`lean/dimensional-unification`)](#dimensional-unification-leandimensional-unification) — 161 files, 2,262 theorems/lemmas
+- [Dimensional unification (`lean/dimensional-unification`)](#dimensional-unification-leandimensional-unification) — 163 files, 2,280 theorems/lemmas
 - [Riemann hypothesis bridge (`lean/rh-bridge`)](#riemann-hypothesis-bridge-leanrh-bridge) — 7 files, 23 theorems/lemmas
 - [Matrix-multiplication exponent bridge (`lean/omega-bridge`)](#matrix-multiplication-exponent-bridge-leanomega-bridge) — 7 files, 32 theorems/lemmas
 - [Spacetime bridge (`lean/spacetime-bridge`)](#spacetime-bridge-leanspacetime-bridge) — 6 files, 55 theorems/lemmas
@@ -1884,7 +1884,7 @@ Self-contained Lean 4.36.0 / Mathlib project accompanying the BioSystems manuscr
 
 ## Dimensional unification (`lean/dimensional-unification`)
 
-What hangs off the one theorem of todd866/dimensional-unification: derivations of its inputs, consequences, and domain modules. (161 files, 2,262 theorems/lemmas, 39,539 lines.)
+What hangs off the one theorem of todd866/dimensional-unification: derivations of its inputs, consequences, and domain modules. (163 files, 2,280 theorems/lemmas, 39,990 lines.)
 
 - [`Chapters/Capstone.lean`](../lean/dimensional-unification/Chapters/Capstone.lean) (2 theorems) — Dimensional Unification: Capstone and Foundation Audit — Bundles the full chain from homogeneous substrate → first fold → second fold / primes / Bost–Connes hot–cold transition → dimensionality thermodynamics...
 - [`Chapters/S0_HomogeneousSubstrate.lean`](../lean/dimensional-unification/Chapters/S0_HomogeneousSubstrate.lean) (10 theorems) — Chapter 0: The Homogeneous Substrate and Infinite-Whole Necessity — Before any fold or distinction exists, the substrate is homogeneous, reversible, and unclocked: it has change without a count of time.
@@ -1963,6 +1963,7 @@ What hangs off the one theorem of todd866/dimensional-unification: derivations o
 - [`DimensionalUnification/Hangs/Light.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Light.lean) (10 theorems) — Light, clocks and horizons — A wave of energy `E` and momentum `p` has the mass `m`, with `m² = E² - p²`.
 - [`DimensionalUnification/Hangs/LineProgram.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/LineProgram.lean) (12 theorems) — A program on a line of independent modes — `Generate` made its layer from nested loops.
 - [`DimensionalUnification/Hangs/LineShift.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/LineShift.lean) (66 theorems) — A shift along a line of modes: a view with irreversible dynamics — `AutonomousView` says when a view has autonomous dynamics: exactly when what has left it never comes back.
+- [`DimensionalUnification/Hangs/LockedPocket.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/LockedPocket.lean) (11 theorems) — A pocket defended by locks — `PrimePocket` shows that `m` relations can bring back any `m` lost modes of a pocket, and that fewer never can.
 - [`DimensionalUnification/Hangs/Making.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Making.lean) (16 theorems) — How the one state changes when a record is made — There is one wave, and no recorder beside it. A record is made when one reading of the wave comes to show another reading of the **same** wave.
 - [`DimensionalUnification/Hangs/MatchedAccelerationSplit.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/MatchedAccelerationSplit.lean) (5 theorems) — Matched-acceleration HSB vs. LSB invariance on the radial acceleration relation — Addresses Pass 27's regime-separation confound (`n_LSB = 0` above `g_bar / a_H(0) = 1.0`) by restricting both high- and...
 - [`DimensionalUnification/Hangs/Matter.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Matter.lean) (10 theorems) — Matter that obeys its own wave equation — `Spacetime` takes the conservation of the stress tensor as given, and `Spacetime.einstein_iff_reversible` carries a second condition, that light is focused.
@@ -1990,7 +1991,7 @@ What hangs off the one theorem of todd866/dimensional-unification: derivations o
 - [`DimensionalUnification/Hangs/PrimeOscillator.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/PrimeOscillator.lean) (35 theorems) — A prime mode is a harmonic oscillator, and it can mediate an interaction — `Bind` entangles two systems through a mode that both couple to, and it does not find that mode in the whole.
 - [`DimensionalUnification/Hangs/PrimePairs.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/PrimePairs.lean) (12 theorems) — Two holders, from the prime substrate (premises 0, 4, 6) — `ThreeSlots.Registration` assumes two holders; `EfficientRecord.shape` derives them, but from the pace `9/4`, the exponent of a three-index job.
 - [`DimensionalUnification/Hangs/PrimePocket.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/PrimePocket.lean) (11 theorems) — Pockets in the prime whole, and what defends them — The whole is a phase for every prime, as in `Whole`. A pocket is a finite set of those modes with some relations held between them.
-- [`DimensionalUnification/Hangs/ProbeGame.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/ProbeGame.lean) (19 theorems) — Two parts of one whole, each trying to read the other — Two intelligences are parts of the prime whole. Each has some fresh modes. It can hide relations in them, or use them to probe the other.
+- [`DimensionalUnification/Hangs/ProbeGame.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/ProbeGame.lean) (20 theorems) — Two parts of one whole, each trying to read the other — Two intelligences are parts of the prime whole. Each has some fresh modes. It can hide relations in them, or use them to probe the other.
 - [`DimensionalUnification/Hangs/Program.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Program.lean) (16 theorems) — Loops inside loops: one way for a view, and undone in the whole — **One loop.** Two prime modes stay in a product state exactly when the frequencies of their levels add (`isProduct_iff`).
 - [`DimensionalUnification/Hangs/ProgrammableMetaTime.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/ProgrammableMetaTime.lean) (5 theorems) — Programmable meta-time and reversible hysteresis computation — Formalizes the core architectural separation between a reversible high-dimensional substrate program and its low-dimensional anchor clock:
 - [`DimensionalUnification/Hangs/QuantumSecondLaw.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/QuantumSecondLaw.lean) (8 theorems) — Quantum second law under unitary coupling and dephasing — Connects the classical `SecondLaw` / `CrossSpaceProcess` floor to quantum density matrices, von Neumann entropy, coherence loss, and finite-time...
@@ -2023,6 +2024,7 @@ What hangs off the one theorem of todd866/dimensional-unification: derivations o
 - [`DimensionalUnification/Hangs/Translate.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Translate.lean) (8 theorems) — The layer between the whole and a view of it — The whole and what is seen of it are joined by a program, not by an equation. A program chooses each step by what it finds and by what has gone before.
 - [`DimensionalUnification/Hangs/UnclockedContest.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/UnclockedContest.lean) (5 theorems) — Unclocked contests in one whole (Premise 31) — Premise 31 (author, 21–22 December 2026): "Like the information geometry inside of an intelligence is upstream of space-time, and thus kind of timeless.
 - [`DimensionalUnification/Hangs/Undivided.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Undivided.lean) (4 theorems) — The record and the whole are one thing — There is one state. A record is not a second system that the whole drives, or that acts back on it. It is that same state, read at some of its modes.
+- [`DimensionalUnification/Hangs/UnreadPocket.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/UnreadPocket.lean) (6 theorems) — The price of staying unread — `FixedPrice` has a rival that takes modes. `ProbeGame` has one that reads them. Here a pocket faces both.
 - [`DimensionalUnification/Hangs/Unruh.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Unruh.lean) (12 theorems) — The temperature of a horizon — The core takes `T_U = ħκ/2π` as given. Here it follows from two statements about the vacuum near the horizon:
 - [`DimensionalUnification/Hangs/Upkeep.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/Upkeep.lean) (45 theorems) — What it costs to keep a record going — One whole, `S × B`. The record is the part `S`, and `B` is the rest of the whole that it meets in one turn.
 - [`DimensionalUnification/Hangs/When.lean`](../lean/dimensional-unification/DimensionalUnification/Hangs/When.lean) (22 theorems) — When there is a record: where two modes are aligned — A record is an alignment (`Record`), and the whole's evolution keeps alignments and makes none.

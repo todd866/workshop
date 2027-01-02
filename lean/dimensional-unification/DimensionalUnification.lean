@@ -89,8 +89,10 @@ import DimensionalUnification.Hangs.Upkeep
 import DimensionalUnification.Hangs.ModeGame
 import DimensionalUnification.Hangs.FixedPrice
 import DimensionalUnification.Hangs.PrimePocket
+import DimensionalUnification.Hangs.LockedPocket
 import DimensionalUnification.Hangs.ProbeGame
 import DimensionalUnification.Hangs.Settling
+import DimensionalUnification.Hangs.UnreadPocket
 import DimensionalUnification.Hangs.PageCurveFold
 import DimensionalUnification.Hangs.ExternalFieldEffect
 import DimensionalUnification.Hangs.TransientDimensionAndPatches

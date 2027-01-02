@@ -26,8 +26,8 @@ The prime whole as in `Whole`, that the relations are held when the modes are lo
 
 ## Not shown
 
-* That locks can hold the relations `check S j` for `j ≥ 1`. A `Lock` needs a mode with coefficient one, and those have none. So for `m ≥ 2` the
-  defence exists as relations, and building it from locks is open. For `m = 1` it is built.
+* That locks can hold the relations `check S j` for `j ≥ 1`. A `Lock` needs a mode with coefficient one, and those have none. `LockedPocket` has other
+  relations that do the same work and that locks can hold.
 * How many readings are left is bounded (`ways`), and isn't shown to be least.
 * How such pockets come about.
 -/

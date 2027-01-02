@@ -35,7 +35,9 @@ and correlation between modes counts.
 
 ## Readings
 
-* The drive includes the advection, and the exchange is the viscosity. That a fluid's viscosity is an exchange of this kind isn't shown.
+* The drive includes the advection, and the exchange is the viscosity. For one gas an exchange does give it: in `Unification.ExchangeDiffusion` (in
+  `lean/mathlib`) collisions swap the sideways velocities of two particles, and the flow that is left obeys the viscous equation in the limit. There the modes change
+  places with each other, so momentum is kept. In `swapBath` they change places with fresh ones at rest, which is drag. Joining the two isn't done.
 * A mode is *read* when the bath meets it. `c` is the chance that the exposed mode met least often gets through a turn.
 * A unit is one turn. Nothing here sets how long a turn is.
 

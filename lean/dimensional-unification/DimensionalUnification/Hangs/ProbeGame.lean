@@ -23,6 +23,7 @@ best choice of probes open. This file settles both for the contest below.
 * `value`: **with `N + d` modes against `N`, the larger wins with chance `1 / (⌊N / d⌋ + 1)`**, whatever the other does, and no better.
 * `safe_iff`: any lead at all is enough never to be read. `sure_iff`: to be sure of winning takes more than twice the other's modes.
 * `smaller_never_wins`, `equals`: the smaller side never wins outright. Between equals, either both are read or neither is.
+* `many_iff`: several rivals who don't share their answers are easier to beat than the same rivals joined.
 * `joined`: two equals that join beat a third half the time. With one more mode they always do.
 
 * `piecemeal_value`: if each mode read counted by itself, both sides would do best to hide nothing, and **a lead would be worth nothing, whatever its
@@ -41,7 +42,8 @@ best choice of probes open. This file settles both for the contest below.
 
 ## Not shown
 
-* A contest between all or nothing and `piecemeal`, where a part is worth something and the whole more. Or one with more than two sides that don't join.
+* A contest between all or nothing and `piecemeal`, where a part is worth something and the whole more. Or one in which the rivals of `many_iff` also
+  read each other.
 * How a side finds out which modes the other hides in.
 
 ## Sources
@@ -205,6 +207,23 @@ theorem sure_iff {M N : ℕ} : (∃ a ≤ M, ∀ b ≤ N, Wins M N a b) ↔ 2 * 
   · intro h
     exact ⟨N, by omega, fun b hb => by unfold Wins; omega⟩
 
+/-- **One against many.** Rivals who don't share what they read can all be read for certain, and none of them read in return, by a side with more modes than
+all of theirs together and the largest of them again. If they join, `sure_iff` asks for more than twice all of theirs. So joining protects the rivals. -/
+theorem many_iff {κ : Type*} [Fintype κ] {M : ℕ} (n : κ → ℕ) (hκ : Nonempty κ) :
+    (∃ a : κ → ℕ, ∑ i, a i ≤ M ∧ ∀ b : κ → ℕ, (∀ i, b i ≤ n i) → ∀ i, b i ≤ a i ∧ ¬ M - ∑ j, a j ≤ n i - b i) ↔ ∀ i, ∑ j, n j + n i < M := by
+  constructor
+  · rintro ⟨a, ha, h⟩ i
+    have h1 : ∑ j, n j ≤ ∑ j, a j := Finset.sum_le_sum fun j _ => (h n (fun _ => le_rfl) j).1
+    have h2 := (h (fun _ => 0) (fun _ => Nat.zero_le _) i).2
+    simp only [Nat.sub_zero, not_le] at h2
+    omega
+  · intro h
+    obtain ⟨i₀⟩ := hκ
+    have h0 := h i₀
+    refine ⟨n, by omega, fun b hb i => ⟨hb i, ?_⟩⟩
+    have := h i
+    omega
+
 /-- Put equal weight on each of a list of choices. -/
 def among {α : Type*} [Fintype α] [DecidableEq α] {K : ℕ} [NeZero K] (f : Fin K → α) : ProbDist α where
   prob a := ∑ i, if f i = a then 1 / (K : ℝ) else 0
@@ -311,5 +330,6 @@ end DimensionalUnification.ProbeGame
 #print axioms DimensionalUnification.ProbeGame.safe_iff
 #print axioms DimensionalUnification.ProbeGame.sure_iff
 #print axioms DimensionalUnification.ProbeGame.value
+#print axioms DimensionalUnification.ProbeGame.many_iff
 #print axioms DimensionalUnification.ProbeGame.piecemeal_value
 #print axioms DimensionalUnification.ProbeGame.joined

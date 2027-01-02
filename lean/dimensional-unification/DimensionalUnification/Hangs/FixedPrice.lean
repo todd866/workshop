@@ -35,8 +35,8 @@ The programme takes it that a large pocket competes better for substrate. This f
 
 ## Not shown
 
-How a pocket comes to be joined this way, or how fast a large one grows. `PrimePocket` gives the relations that do it in the prime whole, and builds them from
-a lock for one lost mode. For more than one, building them from locks is open.
+How a pocket comes to be joined this way, or how fast a large one grows. `PrimePocket` has the same price in the prime whole, and `LockedPocket` builds the
+defence from locks.
 
 ## Sources
 

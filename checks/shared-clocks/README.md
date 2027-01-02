@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can gravity make the selected action universal?](ACTION_BAND.md) · [Lean](ActionBand.lean)
+
 [Can a finite reset budget select an action?](ACTION_BUDGET.md) · [Lean](ActionBudget.lean)
 
 [Can reversible oscillator competition select a common action scale?](ACTION_SCALE.md) · [Lean](ActionScale.lean)
