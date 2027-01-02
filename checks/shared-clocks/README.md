@@ -116,6 +116,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 108. [Taking turns](CLOCK_RAY_TENURE.md) can support voluntary participation without earnings transfers. A tiny frequency mismatch changes the worst starting phase.
 109. [Costly switching](CLOCK_RAY_BATCH.md) selects a run length and a relative speed under a specified phase gate. Alternating every time can fail while two crossings per role succeed.
 110. [Reversible phase correction](CLOCK_RAY_ISLAND.md) preserves a periodic role record across an open set of aperiodic motions, where free rotation needs exact tuning.
+111. [Imperfect handoffs](CLOCK_RAY_NURSERY.md) can preserve a rhythm indefinitely with two fresh contacts per site. One certified line eventually fails.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -287,6 +288,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can two oscillators take turns without transferring their earnings?](CLOCK_RAY_TENURE.md)
 - [Which rhythm survives when changing roles costs energy?](CLOCK_RAY_BATCH.md)
 - [Can a reversible oscillator keep a winning rhythm without inheriting an exact speed?](CLOCK_RAY_ISLAND.md)
+- [Can a shared rhythm outlast an unlimited sequence of imperfect handoffs?](CLOCK_RAY_NURSERY.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
