@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[How much work can a whole phase reservoir release?](ACTION_WORK.md) · [Lean](ActionWork.lean)
+
 [When does a phase signal earn its cost?](ACTION_LOAD.md) · [Lean](ActionLoad.lean)
 
 [What makes phase rate cost capacity?](ACTION_QUERY.md) · [Lean](ActionQuery.lean)
