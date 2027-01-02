@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[How much hidden memory does equal action need?](ACTION_RETURN.md) · [Lean](ActionReturn.lean)
+
 [Can joint reliability select equal action across unequal frequencies?](ACTION_DRIFT.md) · [Lean](ActionDrift.lean)
 
 [Can three shared bits replace postselection?](ACTION_BINARY.md) · [Lean](ActionBinary.lean)
