@@ -26,6 +26,8 @@ where perfect refuses only at two. The quadratic V is convex in each coordinate 
 
 At a given ordered prefix let P(x) be its probability conditional on stock x and m its prior probability. In the lower bound on loss, sharing costs 119 P(2) and refusal costs 25 P(3). Probing costs 5m plus the two child losses. These are unconditional contributions, so no posterior division is needed. Set the bound to zero at resolved or impossible histories. At each ambiguous prefix the cost of continuing to certainty is strictly below both stopping penalties. The perfect policy attains the bound because it makes no errors. This certifies optimality even when rules use order. It does not explain how selection crosses the initial two-probe barrier.
 
+The [acquisition barrier](TRANSFER_VALLEY.md) measures the loss along a path of local edits.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferSlots.lean) checks the ambiguity and refusal conditions and lifts local inequalities to a lower bound for arbitrary finite decision trees. The [exact checker](../checks/verify_transfer_slots.py) checks the numerical certificate, all trees through depth three, and fixed count rules through six draws. Uniform sampling makes order conditional on count independent of stock. For a fixed horizon, any use of order therefore mixes count rules and cannot improve their best score by separate convexity in stock and convexity of the [positive definite quadratic](TRANSFER_REPERTOIRE.md). The probability interpretation and optimality argument above are on paper.
