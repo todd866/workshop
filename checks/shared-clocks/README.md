@@ -121,6 +121,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 113. [Recruiting from scattered phases](CLOCK_RAY_SIEVE.md) replaces prepared receivers with a paid local test. A finite search can sustain a certified line.
 114. [Ranking phase histories](CLOCK_RAY_RANKING.md) can sustain a certified line with variable weights where one modular linear phase reading cannot.
 115. [Accumulated phase excursion](CLOCK_RAY_METER.md) gives the same survival guarantee with six equally weighted readings. The oscillator supplies the relative weights.
+116. [Delayed interference](CLOCK_RAY_FRINGE.md) lets the selector compare candidates with unknown constant phase offsets. Six consecutive comparisons suffice in the paid model.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -297,6 +298,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can a rhythm recruit from uniformly scattered phases?](CLOCK_RAY_SIEVE.md)
 - [How much of a phase history must a receiver compare?](CLOCK_RAY_RANKING.md)
 - [Can motion supply the weights for a receiver test?](CLOCK_RAY_METER.md)
+- [Can a receiver rank candidates without an external phase reference?](CLOCK_RAY_FRINGE.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
