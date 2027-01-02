@@ -32,6 +32,8 @@ The least favourable composition puts all N−2 remaining members on the smaller
 
 At 100 encounters and N = 3 the smallest advantage is just 0.04064 authorisations per member. An extra cost of maintaining W could erase it. The cutoffs concern these two rules and this payoff criterion. They do not establish resistance to arbitrary strategies, fixation in finite populations or a result beyond the checked horizons.
 
+The [anonymous comparison](TRANSFER_ANONYMOUS.md) removes knowledge of partner rules.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferMixedConsent.lean) proves the decomposition and the necessary and sufficient test for every composition with integer-scaled payoffs. The [exact checker](../checks/verify_transfer_mixed_consent.py) computes mixed continuation values across 541 balances, checks both same-type results against the exit model and evaluates the population cutoffs using integer arithmetic.
