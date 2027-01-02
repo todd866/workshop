@@ -1,5 +1,7 @@
 # What can a fixed detector miss in a collapsing fluid or an escaping quantum system?
 
+[Does a fixed boundary state select a unique tripod?](CUT_STATE.md) · [Lean proof](CutState.lean)
+
 [Can boundary cuts detect nine-fourths?](CUT_PRICE.md) · [Lean proof](CutPrice.lean)
 
 [Lean implications](CutReadout.lean) · [Exact finite controls](cut_readout.py)
