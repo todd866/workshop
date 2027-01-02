@@ -47,3 +47,5 @@ Here misreading changes behaviour within a generation. The inherited response ru
     lake build Unification.Signalling.TransferMisreading
 
 **Thesis.** A population may support a convention because its members lose access to evidence together. This model assumes the interruption process and tests resistance to rare alternatives. It does not establish how the population reaches that convention.
+
+The [founder comparison](TRANSFER_FOUNDERS.md) tests whether a rule can spread when rare.
