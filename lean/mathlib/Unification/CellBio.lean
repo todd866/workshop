@@ -223,6 +223,7 @@ import Unification.Signalling.TransferContestScale
 import Unification.Signalling.TransferConversion
 import Unification.Signalling.TransferEnvelope
 import Unification.Signalling.TransferScarcity
+import Unification.Signalling.TransferCopies
 import Unification.Signalling.TransferSeating
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool

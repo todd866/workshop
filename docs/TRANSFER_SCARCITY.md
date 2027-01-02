@@ -16,6 +16,8 @@ The constants tie at mean fee 2338.05. There, the lowest-stock rule can spend up
 
 After shuffling, every conditional score is strictly below zero at the constant tie. Its slope lies between the two constant slopes, so it cannot win on either side. The stock still informs the imbalance penalty in this control.
 
+The [copy comparison](TRANSFER_COPIES.md) tests the incremental cost of repeated sensing.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferScarcity.lean) proves the sharp comparison against all rational blind probabilities after clearing denominators. The [exact checker](../checks/verify_transfer_scarcity.py) reconstructs pair probabilities, checks the original constant-fee case, compares all 32 rules and checks the endpoint and slope inequalities. The interval argument uses affinity. Scores measure selection under the specified model. They give no physical energy calibration or mechanism for building the reader.
