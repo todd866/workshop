@@ -16,6 +16,8 @@ Let W be the difference between the two pure groups' mean scores. Let L and E de
 
 The [founder identity](TRANSFER_CONTEST_SCALE.md) supplies 22 ΔF as the sum of the 21 local score gaps plus W. In the example W = −4504 and the local gaps sum to 6058.72. Their signs oppose each other, so the ratio of sensitivities determines direction. A common change of sensitivity changes the strength of selection while preserving direction.
 
+The [32-rule comparison](TRANSFER_ENVELOPE.md) separates individual and collective frequencies.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferConversion.lean) reuses the first-step balance and normalisation in TransferSpread. The theorem `transfer_conversion` proves positivity in both directions and the cross-multiplied identity for positive rational odds multiplicative under addition of integer scores. `unequalScales` combines successive increments for any additive action on increments, with integer weights. Its algebra also applies to real exponential multipliers after clearing rational score and weight denominators. The factor 840 in code clears the founder denominators. The probability interpretation and real exponential specialisation are on paper.
