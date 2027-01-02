@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can three shared bits replace postselection?](ACTION_BINARY.md) · [Lean](ActionBinary.lean)
+
 [Can a small stationary reference serve a million imperfect readers?](ACTION_WINDOW.md) · [Lean](ActionWindow.lean)
 
 [What does a stationary whole pay for several local clocks?](ACTION_JOINT.md) · [Lean](ActionJoint.lean)
