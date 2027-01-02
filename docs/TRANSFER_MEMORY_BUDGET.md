@@ -18,6 +18,8 @@ The baseline takes the first candidate when matched and pays nothing. A reader p
 
 Of eleven possible matched balances, only 207, 209, 222.5 and 264.5 ticks contribute a positive gain at zero fee. The last supplies 83% of it. On the half-tick grid from 0 through 36 the last profitable fees are 12.5 on a match and 3.5 on every trial. The gain can rise locally as the fee rises. In particular, moving from 9 to 9.5 ticks takes a chooser at 207 below the 198 threshold and switches its search policy.
 
+The [carry comparison](TRANSFER_MEMORY_CARRY.md) uses only surplus from earlier exchanges.
+
 ## Accounting and verification
 
 At each common balance let t, u and v be the unconditional masses of renewed candidates who accepted a tie (W), gained strictly (W) or gained strictly (S). Only a first strict S and second tied W changes the chosen type. Write H and L for access probabilities with W and S after payment and H₀ and L₀ for the same quantities before payment. The contribution to the change in access is
