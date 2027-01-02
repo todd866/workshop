@@ -18,6 +18,8 @@ The table gives the global maximiser of 22 F less 8.98 times total per-carrier u
 
 With false alarm probability 1/32, a second copy breaks even at a cost of about 5.110 in A and 5.844 in B. Raising upkeep to 5.5 selects one copy in A and two in B. If copies within each member share a single draw, additional copies have exactly the same response as one and cost more. At the first two error levels one copy then wins. Independently reassigning fee burdens removes every positive winner in all three rows.
 
+The [slot model](TRANSFER_SLOTS.md) derives a decision rule from sequential sampling.
+
 ## Why the search can stop
 
 At zero false alarms, along a fixed trigger set the gross score is a p + b p² with p = 1 − 1/d and d = 2ⁿ. For cost c in selection score units, the marginal net gain multiplied by 4d² is
