@@ -21,6 +21,8 @@ Allow a W chooser at 207 to pick either candidate freely for one fresh encounter
 
 The conditional gain is a(1−a)(1−p)(H−L), maximal at p = 1/3. If policies agree elsewhere, multiplying by the qualification probability c²(1+p)² gives c²p(1−p)(H−L), maximal at p = 1/2. Even there this amounts to about 4.79 extra full-search opportunities per million paired trials. Independent symmetric record flips at rate e multiply either gain by 1−2e for the unchanged policy. At half noise the advantage vanishes. Above half noise the policy favours the wrong history on average.
 
+The [budget comparison](TRANSFER_MEMORY_BUDGET.md) counts every balance and charges the chooser.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferMemoryValue.lean) checks the evidence rule, choice and noise identities, positivity conditions and the two square identities for the maxima. In those choice identities high and low denote history values. The probability reduction above is by hand. The [exact checker](../checks/verify_transfer_memory_value.py) enumerates outcomes at the four priors and five noise levels from zero to one in quarters.
