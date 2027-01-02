@@ -27,6 +27,8 @@ All four policies use the same 198-tick threshold and incur no unpaid debt. The 
 
 At the less conservative threshold of 135, conditional payments still increase shutdown relative to no settlement (73.05% versus 71.40%). Now the conditional policy makes slightly more full searches than the independent draw, despite a higher shutdown probability. At divisors 20 and 10 the conditional policies have identical balance trajectories for the same draws. Either positive payment fills even an empty account and either negative payment exhausts even a full one. Larger amounts affect overflow and unpaid losses. This comparison keeps the controller fixed and allows default.
 
+The [insurance model](TRANSFER_INSURANCE.md) combines two finite reserves.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferSettlement.lean) proves the finite-path balance identity including overflow and unpaid losses, and the one-step overflow inequality for assigning a credit to a lower balance. The [exact checker](../checks/verify_transfer_settlement.py) propagates integer probability weights, verifies matched payment laws and checks the aggregate balance identity. The numerical comparison is outside Lean. No physical conversion from selection score to spendable resources has been established.
