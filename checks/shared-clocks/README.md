@@ -113,6 +113,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 105. [Protecting a rhythm](CLOCK_RAY_SHIELD.md) can pay through a shared spare when no private expansion pays. The advantage depends on routing costs and error independence.
 106. [Sharing a real mode](CLOCK_RAY_DUET.md) protects two independent signs if the receiver can afford four distinguishable levels. Unequal mixing maximises the disturbance margin.
 107. [Sharing the load](CLOCK_RAY_ROLES.md) aligns individual decisions at a lower transfer than is needed for both members to prefer staying.
+108. [Taking turns](CLOCK_RAY_TENURE.md) can support voluntary participation without earnings transfers. A tiny frequency mismatch changes the worst starting phase.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -281,6 +282,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [When does protecting an inherited rhythm pay?](CLOCK_RAY_SHIELD.md)
 - [Can two populations protect different rhythms through one shared wave?](CLOCK_RAY_DUET.md)
 - [Can a pair discover a useful rhythm mixer and afford to stay together?](CLOCK_RAY_ROLES.md)
+- [Can two oscillators take turns without transferring their earnings?](CLOCK_RAY_TENURE.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
