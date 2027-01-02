@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can a small stationary reference serve a million imperfect readers?](ACTION_WINDOW.md) · [Lean](ActionWindow.lean)
+
 [What does a stationary whole pay for several local clocks?](ACTION_JOINT.md) · [Lean](ActionJoint.lean)
 
 [Can entangled sites share a clock without paying for local timing?](ACTION_PORTS.md) · [Lean](ActionPorts.lean)
