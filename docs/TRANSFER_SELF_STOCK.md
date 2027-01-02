@@ -43,6 +43,8 @@ For each plan declining d contacts, the break-even P is twice the increase in ex
 
 Endpoint comparisons suffice because each competing line is affine and a plan attains each segment. All five posterior means exceed 2/5. Pooling signals averages their posterior means. Under redraw noise each becomes 1 + q(z−1), so the lowest ceiling is 5544 + q(4392.641900…−5544).
 
+The [rare reader comparison](TRANSFER_INVASION.md) tests which cue earns the largest private gain under partial pooling.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferSelfStock.lean) checks the moment identity, both interval comparisons, noise interpolation, fee arithmetic and closure under pooling. [Exact enumeration](../checks/verify_transfer_self_stock.py) computes the prior, verifies the endpoint certificates for 61,380 deviations and checks every partition. The conditional probability argument is on paper.
