@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can the oscillator supply its own action scale?](ACTION_PERIOD.md) · [Lean](ActionPeriod.lean)
+
 [Can finite registration time select a common action?](ACTION_RESPONSE.md) · [Lean](ActionResponse.lean)
 
 [Does a finite reset budget fix the action of a resonant network?](ACTION_FUSION.md) · [Lean](ActionFusion.lean)
