@@ -48,3 +48,5 @@ To average two contrasts, weight the matrix of stock products by the indicator t
     lake build Unification.Signalling.TransferFrequency
 
 **Thesis.** The order of resource transfers can carry consequences invisible in an intact collective reading. These thresholds compare two fixed rules at a time. Mixed orientations, responsive partners, correlated inheritance and competing alternative cues could change them. The frequencies are model predictions.
+
+The [repertoire comparison](TRANSFER_REPERTOIRE.md) tests all 32 stock trigger sets together.
