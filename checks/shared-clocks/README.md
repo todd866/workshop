@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can joint reliability select equal action across unequal frequencies?](ACTION_DRIFT.md) · [Lean](ActionDrift.lean)
+
 [Can three shared bits replace postselection?](ACTION_BINARY.md) · [Lean](ActionBinary.lean)
 
 [Can a small stationary reference serve a million imperfect readers?](ACTION_WINDOW.md) · [Lean](ActionWindow.lean)
