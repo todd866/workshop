@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can reversible oscillator competition select a common action scale?](ACTION_SCALE.md) · [Lean](ActionScale.lean)
+
 Imagine several sites doing different jobs. They have limited storage and can pass packets to one another. If one site gets too far ahead of its neighbours, it can run out of room. Under some exchange rules the sites keep a common count of completed work even though each one sees only its own inputs.
 
 **The question is when a population gains by keeping that count.** The models vary in what they supply. Some start with a network and ask which rules spread. Others begin with disconnected sites and ask which circuits form. A count can run backwards, a collective phase can fail to distinguish successive turns, and a population can lose a useful rule.
