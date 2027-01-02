@@ -11,7 +11,7 @@ def coefficients(matrix,rule,q,shared=True):
         b = sum(mix(matrix[x,y])*u[x]*u[y] for x,y in matrix)
         c = sum(group(x)*u[x] for x in levels)
         d = sum(matrix[x,y][1]*u[x]*u[y] for x,y in matrix)/2
-        return a,b,c,d
+        return a,b,22*c,22*d
     if not shared:
         return fixed({x:q*int(x in rule)+(1-q)*mean for x in levels})
     truth = fixed({x:F(x in rule) for x in levels})
@@ -40,7 +40,7 @@ def pair(matrix,s,t,q):
     c = sum(group(x)*(u[x]+v[x])/2 for x in levels)
     b = sum(mix(matrix[x,y])*u[x]*v[y] for x,y in matrix)
     d = sum(matrix[x,y][1]*u[x]*v[y] for x,y in matrix)/2
-    return a,b,c,d
+    return a,b,22*c,22*d
 
 
 for i,matrix in enumerate(examples):
@@ -58,6 +58,7 @@ for i,matrix in enumerate(examples):
     assert max(margins)[0]<0
     print("largest",float(max(margins)[0]),max(margins)[1:])
     pay = coefficients(matrix,(2,3),F(1,10))
-    assert [k for k in range(1,22) if founder(pay,k)>group_mean(pay,k)]==([21] if i==0 else [20,21])
+    assert all(founder(pay,k)>group_mean(pay,k) for k in range(1,22))
+    assert group_mean(pay,1)==pay[2]/22
     assert founder(pay,22)==group_mean(pay,22)
     print("local margins",[(k,float(founder(pay,k)),float(founder(pay,k)-group_mean(pay,k))) for k in (19,20,21,22)])

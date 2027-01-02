@@ -8,8 +8,10 @@ Take the rule that declines the fourth clockwise exchange on readings 2 or 3, wi
 
 | Schedule | Against own group mean | Against unaffected sharers |
 |---|---:|---:|
-| 1, 3, 7, 5, 9 | −0.0569 | −107.66 |
-| 1, 3, 7, 9, 5 | +0.0405 | −106.79 |
+| 1, 3, 7, 5, 9 | +8.6015 | −2358.63 |
+| 1, 3, 7, 9, 5 | +8.5371 | −2341.74 |
+
+[Correction](TRANSFER_SEATING.md) to the previous table. Both group coefficients require a factor of 22 when converting one initiator’s effect on group mean to a frequency coefficient. Carriers outperform their group mean for every mixed size from 1 through 21 in both schedules. The earlier claim of opposite local signs at twenty carriers is withdrawn.
 
 For the second schedule the rule also resists invasion when universal. Its carriers can therefore outperform their immediate neighbours while losing ground across the population. The local comparison alone supplies no mechanism for protecting group reproduction.
 

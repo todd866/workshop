@@ -28,7 +28,7 @@ Both schedules share the four equilibria (), (6,), (2, 3, 5, 6) and (2, 3, 4, 5,
 
 ## Welfare, potential and dynamics
 
-Each interaction between two refusals enters the marginal comparison twice when summed over initiators, so the group calculation halves the quadratic term. Group welfare relative to full sharing is W(p) = g · p + p^T G p / 2, where g is the five-entry group intercept vector. Every row satisfies the exact bound g_x + (1/2) ∑_y max(0, G_{x,y}) < 0, which forces W(p) < 0 for every nonzero vector p in [0, 1]^5. Only always sharing avoids a group loss, and universal refusal gives W = −2252/11.
+Each interaction between two refusals enters the marginal comparison twice when summed over initiators, so the group calculation halves the quadratic term. Group welfare relative to full sharing is W(p) = 22(g · p + p^T G p / 2), where g is the five-entry group intercept vector. Every row satisfies the exact bound g_x + (1/2) ∑_y max(0, G_{x,y}) < 0, which forces W(p) < 0 for every nonzero vector p in [0, 1]^5. Only always sharing avoids a group loss, and universal refusal gives W = −4504. [Correction](TRANSFER_SEATING.md) highlights the factor 22 for possible initiators. The prior value −2252/11 omitted this factor. The signs and the selection potential are unchanged.
 
 Exact Gaussian elimination yields five strictly positive pivots for M in both schedule classes, so M is symmetric positive definite. Relative to an unconditional sharer facing the same population, the expected pooled score of pure rule s with indicator vector c_s is c_s · (h + M p), giving the exact quadratic potential
 

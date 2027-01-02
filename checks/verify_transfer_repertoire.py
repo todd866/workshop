@@ -89,7 +89,7 @@ for order,matrix in zip((first,second),examples):
     def pot(s):
         return sum(intercept(x) for x in s)+F(1,2)*sum(m[x,y] for x in s for y in s)
     def welfare(s):
-        return sum(group(x) for x in s)+F(1,2)*sum(matrix[x,y][1] for x in s for y in s)
+        return 22*(sum(group(x) for x in s)+F(1,2)*sum(matrix[x,y][1] for x in s for y in s))
     for x in levels:
         assert group(x)+F(1,2)*sum(max(0,matrix[x,y][1]) for y in levels)<0
     stable = []
@@ -108,5 +108,11 @@ for order,matrix in zip((first,second),examples):
     assert all(pot(s)<pot(tuple(levels)) for s in policies[:-1])
     assert all(welfare(s)<0 for s in policies[1:])
     assert pot(tuple(levels))==F(19434,275)
-    assert welfare(tuple(levels))==F(-2252,11)
+    # With all fourth contacts cancelled, stage 4 repeats stage 3.
+    # Compute the per-member welfare directly from the remaining kernel.
+    def residual(links):
+        return (22*mass(row(links,(0,)*len(links)))-9**len(links))*9**(6-len(links))
+    change = residual(order[:3]+order[4:])-residual(order)
+    change += F(residual(order[:3])-residual(order[:4]),45)
+    assert welfare(tuple(levels))==5000-change==-4504
     print("universal refusal",pot(tuple(levels)),welfare(tuple(levels)))
