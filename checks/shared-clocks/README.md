@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[How many bits can a shell write in one crossing?](ACTION_WORDS.md) · [Lean](ActionWords.lean)
+
 [Can a quantum clock change the fastest shell radius?](ACTION_TICKS.md) · [Lean](ActionTicks.lean)
 
 [Where does a gravitating clock register fastest?](ACTION_SHELL.md) · [Lean](ActionShell.lean)
