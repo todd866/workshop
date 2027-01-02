@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can local quantum records distinguish curvature from independent clocks?](ACTION_LAPSE.md) · [Lean](ActionLapse.lean)
+
 [How much work can a whole phase reservoir release?](ACTION_WORK.md) · [Lean](ActionWork.lean)
 
 [When does a phase signal earn its cost?](ACTION_LOAD.md) · [Lean](ActionLoad.lean)
