@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Does sharing a reset select a universal action?](ACTION_SHARING.md) · [Lean](ActionSharing.lean)
+
 [Can gravity make the selected action universal?](ACTION_BAND.md) · [Lean](ActionBand.lean)
 
 [Can a finite reset budget select an action?](ACTION_BUDGET.md) · [Lean](ActionBudget.lean)
