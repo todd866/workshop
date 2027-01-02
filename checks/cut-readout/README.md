@@ -1,5 +1,7 @@
 # What can a fixed detector miss in a collapsing fluid or an escaping quantum system?
 
+[Which oscillator records determine the global AdS₃ wave law?](ADS_WAVE.md) · [Lean proof](AdSWave.lean)
+
 [Can an infinite oscillator record reproduce a spatial slice of AdS₃?](ADS_MODES.md) · [Lean proof](AdSModes.lean)
 
 [Does a fixed boundary state select a unique tripod?](CUT_STATE.md) · [Lean proof](CutState.lean)
