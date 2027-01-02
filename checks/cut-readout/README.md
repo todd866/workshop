@@ -1,5 +1,7 @@
 # What can a fixed detector miss in a collapsing fluid or an escaping quantum system?
 
+[Can boundary cuts detect nine-fourths?](CUT_PRICE.md) · [Lean proof](CutPrice.lean)
+
 [Lean implications](CutReadout.lean) · [Exact finite controls](cut_readout.py)
 
 A detector with a fixed outer radius can lose almost all ability to tell which of several small launch parameters was used. Give it the same radial bins but let it report arbitrarily large bin numbers. Its best single-reading accuracy can then exceed chance by an amount determined exactly by classical escape. This is a statement about a specified family of experiments, conditional on the limiting laws below.
