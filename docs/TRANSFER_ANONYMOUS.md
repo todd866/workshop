@@ -37,6 +37,8 @@ Suppose a public draw before the partnership reveals both rules with probability
 
 Above each cutoff W has a strict advantage at both mixed compositions. Each payoff difference is affine in r. We take the larger crossing among the initially negative differences. The small private cutoff reflects how much a mixed pair gains from recognition relative to the low private baseline. Nothing here shows that recognition itself evolves.
 
+The [vote comparison](TRANSFER_VOTES.md) tests what partners can learn before exit.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferAnonymous.lean) proves a private-benchmark continuation identity, the rare-member comparison and the disclosure inequality. The [exact checker](../checks/verify_transfer_anonymous.py) compares expected and realised continuations on the 541-state balance grid, checks payoff equalities at full starting reserves and solves the two disclosure comparisons with rational arithmetic. The numerical results are outside Lean.
