@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[When does a common action follow from exchange?](ACTION_EXCHANGE.md) · [Lean](ActionExchange.lean)
+
 [Does sharing a reset select a universal action?](ACTION_SHARING.md) · [Lean](ActionSharing.lean)
 
 [Can gravity make the selected action universal?](ACTION_BAND.md) · [Lean](ActionBand.lean)
