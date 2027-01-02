@@ -227,6 +227,7 @@ import Unification.Signalling.TransferCopies
 import Unification.Signalling.TransferSlots
 import Unification.Signalling.TransferValley
 import Unification.Signalling.TransferForaging
+import Unification.Signalling.TransferSolvency
 import Unification.Signalling.TransferSeating
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool

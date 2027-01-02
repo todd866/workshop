@@ -27,6 +27,8 @@ Every blind policy can stop on the first hit without losing revenue. Along the e
 
 Strictly between the second and third thresholds, the best blind cutoff is two. The exchange gain from declining after three misses exceeds even the full expected cost 5 w(2) of the third observation in both schedules. Thus all three edits improve the combined score throughout the interval. This establishes an accessible path under the specified edits. It does not predict which path evolution will take.
 
+The [reserve model](TRANSFER_SOLVENCY.md) follows repeated encounters with a finite balance.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferForaging.lean) bounds finite search trees by their empty-branch cutoffs, constructs the edit path and proves the conditional score comparison. The [exact checker](../checks/verify_transfer_foraging.py) computes the increments, compares the blind cutoffs and tests all depth-three plans at the two stated parameter settings. The interval interpretation uses the displayed affine inequalities. These are model scores with no physical energy calibration.
