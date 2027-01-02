@@ -1,5 +1,7 @@
 # What can a fixed detector miss in a collapsing fluid or an escaping quantum system?
 
+[Can a closed three-dimensional arrangement reproduce?](SHELL_CONTEST.md) · [Lean proof](ShellContest.lean)
+
 [Does competition among loops close a surface?](LOOP_CONTEST.md) · [Lean proof](LoopContest.lean)
 
 [Can the cost of correcting errors select a loop?](OPERATOR_NOISE.md) · [Lean proof](OperatorNoise.lean)
