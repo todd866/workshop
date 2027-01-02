@@ -1,5 +1,7 @@
 # What can a fixed detector miss in a collapsing fluid or an escaping quantum system?
 
+[Does thermodynamic upkeep select a geometry?](OPERATOR_UPKEEP.md) · [Lean proof](OperatorUpkeep.lean)
+
 [Can competition for a finite substrate select an operator algebra?](OPERATOR_CONTEST.md) · [Lean proof](OperatorContest.lean)
 
 [Can opposite rotations win without a reward for diversity?](ROTATION_CONTEST.md) · [Lean proof](RotationContest.lean)
