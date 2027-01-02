@@ -34,7 +34,7 @@ When something here is settled and one of those needs it, it moves there.
 - **[Guides](guides)** to single topics, and exact-arithmetic checks in [Rust](rust).
 
 <!-- stats -->
-1,711 Lean files, 46,034 theorems and lemmas, 940,624 lines across `lean/` (`lean/core`: 9 files / 433; `Whole/`: 28 files / 339; `Unification/`: 1,316 files / 39,374; `Speculative/`: 11 files / 195; `Vendor/`: 15 files / 498; `lean/pulse`: 98 files / 2,271; `lean/dimensional-unification`: 155 files / 2,140; bridges and helpers: 79 files / 784).
+1,998 Lean files, 47,726 theorems and lemmas, 959,128 lines across `lean/` (`lean/core`: 9 files / 433; `Whole/`: 28 files / 339; `Unification/`: 1,603 files / 41,066; `Speculative/`: 11 files / 195; `Vendor/`: 15 files / 498; `lean/pulse`: 98 files / 2,271; `lean/dimensional-unification`: 155 files / 2,140; bridges and helpers: 79 files / 784).
 <!-- /stats -->
 
 Lean checks that each proof follows from its statement. It cannot say whether the statement is the right physics. That is the open part, and it is

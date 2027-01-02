@@ -2,13 +2,13 @@
 
 # Catalogue of Lean modules
 
-Generated from module docstrings across `lean/`: **1,711 files**, **46,034 theorems and lemmas**, **940,624 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
+Generated from module docstrings across `lean/`: **1,998 files**, **47,726 theorems and lemmas**, **959,128 lines**. See the [README](../README.md) for the plain-language overview, [MAP.md](MAP.md) for dependencies, and [BRIDGES.md](BRIDGES.md) for physical inputs.
 
 ## Folders
 
 - [Core Lean (`lean/core`)](#core-lean-leancore) — 9 files, 433 theorems/lemmas
 - [Wholes and cuts (`lean/mathlib/Whole`)](#wholes-and-cuts-leanmathlibwhole) — 28 files, 339 theorems/lemmas
-- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,316 files, 39,374 theorems/lemmas
+- [Bridges and physics (`lean/mathlib/Unification`)](#bridges-and-physics-leanmathlibunification) — 1,603 files, 41,066 theorems/lemmas
 - [Speculative models (`lean/mathlib/Speculative`)](#speculative-models-leanmathlibspeculative) — 11 files, 195 theorems/lemmas
 - [External proof bridges (`lean/mathlib/Bridges`)](#external-proof-bridges-leanmathlibbridges) — 3 files, 8 theorems/lemmas
 - [Vendored libraries (`lean/mathlib/Vendor`)](#vendored-libraries-leanmathlibvendor) — 15 files, 498 theorems/lemmas
@@ -68,7 +68,7 @@ Matrix multiplication, cuts, separating tests, and Zeitlin fluid models. (28 fil
 
 ## Bridges and physics (`lean/mathlib/Unification`)
 
-Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,316 files, 39,374 theorems/lemmas, 800,418 lines.)
+Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, and chemistry. (1,603 files, 41,066 theorems/lemmas, 818,922 lines.)
 
 - [`AdvectedEulerSensor.lean`](../lean/mathlib/Unification/AdvectedEulerSensor.lean) (13 theorems) — A fixed sensor in an advected incompressible Euler shear — A constant horizontal velocity transports a transverse profile on the square of side 2π with periodic boundary conditions.
 - [`AgencyClause.lean`](../lean/mathlib/Unification/AgencyClause.lean) (16 theorems) — Agency at the infinite-dimensional interface — **Premise.** A reversible whole is observed through a finite registrar; commitment of a distinction costs heat; the whole may carry conserved quantities that...
@@ -174,6 +174,11 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`CellBio/Networks/Circulation.lean`](../lean/mathlib/Unification/CellBio/Networks/Circulation.lean) (6 theorems) — What stationary snapshots miss — For a finite jump process with bidirectional support and a strictly positive stationary distribution, time reversal preserves that distribution and negates every edge current.
 - [`CellBio/Networks/MessagePassing.lean`](../lean/mathlib/Unification/CellBio/Networks/MessagePassing.lean) (3 theorems) — Iterative inference of edge scores — On a finite edge set each edge receives fixed evidence and messages from edges, possibly including itself.
 - [`CellBio/Networks/SubnetworkSearch.lean`](../lean/mathlib/Unification/CellBio/Networks/SubnetworkSearch.lean) (6 theorems) — Exact search over small subnetworks — Enumerate subsets of a finite edge pool, enforce an edge budget and a feasibility test, then remove any candidate beaten on total edge score.
+- [`CellBio/Origins/Changing.lean`](../lean/mathlib/Unification/CellBio/Origins/Changing.lean) (3 theorems) — Across trials the endpoint law can change. The memory bit survives. All masses have a common denominator.
+- [`CellBio/Origins/Memory.lean`](../lean/mathlib/Unification/CellBio/Origins/Memory.lean) (6 theorems) — Stationary memory for the two endpoint laws, with equal prior weights. A gate assigns integer switch weights to four-sign observations. A common denominator permits randomised gates.
+- [`CellBio/Origins/ReaderAccess.lean`](../lean/mathlib/Unification/CellBio/Origins/ReaderAccess.lean) (5 theorems) — A stationary witness after seven edits. Four downward triggers and two changes to the top decoder are silent until the first upward trigger.
+- [`CellBio/Origins/ReaderCost.lean`](../lean/mathlib/Unification/CellBio/Origins/ReaderCost.lean) (7 theorems) — A finite resource pool divided in proportion to correct decisions. All comparisons use integer weights after clearing denominators.
+- [`CellBio/Origins/Triple.lean`](../lean/mathlib/Unification/CellBio/Origins/Triple.lean) (11 theorems) — Condition on decisive comparisons. With seven wins to six, classify every three-draw law on the 13^3 grid with the independent two-draw marginals. The opposite world exchanges the two signs.
 - [`CellBio/Origins/WetDry.lean`](../lean/mathlib/Unification/CellBio/Origins/WetDry.lean) (7 theorems) — Wet–dry cycles with and without carry-over — The wet phase retains a fraction of the preceding stock. The dry phase adds a fixed yield. Complete washout erases dependence on the previous cycle.
 - [`CellBio.lean`](../lean/mathlib/Unification/CellBio.lean) — Cell biology — This index collects constraints on molecular cycles, membrane transport, motors, copying, sensing, cell lineages and populations. Each result applies under the assumptions of its own model.
 - [`CenteredKernel.lean`](../lean/mathlib/Unification/CenteredKernel.lean) (9 theorems) — Centered torus Laplacian — For `N > 0` and a primitive `N`-th root `ζ`, the Fourier multiplier is the squared centered row frequency plus the squared least-absolute diagonal residue.
@@ -1257,9 +1262,291 @@ Thermodynamics, clocks, turbulence, quantum measurement, computation, geometry, 
 - [`ShearPrimeRecord.lean`](../lean/mathlib/Unification/ShearPrimeRecord.lean) (3 theorems) — Prime-power weights from the shear spectrum — For a finite Dirichlet series with first coefficient one, matching coefficients in (-D') = D B determines the coefficients of B recursively over divisors.
 - [`ShearSpectralZeta.lean`](../lean/mathlib/Unification/ShearSpectralZeta.lean) (10 theorems) — The spectral zeta function of the centered shear sector — On the odd torus of size `2*K+1`, the main difference diagonal has centered Fourier frequencies from `-K` through `K`.
 - [`ShellTriads.lean`](../lean/mathlib/Unification/ShellTriads.lean) (20 theorems) — Consecutive shell triads and the golden ratio — For shell wavenumbers `k n = k₀ λ^n` with `k₀ ≠ 0`, the golden ratio is the only positive `λ` for which every three consecutive shells form an exact triad.
+- [`Signalling/ArrivalCycle.lean`](../lean/mathlib/Unification/Signalling/ArrivalCycle.lean) (6 theorems) — A ring of local phase comparisons, with one tick of carry-over. A link offset reverses the sense of a comparison.
+- [`Signalling/AssociationSteps.lean`](../lean/mathlib/Unification/Signalling/AssociationSteps.lean) (9 theorems) — Ecology with a fixed count and nested binary refinements. Scores are numbers of successful decisions among 64 equally likely cases.
+- [`Signalling/AsyncRoles.lean`](../lean/mathlib/Unification/Signalling/AsyncRoles.lean) (9 theorems) — A satisfied link remains satisfied under single-site strict improvement. Cut at one such link and read the other links in order.
+- [`Signalling/AttachmentEntry.lean`](../lean/mathlib/Unification/Signalling/AttachmentEntry.lean) (5 theorems) — Two independent fair movement choices separate unattached siblings half the time. Any surviving tether overrides separation. Separated siblings rematch among the separated members of their parity class.
+- [`Signalling/AudienceFeedback.lean`](../lean/mathlib/Unification/Signalling/AudienceFeedback.lean) (8 theorems) — The payoff from changing polarity after one probe. Inputs are event counts in equally likely audience states. The second audience keeps its state with probability r/n.
+- [`Signalling/BondBudget.lean`](../lean/mathlib/Unification/Signalling/BondBudget.lean) (6 theorems) — Each attempt costs one and succeeds independently with probability one half. Continuing after a failed attempt is optional.
+- [`Signalling/CaptureBond.lean`](../lean/mathlib/Unification/Signalling/CaptureBond.lean) (13 theorems) — Each group gets one successor. A captured packet can hold the links together until replacement. A failed bond allows partial exchange.
 - [`Signalling/Classical.lean`](../lean/mathlib/Unification/Signalling/Classical.lean) (24 theorems) — Classical signalling, as a finite bridge — Spence (1973, *Q. J. Econ.* 87, 355–374), Zahavi (1975, *J. Theor. Biol.* 53, 205–214) and Grafen (1990, *J. Theor.
+- [`Signalling/ContactHeat.lean`](../lean/mathlib/Unification/Signalling/ContactHeat.lean) (5 theorems) — The entropy drop for clearing the old port while keeping the new one. Rows index the new bit. Columns index the previous bit.
+- [`Signalling/ContactMemory.lean`](../lean/mathlib/Unification/Signalling/ContactMemory.lean) (6 theorems) — Preserve the next port reading when clearing the old one.
+- [`Signalling/ConventionEntry.lean`](../lean/mathlib/Unification/Signalling/ConventionEntry.lean) (11 theorems) — Separate candidate and chooser rules on the uniform noisy cube.
+- [`Signalling/CourtshipTransfer.lean`](../lean/mathlib/Unification/Signalling/CourtshipTransfer.lean) (8 theorems) — A convention assigns a binary display to each three-cue context. The chooser pays for success, without pricing any particular display.
+- [`Signalling/CycleExchange.lean`](../lean/mathlib/Unification/Signalling/CycleExchange.lean) (8 theorems) — Rearrange coordinates into two nonempty blocks. A donor supplies the first and the recipient keeps the second.
+- [`Signalling/CycleInheritance.lean`](../lean/mathlib/Unification/Signalling/CycleInheritance.lean) (9 theorems) — A group harvests a unit packet if at least one member attends. A copy changes orientation parity with probability q.
+- [`Signalling/DefensiveEcho.lean`](../lean/mathlib/Unification/Signalling/DefensiveEcho.lean) (6 theorems) — Mean-field persistence of a corrective response after its input ends.
+- [`Signalling/DisplayOrder.lean`](../lean/mathlib/Unification/Signalling/DisplayOrder.lean) (8 theorems) — Select a display rule by the separation of two noisy performances. The chooser can choose any Boolean function of a finite uniform cue vector.
+- [`Signalling/DisplaySequence.lean`](../lean/mathlib/Unification/Signalling/DisplaySequence.lean) (3 theorems) — Fixed order, arbitrary polarity and the two-question ecological balance. Scores count recognitions in 70 samples.
+- [`Signalling/EchoAdaptation.lean`](../lean/mathlib/Unification/Signalling/EchoAdaptation.lean) (4 theorems) — Algebraic shape restrictions for a periodic first-order response.
+- [`Signalling/EchoArrivals.lean`](../lean/mathlib/Unification/Signalling/EchoArrivals.lean) (4 theorems) — Bounds on the mean time to the first combined birth. Clear all denominators for each finite horizon. The surviving mass is s, its accumulated sum is w and the surviving potential is v.
+- [`Signalling/EchoAudit.lean`](../lean/mathlib/Unification/Signalling/EchoAudit.lean) (5 theorems) — A post-decision reading can score a change of action.
+- [`Signalling/EchoBands.lean`](../lean/mathlib/Unification/Signalling/EchoBands.lean) (4 theorems) — Reuse the previous weights at ten times their size below ten percent. Above ten percent, count just the two target types.
+- [`Signalling/EchoBoundary.lean`](../lean/mathlib/Unification/Signalling/EchoBoundary.lean) (3 theorems) — State-dependent balanced arrivals. Compare actions before averaging over the population state. All expressions scaled by four.
+- [`Signalling/EchoBuffer.lean`](../lean/mathlib/Unification/Signalling/EchoBuffer.lean) (6 theorems) — Voting when independent five-state references have aged unequally.
+- [`Signalling/EchoCapacity.lean`](../lean/mathlib/Unification/Signalling/EchoCapacity.lean) (7 theorems) — Three pairs have a base source each. At most two can add a source. The objective uses the probability of a correct response at each load.
+- [`Signalling/EchoClaim.lean`](../lean/mathlib/Unification/Signalling/EchoClaim.lean) (5 theorems) — Recruitment and access to a single renewal opportunity.
+- [`Signalling/EchoCode.lean`](../lean/mathlib/Unification/Signalling/EchoCode.lean) (4 theorems) — Cost of compressing the fourth observation when the other three are visible.
+- [`Signalling/EchoCollision.lean`](../lean/mathlib/Unification/Signalling/EchoCollision.lean) (5 theorems) — A controlled swap can destroy the local record while preserving joint state.
+- [`Signalling/EchoCommon.lean`](../lean/mathlib/Unification/Signalling/EchoCommon.lean) (6 theorems) — Three phase readings with equal pair distributions and different alarm meaning.
+- [`Signalling/EchoContact.lean`](../lean/mathlib/Unification/Signalling/EchoContact.lean) (5 theorems) — Sender reinforcement against a fixed response law and transfer across groups.
+- [`Signalling/EchoContacts.lean`](../lean/mathlib/Unification/Signalling/EchoContacts.lean) (5 theorems) — Five separate edits, no prescribed order. Use a common integer denominator over the finite horizon being checked.
+- [`Signalling/EchoContest.lean`](../lean/mathlib/Unification/Signalling/EchoContest.lean) (6 theorems) — Nearest-neighbour contests and the redraw-count moments they induce.
+- [`Signalling/EchoContext.lean`](../lean/mathlib/Unification/Signalling/EchoContext.lean) (7 theorems) — Which relation between a starting bit and a resource survives relocation?
+- [`Signalling/EchoContinuity.lean`](../lean/mathlib/Unification/Signalling/EchoContinuity.lean) (5 theorems) — Two different uses of one paid binary state over successive exchanges.
+- [`Signalling/EchoContrast.lean`](../lean/mathlib/Unification/Signalling/EchoContrast.lean) (8 theorems) — Resolution and added variance of a single report for comparing two actions.
+- [`Signalling/EchoCoupling.lean`](../lean/mathlib/Unification/Signalling/EchoCoupling.lean) (9 theorems) — A partial replacement of resource movements by independent draws. Compare the two winning payers with the same wiring without payment.
+- [`Signalling/EchoDisagreement.lean`](../lean/mathlib/Unification/Signalling/EchoDisagreement.lean) (3 theorems) — Recover expected target agreement from internal pair counts.
+- [`Signalling/EchoDividend.lean`](../lean/mathlib/Unification/Signalling/EchoDividend.lean) (6 theorems) — Expected score in a uniform matching. Count payer imbalance even when the policy uses records from the same encounters that decide parent weights.
+- [`Signalling/EchoDivision.lean`](../lean/mathlib/Unification/Signalling/EchoDivision.lean) (4 theorems) — Earlier occupied branches dominate later ones at decreasing positive tail values. Finite rational weights can be scaled to integers.
+- [`Signalling/EchoDrift.lean`](../lean/mathlib/Unification/Signalling/EchoDrift.lean) (6 theorems) — Shared changes of reference versus independent loss of stored readings.
+- [`Signalling/EchoDrive.lean`](../lean/mathlib/Unification/Signalling/EchoDrive.lean) (5 theorems) — Agreement induced by two local swaps with a common address.
+- [`Signalling/EchoEncoding.lean`](../lean/mathlib/Unification/Signalling/EchoEncoding.lean) (4 theorems) — Two descriptions of exactly the same response repertoire.
+- [`Signalling/EchoEntry.lean`](../lean/mathlib/Unification/Signalling/EchoEntry.lean) (4 theorems) — Mutation and selection on the three-way reader. The table entries are upper ratios to the reference class, in units of 10⁻⁸.
+- [`Signalling/EchoEstablishment.lean`](../lean/mathlib/Unification/Signalling/EchoEstablishment.lean) (4 theorems) — A weighted population denominator for the first majority crossing.
+- [`Signalling/EchoEventReset.lean`](../lean/mathlib/Unification/Signalling/EchoEventReset.lean) (7 theorems) — Conditional overwrite in a stationary exchange. Costs use a common integer scale. The finite stationary minima are calculated separately.
+- [`Signalling/EchoExchange.lean`](../lean/mathlib/Unification/Signalling/EchoExchange.lean) (7 theorems) — Paired responses with nonresponse separated from positive ratios.
+- [`Signalling/EchoExpiry.lean`](../lean/mathlib/Unification/Signalling/EchoExpiry.lean) (8 theorems) — Transfer of an acquired decision between changing environments.
+- [`Signalling/EchoFirstBirth.lean`](../lean/mathlib/Unification/Signalling/EchoFirstBirth.lean) (5 theorems) — Finite populations before the first combined birth. All probabilities and expectations for a finite time window can be expressed with a single common denominator.
+- [`Signalling/EchoGates.lean`](../lean/mathlib/Unification/Signalling/EchoGates.lean) (6 theorems) — Independent uniform routing to gates. Compare matching the chance of opening with matching marginal passage.
+- [`Signalling/EchoHiddenGroups.lean`](../lean/mathlib/Unification/Signalling/EchoHiddenGroups.lean) (3 theorems) — Independent or shared source within each pair. The entries are conditional weights of a local event or expectations of a local factor in each mode.
+- [`Signalling/EchoHistory.lean`](../lean/mathlib/Unification/Signalling/EchoHistory.lean) (8 theorems) — Choosing a reversing site from an arbitrary history of anonymous flags.
+- [`Signalling/EchoHybrid.lean`](../lean/mathlib/Unification/Signalling/EchoHybrid.lean) (5 theorems) — A price ceiling for using both the last flag and an alternating phase.
+- [`Signalling/EchoInheritance.lean`](../lean/mathlib/Unification/Signalling/EchoInheritance.lean) (8 theorems) — Survival-weighted receipts and copying with single-entry mutation.
+- [`Signalling/EchoLatch.lean`](../lean/mathlib/Unification/Signalling/EchoLatch.lean) (6 theorems) — Gain from a bank of binary switches with independent decay.
+- [`Signalling/EchoLearning.lean`](../lean/mathlib/Unification/Signalling/EchoLearning.lean) (7 theorems) — Identifying and replaying a sampled oscillation.
+- [`Signalling/EchoLineage.lean`](../lean/mathlib/Unification/Signalling/EchoLineage.lean) (4 theorems) — Geometry and selection envelope for first appearance of reader 53.
+- [`Signalling/EchoLinkage.lean`](../lean/mathlib/Unification/Signalling/EchoLinkage.lean) (6 theorems) — Inheritance from one or two parents. The rare calculation tracks the coefficient of the product of two initially separate frequencies.
+- [`Signalling/EchoLinks.lean`](../lean/mathlib/Unification/Signalling/EchoLinks.lean) (4 theorems) — A local decoder connection and the effect of copying its unused input.
+- [`Signalling/EchoLoop.lean`](../lean/mathlib/Unification/Signalling/EchoLoop.lean) (7 theorems) — Local comparisons of phase signs and propagation of the inherited edge signs.
+- [`Signalling/EchoMoments.lean`](../lean/mathlib/Unification/Signalling/EchoMoments.lean) (5 theorems) — Period averages of polynomial functions of instantaneous absolute error.
+- [`Signalling/EchoOrder.lean`](../lean/mathlib/Unification/Signalling/EchoOrder.lean) (3 theorems) — A two-point redraw count with the independent first two factorial moments.
+- [`Signalling/EchoOrientation.lean`](../lean/mathlib/Unification/Signalling/EchoOrientation.lean) (6 theorems) — An inherited first route under symmetric copying errors.
+- [`Signalling/EchoPartner.lean`](../lean/mathlib/Unification/Signalling/EchoPartner.lean) (2 theorems) — Reusing one exterior source within a triple of reads.
+- [`Signalling/EchoPhase.lean`](../lean/mathlib/Unification/Signalling/EchoPhase.lean) (4 theorems) — A cyclic shear and the third-order part of a count reader.
+- [`Signalling/EchoPhaseBranches.lean`](../lean/mathlib/Unification/Signalling/EchoPhaseBranches.lean) (4 theorems) — Certificate for the three stationary regions under symmetric editing.
+- [`Signalling/EchoPhaseChoice.lean`](../lean/mathlib/Unification/Signalling/EchoPhaseChoice.lean) (10 theorems) — Equal-cost phase choices and an unfunded fair draw.
+- [`Signalling/EchoPhaseCycle.lean`](../lean/mathlib/Unification/Signalling/EchoPhaseCycle.lean) (5 theorems) — Cross-multiplied bounds for the two invariant population regions.
+- [`Signalling/EchoPhaseData.lean`](../lean/mathlib/Unification/Signalling/EchoPhaseData.lean) (3 theorems) — Comparing fields with an unknown mother/daughter mix.
+- [`Signalling/EchoPhaseHold.lean`](../lean/mathlib/Unification/Signalling/EchoPhaseHold.lean) (5 theorems) — Sampling corrections in the finite phase game.
+- [`Signalling/EchoPhaseStability.lean`](../lean/mathlib/Unification/Signalling/EchoPhaseStability.lean) (6 theorems) — Algebra used by the local stability certificates.
+- [`Signalling/EchoPhaseTurns.lean`](../lean/mathlib/Unification/Signalling/EchoPhaseTurns.lean) (3 theorems) — Algebra and scale checks for the stationary curve.
+- [`Signalling/EchoPhaseWindow.lean`](../lean/mathlib/Unification/Signalling/EchoPhaseWindow.lean) (5 theorems) — A phase window whose binary movements have the three-way gate law.
+- [`Signalling/EchoPolarity.lean`](../lean/mathlib/Unification/Signalling/EchoPolarity.lean) (5 theorems) — A linear obstruction for nonnegative sums of relaxation responses.
+- [`Signalling/EchoPool.lean`](../lean/mathlib/Unification/Signalling/EchoPool.lean) (6 theorems) — Competition over the next allocation after a failed transaction.
+- [`Signalling/EchoPortability.lean`](../lean/mathlib/Unification/Signalling/EchoPortability.lean) (5 theorems) — Three observations in each of two media.
+- [`Signalling/EchoProceeds.lean`](../lean/mathlib/Unification/Signalling/EchoProceeds.lean) (6 theorems) — Transfer a bounded share within each pair using the same encounter that produces a report. The two trait counts can then covary.
+- [`Signalling/EchoQuorum.lean`](../lean/mathlib/Unification/Signalling/EchoQuorum.lean) (5 theorems) — Finite assembly via an exponential moment. The rows give minimum fitness in quarter units and a weight in units of 10⁻²⁰.
+- [`Signalling/EchoRebound.lean`](../lean/mathlib/Unification/Signalling/EchoRebound.lean) (13 theorems) — Resource exchange, timing and the value of reading stock.
+- [`Signalling/EchoReceipt.lean`](../lean/mathlib/Unification/Signalling/EchoReceipt.lean) (7 theorems) — Which transaction outcome should leave a fading mark?
+- [`Signalling/EchoRecovery.lean`](../lean/mathlib/Unification/Signalling/EchoRecovery.lean) (5 theorems) — Separating the start of a response from its completion.
+- [`Signalling/EchoRecurrence.lean`](../lean/mathlib/Unification/Signalling/EchoRecurrence.lean) (5 theorems) — One generation of voting in a finite panel.
+- [`Signalling/EchoReference.lean`](../lean/mathlib/Unification/Signalling/EchoReference.lean) (5 theorems) — A reversible concentration step on three relative phase readings.
+- [`Signalling/EchoRegeneration.lean`](../lean/mathlib/Unification/Signalling/EchoRegeneration.lean) (5 theorems) — Recovery after uniform replacement of a fraction of independent phase readings.
+- [`Signalling/EchoRelative.lean`](../lean/mathlib/Unification/Signalling/EchoRelative.lean) (6 theorems) — A uniformly random bit can contribute through a fourth-order distinction.
+- [`Signalling/EchoRelocation.lean`](../lean/mathlib/Unification/Signalling/EchoRelocation.lean) (7 theorems) — Relocating the two units between the resident write and the first contest. At fixed marginal movement, increasing joint movement transfers equal mass from both middle sites to the near and far sites.
+- [`Signalling/EchoRenew.lean`](../lean/mathlib/Unification/Signalling/EchoRenew.lean) (5 theorems) — Sampling a finite five-label population with replacement, after cue withdrawal.
+- [`Signalling/EchoReopen.lean`](../lean/mathlib/Unification/Signalling/EchoReopen.lean) (5 theorems) — A change invisible in every pair can change the best return action.
+- [`Signalling/EchoReportWindow.lean`](../lean/mathlib/Unification/Signalling/EchoReportWindow.lean) (4 theorems) — Retaining local reports between generations. One fresh two-exchange record per current reader. No independence between readers is required.
+- [`Signalling/EchoReserve.lean`](../lean/mathlib/Unification/Signalling/EchoReserve.lean) (10 theorems) — Finite reserves for the balanced two-transfer exchange.
+- [`Signalling/EchoResetInvasion.lean`](../lean/mathlib/Unification/Signalling/EchoResetInvasion.lean) (6 theorems) — A one-entry mutation from the resident copier. Integer weights use a common denominator. The exact checker derives the two affine maps.
+- [`Signalling/EchoResidence.lean`](../lean/mathlib/Unification/Signalling/EchoResidence.lean) (3 theorems) — Bounds on the count of combined carriers after first assembly.
+- [`Signalling/EchoResidual.lean`](../lean/mathlib/Unification/Signalling/EchoResidual.lean) (3 theorems) — Local carry registers, anonymous pulse counts and a conditional last round.
+- [`Signalling/EchoResolution.lean`](../lean/mathlib/Unification/Signalling/EchoResolution.lean) (6 theorems) — Detecting a second sampled harmonic by comparing local recurrences.
+- [`Signalling/EchoRetention.lean`](../lean/mathlib/Unification/Signalling/EchoRetention.lean) (4 theorems) — Inward margins for a reused five-phase population.
+- [`Signalling/EchoReturn.lean`](../lean/mathlib/Unification/Signalling/EchoReturn.lean) (6 theorems) — Expected squared forecast loss for the symmetric two-mode example.
+- [`Signalling/EchoReturnBand.lean`](../lean/mathlib/Unification/Signalling/EchoReturnBand.lean) (3 theorems) — A weighted population denominator for the excursions after a majority crossing.
+- [`Signalling/EchoRevisit.lean`](../lean/mathlib/Unification/Signalling/EchoRevisit.lean) (5 theorems) — A repeated reading can expose triple dependence without revealing the source.
+- [`Signalling/EchoRewire.lean`](../lean/mathlib/Unification/Signalling/EchoRewire.lean) (5 theorems) — Stationary identities for a single endpoint proposal among three edges.
+- [`Signalling/EchoRigidity.lean`](../lean/mathlib/Unification/Signalling/EchoRigidity.lean) (6 theorems) — A report blocks the remainder of any block no longer than memory. Before the first report, a failed observation can restart a birth wait.
+- [`Signalling/EchoRoles.lean`](../lean/mathlib/Unification/Signalling/EchoRoles.lean) (5 theorems) — Symmetric costly correction in two interacting populations.
+- [`Signalling/EchoSampling.lean`](../lean/mathlib/Unification/Signalling/EchoSampling.lean) (8 theorems) — Finite independent offspring draws. Moments of each binary class are bounded before combining the fifteen parity tests.
+- [`Signalling/EchoSchedule.lean`](../lean/mathlib/Unification/Signalling/EchoSchedule.lean) (4 theorems) — A binary record used once to choose between equal-cost continuations. Entries count successful paths under a common denominator.
+- [`Signalling/EchoSeed.lean`](../lean/mathlib/Unification/Signalling/EchoSeed.lean) (3 theorems) — The effect of using a sampled phase as the reference for a single vote.
+- [`Signalling/EchoSharedBit.lean`](../lean/mathlib/Unification/Signalling/EchoSharedBit.lean) (7 theorems) — A record used as the initial phase, with or without a second copy.
+- [`Signalling/EchoSharedNoise.lean`](../lean/mathlib/Unification/Signalling/EchoSharedNoise.lean) (6 theorems) — A score for a candidate reader using only marginal response probabilities.
+- [`Signalling/EchoShelter.lean`](../lean/mathlib/Unification/Signalling/EchoShelter.lean) (3 theorems) — Bounds on competing types relative to the paying reader.
+- [`Signalling/EchoSpacing.lean`](../lean/mathlib/Unification/Signalling/EchoSpacing.lean) (4 theorems) — Two aligned exposures in the independent phase reader.
+- [`Signalling/EchoSponsor.lean`](../lean/mathlib/Unification/Signalling/EchoSponsor.lean) (10 theorems) — A unilateral second slot. Either participant can supply it. Both pay their own commitments, including duplicates. Lower loss is better.
+- [`Signalling/EchoStock.lean`](../lean/mathlib/Unification/Signalling/EchoStock.lean) (5 theorems) — A paid stock of sites, including the possibility of no receiver.
+- [`Signalling/EchoStores.lean`](../lean/mathlib/Unification/Signalling/EchoStores.lean) (6 theorems) — Stock before use. One unit arrives after each decision and two buy a stream.
+- [`Signalling/EchoSupply.lean`](../lean/mathlib/Unification/Signalling/EchoSupply.lean) (5 theorems) — Shared write slots, a recruitment surplus and the limiting memory margin.
+- [`Signalling/EchoSupport.lean`](../lean/mathlib/Unification/Signalling/EchoSupport.lean) (3 theorems) — Limited voluntary support when a partner sees outcomes but cannot see effort.
+- [`Signalling/EchoSwitch.lean`](../lean/mathlib/Unification/Signalling/EchoSwitch.lean) (5 theorems) — An old consensus and a newly sampled target.
+- [`Signalling/EchoSwitchRate.lean`](../lean/mathlib/Unification/Signalling/EchoSwitchRate.lean) (3 theorems) — Slope of cumulative observations under static alternating rates.
+- [`Signalling/EchoSymmetry.lean`](../lean/mathlib/Unification/Signalling/EchoSymmetry.lean) (6 theorems) — What a unique periodic response implies for matched observations.
+- [`Signalling/EchoTariff.lean`](../lean/mathlib/Unification/Signalling/EchoTariff.lean) (6 theorems) — Read the movement of one unit before choosing a two-decision table. Amounts below use the conditional laws of EchoContext.two.
+- [`Signalling/EchoThreeWay.lean`](../lean/mathlib/Unification/Signalling/EchoThreeWay.lean) (5 theorems) — A three-way change leaving all pair laws fixed. X and Y move the resources. Z can toggle the same latch but has no direct score.
+- [`Signalling/EchoTimer.lean`](../lean/mathlib/Unification/Signalling/EchoTimer.lean) (5 theorems) — Which one-bit dynamics can distinguish one tick from two?
+- [`Signalling/EchoTiming.lean`](../lean/mathlib/Unification/Signalling/EchoTiming.lean) (5 theorems) — Balanced squared prediction error for a condition-by-timing contrast.
+- [`Signalling/EchoTransit.lean`](../lean/mathlib/Unification/Signalling/EchoTransit.lean) (9 theorems) — Two conserved units and a delayed occupancy test.
+- [`Signalling/EchoTranslation.lean`](../lean/mathlib/Unification/Signalling/EchoTranslation.lean) (4 theorems) — Repair by a relative bit flip after common negative feedback.
+- [`Signalling/EchoTrigger.lean`](../lean/mathlib/Unification/Signalling/EchoTrigger.lean) (5 theorems) — Choose whether to complete the vote after reading its first input.
+- [`Signalling/EchoTriples.lean`](../lean/mathlib/Unification/Signalling/EchoTriples.lean) (5 theorems) — Three failure flags with fixed one- and two-flag laws.
+- [`Signalling/EchoTurnover.lean`](../lean/mathlib/Unification/Signalling/EchoTurnover.lean) (7 theorems) — Passive loss between writing and first use, and at every later interval.
+- [`Signalling/EchoUpkeep.lean`](../lean/mathlib/Unification/Signalling/EchoUpkeep.lean) (3 theorems) — Compare a bounded phase register with a lottery over fixed voting times.
+- [`Signalling/EchoWarning.lean`](../lean/mathlib/Unification/Signalling/EchoWarning.lean) (5 theorems) — Compare the same phase tag before and after a controlled exchange.
+- [`Signalling/EchoWiring.lean`](../lean/mathlib/Unification/Signalling/EchoWiring.lean) (2 theorems) — Bounds from two tests of a population at mutation-selection equilibrium.
+- [`Signalling/EchoWitness.lean`](../lean/mathlib/Unification/Signalling/EchoWitness.lean) (5 theorems) — Certifying the combined rule from a payer's own action.
+- [`Signalling/EchoWork.lean`](../lean/mathlib/Unification/Signalling/EchoWork.lean) (5 theorems) — Work scheduling for the common drive. L is squared bit polarisation.
+- [`Signalling/EcologicalEntry.lean`](../lean/mathlib/Unification/Signalling/EcologicalEntry.lean) (6 theorems) — Selection on ecological performance alone can recruit a population of flexible candidates. Odds are learner numbers divided by other numbers.
+- [`Signalling/FiniteRematch.lean`](../lean/mathlib/Unification/Signalling/FiniteRematch.lean) (4 theorems) — A separated focal pair rematches uniformly among separated pairs in its patch. One of the 2k+1 potential partners is its own sibling.
+- [`Signalling/FiniteSurvival.lean`](../lean/mathlib/Unification/Signalling/FiniteSurvival.lean) (4 theorems) — A count comparison for independent draws with an unobserved class mix.
+- [`Signalling/HistoryResolution.lean`](../lean/mathlib/Unification/Signalling/HistoryResolution.lean) (6 theorems) — Second moment estimates for changing conditional sampling laws.
+- [`Signalling/ImperfectReset.lean`](../lean/mathlib/Unification/Signalling/ImperfectReset.lean) (6 theorems) — A noisy port record carried across rounds. The slip probability is 1/22 and the price of a thermal bit is one unit.
+- [`Signalling/IndividualEntry.lean`](../lean/mathlib/Unification/Signalling/IndividualEntry.lean) (3 theorems) — Each parent spends its own capture. The covariance between net receipts and the inherited offset class changes the entry test.
+- [`Signalling/JointQuestions.lean`](../lean/mathlib/Unification/Signalling/JointQuestions.lean) (8 theorems) — Selection for a third bit given the finite task scores in verify_joint_questions.py.
+- [`Signalling/LocalContest.lean`](../lean/mathlib/Unification/Signalling/LocalContest.lean) (4 theorems) — Equal patch output. Each parental class receives one place per family. Transfers change bids within the patch and preserve their sum.
+- [`Signalling/LocalGate.lean`](../lean/mathlib/Unification/Signalling/LocalGate.lean) (5 theorems) — The idle link is first. A selected site can read whether this link and the next one hold, then either shift the idle role or stay.
+- [`Signalling/LocalRepair.lean`](../lean/mathlib/Unification/Signalling/LocalRepair.lean) (9 theorems) — Each active edge stops on its own first success. There is no message between edges during repair.
+- [`Signalling/MixedPersistence.lean`](../lean/mathlib/Unification/Signalling/MixedPersistence.lean) (4 theorems) — A weighted ratio can grow near zero and lose a bounded fraction elsewhere. The bound below allows arbitrary changes in the two inherited classes.
+- [`Signalling/NeutralRepair.lean`](../lean/mathlib/Unification/Signalling/NeutralRepair.lean) (5 theorems) — A site flips when its incoming link is mismatched. This moves one mismatch forward or clears a pair. No reverse transport is required.
+- [`Signalling/OneBitTransfer.lean`](../lean/mathlib/Unification/Signalling/OneBitTransfer.lean) (4 theorems) — Affinity accounting for an adaptive binary reader.
+- [`Signalling/PaidContact.lean`](../lean/mathlib/Unification/Signalling/PaidContact.lean) (13 theorems) — Contact retention from a sum port. Rational population fractions and deterministic incremental receipts, with no rounding to individuals.
+- [`Signalling/PhaseRoles.lean`](../lean/mathlib/Unification/Signalling/PhaseRoles.lean) (8 theorems) — Reuse the four offset signs in a fresh phase round. Each site flips only when both neighbouring constraints fail.
+- [`Signalling/PolarityGrowth.lean`](../lean/mathlib/Unification/Signalling/PolarityGrowth.lean) (6 theorems) — Growth under two opposite audience biases. Integer arithmetic clears denominators. Biological use assumes positive net reproductive output.
+- [`Signalling/ReaderAcquisition.lean`](../lean/mathlib/Unification/Signalling/ReaderAcquisition.lean) (7 theorems) — Scores and expected input counts are scaled by 40000. The finite policy bounds are checked in verify_reader_acquisition.py.
+- [`Signalling/ReaderBarter.lean`](../lean/mathlib/Unification/Signalling/ReaderBarter.lean) (4 theorems) — Parcel types are visible before exchange. Quality is hidden.
+- [`Signalling/ReaderCoincidence.lean`](../lean/mathlib/Unification/Signalling/ReaderCoincidence.lean) (5 theorems) — Conditional coincidence under an idle shared channel.
+- [`Signalling/ReaderCompetition.lean`](../lean/mathlib/Unification/Signalling/ReaderCompetition.lean) (9 theorems) — Random encounters split incremental receipts equally on overlap. Costs are paid by each participant.
+- [`Signalling/ReaderConsult.lean`](../lean/mathlib/Unification/Signalling/ReaderConsult.lean) (4 theorems) — Paying for a message and paying to listen are separate decisions.
+- [`Signalling/ReaderContact.lean`](../lean/mathlib/Unification/Signalling/ReaderContact.lean) (5 theorems) — Timing of contact before voluntary exchange.
+- [`Signalling/ReaderDuration.lean`](../lean/mathlib/Unification/Signalling/ReaderDuration.lean) (4 theorems) — Discrete sign changes of a sequence of moments.
+- [`Signalling/ReaderExcursion.lean`](../lean/mathlib/Unification/Signalling/ReaderExcursion.lean) (4 theorems) — A temporary change in switching rate alters access to response edits.
+- [`Signalling/ReaderFounder.lean`](../lean/mathlib/Unification/Signalling/ReaderFounder.lean) (6 theorems) — Finite flag histories and drift under independent family replacement.
+- [`Signalling/ReaderGroups.lean`](../lean/mathlib/Unification/Signalling/ReaderGroups.lean) (5 theorems) — One bit per group. A and B are the empty probabilities of the other members.
+- [`Signalling/ReaderLoss.lean`](../lean/mathlib/Unification/Signalling/ReaderLoss.lean) (6 theorems) — Independent erasure between transfers versus independent output error.
+- [`Signalling/ReaderNoise.lean`](../lean/mathlib/Unification/Signalling/ReaderNoise.lean) (5 theorems) — The two roles revise independently of the schedule, one at a time. The estimates below concern masses in a finite population law.
+- [`Signalling/ReaderOverlap.lean`](../lean/mathlib/Unification/Signalling/ReaderOverlap.lean) (4 theorems) — Selection with common environmental paths and occasional duplicate observations.
+- [`Signalling/ReaderPaths.lean`](../lean/mathlib/Unification/Signalling/ReaderPaths.lean) (4 theorems) — A response edit can be blocked at a locally optimal memory duration.
+- [`Signalling/ReaderPulse.lean`](../lean/mathlib/Unification/Signalling/ReaderPulse.lean) (4 theorems) — One rival parcel and two opening windows.
+- [`Signalling/ReaderRepertoire.lean`](../lean/mathlib/Unification/Signalling/ReaderRepertoire.lean) (5 theorems) — Two equiprobable demand regimes. A and B denote signed OR advantages including regime frequencies and the receiver's share.
+- [`Signalling/ReaderReuse.lean`](../lean/mathlib/Unification/Signalling/ReaderReuse.lean) (5 theorems) — Sharing a cue in a group competing by proportional reproduction.
+- [`Signalling/ReaderStart.lean`](../lean/mathlib/Unification/Signalling/ReaderStart.lean) (7 theorems) — Pay the net heat and operating bill before receiving this round's gain. All amounts are ensemble means in supply units.
+- [`Signalling/ReaderSupply.lean`](../lean/mathlib/Unification/Signalling/ReaderSupply.lean) (6 theorems) — Finite deliveries, one useful capture per member.
+- [`Signalling/ReceiptWindow.lean`](../lean/mathlib/Unification/Signalling/ReceiptWindow.lean) (4 theorems) — A reserved window carries copies of one quota. A receipt can suppress later transmissions. At close the latch fires at most once.
 - [`Signalling/Record.lean`](../lean/mathlib/Unification/Signalling/Record.lean) (11 theorems) — A commitment is a record — Ruling out `m` of `n` future actions writes a record of the future.
+- [`Signalling/RelativeInput.lean`](../lean/mathlib/Unification/Signalling/RelativeInput.lean) (10 theorems) — A reference and a message use the same oscillator law. Observation may start at a different tick on each.
+- [`Signalling/RepairHandoff.lean`](../lean/mathlib/Unification/Signalling/RepairHandoff.lean) (3 theorems) — One change of the idle edge during a four-edge repair window. The two continuing edges stop at first success across both windows.
+- [`Signalling/RepairToken.lean`](../lean/mathlib/Unification/Signalling/RepairToken.lean) (5 theorems) — A single permission to attempt repairs passes to the next contact. Only a newly formed bond decrements its remaining quota.
+- [`Signalling/ResonantInput.lean`](../lean/mathlib/Unification/Signalling/ResonantInput.lean) (9 theorems) — Two driven modes with a common scalar input. The half-turn mode needs only its real component. The sign convention on each channel is supplied during calibration and used on fresh queries.
+- [`Signalling/ResourceWindow.lean`](../lean/mathlib/Unification/Signalling/ResourceWindow.lean) (6 theorems) — Ordered ring identities for two classes of consumers under resource limitation.
+- [`Signalling/RoamingRepair.lean`](../lean/mathlib/Unification/Signalling/RoamingRepair.lean) (3 theorems) — Compare whole schedules by moving one idle round between links. Arguments to connect are failure probabilities at turnover.
+- [`Signalling/RouteChoice.lean`](../lean/mathlib/Unification/Signalling/RouteChoice.lean) (6 theorems) — Two successive independent signs exchange or preserve the occupied window. Candidate policies are evaluated against a resident population.
+- [`Signalling/RouteDiversity.lean`](../lean/mathlib/Unification/Signalling/RouteDiversity.lean) (4 theorems) — Two routes, each blocked with probability b, both blocked with probability j. Otherwise each slot fails independently with chance x. The outage state is redrawn per transfer.
+- [`Signalling/RouteEntry.lean`](../lean/mathlib/Unification/Signalling/RouteEntry.lean) (4 theorems) — Odd and even parents pool separately. Offspring inherit the parental route policy. Connected offspring keep the offsets and the rest remix.
 - [`Signalling/SelfOpaque.lean`](../lean/mathlib/Unification/Signalling/SelfOpaque.lean) (36 theorems) — Self-opaque senders — Author's thesis: a high-dimensional intelligence does not know what it will do next, so a costly signal is how it becomes predictable.
+- [`Signalling/SharedReader.lean`](../lean/mathlib/Unification/Signalling/SharedReader.lean) (7 theorems) — Identify a partner from the same environment. Frequencies change in proportion to the expected probability of a correct choice.
+- [`Signalling/SharedReserve.lean`](../lean/mathlib/Unification/Signalling/SharedReserve.lean) (6 theorems) — One reserve, priced in 1/40000 of the preceding model's units. Gains are incremental to the no-reader baseline.
+- [`Signalling/SharingEntry.lean`](../lean/mathlib/Unification/Signalling/SharingEntry.lean) (5 theorems) — Compare full contributors with noncontributors. In each parity class, a fraction e of the contributed resources goes to a common pool. The rest stays among contributors of that class.
+- [`Signalling/SiblingDispersal.lean`](../lean/mathlib/Unification/Signalling/SiblingDispersal.lean) (4 theorems) — A founder produces two adjacent copies with the same policy and parity. Neighbours exchange without inspecting ancestry or policy.
+- [`Signalling/SwitchingReader.lean`](../lean/mathlib/Unification/Signalling/SwitchingReader.lean) (6 theorems) — Conditional reports of two independent histories ending in the same environment. A flag is cleared independently before each new transfer.
+- [`Signalling/TransferAge.lean`](../lean/mathlib/Unification/Signalling/TransferAge.lean) (6 theorems) — Fixed stock, two ages. All probabilities have explicit integer scales.
+- [`Signalling/TransferAnonymous.lean`](../lean/mathlib/Unification/Signalling/TransferAnonymous.lean) (5 theorems) — Support module.
+- [`Signalling/TransferAssembly.lean`](../lean/mathlib/Unification/Signalling/TransferAssembly.lean) (6 theorems) — Supply by random packing and retention after supply ends.
+- [`Signalling/TransferBank.lean`](../lean/mathlib/Unification/Signalling/TransferBank.lean) (5 theorems) — Storage and scheduling for a reader that repairs before continuing.
+- [`Signalling/TransferBond.lean`](../lean/mathlib/Unification/Signalling/TransferBond.lean) (9 theorems) — Pair retention from a local surplus and the cost of rematching the rest.
+- [`Signalling/TransferBuffer.lean`](../lean/mathlib/Unification/Signalling/TransferBuffer.lean) (4 theorems) — Three sign readers draw on a common account.
+- [`Signalling/TransferCapital.lean`](../lean/mathlib/Unification/Signalling/TransferCapital.lean) (9 theorems) — Liquidity for a reader with finite pooled stock.
+- [`Signalling/TransferCarry.lean`](../lean/mathlib/Unification/Signalling/TransferCarry.lean) (6 theorems) — Two known bills on one reserve. Compare doubled expected counts.
+- [`Signalling/TransferChoice.lean`](../lean/mathlib/Unification/Signalling/TransferChoice.lean) (8 theorems) — Compare binary timing responses before a first redraw.
+- [`Signalling/TransferConcurrent.lean`](../lean/mathlib/Unification/Signalling/TransferConcurrent.lean) (6 theorems) — Concurrent attempts to occupy the three vacant routes.
+- [`Signalling/TransferCongestion.lean`](../lean/mathlib/Unification/Signalling/TransferCongestion.lean) (8 theorems) — Serial congestion improvements with unrestricted request sets.
+- [`Signalling/TransferConsent.lean`](../lean/mathlib/Unification/Signalling/TransferConsent.lean) (6 theorems) — Bilateral offers before and after a claim is known.
+- [`Signalling/TransferContact.lean`](../lean/mathlib/Unification/Signalling/TransferContact.lean) (7 theorems) — Continuing access to a shared reserve under bilateral maintenance.
+- [`Signalling/TransferContest.lean`](../lean/mathlib/Unification/Signalling/TransferContest.lean) (9 theorems) — Competition for one unit per tick between three two-read schedules.
+- [`Signalling/TransferContestScale.lean`](../lean/mathlib/Unification/Signalling/TransferContestScale.lean) (5 theorems) — Support module.
+- [`Signalling/TransferConvention.lean`](../lean/mathlib/Unification/Signalling/TransferConvention.lean) (7 theorems) — Algebra for repeated rematching and robustness of a strict reply.
+- [`Signalling/TransferConversion.lean`](../lean/mathlib/Unification/Signalling/TransferConversion.lean) (9 theorems) — E z acts on a probability increment by the odds multiplier at score z. This part works with real increments as well as rational ones.
+- [`Signalling/TransferCopies.lean`](../lean/mathlib/Unification/Signalling/TransferCopies.lean) (19 theorems) — Diminishing marginal returns of independent signal copies under no false alarms: with benefit `B(p) = a * p + b * p^2` and `n` copies giving `p = 1 - 2^(-n) = (d - 1) / d` where `d = 2^n`, the cleared marginal...
+- [`Signalling/TransferCrossing.lean`](../lean/mathlib/Unification/Signalling/TransferCrossing.lean) (6 theorems) — A small-step route to a profitable copier and a finite supply bound.
+- [`Signalling/TransferCue.lean`](../lean/mathlib/Unification/Signalling/TransferCue.lean) (8 theorems) — When does a transfer record add value beyond the current balance?
+- [`Signalling/TransferDeadline.lean`](../lean/mathlib/Unification/Signalling/TransferDeadline.lean) (8 theorems) — Exact fair-bit sampling of a symmetric repair law.
+- [`Signalling/TransferDepletion.lean`](../lean/mathlib/Unification/Signalling/TransferDepletion.lean) (6 theorems) — A finite probe supply makes a duplicate cue vulnerable to other readers.
+- [`Signalling/TransferDiffusion.lean`](../lean/mathlib/Unification/Signalling/TransferDiffusion.lean) (5 theorems) — A five-round implementation of the receipt decision, in half-units.
+- [`Signalling/TransferEnvelope.lean`](../lean/mathlib/Unification/Signalling/TransferEnvelope.lean) (5 theorems) — Support module.
+- [`Signalling/TransferEscape.lean`](../lean/mathlib/Unification/Signalling/TransferEscape.lean) (4 theorems) — Signed escape certificate. Distances and errors share an integer scale.
+- [`Signalling/TransferExchange.lean`](../lean/mathlib/Unification/Signalling/TransferExchange.lean) (5 theorems) — Changing four outcome frequencies while preserving the first two moments.
+- [`Signalling/TransferExit.lean`](../lean/mathlib/Unification/Signalling/TransferExit.lean) (6 theorems) — Support module.
+- [`Signalling/TransferFidelity.lean`](../lean/mathlib/Unification/Signalling/TransferFidelity.lean) (5 theorems) — Bounds for the return to a small amount of joint inheritance.
+- [`Signalling/TransferFixation.lean`](../lean/mathlib/Unification/Signalling/TransferFixation.lean) (5 theorems) — Scaled inequalities for local extinction. Probability estimates are separate.
+- [`Signalling/TransferFlow.lean`](../lean/mathlib/Unification/Signalling/TransferFlow.lean) (6 theorems) — A receipt in the distribution of a conserved stock.
+- [`Signalling/TransferForaging.lean`](../lean/mathlib/Unification/Signalling/TransferForaging.lean) (5 theorems) — Support module.
+- [`Signalling/TransferFormation.lean`](../lean/mathlib/Unification/Signalling/TransferFormation.lean) (4 theorems) — Joint search for a shared reserve and voluntary maintenance after entry.
+- [`Signalling/TransferFounder.lean`](../lean/mathlib/Unification/Signalling/TransferFounder.lean) (7 theorems) — Two independent offspring opportunities in a fixed common history.
+- [`Signalling/TransferFounders.lean`](../lean/mathlib/Unification/Signalling/TransferFounders.lean) (3 theorems) — Support module.
+- [`Signalling/TransferFrequency.lean`](../lean/mathlib/Unification/Signalling/TransferFrequency.lean) (6 theorems) — One focal shock u and the sum y of all other shocks.
+- [`Signalling/TransferGate.lean`](../lean/mathlib/Unification/Signalling/TransferGate.lean) (5 theorems) — A sign cue before a single end-of-season claim.
+- [`Signalling/TransferGradient.lean`](../lean/mathlib/Unification/Signalling/TransferGradient.lean) (5 theorems) — Price and dispersion certificates for exchangeable inputs.
+- [`Signalling/TransferHorizon.lean`](../lean/mathlib/Unification/Signalling/TransferHorizon.lean) (5 theorems) — Private returns across repeated encounters in a fixed resident pool.
+- [`Signalling/TransferHub.lean`](../lean/mathlib/Unification/Signalling/TransferHub.lean) (6 theorems) — Can an intermediary finance the first round of comparisons?
+- [`Signalling/TransferIncentives.lean`](../lean/mathlib/Unification/Signalling/TransferIncentives.lean) (5 theorems) — A private change in waiting and backup delays gives an exact potential.
+- [`Signalling/TransferInheritance.lean`](../lean/mathlib/Unification/Signalling/TransferInheritance.lean) (7 theorems) — Selection of local polarities by funding a common account.
+- [`Signalling/TransferInstability.lean`](../lean/mathlib/Unification/Signalling/TransferInstability.lean) (6 theorems) — Common-scale integer certificates for concurrent selection and rematching.
+- [`Signalling/TransferInsurance.lean`](../lean/mathlib/Unification/Signalling/TransferInsurance.lean) (3 theorems) — Support module.
+- [`Signalling/TransferInvasion.lean`](../lean/mathlib/Unification/Signalling/TransferInvasion.lean) (5 theorems) — Gains relative to sharing, scaled by 22 times a common denominator. r/t is the pooled share, v the focal gain, g the sum over all members.
+- [`Signalling/TransferLinkage.lean`](../lean/mathlib/Unification/Signalling/TransferLinkage.lean) (6 theorems) — Competition between inherited copying rules in a common recruitment pool.
+- [`Signalling/TransferLocal.lean`](../lean/mathlib/Unification/Signalling/TransferLocal.lean) (7 theorems) — Local delay detection and clockwise migration on the repair menu.
+- [`Signalling/TransferMaintenance.lean`](../lean/mathlib/Unification/Signalling/TransferMaintenance.lean) (8 theorems) — Turnover when nine maintenance claims compete for one stock.
+- [`Signalling/TransferMasking.lean`](../lean/mathlib/Unification/Signalling/TransferMasking.lean) (6 theorems) — Integer inequalities for smoothing a hidden rearrangement.
+- [`Signalling/TransferMemoryBudget.lean`](../lean/mathlib/Unification/Signalling/TransferMemoryBudget.lean) (3 theorems) — Support module.
+- [`Signalling/TransferMemoryBuild.lean`](../lean/mathlib/Unification/Signalling/TransferMemoryBuild.lean) (4 theorems) — Support module.
+- [`Signalling/TransferMemoryCarry.lean`](../lean/mathlib/Unification/Signalling/TransferMemoryCarry.lean) (5 theorems) — Support module.
+- [`Signalling/TransferMemoryValue.lean`](../lean/mathlib/Unification/Signalling/TransferMemoryValue.lean) (8 theorems) — Support module.
+- [`Signalling/TransferMisreading.lean`](../lean/mathlib/Unification/Signalling/TransferMisreading.lean) (5 theorems) — Support module.
+- [`Signalling/TransferMixedConsent.lean`](../lean/mathlib/Unification/Signalling/TransferMixedConsent.lean) (2 theorems) — Support module.
+- [`Signalling/TransferMutual.lean`](../lean/mathlib/Unification/Signalling/TransferMutual.lean) (9 theorems) — A sharp lower support bound for a pool of fair pairwise independent shocks.
+- [`Signalling/TransferNetwork.lean`](../lean/mathlib/Unification/Signalling/TransferNetwork.lean) (6 theorems) — Four common supply directions, one pool of spendable credits.
+- [`Signalling/TransferOverflow.lean`](../lean/mathlib/Unification/Signalling/TransferOverflow.lean) (5 theorems) — Independent trials on excess stock, with a charge even on redundant successes.
+- [`Signalling/TransferPatterns.lean`](../lean/mathlib/Unification/Signalling/TransferPatterns.lean) (5 theorems) — Size and separation of an equal-weight repair repertoire.
+- [`Signalling/TransferPayer.lean`](../lean/mathlib/Unification/Signalling/TransferPayer.lean) (8 theorems) — A payer's outside option when only spare half-units can fund contact.
+- [`Signalling/TransferPersistence.lean`](../lean/mathlib/Unification/Signalling/TransferPersistence.lean) (5 theorems) — Persistence of a common environment and growth of relative numbers.
+- [`Signalling/TransferPivotal.lean`](../lean/mathlib/Unification/Signalling/TransferPivotal.lean) (6 theorems) — A local test for the backup delay imposed on other users.
+- [`Signalling/TransferPooling.lean`](../lean/mathlib/Unification/Signalling/TransferPooling.lean) (7 theorems) — A receiver's value under partial pooling of all 115 private costs.
+- [`Signalling/TransferPrecharge.lean`](../lean/mathlib/Unification/Signalling/TransferPrecharge.lean) (7 theorems) — Resource carry-over generates read timing without a schedule draw.
+- [`Signalling/TransferPrevalence.lean`](../lean/mathlib/Unification/Signalling/TransferPrevalence.lean) (4 theorems) — Stationary encounter accounting. Clear denominators before applying these lemmas.
+- [`Signalling/TransferProvision.lean`](../lean/mathlib/Unification/Signalling/TransferProvision.lean) (8 theorems) — A local purchasing decision before source availability is known.
+- [`Signalling/TransferQueue.lean`](../lean/mathlib/Unification/Signalling/TransferQueue.lean) (9 theorems) — A fixed repair order turns unilateral waiting costs into role separation.
+- [`Signalling/TransferRank.lean`](../lean/mathlib/Unification/Signalling/TransferRank.lean) (5 theorems) — What can one user infer from its own busy clock?
+- [`Signalling/TransferRation.lean`](../lean/mathlib/Unification/Signalling/TransferRation.lean) (7 theorems) — Two end-of-season claims on a common reserve.
+- [`Signalling/TransferReach.lean`](../lean/mathlib/Unification/Signalling/TransferReach.lean) (6 theorems) — Generating a solvent repair law requires influence across a population.
+- [`Signalling/TransferReceipts.lean`](../lean/mathlib/Unification/Signalling/TransferReceipts.lean) (9 theorems) — Local receipts for estimating an alternative to continued contact.
+- [`Signalling/TransferReciprocity.lean`](../lean/mathlib/Unification/Signalling/TransferReciprocity.lean) (4 theorems) — Scale by 45 to include every intermediate variance at weight 1/45. From round six onward, keeping just the first five intermediate terms
+- [`Signalling/TransferRecognition.lean`](../lean/mathlib/Unification/Signalling/TransferRecognition.lean) (7 theorems) — Paid access to a duplicate detector. Scores scaled by 512 times pool size.
+- [`Signalling/TransferRecovery.lean`](../lean/mathlib/Unification/Signalling/TransferRecovery.lean) (8 theorems) — Two distinct cues before recovery. Certificates for congestion and diversity.
+- [`Signalling/TransferRenewal.lean`](../lean/mathlib/Unification/Signalling/TransferRenewal.lean) (9 theorems) — A repair budget for destructive local observation.
+- [`Signalling/TransferRepair.lean`](../lean/mathlib/Unification/Signalling/TransferRepair.lean) (7 theorems) — Renewal obligations before proportional replacement.
+- [`Signalling/TransferRepertoire.lean`](../lean/mathlib/Unification/Signalling/TransferRepertoire.lean) (15 theorems) — Contract two zero-sum rows against conditional second moments for an ordered pair of trigger stocks. p,q and u,v are the rows' entries at
+- [`Signalling/TransferReplacement.lean`](../lean/mathlib/Unification/Signalling/TransferReplacement.lean) (5 theorems) — A rare lineage with births during ongoing partnerships. Multiply row values by common denominators before using these identities.
+- [`Signalling/TransferReplay.lean`](../lean/mathlib/Unification/Signalling/TransferReplay.lean) (5 theorems) — A single initial decision and n repeated uses, with equal prior weights.
+- [`Signalling/TransferRetiming.lean`](../lean/mathlib/Unification/Signalling/TransferRetiming.lean) (8 theorems) — One randomly chosen family can redraw its slot on a depletion alarm.
+- [`Signalling/TransferRewire.lean`](../lean/mathlib/Unification/Signalling/TransferRewire.lean) (7 theorems) — Loss-triggered changes to one connection.
+- [`Signalling/TransferScarcity.lean`](../lean/mathlib/Unification/Signalling/TransferScarcity.lean) (7 theorems) — Convexity envelope for a scaled blind quadratic potential over rational frequencies `p = n / d ∈ [0, 1]`.
+- [`Signalling/TransferSeating.lean`](../lean/mathlib/Unification/Signalling/TransferSeating.lean) (5 theorems) — Support module.
+- [`Signalling/TransferSeek.lean`](../lean/mathlib/Unification/Signalling/TransferSeek.lean) (10 theorems) — The receiver moves after seeing only its current slot.
+- [`Signalling/TransferSelection.lean`](../lean/mathlib/Unification/Signalling/TransferSelection.lean) (6 theorems) — Selection on a shared bill with a local policy neighbourhood.
+- [`Signalling/TransferSelfStock.lean`](../lean/mathlib/Unification/Signalling/TransferSelfStock.lean) (6 theorems) — Multiply the conditional second moment of the unnormalised weighted sum by 420. c is self weight, r and m are sum and sum of squares
+- [`Signalling/TransferSettlement.lean`](../lean/mathlib/Unification/Signalling/TransferSettlement.lean) (4 theorems) — Support module.
+- [`Signalling/TransferSiblings.lean`](../lean/mathlib/Unification/Signalling/TransferSiblings.lean) (6 theorems) — A parental gate and a finite number of independent funding pools.
+- [`Signalling/TransferSlots.lean`](../lean/mathlib/Unification/Signalling/TransferSlots.lean) (9 theorems) — Support module.
+- [`Signalling/TransferSolvency.lean`](../lean/mathlib/Unification/Signalling/TransferSolvency.lean) (8 theorems) — Support module.
+- [`Signalling/TransferSpacing.lean`](../lean/mathlib/Unification/Signalling/TransferSpacing.lean) (7 theorems) — Freshness at fixed read count for a receiver with a replenished reserve.
+- [`Signalling/TransferSpillover.lean`](../lean/mathlib/Unification/Signalling/TransferSpillover.lean) (5 theorems) — Algebra for the release clock and proportional reproduction. All rates, slopes and bounds use common integer scales within each comparison.
+- [`Signalling/TransferSpread.lean`](../lean/mathlib/Unification/Signalling/TransferSpread.lean) (8 theorems) — Inherited response under a single timing opportunity per cohort.
+- [`Signalling/TransferStandby.lean`](../lean/mathlib/Unification/Signalling/TransferStandby.lean) (7 theorems) — Shared standby costs and finite alarm capacity for one concurrent cohort.
+- [`Signalling/TransferSurplus.lean`](../lean/mathlib/Unification/Signalling/TransferSurplus.lean) (6 theorems) — Stock left after exchange can pay the first standby bill.
+- [`Signalling/TransferTrade.lean`](../lean/mathlib/Unification/Signalling/TransferTrade.lean) (7 theorems) — Two users exchange one exclusive cue each.
+- [`Signalling/TransferTrial.lean`](../lean/mathlib/Unification/Signalling/TransferTrial.lean) (9 theorems) — A single observed settlement can guide later decisions on a fixed offer.
+- [`Signalling/TransferTurnover.lean`](../lean/mathlib/Unification/Signalling/TransferTurnover.lean) (4 theorems) — Occupation and recovery under continued turnover.
+- [`Signalling/TransferUpkeep.lean`](../lean/mathlib/Unification/Signalling/TransferUpkeep.lean) (7 theorems) — A finite charge per independent source, paid from recruitment.
+- [`Signalling/TransferValley.lean`](../lean/mathlib/Unification/Signalling/TransferValley.lean) (7 theorems) — Support module.
+- [`Signalling/TransferVotes.lean`](../lean/mathlib/Unification/Signalling/TransferVotes.lean) (3 theorems) — Support module.
+- [`Signalling/TransferWindow.lean`](../lean/mathlib/Unification/Signalling/TransferWindow.lean) (4 theorems) — Integer certificates for the expanding direction and projected variance.
+- [`Signalling/TransferWitness.lean`](../lean/mathlib/Unification/Signalling/TransferWitness.lean) (8 theorems) — A local observation of retention can distinguish two established policies.
+- [`Signalling/TransferWrite.lean`](../lean/mathlib/Unification/Signalling/TransferWrite.lean) (6 theorems) — Ordered replacement writes a trace of spending into release readiness.
+- [`Signalling/TransferYield.lean`](../lean/mathlib/Unification/Signalling/TransferYield.lean) (7 theorems) — Joint resource capture at fixed observation count.
+- [`Signalling/WindowAction.lean`](../lean/mathlib/Unification/Signalling/WindowAction.lean) (7 theorems) — A visitor must choose both a window and a sign before arrival. The four targets (empty window, required sign) are equiprobable.
 - [`Simultaneity.lean`](../lean/mathlib/Unification/Simultaneity.lean) (62 theorems) — Relativity of Simultaneity and the Absence of a Free Central Clock — Formalization of Einstein's relativity of simultaneity from the Lorentz transformation...
 - [`SliceVsContainerDelta.lean`](../lean/mathlib/Unification/SliceVsContainerDelta.lean) (40 theorems) — The Cosmological Delta: Container vs. Slice Mathematical Comparisons — This module proves three groups of mathematical results — conditional FLRW identities, finite matrix inequalities, and finite...
 - [`SlowCombinations.lean`](../lean/mathlib/Unification/SlowCombinations.lean) (8 theorems) — Slow oscillator combinations — For 50 free oscillators with frequencies in `[0, 100]` cycles per unit time, some signed phase combination stays within one turn of its start on `[0, (2^50 − 1)/5000]`.
