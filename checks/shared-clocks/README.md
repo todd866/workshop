@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Where does a gravitating clock register fastest?](ACTION_SHELL.md) · [Lean](ActionShell.lean)
+
 [Can the oscillator supply its own action scale?](ACTION_PERIOD.md) · [Lean](ActionPeriod.lean)
 
 [Can finite registration time select a common action?](ACTION_RESPONSE.md) · [Lean](ActionResponse.lean)
