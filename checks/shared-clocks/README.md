@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can a light echo time the shell clock without losing the Bell witness?](ACTION_ECHO.md) · [Lean](ActionEcho.lean)
+
 [Can a second shell supply the clock at fixed total mass?](ACTION_NESTED.md) · [Lean](ActionNested.lean)
 
 [What changes when the clock contributes to the shell mass?](ACTION_RECOIL.md) · [Lean](ActionRecoil.lean)
