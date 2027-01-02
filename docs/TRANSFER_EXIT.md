@@ -23,6 +23,8 @@ With two encounters left, one member can hit immediately and the other miss thre
 
 The same logic applies backwards. At each outcome compare the shared continuation value with both private alternatives. If either vetoes, each takes its private alternative. With strict consent the calculation never finds a shared continuation better than both alternatives, at any balance or horizon checked. Allowing ties only when private balances match also reproduces separate values throughout. Under weak consent the value of future opportunities to share can make continuation attractive earlier.
 
+The [mixed comparison](TRANSFER_MIXED_CONSENT.md) puts the two consent rules in the same pair.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferExit.lean) proves individual protection under a veto, the tie comparison and a sufficient condition for strict exit when private value increases with balance and future pooling adds nothing. The [exact checker](../checks/verify_transfer_exit.py) directly tests the continuation comparisons without assuming monotonicity. It uses integer backward induction for 541 common balances at each of 100 horizons and checks the separate and binding values against forward propagation. The numerical instance is outside Lean.
