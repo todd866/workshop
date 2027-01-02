@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[How narrow can a reciprocal clock be while hiding a record?](ACTION_ARC.md) · [Lean](ActionArc.lean)
+
 [Which sampling offsets expose a hidden timing record?](ACTION_OFFSET.md) · [Lean](ActionOffset.lean)
 
 [Can the clock hide a crossing record?](ACTION_MARK.md) · [Lean](ActionMark.lean)
