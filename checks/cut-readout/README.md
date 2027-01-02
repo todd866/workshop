@@ -1,5 +1,7 @@
 # What can a fixed detector miss in a collapsing fluid or an escaping quantum system?
 
+[Does competition select persistence and prime-sized teams?](SHELL_INHERIT.md) · [Lean proof](ShellInherit.lean)
+
 [Can variable phase strides select prime-sized cycles?](SHELL_STRIDE.md) · [Lean proof](ShellStride.lean)
 
 [Can timing and feedback evolve together?](SHELL_ADAPT.md) · [Lean proof](ShellAdapt.lean)
