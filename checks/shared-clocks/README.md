@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can a gravitating shell carry the quantum return spectrum?](ACTION_APERTURE.md) · [Lean](ActionAperture.lean)
+
 [What does finer clock resolution cost a quantum return?](ACTION_SURVIVAL.md) · [Lean](ActionSurvival.lean)
 
 [How much hidden memory does equal action need?](ACTION_RETURN.md) · [Lean](ActionReturn.lean)
