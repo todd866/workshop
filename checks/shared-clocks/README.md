@@ -105,6 +105,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 97. [Paying for feedback](CLOCK_RAY_DUES.md) gives an exact resource-share threshold for teams learning from common sources under a specified mixer and charge.
 98. [Local ancestry](CLOCK_RAY_KIN.md) can favour costly correction without partner choice. Faster turnover reverses the stationary occupancy shift under the same prices.
 99. [Finite encounters](CLOCK_RAY_DWELL.md) timed by an unregulated rhythm preserve the selection signs in averages over attempts. The encounter order is supplied.
+100. [Overlapping observations](CLOCK_RAY_OVERLAP.md) preserve the weak selection signs in elapsed time under sparse local proposals and symmetric readiness gates.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -265,6 +266,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can a learned relationship pay for its own upkeep?](CLOCK_RAY_DUES.md)
 - [Can neighbours become compatible without choosing partners?](CLOCK_RAY_KIN.md)
 - [Can one rhythm time the transfer of another?](CLOCK_RAY_DWELL.md)
+- [Does selection survive overlapping local observations?](CLOCK_RAY_OVERLAP.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
