@@ -120,6 +120,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 112. [Paying for handoffs](CLOCK_RAY_CAPITAL.md) links realised load to successor reserves. Two crossings per role can sustain a certified line where faster switching fails.
 113. [Recruiting from scattered phases](CLOCK_RAY_SIEVE.md) replaces prepared receivers with a paid local test. A finite search can sustain a certified line.
 114. [Ranking phase histories](CLOCK_RAY_RANKING.md) can sustain a certified line with variable weights where one modular linear phase reading cannot.
+115. [Accumulated phase excursion](CLOCK_RAY_METER.md) gives the same survival guarantee with six equally weighted readings. The oscillator supplies the relative weights.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -295,6 +296,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can a rhythm pay for its own propagation?](CLOCK_RAY_CAPITAL.md)
 - [Can a rhythm recruit from uniformly scattered phases?](CLOCK_RAY_SIEVE.md)
 - [How much of a phase history must a receiver compare?](CLOCK_RAY_RANKING.md)
+- [Can motion supply the weights for a receiver test?](CLOCK_RAY_METER.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
