@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[What makes phase rate cost capacity?](ACTION_QUERY.md) · [Lean](ActionQuery.lean)
+
 [Can a reversible reservoir produce the phase bias?](ACTION_BATH.md) · [Lean](ActionBath.lean)
 
 [When does a common action follow from exchange?](ACTION_EXCHANGE.md) · [Lean](ActionExchange.lean)
