@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can a shared clock change the cost of a quantum write?](ACTION_STEER.md) · [Lean](ActionSteer.lean)
+
 [How many bits can a shell write in one crossing?](ACTION_WORDS.md) · [Lean](ActionWords.lean)
 
 [Can a quantum clock change the fastest shell radius?](ACTION_TICKS.md) · [Lean](ActionTicks.lean)
