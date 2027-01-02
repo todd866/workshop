@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can a finite reset budget select an action?](ACTION_BUDGET.md) · [Lean](ActionBudget.lean)
+
 [Can reversible oscillator competition select a common action scale?](ACTION_SCALE.md) · [Lean](ActionScale.lean)
 
 Imagine several sites doing different jobs. They have limited storage and can pass packets to one another. If one site gets too far ahead of its neighbours, it can run out of room. Under some exchange rules the sites keep a common count of completed work even though each one sees only its own inputs.

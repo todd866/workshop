@@ -30,7 +30,7 @@ at least one relation to be rejected (dropped) or recommitted (backed by a fresh
 **What is taken.** That an agent's held geometry is represented as phase relations in the prime
 whole, and that probes ask for additional phase relations to hold simultaneously.
 
-**What is not shown.** Payoffs or optimal probe selection; the detection threshold that triggers a
+**What is not shown.** Payoffs or optimal probe selection (`ProbeGame` has both, for one contest); the detection threshold that triggers a
 commit (premises 20 and 27); finite-energy bounds on fresh recommit modes (see `NonnegativeEnergy`).
 -/
 

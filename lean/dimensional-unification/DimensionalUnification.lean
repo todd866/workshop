@@ -85,6 +85,12 @@ import DimensionalUnification.Hangs.Non3DPhysics
 import DimensionalUnification.Hangs.PartialDimensionAndBraids
 import DimensionalUnification.Hangs.MisalignedMatter
 import DimensionalUnification.Hangs.QuantumSecondLaw
+import DimensionalUnification.Hangs.Upkeep
+import DimensionalUnification.Hangs.ModeGame
+import DimensionalUnification.Hangs.FixedPrice
+import DimensionalUnification.Hangs.PrimePocket
+import DimensionalUnification.Hangs.ProbeGame
+import DimensionalUnification.Hangs.Settling
 import DimensionalUnification.Hangs.PageCurveFold
 import DimensionalUnification.Hangs.ExternalFieldEffect
 import DimensionalUnification.Hangs.TransientDimensionAndPatches
