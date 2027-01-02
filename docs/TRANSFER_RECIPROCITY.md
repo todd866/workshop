@@ -31,6 +31,8 @@ For the second comparison, follow the focal member's path counts backwards. At s
 
 For all 120 × 1,023 nonempty plans, A and B are nonnegative and 45A + B ≥ 630d. Every order admits A = 14d with B = 0. All 60 prefix-optimal orders also admit A = 12d with B = 90d. This last plan gives less than 14 per refusal for λ < 1/45. Hence 1/45 is the smallest interim weight reaching the maximum sustainable fee for these orders. Smaller positive weights can still sustain smaller fees.
 
+The [private stock test](TRANSFER_SELF_STOCK.md) lets members see a cue before they commit.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferReciprocity.lean) checks the length comparison, strict price bound given the integer certificate, and threshold arithmetic. [Exact enumeration](../checks/verify_transfer_reciprocity.py) supplies the certificate, counts the orders and independently propagates basis inputs forward for the failed readers. The expected loss derivation is on paper.
