@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[What changes when the clock contributes to the shell mass?](ACTION_RECOIL.md) · [Lean](ActionRecoil.lean)
+
 [Is there a single threshold for hiding a fair timing bit?](ACTION_HARMONIC.md) · [Lean](ActionHarmonic.lean)
 
 [How much information can the timing record carry?](ACTION_BIT.md) · [Lean](ActionBit.lean)
