@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[What does finer clock resolution cost a quantum return?](ACTION_SURVIVAL.md) · [Lean](ActionSurvival.lean)
+
 [How much hidden memory does equal action need?](ACTION_RETURN.md) · [Lean](ActionReturn.lean)
 
 [Can joint reliability select equal action across unequal frequencies?](ACTION_DRIFT.md) · [Lean](ActionDrift.lean)
