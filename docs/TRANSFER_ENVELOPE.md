@@ -16,6 +16,8 @@ Always sharing scores zero. Always refusing scores 6058.72 − 4504 r. They tie 
 
 At the tie, let g(s) be the positive score deficit of a conditional rule. Their combined weight is the sum of exp(−L g(s)) against two units for the unconditional pair. It decreases continuously from 30 to zero as L increases from zero to infinity. Hence their combined share falls from 30/32 to zero and crosses one half exactly once. The closest competitor in both examples refuses only at stock six.
 
+The [scarcity comparison](TRANSFER_SCARCITY.md) changes the fee burden and checks a shuffled control.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferEnvelope.lean) proves detailed balance and preservation of unnormalised weights for integer scores, multiplicative rational weights and rows summing to one given the transition relation. The probability reading uses positive weights and a list containing each state once. The real exponential argument and limits above are on paper. The [exact checker](../checks/verify_transfer_envelope.py) checks the group differences and affine inequalities in both examples.
