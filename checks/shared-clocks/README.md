@@ -1,5 +1,7 @@
 # How can competition produce a shared clock?
 
+[Can entangled sites share a clock without paying for local timing?](ACTION_PORTS.md) · [Lean](ActionPorts.lean)
+
 [Can a shared clock change the cost of a quantum write?](ACTION_STEER.md) · [Lean](ActionSteer.lean)
 
 [How many bits can a shell write in one crossing?](ACTION_WORDS.md) · [Lean](ActionWords.lean)
