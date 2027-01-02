@@ -96,6 +96,7 @@ Imagine several sites doing different jobs. They have limited storage and can pa
 88. [Steady loads](CLOCK_RAY_RESERVE.md) select a rotating collective phase. Independent continuously distributed speeds give no permanent links without adjustment. Separate stores and a filter are supplied.
 89. [Local springs](CLOCK_RAY_TETHER.md) acquire one mean rotation through successive meetings. Service survives later joins under a narrow speed budget. Persistent latches and powered loads are supplied.
 90. [Reversible binding](CLOCK_RAY_RATCHET.md) needs at least N+1 register states for N consecutive bound intervals under a fixed autonomous update. Wraparound drains a store in the pair model.
+91. [Continuous service](CLOCK_RAY_DUTY.md) can survive periodic failure of both finite registers when their risk windows alternate. Incommensurate periods force joint failure. Recovery and duplicate loads are supplied.
 
 These are separate mathematical examples. No single model here derives an irreversible time direction, biological life or spacetime from reversible mechanics. Check the assumptions in each note before combining results. In particular, the reproductive step, the distribution of encounters and the way a record is read often supply structure.
 
@@ -247,6 +248,7 @@ For the standalone [contact example](KIT_DOCK.md), use Lean 4.36.0 with Mathlib 
 - [Can a steady demand select a moving collective phase?](CLOCK_RAY_RESERVE.md)
 - [Can different initial speeds support a shared clock indefinitely?](CLOCK_RAY_TETHER.md)
 - [How much reversible memory keeps a spring engaged?](CLOCK_RAY_RATCHET.md)
+- [Can a population give continuous service when every link fails?](CLOCK_RAY_DUTY.md)
 - [Can a resource contest force a common period across a diverse population?](CLOCK_RAY_ORBIT.md)
 - [When does a three-way phase relation win a resource contest?](CLOCK_RAY_FILTER.md)
 - [Can an oscillator population pass on several overlapping phase relations?](CLOCK_RAY_WEAVE.md)
