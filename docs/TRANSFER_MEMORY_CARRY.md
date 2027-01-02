@@ -25,6 +25,8 @@ Starting empty, after n trials the probability is (s/r)(1−(1−r)ⁿ). Indepen
 
 The steps come from pairing a first hit (+72) with a low-stock miss (−39), second hit (−12) or another first hit (+72). No pair can spill more than 144.
 
+The [upkeep comparison](TRANSFER_MEMORY_BUILD.md) starts empty and charges for assembly and operation.
+
 ## Verification and scope
 
 [Lean](../lean/mathlib/Unification/Signalling/TransferMemoryCarry.lean) checks the cap implication, redundant and opposite choices, the rule ranking given positive gain and the finite recurrence solution in integer counts. The limiting argument uses 0 < r ≤ 1. The [exact checker](../checks/verify_transfer_memory_carry.py) recovers the earlier distribution, compares the four maps with immediate and stored funding, and checks the transition probabilities and stationary equation at prices 1 through 145.

@@ -237,6 +237,7 @@ import Unification.Signalling.TransferVotes
 import Unification.Signalling.TransferMemoryValue
 import Unification.Signalling.TransferMemoryBudget
 import Unification.Signalling.TransferMemoryCarry
+import Unification.Signalling.TransferMemoryBuild
 import Unification.Signalling.TransferSeating
 import Unification.Signalling.EchoInheritance
 import Unification.Signalling.EchoPool
